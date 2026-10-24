@@ -8,6 +8,13 @@
 export const AVINDEXERADE_ORTER: readonly string[] = [
   // Vidars ja 2026-10-11 (paket 42): Finnhamn (6 visningar). Ön har inga privata hus och guiden om Husarö nämner den inte längre.
   "finnhamn",
+  // P1-6 (förberedd, hålls, väntar på Vidars ja): Mälardalsorter utanför Vidars område (beslut 2026-10-18: Mälardalen bara närmast Stockholm). Raderna i _redirects som pekade på deras ortssidor pekar på /omraden/malardalen.
+  "vasteras",
+  "strangnas",
+  "mariefred",
+  "eskilstuna",
+  "enkoping",
+  "nykoping",
 ];
 
 export const ortAvindexerad = (slug: string): boolean => AVINDEXERADE_ORTER.includes(slug);
