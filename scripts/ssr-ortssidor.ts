@@ -4,7 +4,7 @@
  * mot det React ritar, med data-ssr="1". main.tsx hydrerar då (hydrateRoot) i stället för att rita om. Head, JSON-LD och allt utanför #root står kvar som förut.
  * Körs med vite-node (aliasen @/ och Vites filhantering): bunx vite-node scripts/ssr-ortssidor.ts -- --dist=dist [--bara=taby,norrtalje] [--ut=<json>]
  */
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { PassThrough } from "node:stream";
@@ -24,6 +24,15 @@ const utJson = arg("ut", "");
 const sitemap = readFileSync(resolve(dist, "sitemap.xml"), "utf8");
 let slugs = [...sitemap.matchAll(/<loc>https:\/\/roslagstak\.se\/taklaggare-([a-z0-9-]+)<\/loc>/g)].map((m) => m[1]);
 if (bara.length) slugs = slugs.filter((s) => bara.includes(s));
+
+/** Bilder som importeras i komponenterna ritas av vite-node med källsökvägen (/src/assets/x.png). I bygget har de ett hashat namn (/assets/x-<hash>.png): byt mot det, och stanna om filen saknas. */
+const bygge = readdirSync(resolve(dist, "assets"));
+const assetUrl = (namn: string, ext: string): string => {
+  const traff = bygge.filter((f) => f.startsWith(namn + "-") && f.endsWith("." + ext) && /^[A-Za-z0-9_-]{8}$/.test(f.slice(namn.length + 1, -(ext.length + 1))));
+  if (traff.length !== 1) throw new Error(`bilden ${namn}.${ext}: ${traff.length} träffar i dist/assets`);
+  return "/assets/" + traff[0];
+};
+const bytKallsokvagar = (html: string): string => html.replace(/\/src\/assets\/([A-Za-z0-9_-]+)\.([a-z0-9]+)/g, (_m, n: string, e: string) => assetUrl(n, e));
 
 const rita = (url: string): Promise<string> =>
   new Promise((res, rej) => {
@@ -47,7 +56,8 @@ for (const slug of slugs) {
   const start = html.indexOf('<div id="root">');
   const slut = html.lastIndexOf("</div>", html.indexOf("</body>"));
   if (start < 0 || slut < start) throw new Error(`${slug}: #root hittades inte`);
-  const inre = await rita(`/taklaggare-${slug}`);
+  const inre = bytKallsokvagar(await rita(`/taklaggare-${slug}`));
+  if (/\/src\/|\/@fs\/|\/node_modules\//.test(inre)) throw new Error(`${slug}: källsökvägar kvar i förrenderingen`);
   const ny = html.slice(0, start) + `<div id="root" data-ssr="1">${inre}` + html.slice(slut);
   writeFileSync(fil, ny);
   mat[slug] = { ssrBytes: inre.length, fore: slut - start };
