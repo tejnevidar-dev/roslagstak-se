@@ -40,7 +40,8 @@ const rita = (url: string): Promise<string> =>
     // samma träd som App.tsx: DeferMount (toasts) ritar en tom platshållare före routern, och den måste finnas i serverns HTML för att hydreringen ska stämma
     let html = "";
     const ut = new PassThrough();
-    ut.on("data", (d) => (html += d.toString()));
+    ut.setEncoding("utf8"); // delar av tecken (å, ä, ö) som delas mellan två bitar sätts ihop av avkodaren; d.toString() per bit gav ersättningstecken
+    ut.on("data", (d) => (html += d));
     ut.on("end", () => res(html));
     const s = renderToPipeableStream(tree, { onAllReady: () => s.pipe(ut), onError: rej });
     setTimeout(() => rej(new Error("tidsgräns " + url)), 30000);
@@ -56,7 +57,13 @@ for (const slug of slugs) {
   const start = html.indexOf('<div id="root">');
   const slut = html.lastIndexOf("</div>", html.indexOf("</body>"));
   if (start < 0 || slut < start) throw new Error(`${slug}: #root hittades inte`);
-  const inre = bytKallsokvagar(await rita(`/taklaggare-${slug}`));
+  // Reacts server-API (18.3.1 under bun) lägger ibland in ett NUL-tecken mitt i en text (53 av 244 sidor i ett prov); utdata med NUL eller ersättningstecken är fel och ritas om (högst tre försök), annars stannar skriptet
+  let inre = "";
+  for (let forsok = 1; forsok <= 3; forsok++) {
+    inre = bytKallsokvagar(await rita(`/taklaggare-${slug}`));
+    if (!/[\u0000\uFFFD]/.test(inre)) break;
+    if (forsok === 3) throw new Error(`${slug}: NUL eller ersättningstecken i förrenderingen efter tre försök`);
+  }
   if (/\/src\/|\/@fs\/|\/node_modules\//.test(inre)) throw new Error(`${slug}: källsökvägar kvar i förrenderingen`);
   const ny = html.slice(0, start) + `<div id="root" data-ssr="1">${inre}` + html.slice(slut);
   writeFileSync(fil, ny);
