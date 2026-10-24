@@ -588,23 +588,38 @@ const LocationPage = () => {
                 </a>
               </div>
 
-              {nearby.length > 0 && (
-                <div className="bg-card border border-border rounded-2xl p-6">
-                  <h3 className="font-display text-lg text-card-foreground mb-4">{LOCATION_PAGE_TEXT.nearbyHeading}</h3>
-                  <div className="space-y-2">
-                    {nearby.map((loc) => (
-                      <Link
-                        key={loc.slug}
-                        to={`/taklaggare-${loc.slug}`}
-                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
-                      >
-                        <MapPin className="w-3.5 h-3.5" />
-                        Takläggare {ortPrep(loc)} {loc.name}
-                      </Link>
-                    ))}
-                  </div>
+              {/* Gren 221 (SEO-revision #22): grannar, kommunens sida och regionen i stället för blocket med alla ortslänkar (som gav ett platt nät) */}
+              <div className="bg-card border border-border rounded-2xl p-6">
+                <h3 className="font-display text-lg text-card-foreground mb-4">{LOCATION_PAGE_TEXT.nearbyHeading}</h3>
+                <div className="space-y-2">
+                  {nearby.map((loc) => (
+                    <Link
+                      key={loc.slug}
+                      to={`/taklaggare-${loc.slug}`}
+                      className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      Takläggare {ortPrep(loc)} {loc.name}
+                    </Link>
+                  ))}
+                  {location.parentLocation && !nearby.some((n) => n.slug === location.parentLocation!.slug) && (
+                    <Link
+                      to={`/taklaggare-${location.parentLocation.slug}`}
+                      className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      Takläggare {ortPrepNamn(location.parentLocation.name)} {location.parentLocation.name}
+                    </Link>
+                  )}
+                  <Link
+                    to={regionHref}
+                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    {regionLinkLabel(location.region)}
+                  </Link>
                 </div>
-              )}
+              </div>
 
               <div className="bg-card border border-border rounded-2xl p-6">
                 <h3 className="font-display text-lg text-card-foreground mb-3">{LOCATION_PAGE_TEXT.problemsHeading}</h3>
@@ -645,29 +660,6 @@ const LocationPage = () => {
                 </div>
               </div>
             </aside>
-          </div>
-
-          {/* Other locations */}
-          <div className="border-t border-border pt-12">
-            <h2 className="font-display text-2xl text-foreground mb-6 text-center">
-              {LOCATION_PAGE_TEXT.allLocationsHeading}
-            </h2>
-            <div className="flex flex-wrap justify-center gap-2">
-              {synligaOrter(locations).map((loc) => (
-                <Link
-                  key={loc.slug}
-                  to={`/taklaggare-${loc.slug}`}
-                  className={`inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full transition-colors ${
-                    loc.slug === resolvedSlug
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-primary/10 text-primary hover:bg-primary/20"
-                  }`}
-                >
-                  <MapPin className="w-3 h-3" />
-                  {loc.name}
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
         <GoogleReviews variant="band" place={`i ${location.name}`} />

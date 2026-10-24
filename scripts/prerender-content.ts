@@ -1319,10 +1319,9 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         // Sidokolumnen och sidans fot i LocationPage.tsx (AD5)
         { h: LOCATION_PAGE_TEXT.asideHeading, level: 3 as const },
         LOCATION_PAGE_TEXT.asideText(prep, loc.name),
-        ...(synligaOrter(locations).some((l) => loc.nearbyLocations.includes(l.name)) ? [{ h: LOCATION_PAGE_TEXT.nearbyHeading, level: 3 as const }] : []),
+        { h: LOCATION_PAGE_TEXT.nearbyHeading, level: 3 as const }, // gren 221: blocket finns alltid (grannar, kommunens sida, regionen)
         { h: LOCATION_PAGE_TEXT.problemsHeading, level: 3 as const },
         { h: LOCATION_PAGE_TEXT.sidebarServicesHeading, level: 3 as const },
-        { h: LOCATION_PAGE_TEXT.allLocationsHeading },
         GOOGLE_REVIEWS_TEXT.bandEyebrow,
         { h: GOOGLE_REVIEWS_TEXT.title },
         GOOGLE_REVIEWS_TEXT.ingress,
