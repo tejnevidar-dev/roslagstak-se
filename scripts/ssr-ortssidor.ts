@@ -48,6 +48,7 @@ const rita = (url: string): Promise<string> =>
   });
 
 let klara = 0;
+let nulTotalt = 0;
 const mat: Record<string, { ssrBytes: number; fore: number }> = {};
 const t0 = Date.now();
 for (const slug of slugs) {
@@ -57,19 +58,20 @@ for (const slug of slugs) {
   const start = html.indexOf('<div id="root">');
   const slut = html.lastIndexOf("</div>", html.indexOf("</body>"));
   if (start < 0 || slut < start) throw new Error(`${slug}: #root hittades inte`);
-  // Reacts server-API (18.3.1 under bun) lägger ibland in ett NUL-tecken mitt i en text (53 av 244 sidor i ett prov); utdata med NUL eller ersättningstecken är fel och ritas om (högst tre försök), annars stannar skriptet
-  let inre = "";
-  for (let forsok = 1; forsok <= 3; forsok++) {
-    inre = bytKallsokvagar(await rita(`/taklaggare-${slug}`));
-    if (!/[\u0000\uFFFD]/.test(inre)) break;
-    if (forsok === 3) throw new Error(`${slug}: NUL eller ersättningstecken i förrenderingen efter tre försök`);
-  }
+  // Reacts server-API (18.3.1 under bun) lägger in ett extra NUL-byte före ett flerbytestecken (å, ä, ö) när tecknet hamnar vid en bitgräns i utdata ("T<NUL>äby", mätt: 53 av 244 sidor i ett prov). Texten utan NUL är den rätta (webbläsarens HTML-tolk släpper NUL i text, och hydreringsprovet gav 0 fel),
+  // så NUL tas bort och räknas; ersättningstecken (U+FFFD) betyder skadad text och stoppar skriptet.
+  let inre = bytKallsokvagar(await rita(`/taklaggare-${slug}`));
+  const nul = (inre.match(/\u0000/g) || []).length;
+  nulTotalt += nul;
+  inre = inre.replace(/\u0000/g, "");
+  if (inre.includes("\uFFFD")) throw new Error(`${slug}: ersättningstecken i förrenderingen`);
   if (/\/src\/|\/@fs\/|\/node_modules\//.test(inre)) throw new Error(`${slug}: källsökvägar kvar i förrenderingen`);
   const ny = html.slice(0, start) + `<div id="root" data-ssr="1">${inre}` + html.slice(slut);
   writeFileSync(fil, ny);
   mat[slug] = { ssrBytes: inre.length, fore: slut - start };
   klara++;
 }
+console.log(`[ssr-ortssidor] ${nulTotalt} NUL-tecken borttagna ur utdata`);
 console.log(`[ssr-ortssidor] ${klara} sidor skrivna på ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 if (utJson) writeFileSync(utJson, JSON.stringify(mat, null, 1));
 process.exit(0);
