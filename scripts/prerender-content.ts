@@ -20,6 +20,7 @@ import { generateServiceLocationFAQs } from "../src/data/location-faqs";
 import { ATGARDER_RAD, ATGARDER_RUBRIK, problems, SAKERHETSRUTA } from "../src/data/problems";
 import { materials, MATERIAL_PRIS_LANK } from "../src/data/materials";
 import { MATERIAL_PRISAVSNITT, prisAvsnittForSpegel } from "../src/data/material-prices";
+import { RIKTPRIS_MATERIAL, RIKTPRIS_TEXT, RIKTPRIS_TILLVAL, RIKTPRIS_FRISKRIVNING, TILLVAL_FRISKRIVNING, TILLVAL_MENING, riktprisRad, tillvalRad, RIKTPRIS_LANKTEXT } from "../src/data/riktpris";
 import { MATERIAL_EXTRAS, SERVICE_EXTRAS } from "../src/data/page-extras";
 import { projectTexts } from "../src/data/project-texts";
 import { projektOrtLank } from "../src/data/project-lank";
@@ -606,6 +607,15 @@ const staticPages: Record<string, PrerenderPage> = {
         { h: cat.category },
         ...cat.items.flatMap((it) => [{ h: it.name, level: 3 as const }, it.description.trim(), it.priceRange]),
       ]),
+      // Riktpris per material (P2-2): i den statiska HTML:en skrivs alla material ut, eftersom valet i React kräver JavaScript
+      { h: RIKTPRIS_TEXT.rubrik },
+      RIKTPRIS_TEXT.ingress,
+      RIKTPRIS_TEXT.utanJs,
+      ...RIKTPRIS_MATERIAL.map((m) => `${riktprisRad(m)} ${RIKTPRIS_FRISKRIVNING}`),
+      { h: RIKTPRIS_TEXT.tillvalRubrik, level: 3 as const },
+      ...RIKTPRIS_TILLVAL.map(tillvalRad),
+      `${TILLVAL_MENING} ${TILLVAL_FRISKRIVNING}`,
+      RIKTPRIS_TEXT.knapp,
       { h: PRICE_ROT_TITLE },
       PRICE_ROT_TEXT,
       { h: PRICE_FACTORS_TITLE },
@@ -623,6 +633,7 @@ const staticPages: Record<string, PrerenderPage> = {
     jsonLd: [faqLd(priceFaqs, "/priser")],
     links: [
       { href: "/blogg/kostnad-takbyte-2026", label: "Vad kostar ett takbyte? Hela guiden" },
+      ...RIKTPRIS_MATERIAL.map((m) => ({ href: m.sida.replace(/#.*$/, ""), label: `Läs mer om ${m.namn}` })),
       ...primaryLinks,
       ...serviceLinks,
       ...faqLinks(priceFaqs),
@@ -960,14 +971,14 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
       h1: material.title,
       intro: d.intro,
       inlineLinks: [
-        ...(MATERIAL_PRISAVSNITT[material.slug]?.nastaSteg ? inlineMdLinks(MATERIAL_PRISAVSNITT[material.slug].nastaSteg!) : []),
+        ...(MATERIAL_PRISAVSNITT[material.slug]?.stycken.flatMap(inlineMdLinks) ?? []),
         ...(MATERIAL_EXTRAS[material.slug] ? MATERIAL_EXTRAS[material.slug].faqs.flatMap((f) => inlineMdLinks(f.answer)) : []),
       ],
       ...buildBody([
         ...materialSections.flatMap((s) => [{ h: s.heading, suffix: ":" }, stripInlineMd(d[s.key] as string)]),
         ...(MATERIAL_EXTRAS[material.slug] ? [] : [{ h: "Kostnadsdrivare", suffix: ":" }, d.kostnadsdrivare]),
         ...(MATERIAL_PRISAVSNITT[material.slug]
-          ? [{ h: MATERIAL_PRISAVSNITT[material.slug].rubrik }, ...prisAvsnittForSpegel(MATERIAL_PRISAVSNITT[material.slug]), materialPricesSentence(), ...(MATERIAL_PRISAVSNITT[material.slug].nastaSteg ? [stripInlineMd(MATERIAL_PRISAVSNITT[material.slug].nastaSteg!)] : [])]
+          ? [{ h: MATERIAL_PRISAVSNITT[material.slug].rubrik }, ...prisAvsnittForSpegel(MATERIAL_PRISAVSNITT[material.slug], stripInlineMd)]
           : []),
         ...(MATERIAL_EXTRAS[material.slug]
           ? [
@@ -998,8 +1009,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         ...(!MATERIAL_PRISAVSNITT[material.slug] && MATERIAL_PRIS_LANK[material.slug]
           ? [{ href: MATERIAL_PRIS_LANK[material.slug].to, label: MATERIAL_PRIS_LANK[material.slug].label }]
           : []),
-        ...(MATERIAL_PRISAVSNITT[material.slug]?.rader.filter((r) => r.to).map((r) => ({ href: r.to!, label: r.namn })) ?? []),
-        ...(MATERIAL_PRISAVSNITT[material.slug]?.nastaSteg ? inlineMdLinks(MATERIAL_PRISAVSNITT[material.slug].nastaSteg!) : []),
+        ...(MATERIAL_PRISAVSNITT[material.slug]?.stycken.flatMap(inlineMdLinks) ?? []),
         ...(MATERIAL_EXTRAS[material.slug]?.blocks.flatMap((b) => b.items.flatMap((it) => (typeof it === "string" ? [it] : it.list)).flatMap(inlineMdLinks)) ?? []),
         ...(MATERIAL_EXTRAS[material.slug]?.links?.map((l) => ({ href: l.to, label: l.label })) ?? []),
         ...faqLinks(MATERIAL_EXTRAS[material.slug]?.faqs ?? []),

@@ -6,10 +6,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { materials } from "@/data/materials";
 import { MATERIAL_PRISAVSNITT } from "@/data/material-prices";
+import { PRISAVSNITT_NASTA_STEG } from "@/data/riktpris";
 import { prerenderContent, styckenMedLankar } from "../../scripts/prerender-content";
 
 const P1 = "TP20 är en trapetsprofilerad takplåt. Den är lätt och läggs i långa längder. Riktpriser för TP20, pannplåt och dubbelfalsad plåt står längre ned på sidan.";
-const P2 = "Gäller det ditt eget tak? Boka en kostnadsfri takkontroll utan förpliktelser.";
+const P2 = "Gäller det ditt eget tak? Boka en kostnadsfri takkontroll utan förpliktelser."; // paket 83:s rad, ersatt av nästa-steg-stycket i P2-2
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 describe("paket 83: /material/tp20-plattak", () => {
@@ -22,28 +23,23 @@ describe("paket 83: /material/tp20-plattak", () => {
     expect(rad).toContain("TP20 är en trapetsprofilerad takplåt. Den är lätt och läggs i långa längder.");
     expect(rad).not.toContain("står längre ned på sidan");
   });
-  it("P2: nästa-steg-raden står sist i prisavsnittet, direkt efter 'Alla riktpriser finns på prissidan.', med länk till /takkontroll", () => {
-    const a = MATERIAL_PRISAVSNITT["tp20-plattak"];
-    expect(a.nastaSteg).toBe("Gäller det ditt eget tak? [Boka en kostnadsfri takkontroll utan förpliktelser.](/takkontroll)");
+  it("P2 (ersatt av P2-2, grindsvar 383): nästa-steg-stycket i prisavsnittet, med länk till /takkontroll, står på varje materialsida som har ett prisavsnitt", () => {
+    for (const slug of ["betongpannor", "tp20-plattak", "pannplat", "papptak"]) {
+      const a = MATERIAL_PRISAVSNITT[slug];
+      expect(a.stycken, slug).toContain(PRISAVSNITT_NASTA_STEG);
+      expect(a.stycken[a.stycken.length - 1], slug).toContain("[Boka kostnadsfri takkontroll](/takkontroll)");
+    }
     const sida = prerenderContent("/material/tp20-plattak")!;
     const p = sida.paragraphs.map((x) => (typeof x === "string" ? x : ""));
-    const i = p.indexOf(P2);
-    expect(i).toBeGreaterThan(0);
-    expect(p[i - 1]).toBe("Alla riktpriser finns på prissidan.");
-    expect(p.filter((x) => x === P2).length).toBe(1);
-    // länken står i stycket i serverns HTML (och i länklistan), inte i ett tidigare stycke
+    expect(p.filter((x) => x === PRISAVSNITT_NASTA_STEG).length).toBe(1);
+    expect(p).not.toContain(P2);
     const html = styckenMedLankar(p, sida.inlineLinks, esc);
-    expect(html.map((h, k) => (h.includes('<a href="/takkontroll">') ? k : -1)).filter((k) => k >= 0)).toEqual([i]);
+    expect(html.some((h) => h.includes('<a href="/takkontroll">Boka kostnadsfri takkontroll</a>'))).toBe(true);
     expect(sida.links.some((l) => l.href === "/takkontroll")).toBe(true);
   });
-  it("P2 bara på tp20-plattak: ingen annan materialsida har fått nästa-steg-raden", () => {
-    for (const [slug, a] of Object.entries(MATERIAL_PRISAVSNITT)) if (slug !== "tp20-plattak") expect(a.nastaSteg, slug).toBeUndefined();
-    for (const slug of ["betongpannor", "pannplat", "papptak"]) expect(prerenderContent("/material/" + slug)?.paragraphs.join("\n") ?? "", slug).not.toContain(P2);
-  });
-  it("React: MaterialPage ritar raden med renderInline efter prisavsnittets sista stycke", () => {
+  it("React: MaterialPage ritar prisavsnittets stycken med renderInline", () => {
     const k = readFileSync("src/pages/MaterialPage.tsx", "utf8");
-    expect(k).toContain("MATERIAL_PRISAVSNITT[material.slug].nastaSteg");
-    expect(k.indexOf("MATERIAL_PAGE_TEXT.pricesLink")).toBeLessThan(k.indexOf("nastaSteg!"));
-    expect(k).toContain("renderInline(MATERIAL_PRISAVSNITT[material.slug].nastaSteg!)");
+    expect(k).toContain("MATERIAL_PRISAVSNITT[material.slug].stycken.map");
+    expect(k).toContain("renderInline(t)");
   });
 });

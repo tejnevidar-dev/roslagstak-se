@@ -6,6 +6,7 @@
  * Delas av React-sidorna och scripts/prerender-content.ts (statisk HTML) via de rena datastrukturerna.
  */
 import { beloppLopande, prisPost, ROT_FORBEHALL, STALLNING_MENING, withRotForbehall } from "./prices";
+import { prisavsnittStycken } from "./material-prices";
 
 export type ExtraItem = string | { list: string[] };
 export interface ExtraBlock {
@@ -33,6 +34,12 @@ const FOUND = "Skadad råspont syns först när det gamla taket är rivet. Då f
 const BARIGHET = "Takstolarna behöver klara vikten, och har huset haft ett lättare tak kan bärigheten behöva bedömas av en konstruktör.";
 const INGAR =
   "Vad som ingår står i offerten. Ett komplett takbyte omfattar normalt nytt underlag, ny läkt, nytt ytmaterial och nya plåtdetaljer, och byggställning ingår. Tillägg kan tillkomma vid komplex ställning, och det framgår i offerten.";
+
+/** Prisavsnittet för lertegel (/tjanster/tegeltak) och dubbelfalsad plåt (/tjanster/platarbeten), grindsvar 383 (P2-2): samma text som på materialsidorna, byggd i riktpris.ts. */
+const prisBlock = (material: string): ExtraBlock => {
+  const a = prisavsnittStycken(material);
+  return { heading: a.rubrik, items: a.stycken };
+};
 
 /** Juristens mening vid belopp som i prislistan är tillägg vid takbyte (backlog 1by, tills Vidar har svarat på 10y). */
 const TILLAGG_MENING = "Priserna gäller när arbetet görs i samband med ett takbyte. Som eget arbete sätts priset efter takkontrollen.";
@@ -96,6 +103,7 @@ export const SERVICE_EXTRAS: Record<string, PageExtras> = {
   },
   platarbeten: {
     blocks: [
+      prisBlock("dubbelfalsat"),
       {
         heading: "Plåtdetaljerna, en i taget",
         items: [
@@ -250,6 +258,7 @@ export const SERVICE_EXTRAS: Record<string, PageExtras> = {
   },
   tegeltak: {
     blocks: [
+      prisBlock("lertegel"),
       { heading: 'Vad betyder "från"?', items: [FRAN] },
       {
         heading: "Vad påverkar priset på ett tegeltak?",

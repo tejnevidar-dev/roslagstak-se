@@ -9,6 +9,7 @@ import PageHero from "@/components/PageHero";
 import RelatedLinks from "@/components/RelatedLinks";
 import GoogleReviews from "@/components/GoogleReviews";
 import QuickContactFacts from "@/components/QuickContactFacts";
+import RiktprisPerMaterial from "@/components/RiktprisPerMaterial";
 import { PRICES_PAGE_TEXT } from "@/data/prices-page-text";
 import {
   Accordion,
@@ -92,6 +93,8 @@ const Prices = () => {
               </div>
             ))}
           </div>
+
+          <RiktprisPerMaterial />
 
           {/* ROT info */}
           <div className="max-w-4xl mx-auto bg-primary/5 border border-primary/20 rounded-2xl p-8 mb-16">
