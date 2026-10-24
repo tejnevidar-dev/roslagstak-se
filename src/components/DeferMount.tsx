@@ -35,7 +35,8 @@ const enqueue = (job: () => void) => {
 };
 
 const DeferMount = ({ children, minHeight = 900 }: { children: ReactNode; minHeight?: number }) => {
-  const [ready, setReady] = useState(() => typeof window === "undefined" || window.location.hash !== "");
+  // F13 etapp 1: servern ritar platshållaren (som klientens första ritning), inte innehållet; samma första ritning på båda sidor gör hydreringen lika
+  const [ready, setReady] = useState(() => typeof window !== "undefined" && window.location.hash !== "");
 
   useEffect(() => {
     if (ready) return;
