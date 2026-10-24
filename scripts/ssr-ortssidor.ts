@@ -13,6 +13,7 @@ import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider } from "react-helmet-async";
 import { LazyMotion, domAnimation } from "framer-motion";
 import AppRoutes from "../src/AppRoutes";
+import DeferMount from "../src/components/DeferMount";
 
 const args = process.argv.slice(2);
 const arg = (n: string, d: string) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
@@ -26,7 +27,8 @@ if (bara.length) slugs = slugs.filter((s) => bara.includes(s));
 
 const rita = (url: string): Promise<string> =>
   new Promise((res, rej) => {
-    const tree = createElement(HelmetProvider, null, createElement(LazyMotion, { features: domAnimation, strict: true }, createElement(StaticRouter, { location: url }, createElement(AppRoutes))));
+    const tree = createElement(HelmetProvider, null, createElement(LazyMotion, { features: domAnimation, strict: true }, createElement(DeferMount, { minHeight: 0 }, null), createElement(StaticRouter, { location: url }, createElement(AppRoutes))));
+    // samma träd som App.tsx: DeferMount (toasts) ritar en tom platshållare före routern, och den måste finnas i serverns HTML för att hydreringen ska stämma
     let html = "";
     const ut = new PassThrough();
     ut.on("data", (d) => (html += d.toString()));
