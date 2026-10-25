@@ -3,6 +3,7 @@
  * Inget raderas och inga texter ändras på sidorna själva. Byggkontrollen scripts/check-avindexerade.ts provar den byggda HTML:en och sajtkartan.
  */
 import { describe, expect, it } from "vitest";
+import { p16Mal, P16_INNERSTAD, P16_MALARDALEN } from "../data/konsolidering-p16";
 import { AVINDEXERADE_GUIDER, avindexeradeGuidevagar, synligaGuider } from "@/data/avindexerade-guider";
 import { AVINDEXERADE_ORTER, avindexeradeOrtsvagar } from "@/data/avindexerade-orter";
 import { blogPosts } from "@/data/blog-posts";
@@ -20,15 +21,17 @@ const SJU = [
 
 describe("paket 42: sex sidor ur sök (radhusguiden är tillbaka i index sedan gren 161b)", () => {
   it("listorna innehåller exakt de sex adresserna, och alla finns kvar som sidor", () => {
-    expect([...avindexeradeGuidevagar(), ...avindexeradeOrtsvagar()].sort()).toEqual([...SJU].sort());
+    // P1-6 (förberedd): stadsdelar och Mälardalsorter räknas också som avindexerade (länkfilter), men tillhör inte de sju ur paket 42
+    const p16 = new Set([...P16_INNERSTAD, ...P16_MALARDALEN].map((s) => `/taklaggare-${s}`));
+    expect([...avindexeradeGuidevagar(), ...avindexeradeOrtsvagar()].filter((p) => !p16.has(p)).sort()).toEqual([...SJU].sort());
     for (const s of AVINDEXERADE_GUIDER) expect(blogPosts.some((b) => b.slug === s), s).toBe(true);
-    expect(AVINDEXERADE_ORTER).toEqual(["finnhamn"]);
+    expect(AVINDEXERADE_ORTER.filter((s) => !P16_INNERSTAD.includes(s) && !P16_MALARDALEN.includes(s))).toEqual(["finnhamn"]);
     for (const p of SJU) expect(prerenderContent(p), p).not.toBeNull(); // sidorna finns kvar
   });
 
   it("de är noindex, follow i den statiska HTML:en (så att de får en egen sidhuvudsfil trots att de inte står i sajtkartan)", () => {
     for (const p of SJU) expect(avindexeradePaths, p).toContain(p);
-    expect(avindexeradePaths.length).toBe(6);
+    expect(avindexeradePaths.length).toBe(6 + P16_INNERSTAD.length + P16_MALARDALEN.length); // P1-6: +20
   });
 
   it("ingen guide eller relaterad lista länkar till dem", () => {

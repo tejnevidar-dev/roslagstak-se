@@ -19,13 +19,13 @@ describe("paket 144b: Roslagens inland", () => {
     expect(t).toContain("[taksäkerhet](/tjanster/taksakerhet)");
     const i = r.body.indexOf("## Takbyte och takomläggning i Roslagens inland");
     expect(i).toBeGreaterThan(-1);
-    for (const l of ["(/takbyte-rimbo)", "(/takomlaggning-rimbo)", "(/takbyte-vallentuna)", "(/takomlaggning-vallentuna)", "(/takbyte-taby)"]) expect(r.body[i + 1], l).toContain(l);
+    for (const l of ["(/takbyte-rimbo)", "(/takbyte-rimbo)", "(/takbyte-vallentuna)", "(/takbyte-vallentuna)", "(/takbyte-taby)"]) expect(r.body[i + 1], l).toContain(l);
     expect(r.body.indexOf("## Så går det till")).toBeGreaterThan(i);
   });
   it("tjänstesidorna som länkas finns, och serverns HTML har länkarna", () => {
     for (const k of ["takbyte-rimbo", "takomlaggning-rimbo", "takbyte-vallentuna", "takomlaggning-vallentuna"]) expect(comboOverrides[k], k).toBeTruthy();
     const c = prerenderContent("/omraden/roslagens-inland")!;
     const hrefs = c.links.map((l) => l.href);
-    for (const h of ["/takbyte-rimbo", "/takomlaggning-vallentuna", "/takbyte-taby", "/tjanster/taksakerhet", "/taklaggare-lindholmen"]) expect(hrefs, h).toContain(h);
+    for (const h of ["/takbyte-rimbo", "/takbyte-vallentuna", "/takbyte-taby", "/tjanster/taksakerhet", "/taklaggare-lindholmen"]) expect(hrefs, h).toContain(h);
   });
 });

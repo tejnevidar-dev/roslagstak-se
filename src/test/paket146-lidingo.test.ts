@@ -3,6 +3,7 @@
  * takomläggning i Lidingö. Samma väg som paket 125, 131 och 137.
  */
 import { describe, expect, it } from "vitest";
+import { p16Mal, P16_INNERSTAD, P16_MALARDALEN } from "../data/konsolidering-p16";
 import { comboOverrides } from "../data/combo-overrides";
 import { isThinCombo } from "../data/thin-combos";
 import { locations } from "../data/locations";
@@ -54,6 +55,12 @@ describe("paket 146: takomläggning i Lidingö med egen text", () => {
   it("ompekningen rör dem inte: ingen rad i _redirects och inte i ompekade.ts", () => {
     const red = readFileSync("public/_redirects", "utf8");
     for (const k of FEM) {
+      // P1-6 (konsolidering, väntar på Vidars åtgärdsplan): takomläggning i Lidingö pekas om till takbyte-lidingo
+      if (p16Mal("/" + k)) {
+        expect(red, k).toMatch(new RegExp("^/" + k + " " + p16Mal("/" + k) + " 301$", "m"));
+        expect(arOmpekad("/" + k), k).toBe(true);
+        continue;
+      }
       expect(red, k).not.toMatch(new RegExp("^/" + k + " ", "m"));
       expect(arOmpekad("/" + k), k).toBe(false);
     }

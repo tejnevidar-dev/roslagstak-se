@@ -5,6 +5,8 @@
  * Reversibelt: töm listan. Adressen raderas aldrig. EN lista för React, statisk HTML, sajtkarta och kontrollerna.
  * Bara relativa importer.
  */
+import { P16_INNERSTAD } from "./konsolidering-p16";
+
 export const AVINDEXERADE_ORTER: readonly string[] = [
   // Vidars ja 2026-10-11 (paket 42): Finnhamn (6 visningar). Ön har inga privata hus och guiden om Husarö nämner den inte längre.
   "finnhamn",
@@ -15,6 +17,8 @@ export const AVINDEXERADE_ORTER: readonly string[] = [
   "eskilstuna",
   "enkoping",
   "nykoping",
+  // P1-6 (förberedd, hålls): innerstadens 14 flerbostadsområden pekas om med 301 till /taklaggare-stockholm. De räknas som avindexerade så att ingen länklista (närliggande orter, områdessidor, JSON-LD) länkar till en adress som har en 301.
+  ...P16_INNERSTAD,
 ];
 
 export const ortAvindexerad = (slug: string): boolean => AVINDEXERADE_ORTER.includes(slug);

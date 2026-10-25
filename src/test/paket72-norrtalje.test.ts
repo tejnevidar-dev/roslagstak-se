@@ -83,7 +83,7 @@ describe("paket 72: Norrtälje-sidan", () => {
   });
   it("länkarna i listorna finns i serverns länklista (de är markdown-länkar i texten)", () => {
     const href = sida("norrtalje").links.map((l) => l.href);
-    for (const h of ["/takbyte-norrtalje", "/takomlaggning-norrtalje", "/takrenovering-norrtalje", "/projekt/takbyte-singo", "/taklaggare-rimbo", "/taklaggare-radmanso"]) expect(href, h).toContain(h);
+    for (const h of ["/takbyte-norrtalje", "/takbyte-norrtalje", "/takrenovering-norrtalje", "/projekt/takbyte-singo", "/taklaggare-rimbo", "/taklaggare-radmanso"]) expect(href, h).toContain(h);
   });
   it("React ritar sektionernas listor ur samma hjälpfunktion och mallavsnitten ur samma lista", () => {
     const k = readFileSync("src/pages/LocationPage.tsx", "utf8");

@@ -61,6 +61,6 @@ describe("startsidans områdestext: länkar (design/startsida-lankar)", () => {
     // Paket 52: länktexten "takbyte i Solna" är bytt mot "Solna"; länken "takomläggning i Norrtälje" står kvar i sista stycket
     for (const t of ["takläggare i Stockholm", "Solna", "takbyte i Stockholm", "takomläggning i Norrtälje"]) expect(text).toContain(t);
     const href = sida.links.map((l) => l.href);
-    for (const h of ["/taklaggare-stockholm", "/takomlaggning-norrtalje", "/takbyte-solna", "/takbyte-stockholm"]) expect(href).toContain(h);
+    for (const h of ["/taklaggare-stockholm", "/takbyte-norrtalje", "/takbyte-solna", "/takbyte-stockholm"]) expect(href).toContain(h);
   });
 });

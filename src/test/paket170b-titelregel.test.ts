@@ -15,7 +15,7 @@ const sidor = [...sitemap.matchAll(/<loc>https:\/\/roslagstak\.se(\/(?:takbyte|t
 
 describe("gren 170b", () => {
   it("alla tjänst × ort-sidor i sajtkartan: titeln ≤ 60 tecken inklusive suffixet, och suffixet faller bort i stället för att titeln kortas", () => {
-    expect(sidor.length).toBeGreaterThan(90);
+    expect(sidor.length).toBeGreaterThan(75); // 90 före P1-6, som tar bort 21 takomläggningssidor ur sajtkartan
     for (const p of sidor) {
       const c = prerenderContent(p);
       if (!c) continue;

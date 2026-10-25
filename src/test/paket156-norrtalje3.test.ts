@@ -13,7 +13,7 @@ const text = (s: string) => {
   return JSON.stringify([l.description, l.longDescription, l.extraSections]);
 };
 const KRAV: Record<string, { rubrik: string; lankar: string[] }> = {
-  rimbo: { rubrik: "Det här gör vi i Rimbo", lankar: ["/takbyte-rimbo", "/takomlaggning-rimbo", "/takrenovering-rimbo", "/taklaggare-norrtalje"] },
+  rimbo: { rubrik: "Det här gör vi i Rimbo", lankar: ["/takbyte-rimbo", "/takbyte-rimbo", "/takrenovering-rimbo", "/taklaggare-norrtalje"] },
   almsta: { rubrik: "Det här gör vi i Älmsta", lankar: ["/takbyte-norrtalje", "/taklaggare-norrtalje"] },
   grisslehamn: { rubrik: "Det här gör vi i Grisslehamn", lankar: ["/taklaggare-vaddo", "/takbyte-norrtalje"] },
 };

@@ -3,6 +3,7 @@
  * om tidsåtgång, takmaterial och "byta eller renovera"; pris, garanti, ROT, bokning och eternit står kvar. Svaren står i serverns HTML och i FAQPage.
  */
 import { describe, expect, it } from "vitest";
+import { p16Mal, P16_INNERSTAD, P16_MALARDALEN } from "../data/konsolidering-p16";
 import { locations } from "../data/locations";
 import { ortAvindexerad } from "../data/avindexerade-orter";
 import { EGNA_FAQ, egnaFaqFor } from "../data/location-egna-faq";
@@ -24,7 +25,8 @@ describe("gren 180: egna FAQ-svar per ortssida", () => {
     for (const s of slugs) {
       const l = locations.find((x) => x.slug === s);
       expect(l, s).toBeTruthy();
-      expect(ortAvindexerad(s), `${s}: avindexerad`).toBe(false);
+      // P1-6 (konsolidering, väntar på Vidars åtgärdsplan): stadsdelar och Mälardalsorter som pekas om eller avindexeras behåller sina FAQ-svar i datan men visas inte
+      if (!P16_INNERSTAD.includes(s) && !P16_MALARDALEN.includes(s)) expect(ortAvindexerad(s), `${s}: avindexerad`).toBe(false);
       const f = EGNA_FAQ[s];
       expect(f.length, s).toBe(3);
       expect(new Set(f.map((x) => x.question)).size, s).toBe(3);

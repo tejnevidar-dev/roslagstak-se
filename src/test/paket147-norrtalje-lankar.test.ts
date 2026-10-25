@@ -12,9 +12,9 @@ describe("paket 147: Norrtälje-sidan", () => {
   it("länktexterna i tjänstelistan är 'Takbyte i Norrtälje' och 'Takomläggning i Norrtälje' med samma mål som förut", () => {
     const t = text("norrtalje");
     expect(t).toContain("[Takbyte i Norrtälje](/takbyte-norrtalje)");
-    expect(t).toContain("[Takomläggning i Norrtälje](/takomlaggning-norrtalje)");
+    expect(t).toContain("[Takomläggning i Norrtälje](/takbyte-norrtalje)");
     expect(t).not.toContain("[Takbyte](/takbyte-norrtalje)");
-    expect(t).not.toContain("[Takomläggning](/takomlaggning-norrtalje)");
+    expect(t).not.toContain("[Takomläggning](/takbyte-norrtalje)");
     const c = prerenderContent("/taklaggare-norrtalje")!;
     expect(c.links.some((l) => l.href === "/takbyte-norrtalje" && l.label === "Takbyte i Norrtälje")).toBe(true);
   });

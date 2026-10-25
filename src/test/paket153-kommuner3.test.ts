@@ -14,7 +14,7 @@ const text = (s: string) => {
 };
 const KRAV: Record<string, { ord: string[]; lankar: string[] }> = {
   jarfalla: { ord: ["Järfälla kyrka", "byta tak"], lankar: [] },
-  lidingo: { ord: ["Lidingö kyrka", "Mosstorp och Stockby", "byta tak"], lankar: ["/taklaggare-mosstorp", "/takomlaggning-lidingo"] },
+  lidingo: { ord: ["Lidingö kyrka", "Mosstorp och Stockby", "byta tak"], lankar: ["/taklaggare-mosstorp", "/takbyte-lidingo"] },
   varmdo: { ord: ["Djurö och Älvsala", "Värmdö kyrka", "byta tak"], lankar: ["/taklaggare-stromma", "/taklaggare-djuro", "/taklaggare-alvsala", "/takrenovering-varmdo"] },
   tyreso: { ord: ["Tyresö kyrka", "byta tak"], lankar: ["/taklaggare-brevikshalvon"] },
 };

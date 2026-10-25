@@ -75,8 +75,8 @@ export const serviceRegions = Array.from(new Set(locations.map((l) => l.region))
  */
 export const SERVICE_KOMMUNER: readonly string[] = [
   "Norrtälje", "Österåker", "Vallentuna", "Täby", "Danderyd", "Sollentuna", "Upplands Väsby", "Vaxholm", "Värmdö", "Lidingö", "Stockholm", "Solna", "Sundbyberg", "Järfälla",
-  "Upplands-Bro", "Sigtuna", "Nacka", "Tyresö", "Haninge", "Huddinge", "Botkyrka", "Salem", "Södertälje", "Ekerö", "Nynäshamn", "Nykvarn", "Uppsala", "Västerås", "Strängnäs",
-  "Eskilstuna", "Enköping", "Gnesta",
+  "Upplands-Bro", "Sigtuna", "Nacka", "Tyresö", "Haninge", "Huddinge", "Botkyrka", "Salem", "Södertälje", "Ekerö", "Nynäshamn", "Nykvarn", "Uppsala",
+  "Gnesta",
 ];
 
 /**

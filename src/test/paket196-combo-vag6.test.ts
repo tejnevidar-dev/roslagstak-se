@@ -3,6 +3,7 @@
  * takbyte Stuvsta och Vega). De får egen text, blir indexerbara och står i sajtkartan. Texterna delas ur innehall/combo-vag4-2026-10-22.md och combo-vag5-2026-10-22.md av gren187-dela.mjs.
  */
 import { describe, expect, it } from "vitest";
+import { p16Mal, P16_INNERSTAD, P16_MALARDALEN } from "../data/konsolidering-p16";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { comboOverrides } from "../data/combo-overrides";
@@ -26,6 +27,12 @@ describe("gren 196: combo våg 6", () => {
       expect([...c.description].length).toBeLessThanOrEqual(160);
       expect(c.content.length).toBeGreaterThanOrEqual(15);
       expect(isThinCombo(t, locations.find((l) => l.slug === o)!)).toBe(false);
+      // P1-6 (konsolidering, väntar på Vidars åtgärdsplan): takomläggning-X pekas om till takbyte-X, och sidan står inte i sajtkartan
+      if (p16Mal(`/${k}`)) {
+        expect(arOmpekad(`/${k}`)).toBe(true);
+        expect(redirects).toMatch(new RegExp(`^/${k} ${p16Mal(`/${k}`)} 301$`, "m"));
+        return;
+      }
       expect(arOmpekad(`/${k}`)).toBe(false);
       expect(redirects).not.toMatch(new RegExp(`^/${k} `, "m"));
       expect(sitemap).toContain(`<loc>https://roslagstak.se/${k}</loc>`);

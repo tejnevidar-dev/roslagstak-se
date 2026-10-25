@@ -26,6 +26,8 @@ describe("uppdragsområdet med Mälardalen", () => {
     const s = buildLocalBusinessSchema();
     expect(s.description).toContain("Roslagen, Storstockholm och Mälardalen");
     const namn = s.areaServed.map((a: { name: string }) => a.name);
-    for (const ort of ["Mälardalen", "Uppsala", "Västerås", "Eskilstuna", "Strängnäs", "Nyköping"]) expect(namn, ort).toContain(ort);
+    for (const ort of ["Mälardalen", "Uppsala"]) expect(namn, ort).toContain(ort);
+    // P1-6 (konsolidering, väntar på Vidars åtgärdsplan): sex orter utanför Vidars område är avindexerade och står inte som plats vi tar uppdrag på
+    for (const ort of ["Västerås", "Eskilstuna", "Strängnäs", "Nyköping", "Enköping", "Mariefred"]) expect(namn, ort).not.toContain(ort);
   });
 });

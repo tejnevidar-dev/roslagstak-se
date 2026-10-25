@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { p16Mal, P16_INNERSTAD, P16_MALARDALEN } from "../data/konsolidering-p16";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
@@ -60,11 +61,14 @@ describe("duplicate control", () => {
     // (Marknadschefens beslut 2026-09-29, se thin-combos.ts) — testar bara de som ska vara med.
     const missing: string[] = [];
     for (const loc of locations) {
-      if (!sitemapPaths.includes(`/taklaggare-${loc.slug}`)) missing.push(`/taklaggare-${loc.slug}`);
+      // P1-6 (konsolidering, väntar på Vidars åtgärdsplan): stadsdelarna pekas om och Mälardalens sex orter avindexeras, så de står inte i sajtkartan
+      const p16Ort = P16_INNERSTAD.includes(loc.slug) || P16_MALARDALEN.includes(loc.slug);
+      if (!p16Ort && !sitemapPaths.includes(`/taklaggare-${loc.slug}`)) missing.push(`/taklaggare-${loc.slug}`);
       if (!hasServiceCombos(loc.region)) continue;
       for (const service of allServiceSlugs) {
         if (isThinCombo(service, loc)) continue;
         const path = `/${service}-${loc.slug}`;
+        if (p16Mal(path)) continue; // takomläggning-X pekas om till takbyte-X (P1-6)
         if (!sitemapPaths.includes(canonicalPath(path))) missing.push(path);
       }
     }

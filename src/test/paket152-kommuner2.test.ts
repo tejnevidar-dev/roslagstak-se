@@ -18,7 +18,7 @@ const KRAV: Record<string, { ord: string[]; lankar: string[] }> = {
   botkyrka: { ord: ["Grödinge", "Botkyrka kyrka"], lankar: ["/taklaggare-grodinge", "/takbyte-botkyrka"] },
   bromma: { ord: ["takläggare i Bromma", "Det här gör vi i Bromma"], lankar: ["/takbyte-bromma", "/takrenovering-bromma", ...BROMMA_DELAR.map((d) => `/taklaggare-${d}`)] },
   "upplands-vasby": { ord: ["Fresta kyrka"], lankar: [] },
-  nacka: { ord: ["Boo kyrka", "Saltsjö-Boo: Björknäs, Kummelnäs, Lännersta och Kil"], lankar: ["/taklaggare-saltsjo-boo", "/taklaggare-kil", "/takomlaggning-nacka"] },
+  nacka: { ord: ["Boo kyrka", "Saltsjö-Boo: Björknäs, Kummelnäs, Lännersta och Kil"], lankar: ["/taklaggare-saltsjo-boo", "/taklaggare-kil", "/takbyte-nacka"] },
 };
 
 describe("paket 152: Botkyrka, Bromma, Upplands Väsby och Nacka", () => {

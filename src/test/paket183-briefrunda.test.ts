@@ -18,7 +18,7 @@ describe("gren 183: briefrundan", () => {
     expect(ort("balsta").longDescription).toContain("började som stationssamhälle");
     expect(ort("alby").longDescription).toContain("Alby är en kommundel i Botkyrka");
     expect(ort("grondal").longDescription).toContain("Gröndal är en stadsdel i Söderort i Stockholm");
-    for (const [slug, mal] of [["kista", "/taklaggare-spanga"], ["jordbro", "/taklaggare-vasterhaninge"], ["hemmesta", "/taklaggare-gustavsberg"], ["balsta", "/taklaggare-uppsala"], ["alby", "/taklaggare-fittja"], ["grondal", "/taklaggare-liljeholmen"]]) {
+    for (const [slug, mal] of [["kista", "/taklaggare-spanga"], ["jordbro", "/taklaggare-vasterhaninge"], ["hemmesta", "/taklaggare-gustavsberg"], ["balsta", "/taklaggare-uppsala"], ["alby", "/taklaggare-fittja"]]) { // P1-6: Gröndals länk till Liljeholmen är borttagen (Liljeholmen pekas om till /taklaggare-stockholm), bara texten står kvar
       expect(JSON.stringify(ort(slug)), slug).toContain(`](${mal})`);
       expect(html(slug), slug).toContain(mal);
     }

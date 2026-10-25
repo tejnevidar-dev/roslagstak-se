@@ -42,14 +42,14 @@ describe("paket 120: Täby (T1, T2)", () => {
     expect(m.title).not.toContain("byta tak");
     expect(resolveMeta("/takbyte-taby", bas).description).toContain("Byta tak i Täby?");
   });
-  it("T2 (gren 188: länkar till den egna kommunens sidor): Täbys orter länkar till /takomlaggning-taby, Täby själv inte, och Sollentunas orter länkar inte längre till Täby", () => {
-    expect(hubLinksFor("ensta").map((h) => h.href)).toContain("/takomlaggning-taby");
-    expect(hubLinksFor("ensta")).toContainEqual({ href: "/takomlaggning-taby", label: "Takomläggning i Täby" });
-    expect(hubLinksFor("taby").map((h) => h.href)).not.toContain("/takomlaggning-taby");
-    expect(hubLinksFor("viby").map((h) => h.href)).not.toContain("/takomlaggning-taby");
-    expect(lankar("/taklaggare-ensta")).toContain("/takomlaggning-taby");
+  it("T2 (gren 188: länkar till den egna kommunens sidor): Täbys orter länkar till /takbyte-taby, Täby själv inte, och Sollentunas orter länkar inte längre till Täby", () => {
+    expect(hubLinksFor("ensta").map((h) => h.href)).toContain("/takbyte-taby");
+    expect(hubLinksFor("ensta")).toContainEqual({ href: "/takbyte-taby", label: "Takbyte i Täby" }); // P1-6: takomläggningslänken är sammanslagen med takbytelänken
+    expect(hubLinksFor("taby").map((h) => h.href)).not.toContain("/takbyte-taby");
+    expect(hubLinksFor("viby").map((h) => h.href)).not.toContain("/takbyte-taby");
     expect(lankar("/taklaggare-ensta")).toContain("/takbyte-taby");
-    expect(lankar("/taklaggare-taby")).toContain("/takomlaggning-taby");
+    expect(lankar("/taklaggare-ensta")).toContain("/takbyte-taby");
+    expect(lankar("/taklaggare-taby")).toContain("/takbyte-taby");
   });
 });
 
@@ -59,8 +59,9 @@ describe("paket 120: Uppsala (U1, U3)", () => {
       expect(hubLinksFor(s)).toContainEqual({ href: "/taklaggare-uppsala", label: "Takläggare i Uppsala" });
       expect(lankar(`/taklaggare-${s}`), s).toContain("/taklaggare-uppsala");
     }
-    expect(hubLinksFor("uppsala")).toContainEqual({ href: "/taklaggare-enkoping", label: "Takläggare i Enköping" });
-    expect(lankar("/taklaggare-uppsala")).toContain("/taklaggare-enkoping");
+    // P1-6 (förberedd, väntar på Vidars åtgärdsplan): Enköping avindexeras (utanför Vidars område), så Uppsala länkar inte dit
+    expect(hubLinksFor("uppsala")).not.toContainEqual({ href: "/taklaggare-enkoping", label: "Takläggare i Enköping" });
+    expect(lankar("/taklaggare-uppsala")).not.toContain("/taklaggare-enkoping");
   });
   it("U1: en länk per mål, inga dubbletter på de berörda sidorna", () => {
     for (const p of ["/taklaggare-marsta", "/taklaggare-sigtuna", "/taklaggare-uppsala", "/taklaggare-sollentuna"]) {

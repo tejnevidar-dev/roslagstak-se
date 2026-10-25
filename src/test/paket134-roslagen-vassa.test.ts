@@ -72,7 +72,7 @@ describe("paket 134: Norrtälje-länkarna", () => {
     for (const s of ["blido", "yxlan", "graddo", "kapellskar"]) {
       const h = hubLinksFor(s).map((x) => x.href);
       expect(h, s).toContain("/takbyte-norrtalje");
-      expect(h, s).toContain("/takomlaggning-norrtalje");
+      expect(h, s).toContain("/takbyte-norrtalje");
     }
     expect(hubLinksFor("norrtalje").map((h) => h.href)).not.toContain("/takrenovering-norrtalje");
     expect(hubLinksFor("taby").map((h) => h.href)).not.toContain("/takrenovering-norrtalje");

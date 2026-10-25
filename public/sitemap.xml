@@ -1255,31 +1255,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/taklaggare-sodermalm</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-ostermalm</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/taklaggare-bromma</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-kungsholmen</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-vasastan</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1459,37 +1435,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/taklaggare-hammarby-sjostad</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-liljeholmen</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-arsta</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/taklaggare-hagersten</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-grondal</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-aspudden</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1585,43 +1531,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/taklaggare-blackeberg</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/taklaggare-nockeby</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/taklaggare-abrahamsberg</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/taklaggare-angby</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-kista</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-akalla</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-tensta</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1819,36 +1735,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/taklaggare-enkoping</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-vasteras</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-eskilstuna</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-strangnas</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-mariefred</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/taklaggare-nykvarn</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -1856,12 +1742,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/taklaggare-gnesta</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/taklaggare-nykoping</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -2419,12 +2299,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-norrtalje</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/taktvatt-norrtalje</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2443,12 +2317,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-rimbo</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/takbyte-hallstavik</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2456,12 +2324,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takrenovering-hallstavik</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-hallstavik</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2479,12 +2341,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-akersberga</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/takbyte-vallentuna</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2497,12 +2353,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-vallentuna</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/takbyte-taby</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2510,12 +2360,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takrenovering-taby</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-taby</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2545,12 +2389,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-sundbyberg</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/takbyte-danderyd</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2563,12 +2401,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-danderyd</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/takbyte-sollentuna</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2576,12 +2408,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takrenovering-sollentuna</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-sollentuna</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2611,12 +2437,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-tyreso</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/takbyte-haninge</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2629,12 +2449,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-haninge</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/takbyte-ekero</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2642,12 +2456,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takrenovering-ekero</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-ekero</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2683,12 +2491,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-salem</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/takbyte-sodertalje</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2696,12 +2498,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takrenovering-sodertalje</loc>
-    <lastmod>2026-10-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-sodertalje</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2726,12 +2522,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takbyte-kungsangen</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-huddinge</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2810,18 +2600,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takbyte-bromma</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-enskede</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-nacka</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2911,12 +2689,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://roslagstak.se/takomlaggning-lidingo</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://roslagstak.se/taklaggare-krusboda</loc>
     <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -2984,12 +2756,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takbyte-varmdo</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-jarfalla</loc>
     <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3122,18 +2888,6 @@
   </url>
   <url>
     <loc>https://roslagstak.se/takbyte-dalaro</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-solna</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://roslagstak.se/takomlaggning-varmdo</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
