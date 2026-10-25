@@ -1234,7 +1234,6 @@ export const OMPEKADE: ReadonlySet<string> = new Set([
   "/takomlaggning-nockebyhov",
   "/takomlaggning-nora-kevinge",
   "/takomlaggning-norrora",
-  "/takomlaggning-norrtalje",
   "/takomlaggning-norrviken",
   "/takomlaggning-norsborg",
   "/takomlaggning-nynashamn",

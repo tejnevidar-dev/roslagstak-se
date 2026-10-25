@@ -21,10 +21,13 @@ const kalla = new Map(rader.map(([k, m]) => [k, m]));
 const sitemap = readFileSync(resolve(rot, "public/sitemap.xml"), "utf8");
 
 describe("P1-6: omdirigeringarna", () => {
-  it("21 takomläggningssidor har en exakt 301-rad till takbyte-<ort>, och /takomlaggning-stockholm behåller sin sida", () => {
-    expect(P16_TAKOMLAGGNING.length).toBe(21);
+  it("20 takomläggningssidor har en exakt 301-rad till takbyte-<ort>, och /takomlaggning-stockholm behåller sin sida", () => {
+    expect(P16_TAKOMLAGGNING.length).toBe(20);
     for (const o of P16_TAKOMLAGGNING) expect(kalla.get(`/takomlaggning-${o}`), o).toBe(`/takbyte-${o}`);
     expect(P16_TAKOMLAGGNING).not.toContain("stockholm");
+    expect(P16_TAKOMLAGGNING).not.toContain("norrtalje"); // utanför tills efter mätningen 31/10 (Marknadschefen 2026-10-25)
+    expect(kalla.has("/takomlaggning-norrtalje")).toBe(false);
+    expect(sitemap).toContain("<loc>https://roslagstak.se/takomlaggning-norrtalje</loc>");
     expect(kalla.has("/takomlaggning-stockholm")).toBe(false);
     expect(OMPEKADE.has("/takomlaggning-stockholm")).toBe(false);
   });
@@ -44,13 +47,13 @@ describe("P1-6: omdirigeringarna", () => {
     expect(new Set(kallor).size).toBe(kallor.length);
     expect(rader.filter((r) => kalla.has(r[1])).map((r) => `${r[0]} -> ${r[1]}`).slice(0, 5)).toEqual([]);
   });
-  it("regelantalet: 1 916 statiska rader (1 881 + 35) under taket 2 000 med marginal 84, och 3 dynamiska under 100", () => {
+  it("regelantalet: 1 915 statiska rader (1 881 + 34) under taket 2 000 med marginal 85, och 3 dynamiska under 100", () => {
     const statiska = rader.filter((r) => !/[*:]/.test(r[0] + r[1])).length;
     const dynamiska = rader.length - statiska;
-    expect(statiska).toBe(1916);
-    expect(2000 - statiska).toBe(84);
+    expect(statiska).toBe(1915);
+    expect(2000 - statiska).toBe(85);
     expect(dynamiska).toBe(3);
-    expect(OMPEKADE.size).toBe(1697);
+    expect(OMPEKADE.size).toBe(1696);
     for (const p of [...P16_TAKOMLAGGNING.map((o) => `/takomlaggning-${o}`), ...P16_INNERSTAD.map((s) => `/taklaggare-${s}`)]) expect(OMPEKADE.has(p), p).toBe(true);
   });
 });

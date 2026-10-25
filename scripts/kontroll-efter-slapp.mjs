@@ -484,7 +484,7 @@ for (const path of ["/takproblem/fukt-pa-vinden", "/priser"]) {
 
 // 30. design/startsida-lankar: fyra länkar i områdestexten på startsidan (statisk HTML och efter React)
 {
-  const MAL = ["/taklaggare-stockholm", "/takbyte-norrtalje", "/takbyte-solna", "/takbyte-stockholm"];
+  const MAL = ["/taklaggare-stockholm", "/takomlaggning-norrtalje", "/takbyte-solna", "/takbyte-stockholm"];
   const { html } = await hamta("/");
   const statLankar = MAL.filter((m) => html.includes(`href="${m}"`));
   punkt("Startsidan, statisk HTML: de fyra områdeslänkarna finns", statLankar.length === MAL.length, `${statLankar.length} av ${MAL.length}`);

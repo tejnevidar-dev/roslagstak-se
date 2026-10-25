@@ -9,7 +9,7 @@ const ort: LocationHeavy = {
   "extraSections": [
     {
       "heading": "Det här gör vi i Norrtälje",
-      "text": "- [Takbyte i Norrtälje](/takbyte-norrtalje): det gamla taket rivs, och underlag, läkt, takmaterial och plåtdetaljer läggs nya.\n- [Takomläggning i Norrtälje](/takbyte-norrtalje): ytmaterialet lyfts av, underlaget byts och ny läkt läggs.\n- [Takrenovering](/takrenovering-norrtalje): en avgränsad skada åtgärdas när resten av taket håller.\nVi lägger betongpannor, lertegel, TP20-plåt, pannplåt, dubbelfalsad plåt och papptak. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen."
+      "text": "- [Takbyte i Norrtälje](/takbyte-norrtalje): det gamla taket rivs, och underlag, läkt, takmaterial och plåtdetaljer läggs nya.\n- [Takomläggning i Norrtälje](/takomlaggning-norrtalje): ytmaterialet lyfts av, underlaget byts och ny läkt läggs.\n- [Takrenovering](/takrenovering-norrtalje): en avgränsad skada åtgärdas när resten av taket håller.\nVi lägger betongpannor, lertegel, TP20-plåt, pannplåt, dubbelfalsad plåt och papptak. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen."
     },
     {
       "heading": "Tre tak vi har bytt i kommunen",

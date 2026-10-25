@@ -344,7 +344,7 @@ const extraRelated: Record<string, { to: string; label: string }[]> = {
     { to: "/projekt/takbyte-singo", label: "Referensjobb: takbyte på Singö" },
     { to: "/projekt/takbyte-grisslehamn", label: "Referensjobb: nytt tak i Grisslehamn" },
     { to: "/projekt/takrenovering-blido", label: "Referensjobb: nytt tak på Blidö" },
-    { to: "/takbyte-norrtalje", label: "Takomläggning i Norrtälje" },
+    { to: "/takomlaggning-norrtalje", label: "Takomläggning i Norrtälje" },
   ],
   takrenovering: [
     { to: "/blogg/takpapp-byte-livslangd", label: "Takpapp: laga eller byta?" },

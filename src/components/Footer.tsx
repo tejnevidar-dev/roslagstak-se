@@ -26,7 +26,7 @@ const genvagar = [
   { to: "/taktyper", label: "Taktyper" },
   { to: "/brf", label: "BRF & fastigheter" },
   { to: "/takbyte-var-2027", label: "Planera takbyte våren 2027" },
-  { to: "/takbyte-norrtalje", label: "Takomläggning i Norrtälje" },
+  { to: "/takomlaggning-norrtalje", label: "Takomläggning i Norrtälje" },
   { to: "/takrenovering-stockholm", label: "Takrenovering i Stockholm" },
   { to: "/hur-det-gar-till", label: "Så går det till" },
   { to: "/priser", label: "Prislista" },

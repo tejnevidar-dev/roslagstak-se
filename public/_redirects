@@ -2134,8 +2134,6 @@
 /platttak-frotuna /taklaggare-frotuna 301
 /betongpannor-frotuna /taklaggare-frotuna 301
 /tegeltak-frotuna /taklaggare-frotuna 301
-# -> /takbyte-norrtalje (1)
-/takomlaggning-norrtalje /takbyte-norrtalje 301
 # -> /takbyte-rimbo (1)
 /takomlaggning-rimbo /takbyte-rimbo 301
 # -> /takbyte-hallstavik (1)
