@@ -22,10 +22,12 @@ describe("uppdragsområdet med Mälardalen", () => {
     expect(fel).toEqual([]);
   });
 
-  it("schemats beskrivning och areaServed omfattar Mälardalen", () => {
+  it("schemats beskrivning och areaServed omfattar inte Mälardalen (P2-5, grind 400, beslutet 2026-10-18); Uppsala, Knivsta och Bålsta väntar på S-1", () => {
     const s = buildLocalBusinessSchema();
-    expect(s.description).toContain("Roslagen, Storstockholm och Mälardalen");
+    expect(s.description).toContain("Roslagen och Storstockholm");
+    expect(JSON.stringify(s)).not.toContain("Mälardalen");
     const namn = s.areaServed.map((a: { name: string }) => a.name);
-    for (const ort of ["Mälardalen", "Uppsala", "Västerås", "Eskilstuna", "Strängnäs", "Nyköping"]) expect(namn, ort).toContain(ort);
+    for (const ort of ["Mälardalen", "Västerås", "Eskilstuna", "Strängnäs", "Enköping", "Gnesta", "Mariefred", "Nyköping", "Trosa"]) expect(namn, ort).not.toContain(ort);
+    for (const ort of ["Uppsala", "Knivsta", "Bålsta", "Nykvarn", "Södertälje", "Norrtälje"]) expect(namn, ort).toContain(ort);
   });
 });

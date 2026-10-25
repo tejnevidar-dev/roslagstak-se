@@ -40,10 +40,11 @@ describe("H3: Service-noder per ort och tjänst × ort", () => {
     expect(serviceSchemaFor("/priser")).toBeNull();
     expect(serviceSchemaFor("/")).toBeNull();
   });
-  it("verksamhetens areaServed anger kommuner (och Mälardalen), inga regionnamn från ortsdatan, och inga dubbletter", () => {
+  it("verksamhetens areaServed anger kommuner (inte Mälardalen), inga regionnamn från ortsdatan, och inga dubbletter", () => {
     for (const n of [buildLocalBusinessSchema(), buildLocalBusinessLeanSchema()] as any[]) {
       const namn: string[] = n.areaServed.map((a: { name: string }) => a.name);
-      for (const k of ["Danderyd", "Norrtälje", "Österåker", "Mälardalen"]) expect(namn, k).toContain(k);
+      for (const k of ["Danderyd", "Norrtälje", "Österåker"]) expect(namn, k).toContain(k);
+      expect(namn).not.toContain("Mälardalen");
       for (const r of serviceRegions.filter((x) => x !== "Mälardalen" && x !== "Österåker" && !locations.some((l) => l.name === x))) expect(namn, `region ${r}`).not.toContain(r);
       expect(new Set(namn).size).toBe(namn.length);
     }

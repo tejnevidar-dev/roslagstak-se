@@ -85,7 +85,8 @@ describe("paket 92: paymentAccepted är borta (D2), och D1/L1 är orörda", () =
   });
   it("beskrivningen och tjänstekatalogen (D1, plåtarbeten) och adressen (L1) är orörda", () => {
     const n = buildLocalBusinessSchema() as any;
-    expect(n.description).toContain("plåtarbeten");
+    // P2-5 (grind 400): beskrivningen nämner inte längre plåtarbeten (P29-3) eller Mälardalen; katalogposten Plåtarbeten väntar på P29-3
+    expect(n.description).toBe("Takfirma med bas i Norrtälje. Takbyte, takomläggning och takrenovering i Roslagen och Storstockholm, med kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti.");
     expect(n.hasOfferCatalog.itemListElement.some((o: any) => /Plåtarbeten/.test(o.itemOffered.name))).toBe(true);
     expect(n.address.streetAddress).toBeUndefined();
   });

@@ -16,19 +16,19 @@ export const services: { slug: string; name: string; description: string }[] = [
     slug: "takomlaggning",
     name: "Takomläggning",
     description:
-      "Omläggning av taket med ny underlagspapp, ny läkt och nytt takmaterial. Fast pris i offerten efter kostnadsfri takkontroll.",
+      "Takbyte och takomläggning med fast pris i offerten efter en kostnadsfri takkontroll. Vi arbetar enligt AMA.",
   },
   {
     slug: "takrenovering",
     name: "Takrenovering",
     description:
-      "Riktade åtgärder på befintligt tak: byte av skadade pannor, tätning av genomföringar och nya plåtbeslag.",
+      "Takrenovering med fast pris i offerten efter en kostnadsfri takkontroll. Tillägg bara efter ditt godkännande.",
   },
   {
     slug: "takavvattning",
     name: "Takavvattning, hängrännor och stuprör",
     description:
-      "Montering av hängrännor och stuprör.",
+      "Hängrännor och stuprör med fast pris i offerten efter en kostnadsfri takkontroll.",
   },
   {
     slug: "takkupor",
@@ -38,12 +38,12 @@ export const services: { slug: string; name: string; description: string }[] = [
   {
     slug: "takinspektion",
     name: "Takkontroll",
-    description: "Kostnadsfri takkontroll: en av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar.",
+    description: "Kostnadsfri takkontroll utan förpliktelser. En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar.",
   },
   {
     slug: "taksakerhet",
     name: "Taksäkerhet",
-    description: "Montering av takstege, gångbrygga och snörasskydd, i samband med takbyte eller som eget arbete.",
+    description: "Takstege, gångbrygga och snörasskydd, med fast pris i offerten efter en kostnadsfri takkontroll.",
   },
   {
     slug: "platarbeten",
@@ -58,7 +58,7 @@ export const services: { slug: string; name: string; description: string }[] = [
   {
     slug: "eternit-asbest",
     name: "Byta eternittak",
-    description: "Byte av eternittak: saneringen görs av en saneringsfirma med tillstånd, och vi lägger det nya taket.",
+    description: "Byte av eternittak. Asbesten rivs av en behörig saneringsfirma, och vi samordnar med den och lägger det nya taket.",
   },
 ];
 
@@ -66,8 +66,17 @@ export const services: { slug: string; name: string; description: string }[] = [
 /** Orterna som får anges som plats vi tar uppdrag på: de avindexerade orterna (src/data/avindexerade-orter.ts) ingår inte. */
 const locations = synligaOrter(locationIndex);
 
-/** Unika regioner i ortsdatan — används som areaServed på områdesnivå. */
+/** Unika regioner i ortsdatan. Används inte som areaServed (ortsdatans regionnamn är våra egna indelningar); katalogens Service-noder anger Roslagen och Storstockholm i stället (SERVICE_OMRADEN). */
 export const serviceRegions = Array.from(new Set(locations.map((l) => l.region)));
+
+/** Områdena katalogens Service-noder gäller (beslutet 2026-10-18, P2-5): som Place, eftersom varken Roslagen eller Storstockholm är en administrativ enhet. */
+export const SERVICE_OMRADEN: readonly string[] = ["Roslagen", "Storstockholm"];
+
+/**
+ * Orter och kommuner utanför Roslagen och Storstockholm (Mälardalen långt från Stockholm, beslutet 2026-10-18, P2-5): de ingår inte i schemats areaServed.
+ * Uppsala, Knivsta och Bålsta ligger kvar tills Vidar svarat på S-1.
+ */
+export const UTANFOR_OMRADET: readonly string[] = ["Västerås", "Strängnäs", "Eskilstuna", "Enköping", "Gnesta", "Mariefred", "Nyköping", "Trosa"];
 
 /**
  * Kommunerna vi tar uppdrag i (gren 168, H3): areaServed på verksamheten anges per kommun i stället för per region, så att ortskopplingen är en riktig plats.
@@ -75,16 +84,15 @@ export const serviceRegions = Array.from(new Set(locations.map((l) => l.region))
  */
 export const SERVICE_KOMMUNER: readonly string[] = [
   "Norrtälje", "Österåker", "Vallentuna", "Täby", "Danderyd", "Sollentuna", "Upplands Väsby", "Vaxholm", "Värmdö", "Lidingö", "Stockholm", "Solna", "Sundbyberg", "Järfälla",
-  "Upplands-Bro", "Sigtuna", "Nacka", "Tyresö", "Haninge", "Huddinge", "Botkyrka", "Salem", "Södertälje", "Ekerö", "Nynäshamn", "Nykvarn", "Uppsala", "Västerås", "Strängnäs",
-  "Eskilstuna", "Enköping", "Gnesta",
+  "Upplands-Bro", "Sigtuna", "Nacka", "Tyresö", "Haninge", "Huddinge", "Botkyrka", "Salem", "Södertälje", "Ekerö", "Nynäshamn", "Nykvarn", "Uppsala",
 ];
 
 /**
  * En Service-nod per ort- och tjänst × ort-sida (gren 168, H3, seo-analys-2026-10-21/1-teknik-i-koden.md F4): provider pekar på EN verksamhet (LOCAL_BUSINESS_ID) i stället för en egen
  * RoofingContractor per sida, och areaServed är orten som City. Delas av React-sidorna och den statiska headen (scripts/generate-static-heads.mjs), så att båda bär samma graf.
  */
-/** areaServed på verksamheten: kommunerna plus uppdragsområdet Mälardalen (beslut 2026-09-26, malardalen-omrade.test.ts). Inga regionnamn från ortsdatan. */
-export const SERVICE_AREAS: readonly string[] = [...SERVICE_KOMMUNER, "Mälardalen"];
+/** areaServed på verksamheten: kommunerna i Roslagen och Storstockholm (beslutet 2026-10-18, P2-5; Uppsala väntar på S-1). Inget område "Mälardalen" och inga regionnamn från ortsdatan. */
+export const SERVICE_AREAS: readonly string[] = SERVICE_KOMMUNER;
 
 export const buildOrtServiceNode = (o: {
   path: string;
@@ -135,7 +143,7 @@ export const buildLocalBusinessSchema = () => ({
   currenciesAccepted: "SEK",
   parentOrganization: { "@id": ORG_ID },
   description:
-    "Takfirma med bas i Norrtälje. Takbyte, takomläggning, takrenovering och plåtarbeten i Roslagen, Storstockholm och Mälardalen. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti.",
+    "Takfirma med bas i Norrtälje. Takbyte, takomläggning och takrenovering i Roslagen och Storstockholm, med kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti.",
   address: {
     "@type": "PostalAddress",
     addressLocality: NAP.addressLocality,
@@ -147,7 +155,7 @@ export const buildLocalBusinessSchema = () => ({
   areaServed: [
     // Kommuner och uppdragsområdet som saknar en egen ort står som AdministrativeArea; kommuner som har en ortssida står som Place bland orterna (ett namn, en post).
     ...SERVICE_AREAS.filter((area) => !locations.some((loc) => loc.name === area)).map((area) => ({ "@type": "AdministrativeArea", name: area })),
-    ...locations.map((loc) => ({ "@type": "Place", name: loc.name })),
+    ...locations.filter((loc) => !UTANFOR_OMRADET.includes(loc.name)).map((loc) => ({ "@type": "Place", name: loc.name })),
   ],
   knowsAbout: [
     "Takbyte",
@@ -164,7 +172,7 @@ export const buildLocalBusinessSchema = () => ({
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Takarbeten i Roslagen, Storstockholm och Mälardalen",
+    name: "Takarbeten i Roslagen och Storstockholm",
     itemListElement: services.map((service) => ({
       "@type": "Offer",
       itemOffered: {
@@ -174,7 +182,7 @@ export const buildLocalBusinessSchema = () => ({
         description: service.description,
         serviceType: service.name,
         provider: { "@id": LOCAL_BUSINESS_ID },
-        areaServed: serviceRegions.map((region) => ({ "@type": "AdministrativeArea", name: region })),
+        areaServed: SERVICE_OMRADEN.map((omrade) => ({ "@type": "Place", name: omrade })),
       },
     })),
   },
