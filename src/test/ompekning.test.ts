@@ -3,6 +3,7 @@
  * som finns, och ingen regel pekar på en adress som själv ompekas. Reglerna är dels splat-regler per tjänst (steg 1), dels exakta rader per adress (gren 129).
  */
 import { describe, expect, it } from "vitest";
+import { p16Mal } from "../data/konsolidering-p16";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { locations } from "@/data/locations";
@@ -77,6 +78,8 @@ describe("ompekningsreglerna", () => {
   it("varje exakt källa är en tunn tjänst × ort-sida (noindex) för en ort på sajten, finns bara en gång och täcks inte redan av en splat-regel", () => {
     const sedda = new Set<string>();
     for (const r of exakta) {
+      // P1-6 (konsolidering): raderna för takomläggning-X och innerstadens stadsdelar har egna prov (konsolidering-p16.test.ts)
+      if (p16Mal(r.kalla)) continue;
       const d = delaExakt(r.kalla);
       expect(d, `${r.kalla}: ingen tjänst × ort`).not.toBeNull();
       expect(isThinCombo(d!.tjanst, d!.loc), `${r.kalla}: har egen text och får inte pekas om`).toBe(true);

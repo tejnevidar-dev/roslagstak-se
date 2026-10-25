@@ -64,7 +64,7 @@ const combo: ComboOverride = {
       "label": "Takbyte i Täby"
     },
     {
-      "to": "/takomlaggning-taby",
+      "to": "/takbyte-taby",
       "label": "Takomläggning i Täby"
     },
     {

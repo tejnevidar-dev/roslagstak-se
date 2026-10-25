@@ -13,7 +13,7 @@ const ort: LocationHeavy = {
     },
     {
       "heading": "Det här gör vi i Stuvsta",
-      "text": "Vi tar uppdrag med takläggning, takbyte och takomläggning i Stuvsta, på villor och på rad- och kedjehus. Ska du byta tak i Stuvsta börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om takomläggning finns på sidan om [takomläggning i Huddinge](/takomlaggning-huddinge), och mer om kommunen på sidan om [takläggare i Huddinge](/taklaggare-huddinge)."
+      "text": "Vi tar uppdrag med takläggning, takbyte och takomläggning i Stuvsta, på villor och på rad- och kedjehus. Ska du byta tak i Stuvsta börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om takomläggning finns på sidan om [takomläggning i Huddinge](/takbyte-huddinge), och mer om kommunen på sidan om [takläggare i Huddinge](/taklaggare-huddinge)."
     }
   ],
   "process": {

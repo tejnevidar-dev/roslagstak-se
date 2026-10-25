@@ -4,6 +4,7 @@
  * Provet löser upp varje adress som Cloudflare Pages gör: första träffen gäller, en platshållarregel träffar adresser som börjar på prefixet.
  */
 import { describe, expect, it } from "vitest";
+import { p16Mal } from "../data/konsolidering-p16";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { locations } from "../data/locations";
@@ -53,7 +54,9 @@ describe("gren 197: ägarsidor i fem kommuner", () => {
           const p = `/${s}-${slug}`;
           const mal = losUpp(p);
           if (!isThinCombo(s, l)) {
-            expect(mal, `${p}: har egen text och får inte pekas om`).toBeNull();
+            // P1-6 (konsolidering, väntar på Vidars åtgärdsplan): takomläggning-X pekas om till takbyte-X trots egen text, utom Stockholm
+            if (p16Mal(p)) expect(mal, `${p}: P1-6 pekar om till takbyte`).toBe(p16Mal(p));
+            else expect(mal, `${p}: har egen text och får inte pekas om`).toBeNull();
             continue;
           }
           if (BEHALLNA.has(p)) {
