@@ -300,10 +300,9 @@ const home: PrerenderPage = {
     "RoslagsTak är en takfirma med bas i Norrtälje och takläggare i Roslagen och Storstockholm. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 10 års utförandegaranti på det arbete vi utför.",
     paragraphs: [
       "Vi arbetar med TP20 plåttak, dubbelfalsat plåttak (bandtäckning), pannplåt, betongpannor, lertegel och papptak. Allt arbete utförs enligt AMA.",
-      "Vi tar också uppdrag i skärgården och har gjort kompletta takbyten på Blidö och Singö. Båda finns med bilder under Projekt.",
       "Vi tar uppdrag i Roslagen och Storstockholm, från Täby, Danderyd och Sollentuna i norr till Nacka, Huddinge och Södertälje i söder. Du får ett fast pris i offerten och en kontaktperson genom hela processen.",
       "Vad som ingår står i offerten. Ett komplett takbyte omfattar normalt nytt underlag, ny läkt, nytt ytmaterial och nya plåtdetaljer, och byggställning ingår. Du får en kontaktperson hela vägen, från takkontroll till färdigt tak.",
-      "Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+      "Vi lämnar 10 års garanti på utförandet.",
       `Boka en kostnadsfri takkontroll. Vi svarar inom 24 timmar. Ring ${PHONE} eller boka på /kontakt.`,
     ],
   links: [...primaryLinks, { href: "/projekt", label: "Projekt" }, { href: "/takbyte-norrtalje", label: "Byta tak i Norrtälje" }, ...referensCases.map((c) => ({ href: `/projekt/${c.slug}`, label: c.title })), { href: "/recensioner", label: "Recensioner" }, { href: "/takomlaggning-norrtalje", label: "Takomläggning i Norrtälje" }, ...serviceLinks, ...locationLinks, ...homeAreaLinks().filter((l) => l.href !== "/takomlaggning-norrtalje"), ...HEM_PRIORITERADE],
@@ -556,7 +555,7 @@ const staticPages: Record<string, PrerenderPage> = {
     ...brfBody({
       extra: [
         // Text som bara finns i den statiska HTML:en: garantiformuleringen och uppmaningen (ingen motsvarighet som eget block i React)
-        "Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+        "Vi lämnar 10 års garanti på utförandet.",
         `Boka en kostnadsfri takkontroll på /brf eller ring ${PHONE}. Vi svarar inom 24 timmar.`,
       ],
       faqs: brfFaqs,

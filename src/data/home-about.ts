@@ -2,7 +2,6 @@
  * Startsidans avsnitt "Om RoslagsTak" och "Så jobbar vi" (About.tsx): texterna delas av komponenten (React) och av
  * scripts/prerender-content.ts (statisk HTML), så att besökaren och sökmotorn får samma ord (AC4). Ändra texten här, inte i komponenten.
  */
-import { GARANTI_RENOVERING_CHIP } from "@/data/guarantee";
 
 export const HOME_ABOUT_CAPTION = { eyebrow: "Bas i Norrtälje", text: "Takbyte på Blidö" };
 
@@ -32,7 +31,6 @@ export const HOME_ABOUT_BENEFITS = [
   "En kontaktperson genom hela processen",
   "Fast pris efter kostnadsfri takkontroll",
   "10 års utförandegaranti",
-  GARANTI_RENOVERING_CHIP,
   "ROT-avdraget dras direkt på fakturan",
   "Roslagen, Storstockholm och Mälardalen",
 ];
@@ -58,7 +56,7 @@ export const HOME_CORE_VALUES = [
   {
     title: "Tydliga villkor",
     description:
-      "Fast pris i offerten, där det framgår vad som ingår. 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten. ROT-avdraget på 30 % av arbetskostnaden dras direkt på fakturan.",
+      "Fast pris i offerten, där det framgår vad som ingår. 10 års garanti på utförandet. ROT-avdraget på 30 % av arbetskostnaden dras direkt på fakturan.",
   },
   {
     title: "Hantverk enligt AMA",

@@ -20,7 +20,9 @@ describe("paket 100: /tjanster/takkupor", () => {
   });
   it("märket står kvar på de sidor där Marknadschefen lät det stå", () => {
     expect(tatskiktChip("platarbeten")).toContain("30 års produktgaranti från MATAKI på underlagstaket, som standard");
-    expect(tatskiktChip("takomlaggning")).toContain("30 års produktgaranti från MATAKI på underlagstaket, som standard");
+    // sats efter stoppet (grind 399): kortformen står i faktarutan "Underlagstak" på takomläggning, inte också som chip
+    expect(tatskiktChip("takomlaggning")).toBeNull();
+    expect(serviceMeta.takomlaggning.specs.map((s) => s.v)).toContain("30 års produktgaranti från MATAKI på underlagstaket, som standard");
   });
 });
 
@@ -65,7 +67,8 @@ describe("paket 100: /tjanster/takavvattning och /tjanster/platarbeten", () => {
   });
   it("startsidans tjänstekort är orörda (startsidan är spärrad): Services.tsx är som i paket 99", () => {
     const kort = readFileSync("src/components/Services.tsx", "utf8");
-    expect(kort).toContain("fotplåt och beslag — där många läckage börjar.");
+    expect(kort).toContain("Bandtäckning, skorstensinklädnad, fotplåt och beslag.");
+    expect(kort).not.toContain("där många läckage börjar");
     expect(kort).toContain("det klassiska materialvalet som passar både äldre och nyare hus, med fast pris");
   });
   it("plåtarbeten som eget jobb är orört: sidan och dess svar om skorstensplåten står kvar", () => {

@@ -71,7 +71,7 @@ export const services: Service[] = [
     title: "Plåtarbeten",
     short: "Plåt på taket",
     description:
-      "Bandtäckning, skorstensinklädnad, fotplåt och beslag — där många läckage börjar.",
+      "Bandtäckning, skorstensinklädnad, fotplåt och beslag.",
   },
   {
     icon: IconRoofCare,

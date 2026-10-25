@@ -166,11 +166,13 @@
       "id": "J1",
       "pastaende": "Egna jobb",
       "formuleringar": [
-        "Vi har gjort kompletta takbyten på Blidö och Singö",
+        "Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn",
+        "Kompletta takbyten på Blidö, Singö och i Grisslehamn",
+        "Vi har gjort kompletta takbyten på Blidö och Singö (på sidor och i meningar om öar och skärgård)",
         "projektfakta ordagrant ur `project-texts.ts`"
       ],
-      "villkor": "Högst en gång per sida. Inga andra orter. Aldrig \"många\", \"regelbundet\", \"ofta\"",
-      "kalla": "fakta.md, samtycke JA"
+      "villkor": "Högst en gång per sida. Inga andra orter. Aldrig \"många\", \"regelbundet\", \"ofta\". På sidor och i meningar om öar och skärgård nämns bara Blidö och Singö: Grisslehamn ligger på fastlandet och nämns aldrig som ö. Om Grisslehamn får bara stå det som finns i faktafilen (komplett takbyte, svarta Benders betongpannor, 120 kvm)",
+      "kalla": "Tre faktafiler (`2026-09-blido`, `2026-09-singo`, `2026-10-grisslehamn`), samtycke JA i alla tre. Ändrad av Marknadschefen 2026-10-05 när /projekt/takbyte-grisslehamn gick live (7d417b0)"
     },
     {
       "id": "M1",
