@@ -24,7 +24,7 @@ export interface MunicipalityVillaAreas {
 }
 
 export const VILLA_AREAS_SOURCE =
-  "Byggperioder enligt kommunernas områdesbeskrivningar, Wikipedia och hitta.se. Urvalet bygger på områden med många ägda småhus enligt SCB.";
+  "Byggperioder enligt kommunernas områdesbeskrivningar, Wikipedia och hitta.se. Urvalet bygger på områden med ägda småhus enligt SCB.";
 
 /** Nyckel = ortsslug för kommunsidan (/taklaggare-<slug>) eller regionslug (/omraden/<slug>). */
 export const villaAreasByPage: Record<string, MunicipalityVillaAreas> = {

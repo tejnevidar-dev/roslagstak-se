@@ -495,7 +495,7 @@ const staticPages: Record<string, PrerenderPage> = {
       FREE_CONSULT.eyebrow,
       { h: FREE_CONSULT.heading },
       FREE_CONSULT.text,
-      ...FREE_CONSULT.items.flatMap((i) => [{ h: i.title, level: 3 as const }, i.text]),
+      ...FREE_CONSULT.items.flatMap((i) => [{ h: i.title, level: 3 as const }, ...(i.text ? [i.text] : [])]),
       GOOGLE_REVIEWS_TEXT.bandEyebrow,
       { h: GOOGLE_REVIEWS_TEXT.title },
       GOOGLE_REVIEWS_TEXT.ingress,
@@ -811,7 +811,7 @@ const geoFactsParagraph = (loc: (typeof locations)[number]): string => {
   const parts: string[] = [
     // Orter nära basen (under 5 km) får inte avståndsledet: "Norrtälje ligger cirka 1 km från vår bas i Norrtälje" är meningslöst (AG3).
     // Övriga: "<Ort> ligger cirka <X> km från vår bas i Norrtälje." (Innehåll 7b: "tillhör <region>" säger att orten hör till ett område som bara finns i vår indelning)
-    `${distanceFromBaseKm(loc) < NARA_BASEN_KM ? `${loc.name} tillhör ${loc.region}` : `${loc.name} ligger cirka ${Math.round(distanceFromBaseKm(loc))} km från vår bas i Norrtälje`}. Närmaste orter i vårt område: ${loc.nearbyLocations.join(", ")}.`,
+    `${distanceFromBaseKm(loc) < NARA_BASEN_KM ? `${loc.name} tillhör ${loc.region}` : `${loc.name} ligger cirka ${Math.round(distanceFromBaseKm(loc))} km fågelvägen från vår bas i Norrtälje`}. Närmaste orter i vårt område: ${loc.nearbyLocations.join(", ")}.`,
   ];
 
   // Referensjobbet har flyttats till referensMening (location-referens.ts), efter områdestextens första stycke (paket 79).

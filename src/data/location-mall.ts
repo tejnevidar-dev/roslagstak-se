@@ -100,9 +100,9 @@ export const applyMall = (loc: LocationData): LocationData => {
   );
   const p4 = pick<string>(
     [
-      `Vi har vår bas i Norrtälje, ungefär ${km} km från ${ort}, och tar uppdrag i ${omrade}. Närmaste orter i vårt område: ${grannar}.`,
-      `${ort} ligger ungefär ${km} km från Norrtälje, där vi har vår bas. Vi tar uppdrag i ${omrade}. I närheten finns också ${grannar}.`,
-      `Från vår bas i Norrtälje är det ungefär ${km} km till ${ort}. Vi tar uppdrag i ${omrade}, bland annat ${orterMedPrep(loc.nearbyLocations)}.`,
+      `Vi har vår bas i Norrtälje, ungefär ${km} km fågelvägen från ${ort}, och tar uppdrag i ${omrade}. Närmaste orter i vårt område: ${grannar}.`,
+      `${ort} ligger ungefär ${km} km fågelvägen från Norrtälje, där vi har vår bas. Vi tar uppdrag i ${omrade}. I närheten finns också ${grannar}.`,
+      `Från vår bas i Norrtälje är det ungefär ${km} km fågelvägen till ${ort}. Vi tar uppdrag i ${omrade}, bland annat ${orterMedPrep(loc.nearbyLocations)}.`,
     ],
     n,
     3,

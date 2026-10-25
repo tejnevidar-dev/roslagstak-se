@@ -660,7 +660,7 @@ export const problems: Problem[] = [
     metaDescription:
       "Mörka strimmor, grön hinna eller fläckar på taket? Så skiljer du alger från mossa och skador, och vet när taket bör kontrolleras.",
     intro:
-      "Mörka strimmor som rinner ner längs takfallet, en grön hinna på norrsidan eller svarta fläckar på pannorna är oftast alger och annan påväxt. Det ser tråkigt ut, men det är sällan ett läckage i sig. Däremot visar det var taket håller sig fuktigt längst, och det kan dölja skador som behöver ses över.",
+      "Mörka strimmor som rinner ner längs takfallet, en grön hinna på norrsidan eller svarta fläckar på pannorna kan vara alger och annan påväxt. Det ser tråkigt ut, men det är sällan ett läckage i sig. Däremot visar det var taket håller sig fuktigt längst, och det kan dölja skador som behöver ses över.",
     symptom:
       "Svarta eller mörkgrå strimmor som följer vattnets väg ner längs taket. En grön eller gröngrå hinna, främst på den sida som ligger i skugga eller under träd. Fläckar som är mörka när taket är blött och ljusnar när det torkar. Missfärgningen kan vara tydligast nedanför skorstenar, takfönster och andra ställen där vatten rinner långsamt.",
     orsaker:
