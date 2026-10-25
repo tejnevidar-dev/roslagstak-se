@@ -23,6 +23,7 @@ import { locations } from "../src/data/locations";
 import { allServiceSlugs } from "../src/data/service-location-combos";
 import { hasServiceCombos } from "../src/data/service-slugs";
 import { isThinCombo } from "../src/data/thin-combos";
+import { arOmpekad } from "../src/data/ompekade";
 import { brfLocationSlugs } from "../src/data/brf-locations";
 import { canonicalPath, isNoindexPath, normalizePath } from "../src/lib/canonical";
 import { synligaOrter } from "../src/data/avindexerade-orter";
@@ -110,6 +111,11 @@ for (const entry of rawEntries) {
   // Noindex-sidor (admin m.m.) och 404 ska aldrig med.
   if (isNoindexPath(path) || path === "/404" || path === "/not-found" || avindexeradeGuidevagar().includes(path)) {
     skipped.push(`${path} -> noindex`);
+    continue;
+  }
+  // P1-6: adresser som _redirects pekar om med 301 (exakta rader) hör inte hemma i sajtkartan
+  if (arOmpekad(path)) {
+    skipped.push(`${path} -> 301`);
     continue;
   }
   if (seen.has(canonical)) {
