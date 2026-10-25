@@ -1247,7 +1247,8 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
       links: [
         ...primaryLinks,
         { href: "/brf", label: "BRF & fastigheter" },
-        { href: `/taklaggare-${loc.slug}`, label: `Takläggare ${prep} ${loc.name}` },
+        // P1-6: ingen länk till en avindexerad ortssida (Mälardalens sex orter), bara texten
+        ...(ortAvindexerad(loc.slug) ? [] : [{ href: `/taklaggare-${loc.slug}`, label: `Takläggare ${prep} ${loc.name}` }]),
       ],
       breadcrumbs: [
         { name: "Startsidan", path: "/", visibleName: "Hem" },
