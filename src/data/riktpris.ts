@@ -40,14 +40,14 @@ export const RIKTPRIS_MATERIAL: RiktprisMaterial[] = [
   { slug: "papptak", namn: "papptak", post: "Papptak", sida: "/material/papptak#pris", rubrik: "Vad kostar papptak?" },
 ];
 
-/** Juristens mening efter belopp och ROT (ändring 1), ordagrant. */
+/** Juristens meningar efter belopp och ROT (ändring 1), ordagrant. Meningen "Priset förutsätter fullt ROT-avdrag." är struken (Marknadschefens grind 2026-10-25): R2 står en gång i samma stycke, se RIKTPRIS_FRISKRIVNING. */
 const INTE_PRIS_FOR_DITT_TAK = "Det här är inget pris för ditt tak.";
 const FAST_PRIS_OFFERT = "Fast pris får du i offerten efter en kostnadsfri takkontroll.";
 
 /** Resultatraden för ett material. {från|ca} och beloppet kommer ur priceRange. */
 export const riktprisRad = (m: RiktprisMaterial): string => {
   const d = prisDelar(m.post);
-  return `Riktpris för ${m.namn}: ${d.ord} ${d.belopp} ${d.enhet} efter ROT-avdrag, inkl. moms. Priset förutsätter fullt ROT-avdrag. ${INTE_PRIS_FOR_DITT_TAK} ${FAST_PRIS_OFFERT}`;
+  return `Riktpris för ${m.namn}: ${d.ord} ${d.belopp} ${d.enhet} efter ROT-avdrag, inkl. moms. ${INTE_PRIS_FOR_DITT_TAK} ${FAST_PRIS_OFFERT}`;
 };
 
 export interface RiktprisTillval {

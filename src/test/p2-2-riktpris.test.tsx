@@ -39,12 +39,20 @@ describe("riktpris.ts: orden och beloppen kommer ur prices.ts", () => {
       const d = prisDelar(m.post);
       expect(pr.toLowerCase().startsWith(d.ord), m.slug).toBe(true);
       const rad = riktprisRad(m);
-      expect(rad, m.slug).toBe(`Riktpris för ${m.namn}: ${d.ord} ${d.belopp} ${d.enhet} efter ROT-avdrag, inkl. moms. Priset förutsätter fullt ROT-avdrag. Det här är inget pris för ditt tak. Fast pris får du i offerten efter en kostnadsfri takkontroll.`);
+      expect(rad, m.slug).toBe(`Riktpris för ${m.namn}: ${d.ord} ${d.belopp} ${d.enhet} efter ROT-avdrag, inkl. moms. Det här är inget pris för ditt tak. Fast pris får du i offerten efter en kostnadsfri takkontroll.`);
       expect(rad, m.slug).toContain("Det här är inget pris för ditt tak.");
+      expect(rad, m.slug).not.toContain("Priset förutsätter fullt ROT-avdrag.");
     }
     expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "dubbelfalsat")!)).toContain("ca 2 000 kr/m²");
     expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "papptak")!)).toContain("ca 900 kr/m²");
     expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "betongpannor")!)).toContain("från 1 200 kr/m²");
+  });
+  it("R2 (ROT-förbehållet) står exakt en gång i resultatrutan: i verktyget och i den statiska raden", () => {
+    for (const m of RIKTPRIS_MATERIAL) {
+      const stycke = `${riktprisRad(m)} ${RIKTPRIS_FRISKRIVNING}`;
+      expect(stycke.split("förutsätter fullt ROT-avdrag").length - 1, m.slug).toBe(1);
+      expect(stycke.split(ROT_FORBEHALL).length - 1, m.slug).toBe(1);
+    }
   });
   it("tillvalen: en rad per tillval med sin egen enhet och sitt eget ord, hängrännor 'från ca'", () => {
     const rader = Object.fromEntries(RIKTPRIS_TILLVAL.map((t) => [t.slug, tillvalRad(t)]));
