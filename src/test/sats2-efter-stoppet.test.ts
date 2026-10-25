@@ -13,6 +13,7 @@ import { GARANTI_RENOVERING, GARANTI_RENOVERING_CHIP } from "@/data/guarantee";
 import { brfFaqs } from "@/data/brf-faqs";
 import { BRF_FACTS } from "@/data/brf-sections";
 import { homeFaqs } from "@/data/home-faqs";
+import { processFaqs } from "@/data/process-faqs";
 import { HOME_HERO } from "@/data/home-sections";
 import { goodToKnowBoxes, serviceDetails, serviceMeta, tatskiktChip } from "@/data/service-page";
 import { serviceBlocks } from "@/data/service-blocks";
@@ -97,6 +98,12 @@ describe("sats efter stoppet: MATAKI högst en lång och en kort form per sida",
     expect(alltext("/tjanster/platarbeten")).toContain("Vi lämnar 10 års utförandegaranti på det arbete vi utför.");
     expect(alltext("/tjanster/takomlaggning")).toContain("Vi lämnar 10 års garanti på utförandet.");
     expect(alltext("/tjanster/tegeltak")).toContain("Vi lämnar 10 års garanti på utförandet.");
+  });
+  it("/hur-det-gar-till: långformen står en gång (FAQ-svaret, som React också visar), inte också i det statiska steg 7", () => {
+    const t = alltext("/hur-det-gar-till");
+    expect(antal(t, LANG)).toBe(1);
+    expect(t).toContain("Steg 7 — slutgenomgång: vi går igenom hela arbetet tillsammans med dig. Vi lämnar 10 års garanti på utförandet.");
+    expect(processFaqs.map((x) => x.answer).join(" ")).toContain(LANG);
   });
   it("startsidans siffror: etiketten är 'Utförandegaranti.' och chipet i 'Därför RoslagsTak' är borta", () => {
     expect(readFileSync("src/data/home-sections.ts", "utf8")).toContain('label: "Utförandegaranti."');
