@@ -23,6 +23,8 @@ export const LOCATION_PAGE_TEXT = {
   asideText: (prep: string, name: string) =>
     `Boka en kostnadsfri takkontroll för ditt takprojekt ${prep} ${name}. Vi svarar inom 24 timmar.`,
   nearbyHeading: "Takläggare i närområdet",
+  /** Gren 221b: blocket med de prioriterade ortssidorna under grannarna. */
+  moreLocationsHeading: "Fler orter i Roslagen och Storstockholm",
   problemsHeading: "Vanliga takproblem",
   sidebarServicesHeading: "Våra taktjänster",
   allLocationsHeading: "Takläggare i Roslagen och Storstockholm",

@@ -5,6 +5,7 @@ import { ortSeoOverrides } from "@/data/seo-overrides";
 import { Link, useLocation } from "react-router-dom";
 import { hasServiceCombos } from "@/data/service-slugs";
 import { lankbarHref, ortAvindexerad, synligaOrter } from "@/data/avindexerade-orter";
+import { prioriteradeOrterFor } from "@/data/sitemap-prioritet";
 import { generateCombos, MATERIAL_OWN_PAGE } from "@/data/service-location-combos";
 import { comboLink } from "@/data/combo-links";
 import { isThinCombo } from "@/data/thin-combos";
@@ -59,6 +60,8 @@ const LocationPage = () => {
   if (!location) return <NotFound />;
 
   const nearby = synligaOrter(locations.filter((l) => location.nearbyLocations.includes(l.name)));
+  /* Gren 221b: de sexton prioriterade ortssidorna länkas från varje ortssida (utan sidan själv, grannarna och kommunsidan, som redan har sin länk) */
+  const prioOrter = prioriteradeOrterFor(resolvedSlug ?? location.slug, synligaOrter(locations), [...nearby.map((n) => n.slug), ...(location.parentLocation ? [location.parentLocation.slug] : [])]);
   /* Geografisk graf (SEO Phase 2.7): bara 2 av 139 orter har ett exakt projekt. Genom att visa ett
      referensjobb från en grannort (≤30 km, se getNearbyProject) får många fler ortssidor en riktig
      location↔project-länk — alltid med orten utskriven, aldrig bara "i närområdet" utan angiven
@@ -620,6 +623,24 @@ const LocationPage = () => {
                   </Link>
                 </div>
               </div>
+
+              {prioOrter.length > 0 && (
+                <div className="bg-card border border-border rounded-2xl p-6">
+                  <h3 className="font-display text-lg text-card-foreground mb-4">{LOCATION_PAGE_TEXT.moreLocationsHeading}</h3>
+                  <div className="space-y-2">
+                    {prioOrter.map((loc) => (
+                      <Link
+                        key={loc.slug}
+                        to={`/taklaggare-${loc.slug}`}
+                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
+                      >
+                        <MapPin className="w-3.5 h-3.5" />
+                        Takläggare {ortPrep(loc)} {loc.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="bg-card border border-border rounded-2xl p-6">
                 <h3 className="font-display text-lg text-card-foreground mb-3">{LOCATION_PAGE_TEXT.problemsHeading}</h3>
