@@ -145,7 +145,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
 
 export const serviceDetails: Record<string, { longDesc: string; benefits: string[]; process: string[]; priceRange?: string }> = {
   takomlaggning: {
-    longDesc: "En takomläggning innebär att hela det befintliga takmaterialet rivs och ersätts med nytt. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen. Allt arbete utförs enligt AMA. Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+    longDesc: "En takomläggning innebär att hela det befintliga takmaterialet rivs och ersätts med nytt. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen. Allt arbete utförs enligt AMA. Vi lämnar 10 års garanti på utförandet.",
     priceRange: `Riktpris, efter ROT-avdrag och inkl. moms: TP20-plåt och betongpannor ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat ${beloppLopande("Dubbelfalsat plåttak")}. Exakt pris beror på takets storlek, material och underlag.`,
     benefits: [
       "Rivning av befintligt yttertak",
@@ -284,7 +284,7 @@ export const serviceDetails: Record<string, { longDesc: string; benefits: string
       "Lertegel",
       "Plåtdetaljer kring skorsten och genomföringar",
       "Fast pris efter kostnadsfri takkontroll",
-      "Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+      "Vi lämnar 10 års garanti på utförandet.",
     ],
     process: [
       "Kostnadsfri takkontroll",
@@ -337,8 +337,6 @@ export const SERVICE_COPY = {
   // "utfört i Roslagen" bara där vi har belagda egna jobb (takbyte på Blidö och Singö). Övriga tjänster: bara tjänstens namn (juristen A1, regel 5).
   craftCaption: (title: string, slug?: string) => (slug && CAPTION_OWN_JOB_SLUGS.includes(slug) ? "Takbyte på Singö" : title),
   goodToKnowEyebrow: "Bra att veta",
-  skargardenTitle: "Uppdragsområde",
-  skargardenText: "Vi tar uppdrag i Roslagen och Storstockholm och har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.",
   priceTitle: "Pris och ROT",
   priceFallback: "Fast pris efter kostnadsfri takkontroll.",
   addonsNote: " Tillägg bara efter ditt godkännande.",
@@ -377,6 +375,9 @@ export const SERVICE_RELATED_TAIL: { to: string; label: string }[] = [{ to: "/re
 /** Tjänster där prisrutan (första "Bra att veta"-rutan) står som ett eget H2-avsnitt över de övriga rutorna, som på materialsidorna. */
 export const PRIS_SOM_AVSNITT: string[] = ["tegeltak"];
 
+/** Tjänster där garantins långform redan står i faktakortet "Garanti" (service-blocks.ts): garantirutan under "Bra att veta" utelämnas så att långformen står en gång per sida. */
+const GARANTI_I_FAKTAKORT_SLUGS: readonly string[] = ["takomlaggning", "platarbeten"];
+
 /** "Bra att veta"-rutorna för en tjänst. */
 export const goodToKnowBoxes = (slug: string): { t: string; d: string }[] => {
   const details = serviceDetails[slug];
@@ -386,7 +387,7 @@ export const goodToKnowBoxes = (slug: string): { t: string; d: string }[] => {
       t: slug === "tegeltak" ? "Vad kostar tegeltak?" : SERVICE_COPY.priceTitle,
       d: `${details?.priceRange ? withRotForbehall(details.priceRange) : SERVICE_COPY.priceFallback}${slug === "takinspektion" ? "" : SERVICE_COPY.addonsNote}`,
     },
-    ...(NO_GARANTI_SERVICE_SLUGS.includes(slug)
+    ...(NO_GARANTI_SERVICE_SLUGS.includes(slug) || GARANTI_I_FAKTAKORT_SLUGS.includes(slug)
       ? []
       : [
           {
@@ -394,7 +395,6 @@ export const goodToKnowBoxes = (slug: string): { t: string; d: string }[] => {
             d: slug === "eternit-asbest" ? GARANTI_ETERNIT : NO_TATSKIKT_SERVICE_SLUGS.includes(slug) ? GARANTI_UTFORANDE : renovering ? GARANTI_RENOVERING : SERVICE_COPY.guaranteeStandard,
           },
         ]),
-    { t: SERVICE_COPY.skargardenTitle, d: SERVICE_COPY.skargardenText },
   ];
 };
 

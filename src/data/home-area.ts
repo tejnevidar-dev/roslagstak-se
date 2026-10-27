@@ -11,7 +11,7 @@ export const HOME_AREA_INTRO = {
 
 /** Antalet områden sätts av komponenten (regionerna med orter). */
 export const homeAreaIntroText = (antal: number) =>
-  `Vi utför takbyte, takomläggning och takrenovering och tar uppdrag i ${antal} områden i Roslagen och Storstockholm. Vi tar också uppdrag i skärgården och har gjort kompletta takbyten på Blidö och Singö.`;
+  `Vi utför takbyte, takomläggning och takrenovering och tar uppdrag i ${antal} områden i Roslagen och Storstockholm.`;
 
 export const HOME_AREA_PANEL = {
   label: "Verksamhetsområde",

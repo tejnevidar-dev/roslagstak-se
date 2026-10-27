@@ -16,7 +16,7 @@ describe("avståndsmeningen mot basen", () => {
       const harLed = rad.includes("från vår bas i Norrtälje");
       if (km < 5 && harLed) fel.push(`${l.slug}: avståndsledet står kvar (${km.toFixed(1)} km)`);
       if (km >= 5 && !harLed) fel.push(`${l.slug}: avståndsledet saknas (${km.toFixed(1)} km)`);
-      if (km >= 5 && !rad.startsWith(`${l.name} ligger cirka ${Math.round(km)} km från vår bas i Norrtälje. Närmaste orter`)) fel.push(`${l.slug}: meningen följer inte 7b`);
+      if (km >= 5 && !rad.startsWith(`${l.name} ligger cirka ${Math.round(km)} km fågelvägen från vår bas i Norrtälje. Närmaste orter`)) fel.push(`${l.slug}: meningen följer inte 7b`);
       if (rad.includes(" tillhör ") && km >= 5) fel.push(`${l.slug}: "tillhör" står kvar`);
     }
     expect(fel.slice(0, 10)).toEqual([]);

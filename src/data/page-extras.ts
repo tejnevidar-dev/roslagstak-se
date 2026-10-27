@@ -114,7 +114,7 @@ export const SERVICE_EXTRAS: Record<string, PageExtras> = {
       {
         heading: "Plåtarbeten runt skorstenen",
         items: [
-          "Skorstensbeslaget är plåten runt skorstenen, där den går igenom taket. Många läckage börjar inte mitt på takytan, utan vid en anslutning: runt skorstenen, i ränndalen eller vid en genomföring. [Fuktfläckar i taket eller på väggen nära skorstenen](/takproblem/lackage-vid-skorsten) kan bero på att beslaget har släppt, rostat eller spruckit, eller på att fogen mellan beslag och murverk har släppt. När ett tak byts görs skorstensbeslaget om tillsammans med de andra plåtdetaljerna. Beslaget kan också göras om för sig, på ett tak som i övrigt ligger kvar.",
+          "Skorstensbeslaget är plåten runt skorstenen, där den går igenom taket. Ett läckage kan börja vid en anslutning: runt skorstenen, i ränndalen eller vid en genomföring. [Fuktfläckar i taket eller på väggen nära skorstenen](/takproblem/lackage-vid-skorsten) kan bero på att beslaget har släppt, rostat eller spruckit, eller på att fogen mellan beslag och murverk har släppt. När ett tak byts görs skorstensbeslaget om tillsammans med de andra plåtdetaljerna. Beslaget kan också göras om för sig, på ett tak som i övrigt ligger kvar.",
         ],
       },
       {
@@ -148,7 +148,7 @@ export const SERVICE_EXTRAS: Record<string, PageExtras> = {
       { question: "Vad är skillnaden mellan dubbelfalsat och TP20?", answer: "Dubbelfalsat har dolda klammer och uppstående falsar. TP20 är en trapetsprofilerad plåt som skruvas genom plåten." },
       { question: "Är priset fast?", answer: PRIS_FAST },
       { question: "Gäller ROT-avdraget?", answer: "Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, högst 50 000 kr per person och år, om du äger bostaden och har utrymme kvar." },
-      { question: "Vilken garanti gäller?", answer: "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten." },
+      { question: "Vilken garanti gäller?", answer: "Vi lämnar 10 års utförandegaranti på det arbete vi utför." },
     ],
     links: [
       { to: "/blogg/platslagare-norrtalje-guide", label: "Plåten på taket: detaljerna en i taget" },

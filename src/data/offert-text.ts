@@ -27,8 +27,8 @@ export const FREE_CONSULT = {
   heading: "Osäker på taktyp? Vi hjälper dig att välja rätt.",
   text: "Du behöver inte vara expert på tak. Ring oss eller skicka en förfrågan — vi går igenom vilken taktyp som passar just ditt hus, oavsett om det ligger på en ö eller längs kusten.",
   items: [
-    { no: "01", title: "Ring direkt", text: "Prata med en takläggare, inte en säljare.", href: "tel:+46701543639", cta: "Ring" },
-    { no: "02", title: "Svar inom 24 timmar", text: "Skicka ett meddelande och få besked snabbt.", href: "#kontakt", cta: "Skicka meddelande" },
+    { no: "01", title: "Ring direkt", text: "", href: "tel:+46701543639", cta: "Ring" },
+    { no: "02", title: "Svar inom 24 timmar", text: "Skicka ett meddelande. Vi svarar inom 24 timmar.", href: "#kontakt", cta: "Skicka meddelande" },
     { no: "03", title: "Inga förpliktelser", text: "Kostnadsfri takkontroll — inga krav.", href: "#offert", cta: "Räkna på ditt tak" },
   ],
 };
