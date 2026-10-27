@@ -12,7 +12,7 @@ import { AVINDEXERADE_ORTER } from "@/data/avindexerade-orter";
 import { avindexeradeGuidevagar } from "@/data/avindexerade-guider";
 import { avindexeradeOrtsvagar } from "@/data/avindexerade-orter";
 import { locationIndex } from "@/data/location-index";
-import { buildLocalBusinessLeanSchema, buildLocalBusinessSchema, serviceRegions } from "@/lib/schema";
+import { UTANFOR_OMRADET, buildLocalBusinessLeanSchema, buildLocalBusinessSchema, serviceRegions } from "@/lib/schema";
 
 const namnPaAvindexerade = AVINDEXERADE_ORTER.map((s) => locationIndex.find((l) => l.slug === s)!.name);
 
@@ -24,7 +24,8 @@ describe("paket 71: företagsnodens platser", () => {
     expect(namnPaAvindexerade).toContain("Finnhamn");
     for (const ok of ["Husarö", "Ingmarsö", "Norrtälje"]) expect(platser, ok).toContain(ok);
     const synliga = locationIndex.filter((l) => !AVINDEXERADE_ORTER.includes(l.slug));
-    expect(platser).toHaveLength(synliga.length);
+    // P2-5 (grind 400): orter utanför Roslagen och Storstockholm står inte heller som Place
+    expect(platser).toHaveLength(synliga.filter((l) => !UTANFOR_OMRADET.includes(l.name)).length);
   });
   it("regionerna är oförändrade och inga avindexerade orter finns i den lätta noden", () => {
     expect(serviceRegions).toContain("Mellersta skärgården");

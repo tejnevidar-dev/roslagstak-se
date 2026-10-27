@@ -120,10 +120,11 @@ describe("paket 53b: mallar och länktexter", () => {
 describe("paket 53b: strukturerad data", () => {
   it("Sd1, Sd2, Sd3: lydelserna i schema.ts", () => {
     const s = kalla("src/lib/schema.ts");
-    expect(s).toContain('"Montering av hängrännor och stuprör."');
+    // P2-5 (grind 400): tjänstebeskrivningarna är Innehålls lydelser; takkupor väntar på P29-1
+    expect(s).toContain('"Hängrännor och stuprör med fast pris i offerten efter en kostnadsfri takkontroll."');
     expect(s).not.toContain("snörasskydd.");
     expect(s).toContain('"Takkupor och takfönster: vi börjar med en kostnadsfri takkontroll."');
-    expect(s).toContain("Fast pris i offerten efter kostnadsfri takkontroll.");
+    expect(s).toContain("med fast pris i offerten efter en kostnadsfri takkontroll.");
   });
   it("Sd4: Service-noden på tjänstesidorna har areaServed Roslagen och Storstockholm", () => {
     const s = kalla("src/data/service-page.ts");
