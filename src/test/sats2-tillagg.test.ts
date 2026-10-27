@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { prerenderContent } from "../../scripts/prerender-content";
 import { locations } from "@/data/locations";
-import { distanceFromBaseKm } from "@/data/location-index";
+import { distanceFromBaseKm } from "@/data/service-reach";
 
 const alltext = (p: string): string => {
   const c = prerenderContent(p);
