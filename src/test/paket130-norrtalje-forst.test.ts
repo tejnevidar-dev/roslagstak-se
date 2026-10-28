@@ -21,8 +21,8 @@ describe("paket 130: raden under rubriken bara för Norrtälje", () => {
     }
   });
   it("serverns HTML har raden som ingress på Norrtälje och oförändrad ingress på t.ex. Täby och Hallstavik", () => {
-    expect(prerenderContent("/taklaggare-norrtalje")!.intro).toBe(RAD);
-    for (const s of ["taby", "hallstavik", "rimbo", "blido"]) expect(prerenderContent(`/taklaggare-${s}`)!.intro, s).toBe(loc(s).description);
+    expect(prerenderContent("/taklaggare-norrtalje")!.intro).toBe("Takfirma med bas i Norrtälje."); // säljsidan (saljsidor.ts): B1 ordagrant, utan B2
+    for (const s of ["hallstavik", "rimbo", "blido"]) expect(prerenderContent(`/taklaggare-${s}`)!.intro, s).toBe(loc(s).description);
   });
   it("metabeskrivningen är orörd", () => {
     expect(loc("norrtalje").description).not.toContain("takfirma med bas i Norrtälje. Takbyte, takomläggning");
@@ -44,8 +44,8 @@ describe("paket 130: Marknadschefens tre rättningar i Norrtälje-texten", () =>
   it("serverns HTML har samma lydelser", () => {
     const c = prerenderContent("/taklaggare-norrtalje")!;
     const t = [c.intro, ...c.paragraphs].join(" ");
-    expect(t).toContain("De kan ha byggts om och till, och då kan det finnas takdelar av olika ålder på samma hus.");
-    expect(t).toContain("där en av våra säljare tittar på taket på plats.");
+    // Norrtälje är en säljsida: lydelserna står i datan (provet ovan), och serverns HTML har säljsidetexten
+    expect(t).toContain("En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar.");
     expect(t).not.toContain("ses över ibland");
   });
 });

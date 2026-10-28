@@ -3,6 +3,8 @@
  * säger, så de visas inte där. En lista per sida delas av LocationPage.tsx (React) och scripts/prerender-content.ts (serverns HTML), så att de inte kan skilja sig.
  * Sidor som inte står här är oförändrade. Bara relativa importer.
  */
+import { SALJSIDA_SLUGS } from "./saljsidor";
+
 export interface LocationSlim {
   /** Meningen om referensjobbet i närområdet (location-referens.ts): jobben har ett eget avsnitt (J1, högst en mening om egna jobb per sida). */
   utanReferensmening?: boolean;
@@ -20,7 +22,18 @@ export interface LocationSlim {
   utelamnaFragor?: string[];
 }
 
+/** Säljsidorna (saljsidor.ts) har egna avsnitt för tjänster, pris och process, så mallavsnitten visas inte där. Frågelistan är oförändrad utom på Norrtälje. */
+const SALJSIDA_SLIM: LocationSlim = {
+  utanReferensmening: true,
+  utanTaktjanster: true,
+  utanPris: true,
+  utanOmOrt: true,
+  utanOmrade: true,
+  utanGeoFakta: true,
+};
+
 export const LOCATION_SLIM: Record<string, LocationSlim> = {
+  ...Object.fromEntries(SALJSIDA_SLUGS.map((slug) => [slug, SALJSIDA_SLIM])),
   norrtalje: {
     utanReferensmening: true,
     utanTaktjanster: true,

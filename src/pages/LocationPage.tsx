@@ -43,6 +43,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ortPrep, ortPrepNamn } from "@/data/ort-prep";
+import { saljsidaFor } from "@/data/saljsidor";
+import { SaljsidaSektioner, SaljsidaTopp } from "@/components/Saljsida";
 
 const LocationPage = () => {
   const pathname = useLocation().pathname;
@@ -80,6 +82,8 @@ const LocationPage = () => {
   // Referensmeningen använder sidans egen prep, så att React och serverns HTML inte kan skilja sig (paket 79).
   // Paket 72: mallavsnitt som en sidas egen text redan ersätter (location-slim.ts), samma lista som serverns HTML läser.
   const slim = slimFor(location.slug);
+  // Säljsidorna (saljsidor.ts): de åtta ägarsidorna bygger på Innehålls utkast i stället för sidans tidigare löpande text. Samma data som serverns HTML.
+  const saljsida = saljsidaFor(location.slug);
   const referens = slim.utanReferensmening ? null : referensMening(location, prep);
   /* H2: tjänst × ort-länkarna. Varje rad behåller sin etikett. En tjänst × ort-sida som är noindex länkas via tjänstens egen indexerbara sida, ompekade visas inte och takmålning
      behåller sitt mål (combo-links.ts, samma regel som serverns HTML). */
@@ -188,7 +192,7 @@ const LocationPage = () => {
 
         <div className="container mx-auto px-4 pt-10 pb-20">
           {/* Hero */}
-          <div className="max-w-4xl mb-16">
+          <div className={saljsida ? "max-w-6xl mb-16" : "max-w-4xl mb-16"}>
             <Link
               to={location.parentLocation ? `/taklaggare-${location.parentLocation.slug}` : regionHref}
               className="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-xs font-medium px-3 py-1.5 rounded-full mb-4 transition-colors hover:bg-primary/20"
@@ -202,163 +206,182 @@ const LocationPage = () => {
                   ? `Takläggare ${prep} ${location.name}, ${location.parentLocation.name}`
                   : `Takläggare ${prep} ${location.name} — takbyte & takrenovering`)}
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
-              {radUnderRubrik(location, prep, usesMall(locations.find((l) => l.slug === location.slug) ?? location))}
-            </p>
-            <div className="mt-5">
-              <a
-                href="https://www.google.com/search?q=RoslagsTak+recensioner"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
-              >
-                Läs våra omdömen på Google
-              </a>
-            </div>
-            {/* Trust signals */}
-            <div className="flex flex-wrap gap-4 mt-6">
-              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Shield className="w-4 h-4 text-primary" /> 10 års utförandegaranti
-              </div>
-              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Clock className="w-4 h-4 text-primary" /> Svar inom 24 timmar
-              </div>
-              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                <CheckCircle className="w-4 h-4 text-primary" /> En kontaktperson hela vägen · utan förpliktelser
-              </div>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-              <a
-                href="tel:0701543639"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
-              >
-                <Phone className="w-4 h-4 text-primary" /> Ring 070-154 36 39
-              </a>
-              <Link
-                to="/takkontroll"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-              >
-                Boka kostnadsfri takkontroll <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+            {saljsida ? (
+              <SaljsidaTopp sida={saljsida} ort={location.name} />
+            ) : (
+              <>
+                <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
+                  {radUnderRubrik(location, prep, usesMall(locations.find((l) => l.slug === location.slug) ?? location))}
+                </p>
+                <div className="mt-5">
+                  <a
+                    href="https://www.google.com/search?q=RoslagsTak+recensioner"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
+                  >
+                    Läs våra omdömen på Google
+                  </a>
+                </div>
+                {/* Trust signals */}
+                <div className="flex flex-wrap gap-4 mt-6">
+                  <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Shield className="w-4 h-4 text-primary" /> 10 års utförandegaranti
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Clock className="w-4 h-4 text-primary" /> Svar inom 24 timmar
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <CheckCircle className="w-4 h-4 text-primary" /> En kontaktperson hela vägen · utan förpliktelser
+                  </div>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                  <a
+                    href="tel:0701543639"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
+                  >
+                    <Phone className="w-4 h-4 text-primary" /> Ring 070-154 36 39
+                  </a>
+                  <Link
+                    to="/takkontroll"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                  >
+                    Boka kostnadsfri takkontroll <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Content */}
           <div className="grid lg:grid-cols-3 gap-12 mb-20">
             <div className="lg:col-span-2 space-y-8">
               <div className="prose prose-slate max-w-none">
-                <h2 className="font-display text-2xl text-foreground mb-4">
-                  Takbyte och takrenovering {prep} {location.name}
-                </h2>
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  {renderInline(location.longDescription)}
-                </p>
-
-                {!usesMall(locations.find((l) => l.slug === location.slug) ?? location) && referens && (
-                  <p className="text-muted-foreground leading-relaxed mb-6">{renderInline(referens)}</p>
-                )}
-
-                {/* Gren 200: länkmening till kommunens ägarsida (kommun-inlankar.ts), samma text som serverns HTML */}
-                {kommunInlankarMd(location.slug) && (
-                  <p className="text-muted-foreground leading-relaxed mb-6">{renderInline(kommunInlankarMd(location.slug))}</p>
-                )}
-
-                {location.extraContent && (
-                  <p className="text-muted-foreground leading-relaxed mb-6">
-                    {location.extraContent}
-                  </p>
-                )}
-
-                {/* Områdessidor: egna rubriker ur Innehålls text (t.ex. "Vad det betyder för taket") */}
-                {location.extraSections?.map((section) => (
-                  <div key={section.heading}>
-                    <h3 className="font-display text-xl text-foreground mb-3">{section.heading}</h3>
-                    {sektionsBitar(section.text).map((bit, i) =>
-                      bit.typ === "p" ? (
-                        <p key={i} className="text-muted-foreground leading-relaxed mb-6">{renderInline(bit.text)}</p>
-                      ) : bit.typ === "ol" ? (
-                        <ol key={i} className="mb-6 list-decimal space-y-2 pl-5 text-muted-foreground leading-relaxed">
-                          {bit.rader.map((rad) => (
-                            <li key={rad}>{renderInline(rad)}</li>
-                          ))}
-                        </ol>
-                      ) : (
-                        <ul key={i} className="mb-6 list-disc space-y-2 pl-5 text-muted-foreground leading-relaxed">
-                          {bit.rader.map((rad) => (
-                            <li key={rad}>{renderInline(rad)}</li>
-                          ))}
-                        </ul>
-                      ),
+                {saljsida ? (
+                  <>
+                    <SaljsidaSektioner sida={saljsida} />
+                    {/* Gren 200: länkhierarkin till kommunens ägarsida består (kommun-inlankar.ts), samma stycke som på övriga ortssidor */}
+                    {kommunInlankarMd(location.slug) && (
+                      <p className="text-muted-foreground leading-relaxed mb-6">{renderInline(kommunInlankarMd(location.slug))}</p>
                     )}
-                  </div>
-                ))}
+                  </>
+                ) : (
+                  <>
+                    <h2 className="font-display text-2xl text-foreground mb-4">
+                      Takbyte och takrenovering {prep} {location.name}
+                    </h2>
+                    <p className="text-muted-foreground leading-relaxed mb-6">
+                      {renderInline(location.longDescription)}
+                    </p>
 
-                {/* Områdessidor: "Så går det till" + garanti/ROT + slutmening, samma text som i prerender */}
-                {location.process && (
-                  <div>
-                    <h3 className="font-display text-xl text-foreground mb-3">Så går det till</h3>
-                    <ol className="mb-4 list-decimal space-y-2 pl-5 text-muted-foreground leading-relaxed">
-                      {location.process.steps.map((step) => (
-                        <li key={step}>
-                          {step.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
-                            part.startsWith("**") ? (
-                              <strong key={i} className="font-semibold text-foreground">
-                                {part.slice(2, -2)}
-                              </strong>
-                            ) : (
-                              part
-                            ),
-                          )}
-                        </li>
-                      ))}
-                    </ol>
-                    {location.process.paragraphs.map((para) => {
-                      const [before, after] = para.split("roslagstak.se/takkontroll");
-                      return (
-                        <p key={para} className="text-muted-foreground leading-relaxed mb-6">
-                          {after === undefined ? (
-                            linkPhone(para)
+                    {!usesMall(locations.find((l) => l.slug === location.slug) ?? location) && referens && (
+                      <p className="text-muted-foreground leading-relaxed mb-6">{renderInline(referens)}</p>
+                    )}
+
+                    {/* Gren 200: länkmening till kommunens ägarsida (kommun-inlankar.ts), samma text som serverns HTML */}
+                    {kommunInlankarMd(location.slug) && (
+                      <p className="text-muted-foreground leading-relaxed mb-6">{renderInline(kommunInlankarMd(location.slug))}</p>
+                    )}
+
+                    {location.extraContent && (
+                      <p className="text-muted-foreground leading-relaxed mb-6">
+                        {location.extraContent}
+                      </p>
+                    )}
+
+                    {/* Områdessidor: egna rubriker ur Innehålls text (t.ex. "Vad det betyder för taket") */}
+                    {location.extraSections?.map((section) => (
+                      <div key={section.heading}>
+                        <h3 className="font-display text-xl text-foreground mb-3">{section.heading}</h3>
+                        {sektionsBitar(section.text).map((bit, i) =>
+                          bit.typ === "p" ? (
+                            <p key={i} className="text-muted-foreground leading-relaxed mb-6">{renderInline(bit.text)}</p>
+                          ) : bit.typ === "ol" ? (
+                            <ol key={i} className="mb-6 list-decimal space-y-2 pl-5 text-muted-foreground leading-relaxed">
+                              {bit.rader.map((rad) => (
+                                <li key={rad}>{renderInline(rad)}</li>
+                              ))}
+                            </ol>
                           ) : (
-                            <>
-                              {linkPhone(before)}
-                              <Link to="/takkontroll" className="text-primary underline underline-offset-4 hover:no-underline">
-                                roslagstak.se/takkontroll
-                              </Link>
-                              {linkPhone(after)}
-                            </>
-                          )}
-                        </p>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Faktaruta — villaområden med egen, källbelagd data (SEO-programmet våg 0+) */}
-                {location.factBox && (
-                  <dl className="mb-6 grid gap-x-6 gap-y-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2">
-                    {location.factBox.map((fact) => (
-                      <div key={fact.label}>
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
-                          {fact.label}
-                        </dt>
-                        <dd className="text-sm text-muted-foreground">{fact.value}</dd>
+                            <ul key={i} className="mb-6 list-disc space-y-2 pl-5 text-muted-foreground leading-relaxed">
+                              {bit.rader.map((rad) => (
+                                <li key={rad}>{renderInline(rad)}</li>
+                              ))}
+                            </ul>
+                          ),
+                        )}
                       </div>
                     ))}
-                  </dl>
-                )}
 
-                {location.sourceLink && (
-                  <p className="mb-6 text-xs text-muted-foreground">
-                    Källa:{" "}
-                    <a
-                      href={location.sourceLink.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary underline underline-offset-4 hover:no-underline"
-                    >
-                      {location.sourceLink.label}
-                    </a>
-                  </p>
+                    {/* Områdessidor: "Så går det till" + garanti/ROT + slutmening, samma text som i prerender */}
+                    {location.process && (
+                      <div>
+                        <h3 className="font-display text-xl text-foreground mb-3">Så går det till</h3>
+                        <ol className="mb-4 list-decimal space-y-2 pl-5 text-muted-foreground leading-relaxed">
+                          {location.process.steps.map((step) => (
+                            <li key={step}>
+                              {step.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+                                part.startsWith("**") ? (
+                                  <strong key={i} className="font-semibold text-foreground">
+                                    {part.slice(2, -2)}
+                                  </strong>
+                                ) : (
+                                  part
+                                ),
+                              )}
+                            </li>
+                          ))}
+                        </ol>
+                        {location.process.paragraphs.map((para) => {
+                          const [before, after] = para.split("roslagstak.se/takkontroll");
+                          return (
+                            <p key={para} className="text-muted-foreground leading-relaxed mb-6">
+                              {after === undefined ? (
+                                linkPhone(para)
+                              ) : (
+                                <>
+                                  {linkPhone(before)}
+                                  <Link to="/takkontroll" className="text-primary underline underline-offset-4 hover:no-underline">
+                                    roslagstak.se/takkontroll
+                                  </Link>
+                                  {linkPhone(after)}
+                                </>
+                              )}
+                            </p>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Faktaruta — villaområden med egen, källbelagd data (SEO-programmet våg 0+) */}
+                    {location.factBox && (
+                      <dl className="mb-6 grid gap-x-6 gap-y-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2">
+                        {location.factBox.map((fact) => (
+                          <div key={fact.label}>
+                            <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
+                              {fact.label}
+                            </dt>
+                            <dd className="text-sm text-muted-foreground">{fact.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+
+                    {location.sourceLink && (
+                      <p className="mb-6 text-xs text-muted-foreground">
+                        Källa:{" "}
+                        <a
+                          href={location.sourceLink.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline underline-offset-4 hover:no-underline"
+                        >
+                          {location.sourceLink.label}
+                        </a>
+                      </p>
+                    )}
+
+                  </>
                 )}
 
                 {/* Villaområden i kommunen (villaområden våg 0, #1m) — samma <dl>-stil som faktarutan */}
@@ -390,7 +413,7 @@ const LocationPage = () => {
                 )}
 
                 {/* Unikt lokalt innehåll per ort — klimat, bebyggelse och logistik */}
-                {localSections.blocks.map((block) => (
+                {!saljsida && localSections.blocks.map((block) => (
                   <div key={block.heading}>
                     <h3 className="font-display text-xl text-foreground mb-3">{block.heading}</h3>
                     {block.paragraphs.map((para) => (
@@ -541,7 +564,7 @@ const LocationPage = () => {
                   </div>
                 </div>
 
-                {locationWhySections(location, prep, far).filter((sec) => !(slim.utanOmOrt && sec.id === "om-ort")).map((sec) => (
+                {!saljsida && locationWhySections(location, prep, far).filter((sec) => !(slim.utanOmOrt && sec.id === "om-ort")).map((sec) => (
                   <Fragment key={sec.heading}>
                     <h3 className="font-display text-xl text-foreground mb-3">{sec.heading}</h3>
                     <p className="text-muted-foreground leading-relaxed mb-4">{sec.paragraph}</p>

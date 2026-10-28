@@ -8,6 +8,7 @@ import { slimFor } from "@/data/location-slim";
 import { iRoslagen, locationWhySections, omOrtRubrik, regionIMening } from "@/data/location-sections";
 import { isNearBase } from "@/data/service-reach";
 import { prerenderContent } from "../../scripts/prerender-content";
+import { SALJSIDA_SLUGS } from "@/data/saljsidor";
 import { ortPrep } from "@/data/ort-prep";
 
 describe("ortssidornas avsnitt Varför välja RoslagsTak och Om <ort>", () => {
@@ -63,6 +64,7 @@ describe("ortssidornas avsnitt Varför välja RoslagsTak och Om <ort>", () => {
   it("alla ortssidor har båda avsnitten, rubrik och stycke, i den statiska texten", () => {
     const saknas: string[] = [];
     for (const l of locations) {
+      if (SALJSIDA_SLUGS.includes(l.slug)) continue; // säljsidorna (saljsidor.ts) har egna avsnitt i stället för mallens
       const page = prerenderContent(`/taklaggare-${l.slug}`);
       if (!page) { saknas.push(`${l.slug}: ingen statisk sida`); continue; }
       const prep = ortPrep(l);

@@ -30,6 +30,7 @@ import { comboLink, mapOverrideLinks } from "../src/data/combo-links";
 import { ortServiceNode, comboServiceNode } from "../src/lib/schema-service";
 import { blogPosts } from "../src/data/blog-posts";
 import { stripInlineMd, inlineMdLinks, isHeading } from "../src/lib/inline-md";
+import { saljsidaFor, SALJSIDA_FORMULAR_TITEL, type Saljsida, type SaljBlock } from "../src/data/saljsidor";
 import { buildBody, type BodyItem } from "../src/lib/body-items";
 import { problemsForLocation, regionLinksForProblems, takkontrollLink } from "../src/data/problem-links";
 import { hubLinksFor, REGION_EXTRA_LINKS } from "../src/data/hub-links";
@@ -219,6 +220,29 @@ export interface PrerenderPage {
 }
 
 export { buildBody, type BodyItem } from "../src/lib/body-items";
+
+/** Texten i ett säljsideblock som stycken (samma ordning och text som src/components/Saljsida.tsx ritar). */
+const saljBlockTexter = (b: SaljBlock): string[] => {
+  switch (b.typ) {
+    case "p": return [stripInlineMd(b.text)];
+    case "ol":
+    case "ul": return b.rader.map(stripInlineMd);
+    case "tabell": return [...b.rubriker, ...b.rader.flat().map(stripInlineMd)];
+    case "extern": return [b.text];
+    case "kalla": return [`Källa: ${b.titel}${b.datum ? ` (${b.datum})` : ""}`];
+  }
+};
+/** Säljsidans text efter ingressen, i den ordning besökaren ser den: resten av toppen, raden med telefonnumret, formulärets rubrik och undertext, och sedan avsnitten. */
+const saljsidaItems = (s: Saljsida): BodyItem[] => [
+  ...s.topp.slice(1),
+  s.kontakt,
+  SALJSIDA_FORMULAR_TITEL,
+  LEAD_FORM_SUBTITLE,
+  ...s.sektioner.flatMap((sek) => [{ h: sek.rubrik, level: 2 as const }, ...sek.block.flatMap(saljBlockTexter)]),
+];
+/** Interna länkar i säljsidans löpande text. */
+const saljsidaLankar = (s: Saljsida): { href: string; label: string }[] =>
+  s.sektioner.flatMap((sek) => sek.block.flatMap((b) => (b.typ === "p" ? [b.text] : b.typ === "ol" || b.typ === "ul" ? b.rader : b.typ === "tabell" ? b.rader.flat() : []))).flatMap(inlineMdLinks);
 
 /** Stycken som HTML med länkar i löpande text (page.inlineLinks). Varje länk sätts i det FÖRSTA stycket som innehåller länktexten, en gång.
  *  Används av generate-static-heads.mjs och provas direkt i src/test/paket79-referens-hogre.test.ts. `esc` är HTML-escapen. */
@@ -1265,6 +1289,8 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
     const prep = ortPrep(loc);
     // Paket 72: mallavsnitt som sidans egen text redan ersätter (location-slim.ts), samma lista som LocationPage.tsx läser.
     const slim = slimFor(loc.slug);
+    // Säljsidorna (saljsidor.ts): samma data som LocationPage.tsx
+    const saljsida = saljsidaFor(loc.slug);
     const locationFaqs = slimFragor(loc.slug, generateLocationFAQs(loc.name, prep, loc.isIsland, loc.uniqueFAQ, egnaFaqFor(loc.slug)));
     const referensMd = mall || slim.utanReferensmening ? null : referensMening(loc, prep);
     const regionHref = regionSlugs[loc.region] ? `/omraden/${regionSlugs[loc.region]}` : "/omraden";
@@ -1281,28 +1307,30 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         (loc.parentLocation
           ? `Takläggare ${prep} ${loc.name}, ${loc.parentLocation.name}`
           : `Takläggare ${prep} ${loc.name} — takbyte & takrenovering`),
-      intro: radUnderRubrik(loc, prep, mall),
-      inlineLinks: referensMd || kommunInlankarMd(loc.slug) || inlineMdLinks(loc.longDescription).length ? [...(referensMd ? inlineMdLinks(referensMd) : []), ...inlineMdLinks(kommunInlankarMd(loc.slug)), ...inlineMdLinks(loc.longDescription)] : undefined,
+      intro: saljsida ? saljsida.topp[0] : radUnderRubrik(loc, prep, mall),
+      inlineLinks: saljsida ? [...saljsidaLankar(saljsida), ...inlineMdLinks(kommunInlankarMd(loc.slug))] : referensMd || kommunInlankarMd(loc.slug) || inlineMdLinks(loc.longDescription).length ? [...(referensMd ? inlineMdLinks(referensMd) : []), ...inlineMdLinks(kommunInlankarMd(loc.slug)), ...inlineMdLinks(loc.longDescription)] : undefined,
       ...buildBody([
-        // Paket 130b: rubriken som LocationPage.tsx ritar före sidans text. På sidor med egen text och avstängda mallavsnitt (location-slim.ts) fanns den bara i React, eftersom ordet annars stod i de avsnitt som är borta.
-        ...(Object.keys(slim).length ? [{ h: `Takbyte och takrenovering ${prep} ${loc.name}`, level: 2 as const }] : []),
-        stripInlineMd(loc.longDescription), // Bromma (gren 152) har länkar i sin text; LocationPage.tsx ritar longDescription med renderInline
-        ...(referensMd ? [stripInlineMd(referensMd)] : []),
-        // gren 200: länkmening till kommunens ägarsida (kommun-inlankar.ts), samma stycke som LocationPage.tsx ritar efter referensstycket
-        ...(kommunInlankarMd(loc.slug) ? [stripInlineMd(kommunInlankarMd(loc.slug))] : []),
-        ...(loc.extraContent ? [loc.extraContent] : []),
-        ...(loc.extraSections ?? []).flatMap((sec) => [{ h: sec.heading, level: 3 as const, suffix: "." }, ...sektionsStycken(sec.text).map(stripInlineMd)]),
-        ...(loc.process
-          ? [
-              { h: "Så går det till", level: 3 as const, suffix: "." },
-              // En rad per steg (som listpunkterna i LocationPage.tsx), utan siffra: ordningen är textens ordning
-              ...loc.process.steps.map((st) => st.replace(/\*\*/g, "")),
-              ...loc.process.paragraphs,
-            ]
-          : []),
-        // Faktarutan: etikett och värde som egna stycken (dt/dd i LocationPage.tsx)
-        ...(loc.factBox ? loc.factBox.flatMap((f) => [f.label, f.value]) : []),
-        ...(loc.sourceLink ? [`Källa: ${loc.sourceLink.label}`] : []),
+        ...(saljsida ? [...saljsidaItems(saljsida), ...(kommunInlankarMd(loc.slug) ? [stripInlineMd(kommunInlankarMd(loc.slug))] : [])] : [
+          // Paket 130b: rubriken som LocationPage.tsx ritar före sidans text. På sidor med egen text och avstängda mallavsnitt (location-slim.ts) fanns den bara i React, eftersom ordet annars stod i de avsnitt som är borta.
+          ...(Object.keys(slim).length ? [{ h: `Takbyte och takrenovering ${prep} ${loc.name}`, level: 2 as const }] : []),
+          stripInlineMd(loc.longDescription), // Bromma (gren 152) har länkar i sin text; LocationPage.tsx ritar longDescription med renderInline
+          ...(referensMd ? [stripInlineMd(referensMd)] : []),
+          // gren 200: länkmening till kommunens ägarsida (kommun-inlankar.ts), samma stycke som LocationPage.tsx ritar efter referensstycket
+          ...(kommunInlankarMd(loc.slug) ? [stripInlineMd(kommunInlankarMd(loc.slug))] : []),
+          ...(loc.extraContent ? [loc.extraContent] : []),
+          ...(loc.extraSections ?? []).flatMap((sec) => [{ h: sec.heading, level: 3 as const, suffix: "." }, ...sektionsStycken(sec.text).map(stripInlineMd)]),
+          ...(loc.process
+            ? [
+                { h: "Så går det till", level: 3 as const, suffix: "." },
+                // En rad per steg (som listpunkterna i LocationPage.tsx), utan siffra: ordningen är textens ordning
+                ...loc.process.steps.map((st) => st.replace(/\*\*/g, "")),
+                ...loc.process.paragraphs,
+              ]
+            : []),
+          // Faktarutan: etikett och värde som egna stycken (dt/dd i LocationPage.tsx)
+          ...(loc.factBox ? loc.factBox.flatMap((f) => [f.label, f.value]) : []),
+          ...(loc.sourceLink ? [`Källa: ${loc.sourceLink.label}`] : []),
+        ]),
         ...villaAreasBlocks(loc.slug),
         ...(mall || slim.utanGeoFakta ? [] : [geoFactsParagraph(loc)]),
         // Lokala fakta (dt/dd), taktjänster, pris och länkrubrik i samma ordning som LocationPage.tsx (AD5)
@@ -1311,7 +1339,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         ...(slim.utanPris ? [] : [{ h: LOCATION_PAGE_TEXT.priceHeading(prep, loc.name), level: 3 as const }, LOCATION_PAGE_TEXT.priceText(prep, loc.name, loc.isIsland)]),
         { h: LOCATION_PAGE_TEXT.linksHeading(prep, loc.name), level: 3 as const },
         // Avsnitten "Varför välja RoslagsTak …" och "Om <ort> och takläggning i <region>" (samma funktion som LocationPage.tsx, AA3).
-        ...locationWhySections(loc, prep, !loc.isIsland && !isNearBase(loc)).filter((s) => !(slim.utanOmOrt && s.id === "om-ort")).flatMap((s) => [{ h: s.heading, level: 3 as const }, s.paragraph]),
+        ...(saljsida ? [] : locationWhySections(loc, prep, !loc.isIsland && !isNearBase(loc))).filter((s) => !(slim.utanOmOrt && s.id === "om-ort")).flatMap((s) => [{ h: s.heading, level: 3 as const }, s.paragraph]),
         // Hela FAQ:n som sidan visar (samma funktion som LocationPage.tsx), med rubriker, och FAQPage-schema nedan.
         { h: `Vanliga frågor om takbyte ${prep} ${loc.name}`, level: 2 as const },
         ...locationFaqs.flatMap((f) => [{ h: f.question, level: 3 as const }, stripInlineMd(f.answer)]),
@@ -1343,10 +1371,11 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         ...combos.filter((c) => c.locationSlug === loc.slug).flatMap((c) => comboLink(c) ?? []),
         ...hubLinksFor(loc.slug),
         ...(referensMd ? inlineMdLinks(referensMd) : []),
-        ...inlineMdLinks(loc.longDescription).filter((l) => !villaAreaLinks(loc.slug).some((v) => v.href === l.href)),
+        ...(saljsida ? [] : inlineMdLinks(loc.longDescription).filter((l) => !villaAreaLinks(loc.slug).some((v) => v.href === l.href))),
+        ...(saljsida ? saljsidaLankar(saljsida) : []),
         // Länkar i områdessidans egna avsnitt (LocationPage.tsx renderar section.text med renderInline), t.ex. "Hallstavik" på Norrtälje-sidan (gren 120b, H1)
         // En länk per mål (paket 120 U1): en länk i texten som områdesraderna (villa-areas) redan har ritas inte en andra gång i länklistan
-        ...(loc.extraSections ?? []).flatMap((sec) => inlineMdLinks(sec.text)).filter((l) => !villaAreaLinks(loc.slug).some((v) => v.href === l.href)),
+        ...(saljsida ? [] : loc.extraSections ?? []).flatMap((sec) => inlineMdLinks(sec.text)).filter((l) => !villaAreaLinks(loc.slug).some((v) => v.href === l.href)),
         ...loc.nearbyLocations
           .map((name) => locations.find((l) => l.name === name))
           .filter((l): l is (typeof locations)[number] => Boolean(l) && !ortAvindexerad(l.slug) )

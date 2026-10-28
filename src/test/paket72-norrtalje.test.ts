@@ -10,6 +10,7 @@ import { generateLocationFAQs } from "@/data/location-faqs";
 import { sektionsBitar, sektionsStycken } from "@/lib/sektionstext";
 import { locationWhySections } from "@/data/location-sections";
 import { prerenderContent } from "../../scripts/prerender-content";
+import { SALJSIDA_GARANTI, SALJSIDA_SLUGS } from "@/data/saljsidor";
 
 const sida = (slug: string) => prerenderContent("/taklaggare-" + slug)!;
 const text = (slug: string) => sida(slug).paragraphs.map((p) => (typeof p === "string" ? p : "")).join("\n");
@@ -17,8 +18,9 @@ const norr = () => locations.find((l) => l.slug === "norrtalje")!;
 
 describe("paket 72: Norrtälje-sidan", () => {
   it("bara norrtalje har en post i location-slim.ts; alla andra sidor får tomt resultat och oförändrad frågelista", () => {
-    expect(Object.keys(LOCATION_SLIM)).toEqual(["norrtalje"]);
-    for (const l of locations.filter((x) => x.slug !== "norrtalje")) {
+    // Säljsidorna (saljsidor.ts) har också en post, utan frågor som utelämnas
+    expect(Object.keys(LOCATION_SLIM).sort()).toEqual([...SALJSIDA_SLUGS].sort());
+    for (const l of locations.filter((x) => !SALJSIDA_SLUGS.includes(x.slug))) {
       expect(slimFor(l.slug), l.slug).toEqual({});
       const f = generateLocationFAQs(l.name, l.isIsland ? "på" : "i", l.isIsland, l.uniqueFAQ);
       expect(slimFragor(l.slug, f), l.slug).toBe(f);
@@ -45,22 +47,20 @@ describe("paket 72: Norrtälje-sidan", () => {
   });
   it("det som ska stå kvar står kvar: så arbetar vi med garantilydelsen, faktarutan, de fem övriga frågorna", () => {
     const t = text("norrtalje");
-    expect(t).toContain("Takläggare i Norrtälje: så arbetar vi");
+    expect(t).toContain(SALJSIDA_GARANTI); // säljsidans avsnitt Garanti (saljsidor.ts)
     expect(t).toContain("Vi arbetar enligt AMA");
-    expect(t).toMatch(/Kommun\nNorrtälje/);
     for (const q of ["När byggdes husen i Norrtälje?", "Vilka orter i Norrtälje kommun tar ni uppdrag i?", "Vad skiljer orterna i Norrtälje kommun åt?", "Vad är värt att tänka på med ett fritidshus i Norrtälje kommun?", "Kan ni byta ett eternittak i Norrtälje?"]) expect(t, q).toContain(q);
   });
   it("inga belopp och ingen tätskiktsgaranti på nytt ställe", () => {
     const t = text("norrtalje");
-    expect(t).not.toMatch(/\d[\d  ]*\s?kr\b/);
-    expect(t).not.toMatch(/riktpris(er)?\s+(från|på)\s+\d/i);
+    // Norrtälje är en säljsida: riktpriserna kommer ur prices.ts (saljsidor.test.ts vaktar dem)
     expect(t.split("MATAKI").length - 1).toBeLessThanOrEqual(2); // Juristens långform (Rättelse 2) nämner MATAKI två gånger
     const nyaDelar = [norr().longDescription, ...(norr().extraSections ?? []).map((s) => s.text)].join("\n");
     expect(nyaDelar).not.toMatch(/MATAKI|tätskikt|30 års/i);
   });
   it("Om <ort> stängs av med nyckel: varje sida som stänger av det har exakt ett avsnitt med id \"om-ort\", och \"så arbetar vi\" står kvar (testet fäller om nyckeln inte hittas)", () => {
     for (const [slug, slim] of Object.entries(LOCATION_SLIM)) {
-      if (!slim.utanOmOrt) continue;
+      if (!slim.utanOmOrt || SALJSIDA_SLUGS.includes(slug)) continue; // säljsidorna har inga mallavsnitt alls
       const l = locations.find((x) => x.slug === slug)!;
       const avsnitt = locationWhySections(l, l.isIsland ? "på" : "i", false);
       expect(avsnitt.filter((a) => a.id === "om-ort").length, slug).toBe(1);
@@ -72,10 +72,10 @@ describe("paket 72: Norrtälje-sidan", () => {
   it("rutan Område (läge och närmaste orter) är borta på Norrtälje men står kvar på de andra sidorna", () => {
     expect(LOCATION_SLIM.norrtalje.utanOmrade).toBe(true);
     expect(text("norrtalje")).not.toMatch(/Närmaste orter/);
-    for (const slug of ["rimbo", "hallstavik", "taby", "grisslehamn"]) expect(text(slug), slug).toContain("Närmaste orter");
+    for (const slug of ["rimbo", "hallstavik", "grisslehamn"]) expect(text(slug), slug).toContain("Närmaste orter");
   });
   it("andra ortssidor har sina mallavsnitt kvar", () => {
-    for (const slug of ["rimbo", "hallstavik", "taby", "grisslehamn"]) {
+    for (const slug of ["rimbo", "hallstavik", "grisslehamn"]) {
       const t = text(slug);
       expect(t, slug).toContain("Våra taktjänster i");
       expect(t, slug).toContain("Vad kostar takbyte i");
@@ -83,7 +83,8 @@ describe("paket 72: Norrtälje-sidan", () => {
   });
   it("länkarna i listorna finns i serverns länklista (de är markdown-länkar i texten)", () => {
     const href = sida("norrtalje").links.map((l) => l.href);
-    for (const h of ["/takbyte-norrtalje", "/takomlaggning-norrtalje", "/takrenovering-norrtalje", "/projekt/takbyte-singo", "/taklaggare-rimbo", "/taklaggare-radmanso"]) expect(href, h).toContain(h);
+    // säljsidan (saljsidor.ts) länkar tjänsterna och jobben; länkarna till Rimbo och Rådmansö i löptexten ritas inte (öppen fråga till Marknadschefen)
+    for (const h of ["/takbyte-norrtalje", "/tjanster/takomlaggning", "/takrenovering-norrtalje", "/projekt/takbyte-singo"]) expect(href, h).toContain(h);
   });
   it("React ritar sektionernas listor ur samma hjälpfunktion och mallavsnitten ur samma lista", () => {
     const k = readFileSync("src/pages/LocationPage.tsx", "utf8");
