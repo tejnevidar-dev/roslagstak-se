@@ -15,7 +15,8 @@ const ut = arg("ut", `../ledning/marknad/kontroll-efter-slapp-${new Date().toISO
 const FET_SIDOR = ["norrtalje", "vaxholm", "akersberga", "vallentuna", "taby", "ella-gard", "stockholm", "solna", "sundbyberg", "danderyd", "sollentuna", "lidingo", "nacka", "varmdo", "tyreso", "haninge", "ekero", "jarfalla", "huddinge", "sigtuna", "upplands-vasby", "nynashamn", "botkyrka", "salem", "sodertalje", "upplands-bro"].map((s) => `/taklaggare-${s}`);
 // En sida per sidtyp med FAQ i statisk HTML
 const FAQ_SIDOR = ["/", "/taklaggare-taby", "/taklaggare-grisslehamn", "/takrenovering-taby", "/betongpannor-taby", "/tjanster/tegeltak", "/tjanster/platarbeten", "/tjanster/eternit-asbest", "/taktyper", "/offert", "/hur-det-gar-till", "/brf", "/brf/norrtalje", "/rot-avdrag", "/priser", "/takkontroll", "/material/betongpannor"];
-const TJANSTELISTA_SIDOR = ["/taklaggare-taby", "/taklaggare-grisslehamn", "/taklaggare-solna"];
+// Täby är en säljsida (src/data/saljsidor.ts) och har inte mallens tjänstelista; kontrollen gäller de ortssidor som har den
+const TJANSTELISTA_SIDOR = ["/taklaggare-edsbro", "/taklaggare-grisslehamn", "/taklaggare-solna"];
 
 const resultat = []; // { punkt, ok, detalj }
 const punkt = (namn, ok, detalj = "") => { resultat.push({ namn, ok, detalj }); console.log(`${ok ? "JA " : "NEJ"}  ${namn}${detalj ? " — " + detalj : ""}`); };
@@ -169,7 +170,8 @@ for (const path of ["/taklaggare-taby", "/taklaggare-norrtalje", "/taklaggare-up
   const rå = [synligStatisk(html), ld].some((x) => /\[[^\]\n]{1,200}\]\((?:\/|https?:|#)[^)\s]*\)|\*\*[^*\n]{1,200}\*\*/.test(x));
   punkt(`Ingen rå markdown i statisk HTML eller schema: ${path}`, !rå);
 }
-for (const path of ["/taklaggare-taby", "/taklaggare-norrtalje", "/taklaggare-upplands-bro"]) {
+// Säljsidorna (Täby, Norrtälje m.fl.) har inte frågan om pris: den är bortplockad (location-slim.ts, utelamnaFragor) och priset står i avsnittet Pris
+for (const path of ["/taklaggare-edsbro", "/taklaggare-upplands-bro"]) {
   const { html } = await hamta(path);
   punkt(`FAQ-svaret om riktpriser är ren text med länk till /priser: ${path}`, /riktpriser per material finns på prissidan\./.test(synligStatisk(html)) && /<a href="\/priser"/.test(html));
 }
@@ -230,7 +232,7 @@ for (const path of ["/", "/taklaggare-taby", "/takrenovering-taby", "/offert", "
 }
 
 // 13. AA3: ortssidornas avsnitt "Varför välja RoslagsTak …" och "Om <ort> …" finns i statisk HTML och är lika efter React
-for (const [path, rubrik] of [["/taklaggare-taby", "Takläggare i Täby: så arbetar vi"], ["/taklaggare-grisslehamn", "Takläggare i Grisslehamn: så arbetar vi"], ["/taklaggare-norrtalje", "Takläggare i Norrtälje: så arbetar vi"]]) {
+for (const [path, rubrik] of [["/taklaggare-edsbro", "Takläggare i Edsbro: så arbetar vi"], ["/taklaggare-grisslehamn", "Takläggare i Grisslehamn: så arbetar vi"]]) {
   const { html } = await hamta(path);
   const stat = synligStatisk(html);
   punkt(`Statisk HTML har avsnittet "${rubrik}": ${path}`, stat.includes(rubrik.toLowerCase()) && stat.includes("vi arbetar enligt ama."));
@@ -238,8 +240,26 @@ for (const [path, rubrik] of [["/taklaggare-taby", "Takläggare i Täby: så arb
   // Paket 37 (7a): sidorna i Roslagens regioner har rubriken "Om <ort>" (tidigare "Om <ort> och takläggning i <region>")
   const ort = rubrik.replace("Takläggare i ", "").replace(": så arbetar vi", "");
   const r = await p.evaluate((o) => [...document.querySelectorAll("h3")].map((h) => h.textContent.trim()).filter((t) => t.endsWith(": så arbetar vi") || t === `Om ${o}`), ort);
-  const forvantat = path === "/taklaggare-norrtalje" ? 1 : 2; // paket 72: Om <ort> är avstängt på Norrtälje-sidan
+  const forvantat = 2;
   punkt(`Renderad sida har samma ${forvantat === 1 ? "rubrik" : "två rubriker"} som den statiska: ${path}`, r.length === forvantat && r.every((t) => stat.includes(t.toLowerCase())), r.join(" | ").slice(0, 100));
+  await p.close();
+}
+
+// 13b. Säljsidorna (saljsidor.ts): de åtta ägarsidorna har samma avsnitt i statisk HTML och efter React, formuläret nära toppen, MATAKI-långformen en gång och inget från mallen
+for (const path of ["/taklaggare-norrtalje", "/taklaggare-taby", "/taklaggare-akersberga", "/taklaggare-vallentuna", "/taklaggare-danderyd", "/taklaggare-vaxholm", "/taklaggare-lidingo", "/taklaggare-stockholm"]) {
+  const { html } = await hamta(path);
+  const stat = synligStatisk(html);
+  const AVSNITT = ["det här gör vi", "så går det till", "pris", "garanti", path === "/taklaggare-norrtalje" ? "tre tak vi har bytt" : "jobb vi har gjort", "husen"]; // Norrtälje har jobbtabellen under egen rubrik
+  const p = await renderad(ctx, path);
+  const r = await p.evaluate(() => ({
+    h2: [...document.querySelectorAll("main h2")].map((h) => h.textContent.trim().toLowerCase()),
+    formularFore: (() => { const f = document.querySelector("form[aria-label]"); const h = document.querySelector("main h2:not(form h2)"); return !!f && !!h && (f.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0; })(),
+    text: document.body.innerText,
+  }));
+  const saknas = AVSNITT.filter((a) => !r.h2.some((h) => h.startsWith(a)) || !stat.includes(a));
+  const mataki = (r.text.match(/Vi lämnar 10 års utförandegaranti på det arbete vi utför\./g) ?? []).length;
+  const mall = /så arbetar vi|Våra taktjänster i|Vad kostar takbyte i/.test(r.text);
+  punkt(`Säljsida: avsnitten i statisk HTML och efter React, formuläret före avsnitten, garantilydelsen en gång, ingen mall: ${path}`, saknas.length === 0 && r.formularFore && mataki === 1 && !mall, `saknas: ${saknas.join(", ") || "-"}; formulär först: ${r.formularFore}; garanti ${mataki}×; mall: ${mall}`);
   await p.close();
 }
 
