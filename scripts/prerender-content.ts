@@ -30,7 +30,7 @@ import { comboLink, mapOverrideLinks } from "../src/data/combo-links";
 import { ortServiceNode, comboServiceNode } from "../src/lib/schema-service";
 import { blogPosts } from "../src/data/blog-posts";
 import { stripInlineMd, inlineMdLinks, isHeading } from "../src/lib/inline-md";
-import { saljsidaFor, SALJSIDA_FORMULAR_TITEL, type Saljsida, type SaljBlock } from "../src/data/saljsidor";
+import { saljsidaFor, SALJSIDA_FORMULAR_TITEL, SALJSIDA_UTAN_TAKOMLAGGNINGSLANK, type Saljsida, type SaljBlock } from "../src/data/saljsidor";
 import { buildBody, type BodyItem } from "../src/lib/body-items";
 import { problemsForLocation, regionLinksForProblems, takkontrollLink } from "../src/data/problem-links";
 import { hubLinksFor, REGION_EXTRA_LINKS } from "../src/data/hub-links";
@@ -228,7 +228,6 @@ const saljBlockTexter = (b: SaljBlock): string[] => {
     case "ol":
     case "ul": return b.rader.map(stripInlineMd);
     case "tabell": return [...b.rubriker, ...b.rader.flat().map(stripInlineMd)];
-    case "extern": return [b.text];
     case "kalla": return [`Källa: ${b.titel}${b.datum ? ` (${b.datum})` : ""}`];
   }
 };
@@ -1368,7 +1367,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         ...villaAreaLinks(loc.slug),
         ...projectSummaries.filter((p) => p.locationSlug === loc.slug).map((p) => ({ href: `/projekt/${p.slug}`, label: `Referensjobb: ${p.title}` })),
         // H2: noindex-kombinationer får tjänstens egen indexerbara sida som mål med oförändrad etikett, ompekade visas inte, takmålning behåller sitt mål (combo-links.ts).
-        ...combos.filter((c) => c.locationSlug === loc.slug).flatMap((c) => comboLink(c) ?? []),
+        ...combos.filter((c) => c.locationSlug === loc.slug).flatMap((c) => comboLink(c) ?? []).filter((l) => !(SALJSIDA_UTAN_TAKOMLAGGNINGSLANK.includes(loc.slug) && l.href === `/takomlaggning-${loc.slug}`)),
         ...hubLinksFor(loc.slug),
         ...(referensMd ? inlineMdLinks(referensMd) : []),
         ...(saljsida ? [] : inlineMdLinks(loc.longDescription).filter((l) => !villaAreaLinks(loc.slug).some((v) => v.href === l.href))),
