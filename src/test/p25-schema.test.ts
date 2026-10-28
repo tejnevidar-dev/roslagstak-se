@@ -56,11 +56,11 @@ describe("P2-5: areaServed och katalogen", () => {
     expect((lean.areaServed as Nod[]).every((a) => a["@type"] === "AdministrativeArea")).toBe(true);
     for (const ute of ["Västerås", "Strängnäs", "Eskilstuna", "Enköping", "Gnesta"]) expect(namn, ute).not.toContain(ute);
   });
-  it("orterna utanför området står varken som kommun eller som Place; Nykvarn, Pershagen och S-1-orterna står kvar", () => {
+  it("orterna utanför området (S-1: också Uppsala, Knivsta och Bålsta) står varken som kommun eller som Place; Nykvarn och Pershagen står kvar", () => {
     const namn = (full.areaServed as Nod[]).map((a) => a.name);
     for (const ute of UTANFOR_OMRADET) expect(namn, ute).not.toContain(ute);
-    expect(UTANFOR_OMRADET).toEqual(["Västerås", "Strängnäs", "Eskilstuna", "Enköping", "Gnesta", "Mariefred", "Nyköping", "Trosa"]);
-    for (const kvar of ["Nykvarn", "Pershagen", "Uppsala", "Knivsta", "Bålsta"]) expect(namn, kvar).toContain(kvar);
+    expect(UTANFOR_OMRADET).toEqual(["Västerås", "Strängnäs", "Eskilstuna", "Enköping", "Gnesta", "Mariefred", "Nyköping", "Trosa", "Uppsala", "Knivsta", "Bålsta"]);
+    for (const kvar of ["Nykvarn", "Pershagen"]) expect(namn, kvar).toContain(kvar);
     expect(new Set(namn).size).toBe(namn.length);
   });
 });
