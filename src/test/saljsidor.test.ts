@@ -21,7 +21,6 @@ const blockText = (b: SaljBlock): string[] => {
     case "ol":
     case "ul": return b.rader;
     case "tabell": return [...b.rubriker, ...b.rader.flat()];
-    case "extern": return [b.text];
     case "kalla": return [`Källa: ${b.titel}${b.datum ? ` (${b.datum})` : ""}`];
   }
 };
@@ -45,7 +44,7 @@ describe("säljsidor: vilka sidor och vilken text", () => {
   it("sektionerna kommer i byggordningens ordning (utan avsnitt 4), och husen kommer sist", () => {
     for (const slug of SLUGS) {
       const ids = saljsidaFor(slug)!.sektioner.map((s) => s.id);
-      expect(ids, slug).toEqual(["tjanster", "sa-gar-det-till", "pris", "garanti", "jobb", "omdomen", "hus-bygglov"]);
+      expect(ids, slug).toEqual(["tjanster", "sa-gar-det-till", "pris", "garanti", "jobb", "hus-bygglov"]);
     }
   });
 
@@ -57,9 +56,9 @@ describe("säljsidor: vilka sidor och vilken text", () => {
     // "30 års" står bara i MATAKI-långformen, som produktgaranti från tillverkaren
     expect(t.match(/30 års/g)?.length ?? 0, slug).toBe(1);
     expect(t).toContain("30 års produktgaranti från tillverkaren på MATAKI:s villkor");
-    // inga citat och inga stjärnor i omdömesavsnittet (P1-1)
-    const omdomen = saljsidaFor(slug)!.sektioner.find((s) => s.id === "omdomen")!;
-    expect(omdomen.block).toEqual([{ typ: "extern", text: "Läs våra omdömen på Google", url: "https://www.google.com/search?q=RoslagsTak+recensioner" }]);
+    // inget omdömesavsnitt i säljdelen (grindsvar 411, F3): bandet längst ned är sidans enda omdömesställe, och inga citat eller stjärnor (P1-1)
+    expect(saljsidaFor(slug)!.sektioner.some((s) => s.id === "omdomen")).toBe(false);
+    expect(t).not.toMatch(/Läs våra omdömen/);
   });
 
   it.each(SLUGS)("%s: MATAKI-långformen står en gång och ordagrant, J1 högst en gång", (slug) => {
@@ -154,5 +153,34 @@ describe("säljsidor: serverns HTML följer samma data", () => {
     const sida = prerenderContent("/taklaggare-edsbro")!;
     expect(sida.paragraphs.join("\n")).toMatch(/så arbetar vi/);
     expect(sida.paragraphs).not.toContain(SALJSIDA_FORMULAR_TITEL);
+  });
+});
+
+describe("säljsidor: rättelserna i grindsvar 411", () => {
+  it.each(SLUGS)("%s (F1): frågorna om pris, garanti, ROT och bokning är borta ur listan och ur FAQPage, så garantin, R2 och ROT-lydelsen står en gång", (slug) => {
+    const sida = prerenderContent(`/taklaggare-${slug}`)!;
+    const fragor = (sida.jsonLd as { mainEntity?: { name: string }[] }[]).flatMap((n) => n.mainEntity ?? []).map((q) => q.name);
+    expect(fragor.length).toBeGreaterThan(0);
+    expect(fragor.some((q) => /Vad kostar ett takbyte|Erbjuder ni garanti|ROT-avdrag för takbyte|Hur bokar jag en kostnadsfri takkontroll/.test(q)), slug).toBe(false);
+    const text = [sida.intro, ...sida.paragraphs].join("\n");
+    expect(text.split("Vi lämnar 10 års utförandegaranti på det arbete vi utför.").length - 1, "G1").toBe(1);
+    expect(text.split(ROT_FORBEHALL).length - 1, "R2").toBe(1);
+    expect(text.split("om du äger bostaden och har utrymme kvar. Hur stort avdraget blir avgör Skatteverket.").length - 1, "ROT").toBe(1);
+  });
+
+  it("F2: /takomlaggning-<ort> länkas inte från Täby, Åkersberga, Vallentuna, Danderyd och Lidingö (p16), men /takbyte-<ort> länkas", () => {
+    for (const slug of ["taby", "akersberga", "vallentuna", "danderyd", "lidingo"]) {
+      const href = prerenderContent(`/taklaggare-${slug}`)!.links.map((l) => l.href);
+      expect(href, slug).not.toContain(`/takomlaggning-${slug}`);
+      expect(href, slug).toContain(`/takbyte-${slug}`);
+    }
+  });
+
+  it("F3: inget omdömesavsnitt i säljdelen, men bandet Omdömen på Google längst ned står kvar", () => {
+    for (const slug of SLUGS) {
+      const p = prerenderContent(`/taklaggare-${slug}`)!.paragraphs;
+      expect(p, slug).not.toContain("Läs våra omdömen på Google");
+      expect(p, slug).toContain("Omdömen på Google");
+    }
   });
 });

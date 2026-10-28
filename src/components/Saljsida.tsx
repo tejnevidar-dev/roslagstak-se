@@ -1,4 +1,3 @@
-import { ExternalLink } from "lucide-react";
 import LeadForm from "@/components/LeadForm";
 import { renderInline } from "@/lib/inline-md";
 import type { SaljBlock, Saljsida } from "@/data/saljsidor";
@@ -43,8 +42,9 @@ const Block = ({ block }: { block: SaljBlock }) => {
     case "tabell":
       return (
         <div className="mb-6 max-w-full overflow-x-auto rounded-2xl border border-border">
-          <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
-            <thead className="bg-card">
+          {/* Under md: ett kort per jobb med etikett före varje värde (data-label), så att alla fem uppgifterna syns utan sidled. Från md: vanlig tabell. */}
+          <table className="block w-full border-collapse text-left text-sm md:table md:min-w-[40rem]">
+            <thead className="hidden bg-card md:table-header-group">
               <tr>
                 {block.rubriker.map((r) => (
                   <th key={r} scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-primary">
@@ -53,11 +53,15 @@ const Block = ({ block }: { block: SaljBlock }) => {
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="block md:table-row-group">
               {block.rader.map((rad) => (
-                <tr key={rad[0]} className="border-t border-border align-top">
+                <tr key={rad[0]} className="block border-t border-border p-4 align-top first:border-t-0 md:table-row md:p-0 md:first:border-t">
                   {rad.map((cell, i) => (
-                    <td key={i} className="px-4 py-3 leading-relaxed text-muted-foreground">
+                    <td
+                      key={i}
+                      data-label={block.rubriker[i]}
+                      className="block py-1 leading-relaxed text-muted-foreground before:block before:text-xs before:font-semibold before:uppercase before:tracking-wider before:text-primary before:content-[attr(data-label)] md:table-cell md:px-4 md:py-3 md:before:hidden"
+                    >
                       {renderInline(cell)}
                     </td>
                   ))}
@@ -66,19 +70,6 @@ const Block = ({ block }: { block: SaljBlock }) => {
             </tbody>
           </table>
         </div>
-      );
-    case "extern":
-      return (
-        <p className="mb-6">
-          <a
-            href={block.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4 hover:no-underline"
-          >
-            {block.text} <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </p>
       );
     case "kalla":
       return (

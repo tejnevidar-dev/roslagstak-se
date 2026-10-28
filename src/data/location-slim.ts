@@ -30,24 +30,17 @@ const SALJSIDA_SLIM: LocationSlim = {
   utanOmOrt: true,
   utanOmrade: true,
   utanGeoFakta: true,
+  /** Frågorna om pris, garanti, ROT och bokning: säljsidan svarar på dem i sina egna avsnitt, och garantin, R2 och ROT-lydelsen får stå en gång per sida (grindsvar 411, F1). */
+  utelamnaFragor: [
+    "Vad kostar ett takbyte",
+    "Erbjuder ni garanti på takarbeten",
+    "Kan jag använda ROT-avdrag för takbyte",
+    "Hur bokar jag en kostnadsfri takkontroll",
+  ],
 };
 
 export const LOCATION_SLIM: Record<string, LocationSlim> = {
   ...Object.fromEntries(SALJSIDA_SLUGS.map((slug) => [slug, SALJSIDA_SLIM])),
-  norrtalje: {
-    utanReferensmening: true,
-    utanTaktjanster: true,
-    utanPris: true,
-    utanOmOrt: true,
-    utanOmrade: true,
-    utanGeoFakta: true,
-    utelamnaFragor: [
-      "Vad kostar ett takbyte",
-      "Erbjuder ni garanti på takarbeten",
-      "Kan jag använda ROT-avdrag för takbyte",
-      "Hur bokar jag en kostnadsfri takkontroll",
-    ],
-  },
 };
 
 export const slimFor = (slug: string): LocationSlim => LOCATION_SLIM[slug] ?? {};

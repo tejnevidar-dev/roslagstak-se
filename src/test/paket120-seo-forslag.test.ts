@@ -49,7 +49,7 @@ describe("paket 120: Täby (T1, T2)", () => {
     expect(hubLinksFor("viby").map((h) => h.href)).not.toContain("/takomlaggning-taby");
     expect(lankar("/taklaggare-ensta")).toContain("/takomlaggning-taby");
     expect(lankar("/taklaggare-ensta")).toContain("/takbyte-taby");
-    expect(lankar("/taklaggare-taby")).toContain("/takomlaggning-taby");
+    expect(lankar("/taklaggare-taby")).not.toContain("/takomlaggning-taby"); // Täby är en säljsida (saljsidor.ts): /takomlaggning-taby blir 301 i p16 och länkas inte härifrån (grindsvar 411, F2)
   });
 });
 

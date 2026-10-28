@@ -43,7 +43,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ortPrep, ortPrepNamn } from "@/data/ort-prep";
-import { saljsidaFor } from "@/data/saljsidor";
+import { saljsidaFor, SALJSIDA_UTAN_TAKOMLAGGNINGSLANK } from "@/data/saljsidor";
 import { SaljsidaSektioner, SaljsidaTopp } from "@/components/Saljsida";
 
 const LocationPage = () => {
@@ -91,7 +91,8 @@ const LocationPage = () => {
     hasServiceCombos(location.region)
       ? tjanster.flatMap(([serviceSlug, serviceName]) => comboLink({ serviceSlug, serviceName, locationSlug: location.slug, prep, locationName: location.name }) ?? [])
       : [];
-  const comboLinksA = comboRad([["takbyte", "Takbyte"], ["takrenovering", "Takrenovering"], ["takomlaggning", "Takomläggning"]]);
+  // p16: /takomlaggning-<ort> blir 301 till /takbyte-<ort>, så länkblocket på de fem säljsidorna länkar den inte (saljsidor.ts, grindsvar 411 F2); /takbyte-<ort> står redan i blocket
+  const comboLinksA = comboRad([["takbyte", "Takbyte"], ["takrenovering", "Takrenovering"], ["takomlaggning", "Takomläggning"]]).filter((l) => !(SALJSIDA_UTAN_TAKOMLAGGNINGSLANK.includes(location.slug) && l.href === `/takomlaggning-${location.slug}`));
   const comboLinksB = comboRad([["takmalning", "Takmålning"], ["taktvatt", "Taktvätt"]]);
   const localSections = buildLocalSections(location);
   const regionHref = regionSlugs[location.region] ? `/omraden/${regionSlugs[location.region]}` : "/omraden";

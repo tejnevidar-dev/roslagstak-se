@@ -14,8 +14,6 @@ export type SaljBlock =
   | { typ: "ul"; rader: string[] }
   /** Tabell med rubrikrad; cellerna kan innehålla [text](/länk). */
   | { typ: "tabell"; rubriker: string[]; rader: string[][] }
-  /** Extern länk (Google-omdömen). Den statiska HTML:en tar bara texten. */
-  | { typ: "extern"; text: string; url: string }
   /** Källrad under ett stycke: "Källa: <titel>" med länk till kommunens sida. */
   | { typ: "kalla"; titel: string; url: string; datum: string | null };
 
@@ -35,6 +33,9 @@ export interface Saljsida {
   kontakt: string;
   sektioner: SaljSektion[];
 }
+
+/** Orterna vars /takomlaggning-<ort> blir 301 till /takbyte-<ort> i p16: länkblocket "Tjänster, priser och guider" länkar dem inte (grindsvar 411, F2). Stockholm och Norrtälje står utanför p16. */
+export const SALJSIDA_UTAN_TAKOMLAGGNINGSLANK = ["taby", "akersberga", "vallentuna", "danderyd", "lidingo"];
 
 /** Formulärets rubrik på säljsidorna (LeadForms standardrubrik). Undertexten är LEAD_FORM_SUBTITLE. */
 export const SALJSIDA_FORMULAR_TITEL = "Boka kostnadsfri takkontroll";
@@ -229,11 +230,7 @@ export const saljsidaFor = (slug: string): Saljsida | null => {
       },
       { id: "garanti", rubrik: "Garanti", block: [{ typ: "p", text: SALJSIDA_GARANTI }] },
       jobbSektion(o),
-      {
-        id: "omdomen",
-        rubrik: "Omdömen",
-        block: [{ typ: "extern", text: "Läs våra omdömen på Google", url: "https://www.google.com/search?q=RoslagsTak+recensioner" }],
-      },
+      // Avsnitt 8 (omdömen) byggs inte: bandet "Omdömen på Google" längst ned räcker (Marknadschefens grindsvar 411, F3)
       { id: "hus-bygglov", rubrik: o.bygglov ? `Husen ${o.prep} ${o.namn} och bygglov` : `Husen ${o.prep} ${o.namn}`, block: hus },
     ],
   };
