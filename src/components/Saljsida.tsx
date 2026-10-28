@@ -42,7 +42,7 @@ const Block = ({ block }: { block: SaljBlock }) => {
       );
     case "tabell":
       return (
-        <div className="mb-6 overflow-x-auto rounded-2xl border border-border">
+        <div className="mb-6 max-w-full overflow-x-auto rounded-2xl border border-border">
           <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
             <thead className="bg-card">
               <tr>

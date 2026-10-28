@@ -255,7 +255,7 @@ const LocationPage = () => {
 
           {/* Content */}
           <div className="grid lg:grid-cols-3 gap-12 mb-20">
-            <div className="lg:col-span-2 space-y-8">
+            <div className="min-w-0 lg:col-span-2 space-y-8">
               <div className="prose prose-slate max-w-none">
                 {saljsida ? (
                   <>
