@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import LeadForm from "@/components/LeadForm";
 import { renderInline } from "@/lib/inline-md";
 import type { SaljBlock, Saljsida } from "@/data/saljsidor";
@@ -97,6 +98,20 @@ export const SaljsidaSektioner = ({ sida }: { sida: Saljsida }) => (
         ))}
       </section>
     ))}
+    {sida.lankrad && (
+      <p className="mb-6 leading-relaxed text-muted-foreground">
+        <strong className="font-semibold text-foreground">{sida.lankrad.rubrik}:</strong>{" "}
+        {sida.lankrad.lankar.map((l, i) => (
+          <span key={l.href}>
+            {i > 0 && ", "}
+            <Link to={l.href} className="text-primary underline underline-offset-4 hover:no-underline">
+              {l.label}
+            </Link>
+          </span>
+        ))}
+        .
+      </p>
+    )}
   </>
 );
 

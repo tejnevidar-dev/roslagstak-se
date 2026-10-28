@@ -184,3 +184,27 @@ describe("säljsidor: rättelserna i grindsvar 411", () => {
     }
   });
 });
+
+describe("säljsidor: länkraden Orter i <kommun> och länkblockets ingress", () => {
+  it("Norrtälje och Täby har länkraden, med bara ortsnamn, i serverns HTML (text och länkar) och de andra sex har ingen", () => {
+    for (const slug of SLUGS) {
+      const s = saljsidaFor(slug)!;
+      const sida = prerenderContent(`/taklaggare-${slug}`)!;
+      if (slug !== "norrtalje" && slug !== "taby") { expect(s.lankrad, slug).toBeNull(); continue; }
+      const rad = s.lankrad!;
+      expect(rad.rubrik).toBe(`Orter i ${s.namn} kommun`);
+      expect(sida.paragraphs, slug).toContain(`${rad.rubrik}: ${rad.lankar.map((l) => l.label).join(", ")}.`);
+      const href = sida.links.map((l) => l.href);
+      for (const l of rad.lankar) expect(href, `${slug}: ${l.href}`).toContain(l.href);
+    }
+    const norr = saljsidaFor("norrtalje")!.lankrad!.lankar.map((l) => l.href);
+    for (const h of ["/taklaggare-rimbo", "/taklaggare-radmanso", "/taklaggare-hallstavik"]) expect(norr).toContain(h);
+    expect(saljsidaFor("taby")!.lankrad!.lankar.map((l) => l.href)).toEqual(["/taklaggare-taby-kyrkby"]);
+  });
+
+  it("N1: LocationPage räknar inte upp takomläggning i länkblockets ingress på p16-orterna", async () => {
+    const { readFileSync } = await import("node:fs");
+    const k = readFileSync("src/pages/LocationPage.tsx", "utf8");
+    expect(k).toContain(`SALJSIDA_UTAN_TAKOMLAGGNINGSLANK.includes(location.slug) && c.serviceSlug === "takomlaggning"`);
+  });
+});

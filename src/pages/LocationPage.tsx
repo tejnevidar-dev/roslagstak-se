@@ -73,7 +73,7 @@ const LocationPage = () => {
     ? [
         ...new Set(
           generateCombos()
-            .filter((c) => c.locationSlug === location.slug && !isThinCombo(c.serviceSlug, location))
+            .filter((c) => c.locationSlug === location.slug && !isThinCombo(c.serviceSlug, location) && !(SALJSIDA_UTAN_TAKOMLAGGNINGSLANK.includes(location.slug) && c.serviceSlug === "takomlaggning"))
             .map((c) => c.serviceName),
         ),
       ]

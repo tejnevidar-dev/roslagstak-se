@@ -238,10 +238,11 @@ const saljsidaItems = (s: Saljsida): BodyItem[] => [
   SALJSIDA_FORMULAR_TITEL,
   LEAD_FORM_SUBTITLE,
   ...s.sektioner.flatMap((sek) => [{ h: sek.rubrik, level: 2 as const }, ...sek.block.flatMap(saljBlockTexter)]),
+  ...(s.lankrad ? [`${s.lankrad.rubrik}: ${s.lankrad.lankar.map((l) => l.label).join(", ")}.`] : []),
 ];
 /** Interna länkar i säljsidans löpande text. */
 const saljsidaLankar = (s: Saljsida): { href: string; label: string }[] =>
-  s.sektioner.flatMap((sek) => sek.block.flatMap((b) => (b.typ === "p" ? [b.text] : b.typ === "ol" || b.typ === "ul" ? b.rader : b.typ === "tabell" ? b.rader.flat() : []))).flatMap(inlineMdLinks);
+  s.sektioner.flatMap((sek) => sek.block.flatMap((b) => (b.typ === "p" ? [b.text] : b.typ === "ol" || b.typ === "ul" ? b.rader : b.typ === "tabell" ? b.rader.flat() : []))).flatMap(inlineMdLinks).concat(s.lankrad?.lankar ?? []);
 
 /** Stycken som HTML med länkar i löpande text (page.inlineLinks). Varje länk sätts i det FÖRSTA stycket som innehåller länktexten, en gång.
  *  Används av generate-static-heads.mjs och provas direkt i src/test/paket79-referens-hogre.test.ts. `esc` är HTML-escapen. */

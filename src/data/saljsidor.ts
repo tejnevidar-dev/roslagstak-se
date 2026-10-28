@@ -32,6 +32,8 @@ export interface Saljsida {
   /** Raden under formuläret. */
   kontakt: string;
   sektioner: SaljSektion[];
+  /** Länkrad "Orter i <kommun>" efter avsnitten: ortslänkarna som den tidigare löpande texten hade och som annars försvinner ur serverns HTML (Marknadschefens besked 2026-10-28). Bara ortsnamn. */
+  lankrad: { rubrik: string; lankar: { href: string; label: string }[] } | null;
 }
 
 /** Orterna vars /takomlaggning-<ort> blir 301 till /takbyte-<ort> i p16: länkblocket "Tjänster, priser och guider" länkar dem inte (grindsvar 411, F2). Stockholm och Norrtälje står utanför p16. */
@@ -69,6 +71,7 @@ interface OrtUppgifter {
   hus: string;
   bygglov: string | null;
   kalla: { titel: string; url: string; datum: string | null } | null;
+  lankrad?: { rubrik: string; lankar: { href: string; label: string }[] };
 }
 
 const TJANSTER_GEMENSAMMA = [
@@ -85,6 +88,21 @@ const komboRader = (namn: string, slug: string, prep: string): string[] => [
 
 const ORTER: Record<string, OrtUppgifter> = {
   "norrtalje": {
+    lankrad: {
+      rubrik: "Orter i Norrtälje kommun",
+      lankar: [
+        { href: "/taklaggare-rimbo", label: "Rimbo" },
+        { href: "/taklaggare-radmanso", label: "Rådmansö" },
+        { href: "/taklaggare-hallstavik", label: "Hallstavik" },
+        { href: "/taklaggare-almsta", label: "Älmsta" },
+        { href: "/taklaggare-bergshamra", label: "Bergshamra" },
+        { href: "/taklaggare-herrang", label: "Herräng" },
+        { href: "/taklaggare-grisslehamn", label: "Grisslehamn" },
+        { href: "/taklaggare-yxlan", label: "Yxlan" },
+        { href: "/taklaggare-blido", label: "Blidö" },
+        { href: "/taklaggare-singo", label: "Singö" },
+      ],
+    },
     namn: "Norrtälje",
     prep: "i",
     tjanster: [
@@ -97,6 +115,7 @@ const ORTER: Record<string, OrtUppgifter> = {
     kalla: { titel: "Norrtälje kommun, Fasadändring", url: "https://www.norrtalje.se/sjalvservice/bygga-bo-miljo/fasadandring/", datum: "Senast granskad 2026-09-17" },
   },
   "taby": {
+    lankrad: { rubrik: "Orter i Täby kommun", lankar: [{ href: "/taklaggare-taby-kyrkby", label: "Täby kyrkby" }] },
     namn: "Täby",
     prep: "i",
     tjanster: komboRader("Täby", "taby", "i"),
@@ -194,6 +213,7 @@ export const saljsidaFor = (slug: string): Saljsida | null => {
       "Vi gör takbyte, takomläggning, takrenovering, takreparation och hängrännor. Det första steget är en kostnadsfri takkontroll utan förpliktelser.",
     ],
     kontakt: "Ring 070-154 36 39 · Vi svarar inom 24 timmar.",
+    lankrad: o.lankrad ?? null,
     sektioner: [
       {
         id: "tjanster",
