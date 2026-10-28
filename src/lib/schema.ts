@@ -74,9 +74,9 @@ export const SERVICE_OMRADEN: readonly string[] = ["Roslagen", "Storstockholm"];
 
 /**
  * Orter och kommuner utanför Roslagen och Storstockholm (Mälardalen långt från Stockholm, beslutet 2026-10-18, P2-5): de ingår inte i schemats areaServed.
- * Uppsala, Knivsta och Bålsta ligger kvar tills Vidar svarat på S-1.
+ * Uppsala, Knivsta och Bålsta är också ute (S-1 besvarad 2026-10-28: zon B först 2027, zon C bara på förfrågan, Mälardalen pausad).
  */
-export const UTANFOR_OMRADET: readonly string[] = ["Västerås", "Strängnäs", "Eskilstuna", "Enköping", "Gnesta", "Mariefred", "Nyköping", "Trosa"];
+export const UTANFOR_OMRADET: readonly string[] = ["Västerås", "Strängnäs", "Eskilstuna", "Enköping", "Gnesta", "Mariefred", "Nyköping", "Trosa", "Uppsala", "Knivsta", "Bålsta"];
 
 /**
  * Kommunerna vi tar uppdrag i (gren 168, H3): areaServed på verksamheten anges per kommun i stället för per region, så att ortskopplingen är en riktig plats.
@@ -84,14 +84,14 @@ export const UTANFOR_OMRADET: readonly string[] = ["Västerås", "Strängnäs", 
  */
 export const SERVICE_KOMMUNER: readonly string[] = [
   "Norrtälje", "Österåker", "Vallentuna", "Täby", "Danderyd", "Sollentuna", "Upplands Väsby", "Vaxholm", "Värmdö", "Lidingö", "Stockholm", "Solna", "Sundbyberg", "Järfälla",
-  "Upplands-Bro", "Sigtuna", "Nacka", "Tyresö", "Haninge", "Huddinge", "Botkyrka", "Salem", "Södertälje", "Ekerö", "Nynäshamn", "Nykvarn", "Uppsala",
+  "Upplands-Bro", "Sigtuna", "Nacka", "Tyresö", "Haninge", "Huddinge", "Botkyrka", "Salem", "Södertälje", "Ekerö", "Nynäshamn", "Nykvarn",
 ];
 
 /**
  * En Service-nod per ort- och tjänst × ort-sida (gren 168, H3, seo-analys-2026-10-21/1-teknik-i-koden.md F4): provider pekar på EN verksamhet (LOCAL_BUSINESS_ID) i stället för en egen
  * RoofingContractor per sida, och areaServed är orten som City. Delas av React-sidorna och den statiska headen (scripts/generate-static-heads.mjs), så att båda bär samma graf.
  */
-/** areaServed på verksamheten: kommunerna i Roslagen och Storstockholm (beslutet 2026-10-18, P2-5; Uppsala väntar på S-1). Inget område "Mälardalen" och inga regionnamn från ortsdatan. */
+/** areaServed på verksamheten: kommunerna i Roslagen och Storstockholm (beslutet 2026-10-18, P2-5; Uppsala, Knivsta och Bålsta ute enligt S-1). Inget område "Mälardalen" och inga regionnamn från ortsdatan. */
 export const SERVICE_AREAS: readonly string[] = SERVICE_KOMMUNER;
 
 export const buildOrtServiceNode = (o: {
