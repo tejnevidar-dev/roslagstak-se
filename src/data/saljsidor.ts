@@ -76,9 +76,9 @@ const TJANSTER_GEMENSAMMA = [
   "**Takkontroll:** [Takkontroll](/takkontroll)",
 ];
 
-/** Raden "Takbyte och takomläggning". /takomlaggning-<ort> är med i p16 (301 till /takbyte-<ort> i fas 2), så raden länkar bara till /takbyte-<ort> utom där båda sidorna ska finnas kvar (byggordningen D2). */
-const komboRader = (namn: string, slug: string, prep: string, bada = false): string[] => [
-  `**Takbyte och takomläggning:** [Takbyte ${prep} ${namn}](/takbyte-${slug})${bada ? ` och [Takomläggning ${prep} ${namn}](/takomlaggning-${slug})` : ""}`,
+/** Raden "Takbyte och takomläggning" länkar bara till /takbyte-<ort>, aldrig till /takomlaggning-<ort> (Marknadschefens grind 410: de blir 301 till /takbyte-<ort> i fas 2, p16). */
+const komboRader = (namn: string, slug: string, prep: string): string[] => [
+  `**Takbyte och takomläggning:** [Takbyte ${prep} ${namn}](/takbyte-${slug})`,
   `**Takrenovering:** [Takrenovering ${prep} ${namn}](/takrenovering-${slug})`,
 ];
 
@@ -155,7 +155,7 @@ const ORTER: Record<string, OrtUppgifter> = {
   "stockholm": {
     namn: "Stockholm",
     prep: "i",
-    tjanster: komboRader("Stockholm", "stockholm", "i", true),
+    tjanster: komboRader("Stockholm", "stockholm", "i"),
     jobb: "tre",
     hus: "Villorna i Stockholms kommun ligger i ytterstaden, i Västerort och Söderort. De är villor, egnahem och självbyggda småstugor, från villastäderna 1898 och framåt, stadens trädgårdsstäder 1908–1929 och småstugorna 1927–1947.",
     bygglov: null,
