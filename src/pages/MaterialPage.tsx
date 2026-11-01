@@ -9,7 +9,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { MATERIAL_PAGE_TEXT } from "@/data/material-page-text";
 import NotFound from "@/pages/NotFound";
 import { getMaterial, MATERIAL_PRIS_LANK, type MaterialDetail } from "@/data/materials";
-import { MATERIAL_PRISAVSNITT, PRIS_ANKARE, PRIS_STYCKEN } from "@/data/material-prices";
+import { MATERIAL_PRISAVSNITT, PRIS_ANKARE } from "@/data/material-prices";
 import { MATERIAL_EXTRAS } from "@/data/page-extras";
 import { renderInline } from "@/lib/inline-md";
 import { ExtraBlocks, ExtraFaq } from "@/components/PageExtras";
@@ -138,35 +138,11 @@ const MaterialPage = () => {
           {MATERIAL_PRISAVSNITT[material.slug] && (
             <section id={PRIS_ANKARE} className="mt-10 scroll-mt-28">
               <h2 className="font-display text-xl text-foreground">{MATERIAL_PRISAVSNITT[material.slug].rubrik}</h2>
-              <ul className="mt-3 divide-y divide-border rounded-2xl border border-border bg-card">
-                {MATERIAL_PRISAVSNITT[material.slug].rader.map((r) => (
-                  <li key={r.namn} className="flex flex-col gap-1 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-                    {r.to ? (
-                      <Link to={r.to} className="text-sm font-semibold text-primary hover:underline">
-                        {r.namn}
-                      </Link>
-                    ) : (
-                      <span className="text-sm font-semibold text-card-foreground">{r.namn}</span>
-                    )}
-                    <span className="font-display text-lg text-primary">{r.belopp}</span>
-                  </li>
-                ))}
-              </ul>
-              {PRIS_STYCKEN.map((t) => (
+              {MATERIAL_PRISAVSNITT[material.slug].stycken.map((t) => (
                 <p key={t} className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                  {t}
+                  {renderInline(t)}
                 </p>
               ))}
-              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                {MATERIAL_PAGE_TEXT.pricesLead}{" "}
-                <Link to="/priser" className="font-semibold text-primary underline underline-offset-4">
-                  {MATERIAL_PAGE_TEXT.pricesLink}
-                </Link>
-                .
-              </p>
-              {MATERIAL_PRISAVSNITT[material.slug].nastaSteg && (
-                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{renderInline(MATERIAL_PRISAVSNITT[material.slug].nastaSteg!)}</p>
-              )}
             </section>
           )}
 
