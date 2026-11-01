@@ -6,10 +6,9 @@ import { describe, expect, it } from "vitest";
 import { prerenderContent } from "../../scripts/prerender-content";
 
 describe("paket 130b: rubriken före sidans text i serverns HTML", () => {
-  it("Norrtälje har rubriken, direkt före den första texten", () => {
+  it("Norrtälje är en säljsida (saljsidor.ts): React ritar inte rubriken, så den står inte heller i serverns HTML", () => {
     const c = prerenderContent("/taklaggare-norrtalje")!;
-    const i = c.paragraphs.findIndex((p) => p.startsWith("Takbyte och takrenovering i Norrtälje"));
-    expect(i).toBe(0);
+    expect(c.paragraphs.findIndex((p) => p.startsWith("Takbyte och takrenovering i Norrtälje"))).toBe(-1);
   });
   it("Täby och Hallstavik får ingen ny rubrik", () => {
     for (const s of ["taby", "hallstavik", "grisslehamn"]) {

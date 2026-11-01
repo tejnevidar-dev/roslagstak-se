@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { locations } from "../data/locations";
 import { prerenderContent } from "../../scripts/prerender-content";
+import { SALJSIDA_SLUGS } from "../data/saljsidor";
 
 /** [slug, antal nya stycken, början på varje nytt stycke] */
 const NYA: [string, number, string[]][] = [
@@ -63,7 +64,8 @@ describe("gren 197e: nya stycken på de fem ägarortssidorna i 197e (Solna, Vär
       expect(borjan.length, slug).toBe(antal);
       for (const b of borjan) {
         expect(data, `${slug}: ${b}`).toContain(b);
-        expect(html, `${slug} (serverns HTML): ${b}`).toContain(JSON.stringify(b).slice(1, -1));
+        // säljsidorna (saljsidor.ts) ritar inte den tidigare löpande texten i serverns HTML
+        if (!SALJSIDA_SLUGS.includes(slug)) expect(html, `${slug} (serverns HTML): ${b}`).toContain(JSON.stringify(b).slice(1, -1));
       }
     });
   }

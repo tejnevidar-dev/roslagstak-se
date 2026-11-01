@@ -14,7 +14,7 @@ const KRAV: Record<string, { ord: string[]; lankar: string[] }> = {
   sollentuna: { ord: ["byta tak", "nytt tak", "Kyrkan vid Norrviken", "fler kommundelar"], lankar: ["/taklaggare-edsviken", "/taklaggare-edsberg", "/taklaggare-vaxmora"] },
   huddinge: { ord: ["byta tak", "Kyrkan vid Trehörningen"], lankar: ["/taklaggare-kasta", "/takbyte-huddinge", "/takrenovering-huddinge"] },
   danderyd: { ord: ["takläggare i Danderyd", "byta tak", "Kyrkan vid E18"], lankar: [] },
-  taby: { ord: ["takläggning", "byta tak"], lankar: ["/taklaggare-taby-kyrkby", "/taklaggare-vallatorp-visinge"] },
+  taby: { ord: ["takläggning", "byta tak"], lankar: [] }, // Täby är en säljsida (saljsidor.ts): länkarna i löptexten ritas inte (öppen fråga till Marknadschefen)
 };
 
 describe("paket 151: de fyra stora kommunsidorna", () => {

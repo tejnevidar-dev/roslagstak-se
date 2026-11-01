@@ -3,6 +3,8 @@
  * säger, så de visas inte där. En lista per sida delas av LocationPage.tsx (React) och scripts/prerender-content.ts (serverns HTML), så att de inte kan skilja sig.
  * Sidor som inte står här är oförändrade. Bara relativa importer.
  */
+import { SALJSIDA_SLUGS } from "./saljsidor";
+
 export interface LocationSlim {
   /** Meningen om referensjobbet i närområdet (location-referens.ts): jobben har ett eget avsnitt (J1, högst en mening om egna jobb per sida). */
   utanReferensmening?: boolean;
@@ -20,21 +22,25 @@ export interface LocationSlim {
   utelamnaFragor?: string[];
 }
 
+/** Säljsidorna (saljsidor.ts) har egna avsnitt för tjänster, pris och process, så mallavsnitten visas inte där. Frågelistan är oförändrad utom på Norrtälje. */
+const SALJSIDA_SLIM: LocationSlim = {
+  utanReferensmening: true,
+  utanTaktjanster: true,
+  utanPris: true,
+  utanOmOrt: true,
+  utanOmrade: true,
+  utanGeoFakta: true,
+  /** Frågorna om pris, garanti, ROT och bokning: säljsidan svarar på dem i sina egna avsnitt, och garantin, R2 och ROT-lydelsen får stå en gång per sida (grindsvar 411, F1). */
+  utelamnaFragor: [
+    "Vad kostar ett takbyte",
+    "Erbjuder ni garanti på takarbeten",
+    "Kan jag använda ROT-avdrag för takbyte",
+    "Hur bokar jag en kostnadsfri takkontroll",
+  ],
+};
+
 export const LOCATION_SLIM: Record<string, LocationSlim> = {
-  norrtalje: {
-    utanReferensmening: true,
-    utanTaktjanster: true,
-    utanPris: true,
-    utanOmOrt: true,
-    utanOmrade: true,
-    utanGeoFakta: true,
-    utelamnaFragor: [
-      "Vad kostar ett takbyte",
-      "Erbjuder ni garanti på takarbeten",
-      "Kan jag använda ROT-avdrag för takbyte",
-      "Hur bokar jag en kostnadsfri takkontroll",
-    ],
-  },
+  ...Object.fromEntries(SALJSIDA_SLUGS.map((slug) => [slug, SALJSIDA_SLIM])),
 };
 
 export const slimFor = (slug: string): LocationSlim => LOCATION_SLIM[slug] ?? {};
