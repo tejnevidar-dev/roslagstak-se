@@ -6,6 +6,6 @@
  */
 import { brfLocationSlugs } from "./brf-locations";
 
-export const BRF_NOINDEX = false;
+export const BRF_NOINDEX = true;
 
 export const brfNoindexVagar = (): string[] => (BRF_NOINDEX ? brfLocationSlugs.map((s) => `/brf/${s}`) : []);
