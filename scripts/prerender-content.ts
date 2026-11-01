@@ -15,6 +15,7 @@ import { adLandingCopy, getAdLanding } from "../src/data/ad-landings";
 import { bookingCopy } from "../src/data/ad-landings";
 import { locations } from "../src/data/locations";
 import { avindexeradeOrtsvagar, lankbarHref, ortAvindexerad, synligaOrter } from "../src/data/avindexerade-orter";
+import { prioriteradeOrterFor } from "../src/data/sitemap-prioritet";
 import { avindexeradeGuidevagar, synligaGuider } from "../src/data/avindexerade-guider";
 import { generateServiceLocationFAQs } from "../src/data/location-faqs";
 import { ATGARDER_RAD, ATGARDER_RUBRIK, problems, SAKERHETSRUTA } from "../src/data/problems";
@@ -1328,10 +1329,10 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         // Sidokolumnen och sidans fot i LocationPage.tsx (AD5)
         { h: LOCATION_PAGE_TEXT.asideHeading, level: 3 as const },
         LOCATION_PAGE_TEXT.asideText(prep, loc.name),
-        ...(synligaOrter(locations).some((l) => loc.nearbyLocations.includes(l.name)) ? [{ h: LOCATION_PAGE_TEXT.nearbyHeading, level: 3 as const }] : []),
+        { h: LOCATION_PAGE_TEXT.nearbyHeading, level: 3 as const }, // gren 221: blocket finns alltid (grannar, kommunens sida, regionen)
+        ...(prioriteradeOrterFor(loc.slug, synligaOrter(locations), [...synligaOrter(locations.filter((l) => loc.nearbyLocations.includes(l.name))).map((n) => n.slug), ...(loc.parentLocation ? [loc.parentLocation.slug] : [])]).length ? [{ h: LOCATION_PAGE_TEXT.moreLocationsHeading, level: 3 as const }] : []), // gren 221b
         { h: LOCATION_PAGE_TEXT.problemsHeading, level: 3 as const },
         { h: LOCATION_PAGE_TEXT.sidebarServicesHeading, level: 3 as const },
-        { h: LOCATION_PAGE_TEXT.allLocationsHeading },
         GOOGLE_REVIEWS_TEXT.bandEyebrow,
         { h: GOOGLE_REVIEWS_TEXT.title },
         GOOGLE_REVIEWS_TEXT.ingress,
@@ -1363,6 +1364,11 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
             href: `/taklaggare-${l.slug}`,
             label: `Takläggare ${ortPrep(l)} ${l.name}`,
           })),
+        // Gren 221b: de prioriterade ortssidorna (samma urval som blocket "Fler orter" i LocationPage.tsx)
+        ...prioriteradeOrterFor(loc.slug, synligaOrter(locations), [...synligaOrter(locations.filter((l) => loc.nearbyLocations.includes(l.name))).map((n) => n.slug), ...(loc.parentLocation ? [loc.parentLocation.slug] : [])]).map((l) => ({
+          href: `/taklaggare-${l.slug}`,
+          label: `Takläggare ${ortPrep(l)} ${l.name}`,
+        })),
       ]),
       breadcrumbs: [
         { name: "Startsidan", path: "/" },

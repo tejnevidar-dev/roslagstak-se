@@ -38,6 +38,13 @@ export const SITEMAP_PRIORITET: readonly string[] = [
   "/takrenovering-stockholm",
 ];
 
+/** De sexton prioriterade ortssidorna (slugg), för blocket "Fler orter" på ortssidorna (gren 221b). */
+export const PRIORITERADE_ORTER: readonly string[] = SITEMAP_PRIORITET.filter((p) => p.startsWith("/taklaggare-")).map((p) => p.slice("/taklaggare-".length));
+
+/** Ortssidorna blocket "Fler orter" länkar till på sidan `slug`: de prioriterade, utan sidan själv och utan de som redan står bland grannarna eller som kommunsida. */
+export const prioriteradeOrterFor = <T extends { slug: string }>(slug: string, alla: readonly T[], redanMed: readonly string[]): T[] =>
+  PRIORITERADE_ORTER.filter((s) => s !== slug && !redanMed.includes(s)).map((s) => alla.find((l) => l.slug === s)).filter((l): l is T => Boolean(l));
+
 /** Lägger de prioriterade sidorna först (i listans ordning) och behåller övriga i sin ordning. Sidor i listan som inte finns bland posterna hoppas över. */
 export const ordnaEfterPrioritet = <T extends { path: string }>(poster: readonly T[]): T[] => {
   const perPath = new Map(poster.map((p) => [p.path, p]));

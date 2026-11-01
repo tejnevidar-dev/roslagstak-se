@@ -24,7 +24,7 @@ describe("/taklaggare-<ort>: statisk text", () => {
         ...(slimFor(loc.slug).utanTaktjanster ? [] : [LOCATION_PAGE_TEXT.servicesHeading(prep, loc.name), ...LOCATION_PAGE_TEXT.serviceItems(prep, loc.name)]),
         ...(slimFor(loc.slug).utanPris ? [] : [LOCATION_PAGE_TEXT.priceHeading(prep, loc.name), LOCATION_PAGE_TEXT.priceText(prep, loc.name, loc.isIsland)]),
         LOCATION_PAGE_TEXT.linksHeading(prep, loc.name), LOCATION_PAGE_TEXT.asideHeading, LOCATION_PAGE_TEXT.asideText(prep, loc.name),
-        LOCATION_PAGE_TEXT.problemsHeading, LOCATION_PAGE_TEXT.sidebarServicesHeading, LOCATION_PAGE_TEXT.allLocationsHeading,
+        LOCATION_PAGE_TEXT.problemsHeading, LOCATION_PAGE_TEXT.sidebarServicesHeading, LOCATION_PAGE_TEXT.nearbyHeading,
         GOOGLE_REVIEWS_TEXT.bandEyebrow, GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress,
         ...villaAreasBlocks(loc.slug).map((b) => (typeof b === "string" ? b : b.h)),
       ];
