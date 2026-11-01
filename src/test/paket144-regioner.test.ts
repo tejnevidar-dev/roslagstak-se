@@ -12,7 +12,7 @@ describe("paket 144: Österåker", () => {
     const i = r.body.indexOf("## Takläggare i Österåker");
     expect(i).toBeGreaterThan(-1);
     expect(r.body[i + 1]).toContain("(/takbyte-akersberga)");
-    expect(r.body[i + 1]).toContain("(/takomlaggning-akersberga)");
+    expect(r.body[i + 1]).toContain("(/takbyte-akersberga)");
     expect(r.body[i + 1]).toContain("(/takrenovering-akersberga)");
     expect(r.body[i + 1]).toContain("(/taklaggare-akersberga)");
     expect(r.body.indexOf("## Så går det till")).toBeGreaterThan(i);

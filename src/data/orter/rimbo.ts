@@ -13,7 +13,7 @@ const ort: LocationHeavy = {
     },
     {
       "heading": "Det här gör vi i Rimbo",
-      "text": "Söker du takläggare i Rimbo? Vi är en takfirma med bas i Norrtälje, i samma kommun, och tar uppdrag här. Ska du byta tak i Rimbo börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om varje tjänst finns på sidorna om [takbyte i Rimbo](/takbyte-rimbo), [takomläggning i Rimbo](/takomlaggning-rimbo) och [takrenovering i Rimbo](/takrenovering-rimbo). Mer om kommunen finns på sidan om [takläggare i Norrtälje](/taklaggare-norrtalje)."
+      "text": "Söker du takläggare i Rimbo? Vi är en takfirma med bas i Norrtälje, i samma kommun, och tar uppdrag här. Ska du byta tak i Rimbo börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om varje tjänst finns på sidorna om [takbyte i Rimbo](/takbyte-rimbo), [takomläggning i Rimbo](/takbyte-rimbo) och [takrenovering i Rimbo](/takrenovering-rimbo). Mer om kommunen finns på sidan om [takläggare i Norrtälje](/taklaggare-norrtalje)."
     }
   ],
   "process": {

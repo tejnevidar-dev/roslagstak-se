@@ -29,7 +29,7 @@ const ort: LocationHeavy = {
     },
     {
       "heading": "Det här gör vi i Huddinge",
-      "text": "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Huddinge. Ska du byta tak i Huddinge börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om varje tjänst finns på sidorna om takbyte i Huddinge, [takomläggning i Huddinge](/takomlaggning-huddinge) och [takrenovering i Huddinge](/takrenovering-huddinge). Fler orter i närheten finns på sidan Södra Stockholm."
+      "text": "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Huddinge. Ska du byta tak i Huddinge börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om varje tjänst finns på sidorna om takbyte i Huddinge, [takomläggning i Huddinge](/takbyte-huddinge) och [takrenovering i Huddinge](/takrenovering-huddinge). Fler orter i närheten finns på sidan Södra Stockholm."
     }
   ],
   "process": {

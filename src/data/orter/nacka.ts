@@ -33,7 +33,7 @@ const ort: LocationHeavy = {
     },
     {
       "heading": "Det här gör vi i Nacka",
-      "text": "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Nacka. Ska du byta tak i Nacka börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om varje tjänst finns på sidorna om takbyte i Nacka och [takomläggning i Nacka](/takomlaggning-nacka). Fler orter i närheten finns på sidan Östra Stockholm."
+      "text": "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Nacka. Ska du byta tak i Nacka börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om varje tjänst finns på sidorna om takbyte i Nacka och [takomläggning i Nacka](/takbyte-nacka). Fler orter i närheten finns på sidan Östra Stockholm."
     }
   ],
   "process": {

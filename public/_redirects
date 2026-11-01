@@ -71,11 +71,11 @@
 /taktvatt-brevik-kappala-gashaga /taklaggare-brevik-kappala-gashaga 301
 /taktvatt-bollstanas /taklaggare-bollstanas 301
 /taktvatt-nora-kevinge /taklaggare-nora-kevinge 301
-/taktvatt-sodermalm /taklaggare-sodermalm 301
-/taktvatt-ostermalm /taklaggare-ostermalm 301
+/taktvatt-sodermalm /taklaggare-stockholm 301
+/taktvatt-ostermalm /taklaggare-stockholm 301
 /taktvatt-bromma /taklaggare-bromma 301
-/taktvatt-kungsholmen /taklaggare-kungsholmen 301
-/taktvatt-vasastan /taklaggare-vasastan 301
+/taktvatt-kungsholmen /taklaggare-stockholm 301
+/taktvatt-vasastan /taklaggare-stockholm 301
 /taktvatt-skarholmen /taklaggare-skarholmen 301
 /taktvatt-farsta /taklaggare-farsta 301
 /taktvatt-solna /taklaggare-solna 301
@@ -94,12 +94,12 @@
 /taktvatt-botkyrka /taklaggare-botkyrka 301
 /taktvatt-salem /taklaggare-salem 301
 /taktvatt-upplands-bro /taklaggare-upplands-bro 301
-/taktvatt-hammarby-sjostad /taklaggare-hammarby-sjostad 301
-/taktvatt-liljeholmen /taklaggare-liljeholmen 301
-/taktvatt-arsta /taklaggare-arsta 301
+/taktvatt-hammarby-sjostad /taklaggare-stockholm 301
+/taktvatt-liljeholmen /taklaggare-stockholm 301
+/taktvatt-arsta /taklaggare-stockholm 301
 /taktvatt-hagersten /taklaggare-hagersten 301
-/taktvatt-grondal /taklaggare-grondal 301
-/taktvatt-aspudden /taklaggare-aspudden 301
+/taktvatt-grondal /taklaggare-stockholm 301
+/taktvatt-aspudden /taklaggare-stockholm 301
 /taktvatt-haggvik /taklaggare-haggvik 301
 /taktvatt-helenelund /taklaggare-helenelund 301
 /taktvatt-edsberg /taklaggare-edsberg 301
@@ -115,13 +115,13 @@
 /taktvatt-bro /taklaggare-bro 301
 /taktvatt-kungsangen /taklaggare-kungsangen 301
 /taktvatt-marsta /taklaggare-marsta 301
-/taktvatt-blackeberg /taklaggare-blackeberg 301
+/taktvatt-blackeberg /taklaggare-stockholm 301
 /taktvatt-nockeby /taklaggare-nockeby 301
-/taktvatt-abrahamsberg /taklaggare-abrahamsberg 301
+/taktvatt-abrahamsberg /taklaggare-stockholm 301
 /taktvatt-angby /taklaggare-angby 301
-/taktvatt-kista /taklaggare-kista 301
-/taktvatt-akalla /taklaggare-akalla 301
-/taktvatt-tensta /taklaggare-tensta 301
+/taktvatt-kista /taklaggare-stockholm 301
+/taktvatt-akalla /taklaggare-stockholm 301
+/taktvatt-tensta /taklaggare-stockholm 301
 /taktvatt-saltsjobaden /taklaggare-saltsjobaden 301
 /taktvatt-fisksatra /taklaggare-fisksatra 301
 /taktvatt-saltsjo-boo /taklaggare-saltsjo-boo 301
@@ -242,15 +242,113 @@
 /platttak-vaddo /taklaggare-vaddo 301
 /betongpannor-vaddo /taklaggare-vaddo 301
 /tegeltak-vaddo /taklaggare-vaddo 301
-# -> /taklaggare-akalla (7)
-/bandtackning-akalla /taklaggare-akalla 301
-/takbyte-akalla /taklaggare-akalla 301
-/takomlaggning-akalla /taklaggare-akalla 301
-/takmalning-akalla /taklaggare-akalla 301
-/platttak-akalla /taklaggare-akalla 301
-/betongpannor-akalla /taklaggare-akalla 301
-/tegeltak-akalla /taklaggare-akalla 301
-# -> /taklaggare-bro (8)
+# -> /taklaggare-stockholm (105)
+/bandtackning-akalla /taklaggare-stockholm 301
+/takbyte-akalla /taklaggare-stockholm 301
+/takomlaggning-akalla /taklaggare-stockholm 301
+/takmalning-akalla /taklaggare-stockholm 301
+/platttak-akalla /taklaggare-stockholm 301
+/betongpannor-akalla /taklaggare-stockholm 301
+/tegeltak-akalla /taklaggare-stockholm 301
+/bandtackning-aspudden /taklaggare-stockholm 301
+/bandtackning-hagersten /taklaggare-stockholm 301
+/takomlaggning-aspudden /taklaggare-stockholm 301
+/takmalning-aspudden /taklaggare-stockholm 301
+/platttak-aspudden /taklaggare-stockholm 301
+/betongpannor-aspudden /taklaggare-stockholm 301
+/tegeltak-aspudden /taklaggare-stockholm 301
+/bandtackning-stockholm /taklaggare-stockholm 301
+/takomlaggning-ostermalm /taklaggare-stockholm 301
+/takbyte-hammarby-sjostad /taklaggare-stockholm 301
+/takbyte-sodermalm /taklaggare-stockholm 301
+/takomlaggning-sodermalm /taklaggare-stockholm 301
+/takmalning-stockholm /taklaggare-stockholm 301
+/bandtackning-arsta /taklaggare-stockholm 301
+/takbyte-arsta /taklaggare-stockholm 301
+/takomlaggning-arsta /taklaggare-stockholm 301
+/takmalning-arsta /taklaggare-stockholm 301
+/platttak-arsta /taklaggare-stockholm 301
+/betongpannor-arsta /taklaggare-stockholm 301
+/tegeltak-arsta /taklaggare-stockholm 301
+/bandtackning-blackeberg /taklaggare-stockholm 301
+/takbyte-blackeberg /taklaggare-stockholm 301
+/takmalning-blackeberg /taklaggare-stockholm 301
+/platttak-blackeberg /taklaggare-stockholm 301
+/betongpannor-blackeberg /taklaggare-stockholm 301
+/tegeltak-blackeberg /taklaggare-stockholm 301
+/bandtackning-hammarby-sjostad /taklaggare-stockholm 301
+/takmalning-hammarby-sjostad /taklaggare-stockholm 301
+/platttak-hammarby-sjostad /taklaggare-stockholm 301
+/betongpannor-hammarby-sjostad /taklaggare-stockholm 301
+/tegeltak-hammarby-sjostad /taklaggare-stockholm 301
+/bandtackning-kista /taklaggare-stockholm 301
+/takbyte-kista /taklaggare-stockholm 301
+/takmalning-kista /taklaggare-stockholm 301
+/platttak-kista /taklaggare-stockholm 301
+/betongpannor-kista /taklaggare-stockholm 301
+/tegeltak-kista /taklaggare-stockholm 301
+/takbyte-liljeholmen /taklaggare-stockholm 301
+/bandtackning-liljeholmen /taklaggare-stockholm 301
+/takmalning-liljeholmen /taklaggare-stockholm 301
+/platttak-liljeholmen /taklaggare-stockholm 301
+/betongpannor-liljeholmen /taklaggare-stockholm 301
+/tegeltak-liljeholmen /taklaggare-stockholm 301
+/bandtackning-ostermalm /taklaggare-stockholm 301
+/takmalning-ostermalm /taklaggare-stockholm 301
+/platttak-ostermalm /taklaggare-stockholm 301
+/betongpannor-ostermalm /taklaggare-stockholm 301
+/tegeltak-ostermalm /taklaggare-stockholm 301
+/bandtackning-sodermalm /taklaggare-stockholm 301
+/takmalning-sodermalm /taklaggare-stockholm 301
+/platttak-sodermalm /taklaggare-stockholm 301
+/betongpannor-sodermalm /taklaggare-stockholm 301
+/tegeltak-sodermalm /taklaggare-stockholm 301
+/takomlaggning-tensta /taklaggare-stockholm 301
+/takmalning-tensta /taklaggare-stockholm 301
+/bandtackning-tensta /taklaggare-stockholm 301
+/platttak-tensta /taklaggare-stockholm 301
+/betongpannor-tensta /taklaggare-stockholm 301
+/tegeltak-tensta /taklaggare-stockholm 301
+/takbyte-vasastan /taklaggare-stockholm 301
+/bandtackning-vasastan /taklaggare-stockholm 301
+/takmalning-vasastan /taklaggare-stockholm 301
+/platttak-vasastan /taklaggare-stockholm 301
+/betongpannor-vasastan /taklaggare-stockholm 301
+/tegeltak-vasastan /taklaggare-stockholm 301
+/platttak-stockholm /taklaggare-stockholm 301
+/betongpannor-stockholm /taklaggare-stockholm 301
+/tegeltak-stockholm /taklaggare-stockholm 301
+/bandtackning-abrahamsberg /taklaggare-stockholm 301
+/takbyte-abrahamsberg /taklaggare-stockholm 301
+/takmalning-abrahamsberg /taklaggare-stockholm 301
+/platttak-abrahamsberg /taklaggare-stockholm 301
+/betongpannor-abrahamsberg /taklaggare-stockholm 301
+/tegeltak-abrahamsberg /taklaggare-stockholm 301
+/takmalning-kungsholmen /taklaggare-stockholm 301
+/bandtackning-kungsholmen /taklaggare-stockholm 301
+/platttak-kungsholmen /taklaggare-stockholm 301
+/betongpannor-kungsholmen /taklaggare-stockholm 301
+/tegeltak-kungsholmen /taklaggare-stockholm 301
+/takmalning-grondal /taklaggare-stockholm 301
+/bandtackning-grondal /taklaggare-stockholm 301
+/platttak-grondal /taklaggare-stockholm 301
+/betongpannor-grondal /taklaggare-stockholm 301
+/tegeltak-grondal /taklaggare-stockholm 301
+/taklaggare-sodermalm /taklaggare-stockholm 301
+/taklaggare-ostermalm /taklaggare-stockholm 301
+/taklaggare-kungsholmen /taklaggare-stockholm 301
+/taklaggare-vasastan /taklaggare-stockholm 301
+/taklaggare-hammarby-sjostad /taklaggare-stockholm 301
+/taklaggare-liljeholmen /taklaggare-stockholm 301
+/taklaggare-arsta /taklaggare-stockholm 301
+/taklaggare-grondal /taklaggare-stockholm 301
+/taklaggare-aspudden /taklaggare-stockholm 301
+/taklaggare-abrahamsberg /taklaggare-stockholm 301
+/taklaggare-blackeberg /taklaggare-stockholm 301
+/taklaggare-kista /taklaggare-stockholm 301
+/taklaggare-akalla /taklaggare-stockholm 301
+/taklaggare-tensta /taklaggare-stockholm 301
+# -> /taklaggare-bro (13)
 /bandtackning-bro /taklaggare-bro 301
 /takbyte-upplands-bro /taklaggare-bro 301
 /takomlaggning-upplands-bro /taklaggare-bro 301
@@ -259,6 +357,11 @@
 /takomlaggning-bro /taklaggare-bro 301
 /takmalning-bro /taklaggare-bro 301
 /tegeltak-bro /taklaggare-bro 301
+/takrenovering-upplands-bro /taklaggare-bro 301
+/platttak-upplands-bro /taklaggare-bro 301
+/betongpannor-upplands-bro /taklaggare-bro 301
+/takrenovering-bro /taklaggare-bro 301
+/betongpannor-bro /taklaggare-bro 301
 # -> /taklaggare-graddo (8)
 /bandtackning-graddo /taklaggare-graddo 301
 /takbyte-graddo /taklaggare-graddo 301
@@ -276,12 +379,15 @@
 /platttak-gustavsberg /taklaggare-gustavsberg 301
 /betongpannor-gustavsberg /taklaggare-gustavsberg 301
 /tegeltak-gustavsberg /taklaggare-gustavsberg 301
-# -> /taklaggare-ljustero (5)
+# -> /taklaggare-ljustero (8)
 /takbyte-ljustero /taklaggare-ljustero 301
 /takomlaggning-ljustero /taklaggare-ljustero 301
 /takrenovering-ljustero /taklaggare-ljustero 301
 /bandtackning-ljustero /taklaggare-ljustero 301
 /takmalning-ljustero /taklaggare-ljustero 301
+/platttak-ljustero /taklaggare-ljustero 301
+/betongpannor-ljustero /taklaggare-ljustero 301
+/tegeltak-ljustero /taklaggare-ljustero 301
 # -> /taklaggare-vallingby (7)
 /bandtackning-vallingby /taklaggare-vallingby 301
 /takbyte-vallingby /taklaggare-vallingby 301
@@ -290,14 +396,6 @@
 /platttak-vallingby /taklaggare-vallingby 301
 /betongpannor-vallingby /taklaggare-vallingby 301
 /tegeltak-vallingby /taklaggare-vallingby 301
-# -> /taklaggare-aspudden (7)
-/bandtackning-aspudden /taklaggare-aspudden 301
-/bandtackning-hagersten /taklaggare-aspudden 301
-/takomlaggning-aspudden /taklaggare-aspudden 301
-/takmalning-aspudden /taklaggare-aspudden 301
-/platttak-aspudden /taklaggare-aspudden 301
-/betongpannor-aspudden /taklaggare-aspudden 301
-/tegeltak-aspudden /taklaggare-aspudden 301
 # -> /taklaggare-blido (7)
 /bandtackning-blido /taklaggare-blido 301
 /takrenovering-blido /taklaggare-blido 301
@@ -337,11 +435,15 @@
 /platttak-furusund /taklaggare-furusund 301
 /betongpannor-furusund /taklaggare-furusund 301
 /tegeltak-furusund /taklaggare-furusund 301
-# -> /taklaggare-haggvik (4)
+# -> /taklaggare-haggvik (8)
 /takbyte-haggvik /taklaggare-haggvik 301
 /takomlaggning-haggvik /taklaggare-haggvik 301
 /bandtackning-haggvik /taklaggare-haggvik 301
 /takmalning-haggvik /taklaggare-haggvik 301
+/takrenovering-haggvik /taklaggare-haggvik 301
+/platttak-haggvik /taklaggare-haggvik 301
+/betongpannor-haggvik /taklaggare-haggvik 301
+/tegeltak-haggvik /taklaggare-haggvik 301
 # -> /taklaggare-jordbro (6)
 /bandtackning-jordbro /taklaggare-jordbro 301
 /takomlaggning-jordbro /taklaggare-jordbro 301
@@ -349,11 +451,15 @@
 /platttak-jordbro /taklaggare-jordbro 301
 /betongpannor-jordbro /taklaggare-jordbro 301
 /tegeltak-jordbro /taklaggare-jordbro 301
-# -> /taklaggare-marsta (4)
+# -> /taklaggare-marsta (8)
 /bandtackning-marsta /taklaggare-marsta 301
 /takbyte-marsta /taklaggare-marsta 301
 /takomlaggning-marsta /taklaggare-marsta 301
 /takmalning-marsta /taklaggare-marsta 301
+/takrenovering-marsta /taklaggare-marsta 301
+/platttak-marsta /taklaggare-marsta 301
+/betongpannor-marsta /taklaggare-marsta 301
+/tegeltak-marsta /taklaggare-marsta 301
 # -> /taklaggare-norrtalje (6)
 /bandtackning-norrtalje /taklaggare-norrtalje 301
 /takrenovering-vato /taklaggare-norrtalje 301
@@ -369,10 +475,15 @@
 /platttak-radmanso /taklaggare-radmanso 301
 /betongpannor-radmanso /taklaggare-radmanso 301
 /tegeltak-radmanso /taklaggare-radmanso 301
-# -> /taklaggare-skogas (3)
+# -> /taklaggare-skogas (8)
 /bandtackning-skogas /taklaggare-skogas 301
 /takomlaggning-skogas /taklaggare-skogas 301
 /takmalning-skogas /taklaggare-skogas 301
+/takbyte-skogas /taklaggare-skogas 301
+/takrenovering-skogas /taklaggare-skogas 301
+/platttak-skogas /taklaggare-skogas 301
+/betongpannor-skogas /taklaggare-skogas 301
+/tegeltak-skogas /taklaggare-skogas 301
 # -> /taklaggare-spanga (6)
 /bandtackning-spanga /taklaggare-spanga 301
 /takomlaggning-spanga /taklaggare-spanga 301
@@ -380,18 +491,15 @@
 /platttak-spanga /taklaggare-spanga 301
 /betongpannor-spanga /taklaggare-spanga 301
 /tegeltak-spanga /taklaggare-spanga 301
-# -> /taklaggare-stockholm (6)
-/bandtackning-stockholm /taklaggare-stockholm 301
-/takomlaggning-ostermalm /taklaggare-stockholm 301
-/takbyte-hammarby-sjostad /taklaggare-stockholm 301
-/takbyte-sodermalm /taklaggare-stockholm 301
-/takomlaggning-sodermalm /taklaggare-stockholm 301
-/takmalning-stockholm /taklaggare-stockholm 301
-# -> /taklaggare-stocksund (4)
+# -> /taklaggare-stocksund (8)
 /takbyte-stocksund /taklaggare-stocksund 301
 /takomlaggning-stocksund /taklaggare-stocksund 301
 /takmalning-stocksund /taklaggare-stocksund 301
 /bandtackning-stocksund /taklaggare-stocksund 301
+/takrenovering-stocksund /taklaggare-stocksund 301
+/platttak-stocksund /taklaggare-stocksund 301
+/betongpannor-stocksund /taklaggare-stocksund 301
+/tegeltak-stocksund /taklaggare-stocksund 301
 # -> /taklaggare-svartno (7)
 /takomlaggning-svartno /taklaggare-svartno 301
 /takrenovering-svartno /taklaggare-svartno 301
@@ -407,15 +515,23 @@
 /platttak-tullinge /taklaggare-tullinge 301
 /betongpannor-tullinge /taklaggare-tullinge 301
 /tegeltak-tullinge /taklaggare-tullinge 301
-# -> /taklaggare-tumba (4)
+# -> /taklaggare-tumba (7)
 /bandtackning-tumba /taklaggare-tumba 301
 /takbyte-tumba /taklaggare-tumba 301
 /takomlaggning-tumba /taklaggare-tumba 301
 /takmalning-tumba /taklaggare-tumba 301
-# -> /taklaggare-tungelsta (3)
+/platttak-tumba /taklaggare-tumba 301
+/betongpannor-tumba /taklaggare-tumba 301
+/tegeltak-tumba /taklaggare-tumba 301
+# -> /taklaggare-tungelsta (8)
 /bandtackning-tungelsta /taklaggare-tungelsta 301
 /takomlaggning-tungelsta /taklaggare-tungelsta 301
 /takmalning-tungelsta /taklaggare-tungelsta 301
+/takbyte-tungelsta /taklaggare-tungelsta 301
+/takrenovering-tungelsta /taklaggare-tungelsta 301
+/platttak-tungelsta /taklaggare-tungelsta 301
+/betongpannor-tungelsta /taklaggare-tungelsta 301
+/tegeltak-tungelsta /taklaggare-tungelsta 301
 # -> /taklaggare-vato (7)
 /bandtackning-vato /taklaggare-vato 301
 /takbyte-vato /taklaggare-vato 301
@@ -424,13 +540,20 @@
 /platttak-vato /taklaggare-vato 301
 /betongpannor-vato /taklaggare-vato 301
 /tegeltak-vato /taklaggare-vato 301
-# -> /taklaggare-vaxholm (3)
+# -> /taklaggare-vaxholm (7)
 /bandtackning-vaxholm /taklaggare-vaxholm 301
 /takomlaggning-vaxholm /taklaggare-vaxholm 301
 /takmalning-vaxholm /taklaggare-vaxholm 301
-# -> /taklaggare-akersberga (2)
+/takbyte-vaxholm /taklaggare-vaxholm 301
+/platttak-vaxholm /taklaggare-vaxholm 301
+/betongpannor-vaxholm /taklaggare-vaxholm 301
+/tegeltak-vaxholm /taklaggare-vaxholm 301
+# -> /taklaggare-akersberga (5)
 /bandtackning-akersberga /taklaggare-akersberga 301
 /takmalning-akersberga /taklaggare-akersberga 301
+/platttak-akersberga /taklaggare-akersberga 301
+/betongpannor-akersberga /taklaggare-akersberga 301
+/tegeltak-akersberga /taklaggare-akersberga 301
 # -> /taklaggare-almsta (7)
 /takbyte-almsta /taklaggare-almsta 301
 /takomlaggning-almsta /taklaggare-almsta 301
@@ -439,14 +562,6 @@
 /platttak-almsta /taklaggare-almsta 301
 /betongpannor-almsta /taklaggare-almsta 301
 /tegeltak-almsta /taklaggare-almsta 301
-# -> /taklaggare-arsta (7)
-/bandtackning-arsta /taklaggare-arsta 301
-/takbyte-arsta /taklaggare-arsta 301
-/takomlaggning-arsta /taklaggare-arsta 301
-/takmalning-arsta /taklaggare-arsta 301
-/platttak-arsta /taklaggare-arsta 301
-/betongpannor-arsta /taklaggare-arsta 301
-/tegeltak-arsta /taklaggare-arsta 301
 # -> /taklaggare-bergshamra (7)
 /takbyte-bergshamra /taklaggare-bergshamra 301
 /takomlaggning-bergshamra /taklaggare-bergshamra 301
@@ -455,19 +570,18 @@
 /platttak-bergshamra /taklaggare-bergshamra 301
 /betongpannor-bergshamra /taklaggare-bergshamra 301
 /tegeltak-bergshamra /taklaggare-bergshamra 301
-# -> /taklaggare-blackeberg (6)
-/bandtackning-blackeberg /taklaggare-blackeberg 301
-/takbyte-blackeberg /taklaggare-blackeberg 301
-/takmalning-blackeberg /taklaggare-blackeberg 301
-/platttak-blackeberg /taklaggare-blackeberg 301
-/betongpannor-blackeberg /taklaggare-blackeberg 301
-/tegeltak-blackeberg /taklaggare-blackeberg 301
-# -> /taklaggare-botkyrka (2)
+# -> /taklaggare-botkyrka (6)
 /bandtackning-botkyrka /taklaggare-botkyrka 301
 /takmalning-botkyrka /taklaggare-botkyrka 301
-# -> /taklaggare-danderyd (2)
+/takomlaggning-botkyrka /taklaggare-botkyrka 301
+/platttak-botkyrka /taklaggare-botkyrka 301
+/betongpannor-botkyrka /taklaggare-botkyrka 301
+/tegeltak-botkyrka /taklaggare-botkyrka 301
+# -> /taklaggare-danderyd (4)
 /bandtackning-danderyd /taklaggare-danderyd 301
 /takmalning-danderyd /taklaggare-danderyd 301
+/betongpannor-danderyd /taklaggare-danderyd 301
+/tegeltak-danderyd /taklaggare-danderyd 301
 # -> /taklaggare-edsviken (6)
 /takbyte-edsviken /taklaggare-edsviken 301
 /takmalning-edsviken /taklaggare-edsviken 301
@@ -475,28 +589,34 @@
 /platttak-edsviken /taklaggare-edsviken 301
 /betongpannor-edsviken /taklaggare-edsviken 301
 /tegeltak-edsviken /taklaggare-edsviken 301
-# -> /taklaggare-ekero (2)
+# -> /taklaggare-ekero (5)
 /bandtackning-ekero /taklaggare-ekero 301
 /takmalning-ekero /taklaggare-ekero 301
-# -> /taklaggare-enskede (2)
+/platttak-ekero /taklaggare-ekero 301
+/betongpannor-ekero /taklaggare-ekero 301
+/tegeltak-ekero /taklaggare-ekero 301
+# -> /taklaggare-enskede (6)
 /bandtackning-enskede /taklaggare-enskede 301
 /takmalning-enskede /taklaggare-enskede 301
+/takrenovering-enskede /taklaggare-enskede 301
+/platttak-enskede /taklaggare-enskede 301
+/betongpannor-enskede /taklaggare-enskede 301
+/tegeltak-enskede /taklaggare-enskede 301
 # -> /taklaggare-hallstavik (5)
 /bandtackning-hallstavik /taklaggare-hallstavik 301
 /takmalning-hallstavik /taklaggare-hallstavik 301
 /platttak-hallstavik /taklaggare-hallstavik 301
 /betongpannor-hallstavik /taklaggare-hallstavik 301
 /tegeltak-hallstavik /taklaggare-hallstavik 301
-# -> /taklaggare-hammarby-sjostad (5)
-/bandtackning-hammarby-sjostad /taklaggare-hammarby-sjostad 301
-/takmalning-hammarby-sjostad /taklaggare-hammarby-sjostad 301
-/platttak-hammarby-sjostad /taklaggare-hammarby-sjostad 301
-/betongpannor-hammarby-sjostad /taklaggare-hammarby-sjostad 301
-/tegeltak-hammarby-sjostad /taklaggare-hammarby-sjostad 301
-# -> /taklaggare-hasselby (3)
+# -> /taklaggare-hasselby (8)
 /takbyte-hasselby /taklaggare-hasselby 301
 /takmalning-hasselby /taklaggare-hasselby 301
 /bandtackning-hasselby /taklaggare-hasselby 301
+/takrenovering-hasselby /taklaggare-hasselby 301
+/takomlaggning-hasselby /taklaggare-hasselby 301
+/platttak-hasselby /taklaggare-hasselby 301
+/betongpannor-hasselby /taklaggare-hasselby 301
+/tegeltak-hasselby /taklaggare-hasselby 301
 # -> /taklaggare-helenelund (5)
 /bandtackning-helenelund /taklaggare-helenelund 301
 /takmalning-helenelund /taklaggare-helenelund 301
@@ -540,10 +660,15 @@
 /platttak-husaro /taklaggare-husaro 301
 /betongpannor-husaro /taklaggare-husaro 301
 /tegeltak-husaro /taklaggare-husaro 301
-# -> /taklaggare-ingaro (3)
+# -> /taklaggare-ingaro (8)
 /takbyte-ingaro /taklaggare-ingaro 301
 /takmalning-ingaro /taklaggare-ingaro 301
 /bandtackning-ingaro /taklaggare-ingaro 301
+/takrenovering-ingaro /taklaggare-ingaro 301
+/takomlaggning-ingaro /taklaggare-ingaro 301
+/platttak-ingaro /taklaggare-ingaro 301
+/betongpannor-ingaro /taklaggare-ingaro 301
+/tegeltak-ingaro /taklaggare-ingaro 301
 # -> /taklaggare-ingmarso (7)
 /takomlaggning-ingmarso /taklaggare-ingmarso 301
 /bandtackning-ingmarso /taklaggare-ingmarso 301
@@ -552,14 +677,21 @@
 /platttak-ingmarso /taklaggare-ingmarso 301
 /betongpannor-ingmarso /taklaggare-ingmarso 301
 /tegeltak-ingmarso /taklaggare-ingmarso 301
-# -> /taklaggare-jakobsberg (4)
+# -> /taklaggare-jakobsberg (8)
 /takomlaggning-jakobsberg /taklaggare-jakobsberg 301
 /takbyte-jakobsberg /taklaggare-jakobsberg 301
 /takmalning-jakobsberg /taklaggare-jakobsberg 301
 /bandtackning-jakobsberg /taklaggare-jakobsberg 301
-# -> /taklaggare-jarfalla (2)
+/takrenovering-jakobsberg /taklaggare-jakobsberg 301
+/platttak-jakobsberg /taklaggare-jakobsberg 301
+/betongpannor-jakobsberg /taklaggare-jakobsberg 301
+/tegeltak-jakobsberg /taklaggare-jakobsberg 301
+# -> /taklaggare-jarfalla (5)
 /bandtackning-jarfalla /taklaggare-jarfalla 301
 /takmalning-jarfalla /taklaggare-jarfalla 301
+/platttak-jarfalla /taklaggare-jarfalla 301
+/betongpannor-jarfalla /taklaggare-jarfalla 301
+/tegeltak-jarfalla /taklaggare-jarfalla 301
 # -> /taklaggare-jarna (6)
 /takbyte-jarna /taklaggare-jarna 301
 /takmalning-jarna /taklaggare-jarna 301
@@ -575,30 +707,26 @@
 /platttak-kapellskar /taklaggare-kapellskar 301
 /betongpannor-kapellskar /taklaggare-kapellskar 301
 /tegeltak-kapellskar /taklaggare-kapellskar 301
-# -> /taklaggare-kista (6)
-/bandtackning-kista /taklaggare-kista 301
-/takbyte-kista /taklaggare-kista 301
-/takmalning-kista /taklaggare-kista 301
-/platttak-kista /taklaggare-kista 301
-/betongpannor-kista /taklaggare-kista 301
-/tegeltak-kista /taklaggare-kista 301
-# -> /taklaggare-kungsangen (3)
+# -> /taklaggare-kungsangen (7)
 /takomlaggning-kungsangen /taklaggare-kungsangen 301
 /takmalning-kungsangen /taklaggare-kungsangen 301
 /bandtackning-kungsangen /taklaggare-kungsangen 301
-# -> /taklaggare-lidingo (2)
+/takrenovering-kungsangen /taklaggare-kungsangen 301
+/platttak-kungsangen /taklaggare-kungsangen 301
+/betongpannor-kungsangen /taklaggare-kungsangen 301
+/tegeltak-kungsangen /taklaggare-kungsangen 301
+# -> /taklaggare-lidingo (5)
 /bandtackning-lidingo /taklaggare-lidingo 301
 /takmalning-lidingo /taklaggare-lidingo 301
-# -> /taklaggare-liljeholmen (6)
-/takbyte-liljeholmen /taklaggare-liljeholmen 301
-/bandtackning-liljeholmen /taklaggare-liljeholmen 301
-/takmalning-liljeholmen /taklaggare-liljeholmen 301
-/platttak-liljeholmen /taklaggare-liljeholmen 301
-/betongpannor-liljeholmen /taklaggare-liljeholmen 301
-/tegeltak-liljeholmen /taklaggare-liljeholmen 301
-# -> /taklaggare-nacka (2)
+/platttak-lidingo /taklaggare-lidingo 301
+/betongpannor-lidingo /taklaggare-lidingo 301
+/tegeltak-lidingo /taklaggare-lidingo 301
+# -> /taklaggare-nacka (5)
 /bandtackning-nacka /taklaggare-nacka 301
 /takmalning-nacka /taklaggare-nacka 301
+/platttak-nacka /taklaggare-nacka 301
+/betongpannor-nacka /taklaggare-nacka 301
+/tegeltak-nacka /taklaggare-nacka 301
 # -> /taklaggare-norrora (8)
 /bandtackning-norrora /taklaggare-norrora 301
 /takomlaggning-norrora /taklaggare-norrora 301
@@ -615,21 +743,22 @@
 /platttak-norsborg /taklaggare-norsborg 301
 /betongpannor-norsborg /taklaggare-norsborg 301
 /tegeltak-norsborg /taklaggare-norsborg 301
-# -> /taklaggare-nynashamn (3)
+# -> /taklaggare-nynashamn (6)
 /takomlaggning-nynashamn /taklaggare-nynashamn 301
 /takmalning-nynashamn /taklaggare-nynashamn 301
 /bandtackning-nynashamn /taklaggare-nynashamn 301
-# -> /taklaggare-ostermalm (5)
-/bandtackning-ostermalm /taklaggare-ostermalm 301
-/takmalning-ostermalm /taklaggare-ostermalm 301
-/platttak-ostermalm /taklaggare-ostermalm 301
-/betongpannor-ostermalm /taklaggare-ostermalm 301
-/tegeltak-ostermalm /taklaggare-ostermalm 301
-# -> /taklaggare-osterskar (4)
+/platttak-nynashamn /taklaggare-nynashamn 301
+/betongpannor-nynashamn /taklaggare-nynashamn 301
+/tegeltak-nynashamn /taklaggare-nynashamn 301
+# -> /taklaggare-osterskar (8)
 /takbyte-osterskar /taklaggare-osterskar 301
 /takrenovering-osterskar /taklaggare-osterskar 301
 /takmalning-osterskar /taklaggare-osterskar 301
 /bandtackning-osterskar /taklaggare-osterskar 301
+/takomlaggning-osterskar /taklaggare-osterskar 301
+/platttak-osterskar /taklaggare-osterskar 301
+/betongpannor-osterskar /taklaggare-osterskar 301
+/tegeltak-osterskar /taklaggare-osterskar 301
 # -> /taklaggare-riala (8)
 /takrenovering-riala /taklaggare-riala 301
 /takbyte-riala /taklaggare-riala 301
@@ -651,14 +780,24 @@
 /platttak-salem /taklaggare-salem 301
 /betongpannor-salem /taklaggare-salem 301
 /tegeltak-salem /taklaggare-salem 301
-# -> /taklaggare-saltsjobaden (3)
+# -> /taklaggare-saltsjobaden (8)
 /bandtackning-saltsjobaden /taklaggare-saltsjobaden 301
 /takbyte-saltsjobaden /taklaggare-saltsjobaden 301
 /takmalning-saltsjobaden /taklaggare-saltsjobaden 301
-# -> /taklaggare-segeltorp (3)
+/takrenovering-saltsjobaden /taklaggare-saltsjobaden 301
+/takomlaggning-saltsjobaden /taklaggare-saltsjobaden 301
+/platttak-saltsjobaden /taklaggare-saltsjobaden 301
+/betongpannor-saltsjobaden /taklaggare-saltsjobaden 301
+/tegeltak-saltsjobaden /taklaggare-saltsjobaden 301
+# -> /taklaggare-segeltorp (8)
 /takomlaggning-segeltorp /taklaggare-segeltorp 301
 /takmalning-segeltorp /taklaggare-segeltorp 301
 /bandtackning-segeltorp /taklaggare-segeltorp 301
+/takbyte-segeltorp /taklaggare-segeltorp 301
+/takrenovering-segeltorp /taklaggare-segeltorp 301
+/platttak-segeltorp /taklaggare-segeltorp 301
+/betongpannor-segeltorp /taklaggare-segeltorp 301
+/tegeltak-segeltorp /taklaggare-segeltorp 301
 # -> /taklaggare-singo (7)
 /takrenovering-singo /taklaggare-singo 301
 /takomlaggning-singo /taklaggare-singo 301
@@ -674,21 +813,20 @@
 /platttak-skarholmen /taklaggare-skarholmen 301
 /betongpannor-skarholmen /taklaggare-skarholmen 301
 /tegeltak-skarholmen /taklaggare-skarholmen 301
-# -> /taklaggare-sodermalm (5)
-/bandtackning-sodermalm /taklaggare-sodermalm 301
-/takmalning-sodermalm /taklaggare-sodermalm 301
-/platttak-sodermalm /taklaggare-sodermalm 301
-/betongpannor-sodermalm /taklaggare-sodermalm 301
-/tegeltak-sodermalm /taklaggare-sodermalm 301
-# -> /taklaggare-stuvsta (3)
+# -> /taklaggare-stuvsta (7)
 /takomlaggning-stuvsta /taklaggare-stuvsta 301
 /takmalning-stuvsta /taklaggare-stuvsta 301
 /bandtackning-stuvsta /taklaggare-stuvsta 301
-# -> /taklaggare-sundbyberg (4)
+/takrenovering-stuvsta /taklaggare-stuvsta 301
+/platttak-stuvsta /taklaggare-stuvsta 301
+/betongpannor-stuvsta /taklaggare-stuvsta 301
+/tegeltak-stuvsta /taklaggare-stuvsta 301
+# -> /taklaggare-sundbyberg (5)
 /bandtackning-sundbyberg /taklaggare-sundbyberg 301
 /tegeltak-sundbyberg /taklaggare-sundbyberg 301
 /takmalning-sundbyberg /taklaggare-sundbyberg 301
 /platttak-sundbyberg /taklaggare-sundbyberg 301
+/betongpannor-sundbyberg /taklaggare-sundbyberg 301
 # -> /taklaggare-svartloga (8)
 /takrenovering-svartloga /taklaggare-svartloga 301
 /takbyte-svartloga /taklaggare-svartloga 301
@@ -704,13 +842,6 @@
 /platttak-taby /taklaggare-taby 301
 /betongpannor-taby /taklaggare-taby 301
 /tegeltak-taby /taklaggare-taby 301
-# -> /taklaggare-tensta (6)
-/takomlaggning-tensta /taklaggare-tensta 301
-/takmalning-tensta /taklaggare-tensta 301
-/bandtackning-tensta /taklaggare-tensta 301
-/platttak-tensta /taklaggare-tensta 301
-/betongpannor-tensta /taklaggare-tensta 301
-/tegeltak-tensta /taklaggare-tensta 301
 # -> /taklaggare-trollbacken (6)
 /takomlaggning-trollbacken /taklaggare-trollbacken 301
 /takmalning-trollbacken /taklaggare-trollbacken 301
@@ -718,35 +849,47 @@
 /platttak-trollbacken /taklaggare-trollbacken 301
 /betongpannor-trollbacken /taklaggare-trollbacken 301
 /tegeltak-trollbacken /taklaggare-trollbacken 301
-# -> /taklaggare-tyreso (2)
+# -> /taklaggare-tyreso (5)
 /bandtackning-tyreso /taklaggare-tyreso 301
 /takmalning-tyreso /taklaggare-tyreso 301
+/platttak-tyreso /taklaggare-tyreso 301
+/betongpannor-tyreso /taklaggare-tyreso 301
+/tegeltak-tyreso /taklaggare-tyreso 301
 # -> /taklaggare-upplands-bro (2)
 /bandtackning-upplands-bro /taklaggare-upplands-bro 301
 /takmalning-upplands-bro /taklaggare-upplands-bro 301
-# -> /taklaggare-upplands-vasby (2)
+# -> /taklaggare-upplands-vasby (7)
 /bandtackning-upplands-vasby /taklaggare-upplands-vasby 301
 /takmalning-upplands-vasby /taklaggare-upplands-vasby 301
+/takrenovering-upplands-vasby /taklaggare-upplands-vasby 301
+/takomlaggning-upplands-vasby /taklaggare-upplands-vasby 301
+/platttak-upplands-vasby /taklaggare-upplands-vasby 301
+/betongpannor-upplands-vasby /taklaggare-upplands-vasby 301
+/tegeltak-upplands-vasby /taklaggare-upplands-vasby 301
 # -> /taklaggare-vallentuna (5)
 /bandtackning-vallentuna /taklaggare-vallentuna 301
 /takmalning-vallentuna /taklaggare-vallentuna 301
 /platttak-vallentuna /taklaggare-vallentuna 301
 /betongpannor-vallentuna /taklaggare-vallentuna 301
 /tegeltak-vallentuna /taklaggare-vallentuna 301
-# -> /taklaggare-vasastan (6)
-/takbyte-vasastan /taklaggare-vasastan 301
-/bandtackning-vasastan /taklaggare-vasastan 301
-/takmalning-vasastan /taklaggare-vasastan 301
-/platttak-vasastan /taklaggare-vasastan 301
-/betongpannor-vasastan /taklaggare-vasastan 301
-/tegeltak-vasastan /taklaggare-vasastan 301
-# -> /taklaggare-vendelso (2)
+# -> /taklaggare-vendelso (8)
 /bandtackning-vendelso /taklaggare-vendelso 301
 /takmalning-vendelso /taklaggare-vendelso 301
-# -> /taklaggare-viksjo (3)
+/takbyte-vendelso /taklaggare-vendelso 301
+/takrenovering-vendelso /taklaggare-vendelso 301
+/takomlaggning-vendelso /taklaggare-vendelso 301
+/platttak-vendelso /taklaggare-vendelso 301
+/betongpannor-vendelso /taklaggare-vendelso 301
+/tegeltak-vendelso /taklaggare-vendelso 301
+# -> /taklaggare-viksjo (8)
 /takbyte-viksjo /taklaggare-viksjo 301
 /bandtackning-viksjo /taklaggare-viksjo 301
 /takmalning-viksjo /taklaggare-viksjo 301
+/takrenovering-viksjo /taklaggare-viksjo 301
+/takomlaggning-viksjo /taklaggare-viksjo 301
+/platttak-viksjo /taklaggare-viksjo 301
+/betongpannor-viksjo /taklaggare-viksjo 301
+/tegeltak-viksjo /taklaggare-viksjo 301
 # -> /takrenovering-sodertalje (1)
 /bandtackning-sodertalje /takrenovering-sodertalje 301
 # -> /takrenovering-sollentuna (3)
@@ -776,12 +919,13 @@
 /tegeltak-arholma /taklaggare-arholma 301
 # -> /takrenovering-danderyd (1)
 /platttak-danderyd /takrenovering-danderyd 301
-# -> /taklaggare-solna (3)
+# -> /taklaggare-solna (6)
 /platttak-solna /taklaggare-solna 301
 /takmalning-solna /taklaggare-solna 301
 /bandtackning-solna /taklaggare-solna 301
-# -> /taklaggare-sundbyberg (1)
-/betongpannor-sundbyberg /taklaggare-sundbyberg 301
+/takrenovering-solna /taklaggare-solna 301
+/betongpannor-solna /taklaggare-solna 301
+/tegeltak-solna /taklaggare-solna 301
 # -> /taklaggare-duvbo (8)
 /takbyte-duvbo /taklaggare-duvbo 301
 /takrenovering-duvbo /taklaggare-duvbo 301
@@ -800,26 +944,6 @@
 /tegeltak-ursvik /taklaggare-ursvik 301
 /takmalning-ursvik /taklaggare-ursvik 301
 /bandtackning-ursvik /taklaggare-ursvik 301
-# -> /taklaggare-bro (5)
-/takrenovering-upplands-bro /taklaggare-bro 301
-/platttak-upplands-bro /taklaggare-bro 301
-/betongpannor-upplands-bro /taklaggare-bro 301
-/takrenovering-bro /taklaggare-bro 301
-/betongpannor-bro /taklaggare-bro 301
-# -> /taklaggare-kungsangen (4)
-/takrenovering-kungsangen /taklaggare-kungsangen 301
-/platttak-kungsangen /taklaggare-kungsangen 301
-/betongpannor-kungsangen /taklaggare-kungsangen 301
-/tegeltak-kungsangen /taklaggare-kungsangen 301
-# -> /taklaggare-botkyrka (4)
-/takomlaggning-botkyrka /taklaggare-botkyrka 301
-/platttak-botkyrka /taklaggare-botkyrka 301
-/betongpannor-botkyrka /taklaggare-botkyrka 301
-/tegeltak-botkyrka /taklaggare-botkyrka 301
-# -> /taklaggare-tumba (3)
-/platttak-tumba /taklaggare-tumba 301
-/betongpannor-tumba /taklaggare-tumba 301
-/tegeltak-tumba /taklaggare-tumba 301
 # -> /taklaggare-uttran (8)
 /takbyte-uttran /taklaggare-uttran 301
 /takrenovering-uttran /taklaggare-uttran 301
@@ -847,10 +971,6 @@
 /tegeltak-slagsta /taklaggare-slagsta 301
 /takmalning-slagsta /taklaggare-slagsta 301
 /bandtackning-slagsta /taklaggare-slagsta 301
-# -> /taklaggare-ekero (3)
-/platttak-ekero /taklaggare-ekero 301
-/betongpannor-ekero /taklaggare-ekero 301
-/tegeltak-ekero /taklaggare-ekero 301
 # -> /taklaggare-stenhamra (8)
 /takbyte-stenhamra /taklaggare-stenhamra 301
 /takrenovering-stenhamra /taklaggare-stenhamra 301
@@ -905,23 +1025,6 @@
 /tegeltak-ekero-sommarstad /taklaggare-ekero-sommarstad 301
 /takmalning-ekero-sommarstad /taklaggare-ekero-sommarstad 301
 /bandtackning-ekero-sommarstad /taklaggare-ekero-sommarstad 301
-# -> /taklaggare-nynashamn (3)
-/platttak-nynashamn /taklaggare-nynashamn 301
-/betongpannor-nynashamn /taklaggare-nynashamn 301
-/tegeltak-nynashamn /taklaggare-nynashamn 301
-# -> /taklaggare-ljustero (3)
-/platttak-ljustero /taklaggare-ljustero 301
-/betongpannor-ljustero /taklaggare-ljustero 301
-/tegeltak-ljustero /taklaggare-ljustero 301
-# -> /taklaggare-akersberga (3)
-/platttak-akersberga /taklaggare-akersberga 301
-/betongpannor-akersberga /taklaggare-akersberga 301
-/tegeltak-akersberga /taklaggare-akersberga 301
-# -> /taklaggare-osterskar (4)
-/takomlaggning-osterskar /taklaggare-osterskar 301
-/platttak-osterskar /taklaggare-osterskar 301
-/betongpannor-osterskar /taklaggare-osterskar 301
-/tegeltak-osterskar /taklaggare-osterskar 301
 # -> /taklaggare-brevik (8)
 /takbyte-brevik /taklaggare-brevik 301
 /takrenovering-brevik /taklaggare-brevik 301
@@ -940,14 +1043,6 @@
 /tegeltak-nora-kevinge /taklaggare-nora-kevinge 301
 /takmalning-nora-kevinge /taklaggare-nora-kevinge 301
 /bandtackning-nora-kevinge /taklaggare-nora-kevinge 301
-# -> /taklaggare-danderyd (2)
-/betongpannor-danderyd /taklaggare-danderyd 301
-/tegeltak-danderyd /taklaggare-danderyd 301
-# -> /taklaggare-stocksund (4)
-/takrenovering-stocksund /taklaggare-stocksund 301
-/platttak-stocksund /taklaggare-stocksund 301
-/betongpannor-stocksund /taklaggare-stocksund 301
-/tegeltak-stocksund /taklaggare-stocksund 301
 # -> /taklaggare-djursholm (8)
 /takbyte-djursholm /taklaggare-djursholm 301
 /takrenovering-djursholm /taklaggare-djursholm 301
@@ -975,11 +1070,6 @@
 /tegeltak-svalnas-osby /taklaggare-svalnas-osby 301
 /takmalning-svalnas-osby /taklaggare-svalnas-osby 301
 /bandtackning-svalnas-osby /taklaggare-svalnas-osby 301
-# -> /taklaggare-vaxholm (4)
-/takbyte-vaxholm /taklaggare-vaxholm 301
-/platttak-vaxholm /taklaggare-vaxholm 301
-/betongpannor-vaxholm /taklaggare-vaxholm 301
-/tegeltak-vaxholm /taklaggare-vaxholm 301
 # -> /taklaggare-resaro (8)
 /takbyte-resaro /taklaggare-resaro 301
 /takrenovering-resaro /taklaggare-resaro 301
@@ -1016,12 +1106,6 @@
 /tegeltak-bollstanas /taklaggare-bollstanas 301
 /takmalning-bollstanas /taklaggare-bollstanas 301
 /bandtackning-bollstanas /taklaggare-bollstanas 301
-# -> /taklaggare-upplands-vasby (5)
-/takrenovering-upplands-vasby /taklaggare-upplands-vasby 301
-/takomlaggning-upplands-vasby /taklaggare-upplands-vasby 301
-/platttak-upplands-vasby /taklaggare-upplands-vasby 301
-/betongpannor-upplands-vasby /taklaggare-upplands-vasby 301
-/tegeltak-upplands-vasby /taklaggare-upplands-vasby 301
 # -> /taklaggare-sigtuna (7)
 /takrenovering-sigtuna /taklaggare-sigtuna 301
 /takomlaggning-sigtuna /taklaggare-sigtuna 301
@@ -1030,11 +1114,6 @@
 /tegeltak-sigtuna /taklaggare-sigtuna 301
 /takmalning-sigtuna /taklaggare-sigtuna 301
 /bandtackning-sigtuna /taklaggare-sigtuna 301
-# -> /taklaggare-marsta (4)
-/takrenovering-marsta /taklaggare-marsta 301
-/platttak-marsta /taklaggare-marsta 301
-/betongpannor-marsta /taklaggare-marsta 301
-/tegeltak-marsta /taklaggare-marsta 301
 # -> /taklaggare-rosersberg (8)
 /takbyte-rosersberg /taklaggare-rosersberg 301
 /takrenovering-rosersberg /taklaggare-rosersberg 301
@@ -1071,10 +1150,6 @@
 /tegeltak-brevik-kappala-gashaga /taklaggare-brevik-kappala-gashaga 301
 /takmalning-brevik-kappala-gashaga /taklaggare-brevik-kappala-gashaga 301
 /bandtackning-brevik-kappala-gashaga /taklaggare-brevik-kappala-gashaga 301
-# -> /taklaggare-lidingo (3)
-/platttak-lidingo /taklaggare-lidingo 301
-/betongpannor-lidingo /taklaggare-lidingo 301
-/tegeltak-lidingo /taklaggare-lidingo 301
 # -> /taklaggare-hersby (8)
 /takbyte-hersby /taklaggare-hersby 301
 /takrenovering-hersby /taklaggare-hersby 301
@@ -1111,15 +1186,6 @@
 /tegeltak-mosstorp /taklaggare-mosstorp 301
 /takmalning-mosstorp /taklaggare-mosstorp 301
 /bandtackning-mosstorp /taklaggare-mosstorp 301
-# -> /taklaggare-jarfalla (3)
-/platttak-jarfalla /taklaggare-jarfalla 301
-/betongpannor-jarfalla /taklaggare-jarfalla 301
-/tegeltak-jarfalla /taklaggare-jarfalla 301
-# -> /taklaggare-jakobsberg (4)
-/takrenovering-jakobsberg /taklaggare-jakobsberg 301
-/platttak-jakobsberg /taklaggare-jakobsberg 301
-/betongpannor-jakobsberg /taklaggare-jakobsberg 301
-/tegeltak-jakobsberg /taklaggare-jakobsberg 301
 # -> /taklaggare-barkarby (8)
 /takbyte-barkarby /taklaggare-barkarby 301
 /takrenovering-barkarby /taklaggare-barkarby 301
@@ -1138,12 +1204,6 @@
 /tegeltak-kallhall /taklaggare-kallhall 301
 /takmalning-kallhall /taklaggare-kallhall 301
 /bandtackning-kallhall /taklaggare-kallhall 301
-# -> /taklaggare-viksjo (5)
-/takrenovering-viksjo /taklaggare-viksjo 301
-/takomlaggning-viksjo /taklaggare-viksjo 301
-/platttak-viksjo /taklaggare-viksjo 301
-/betongpannor-viksjo /taklaggare-viksjo 301
-/tegeltak-viksjo /taklaggare-viksjo 301
 # -> /taklaggare-staket (8)
 /takbyte-staket /taklaggare-staket 301
 /takrenovering-staket /taklaggare-staket 301
@@ -1186,11 +1246,6 @@
 /tegeltak-huddinge /taklaggare-huddinge 301
 /takmalning-huddinge /taklaggare-huddinge 301
 /bandtackning-huddinge /taklaggare-huddinge 301
-# -> /taklaggare-stuvsta (4)
-/takrenovering-stuvsta /taklaggare-stuvsta 301
-/platttak-stuvsta /taklaggare-stuvsta 301
-/betongpannor-stuvsta /taklaggare-stuvsta 301
-/tegeltak-stuvsta /taklaggare-stuvsta 301
 # -> /taklaggare-trangsund (8)
 /takbyte-trangsund /taklaggare-trangsund 301
 /takrenovering-trangsund /taklaggare-trangsund 301
@@ -1200,18 +1255,6 @@
 /tegeltak-trangsund /taklaggare-trangsund 301
 /takmalning-trangsund /taklaggare-trangsund 301
 /bandtackning-trangsund /taklaggare-trangsund 301
-# -> /taklaggare-skogas (5)
-/takbyte-skogas /taklaggare-skogas 301
-/takrenovering-skogas /taklaggare-skogas 301
-/platttak-skogas /taklaggare-skogas 301
-/betongpannor-skogas /taklaggare-skogas 301
-/tegeltak-skogas /taklaggare-skogas 301
-# -> /taklaggare-segeltorp (5)
-/takbyte-segeltorp /taklaggare-segeltorp 301
-/takrenovering-segeltorp /taklaggare-segeltorp 301
-/platttak-segeltorp /taklaggare-segeltorp 301
-/betongpannor-segeltorp /taklaggare-segeltorp 301
-/tegeltak-segeltorp /taklaggare-segeltorp 301
 # -> /taklaggare-vidja (8)
 /takbyte-vidja /taklaggare-vidja 301
 /takrenovering-vidja /taklaggare-vidja 301
@@ -1254,13 +1297,6 @@
 /tegeltak-haninge /taklaggare-haninge 301
 /takmalning-haninge /taklaggare-haninge 301
 /bandtackning-haninge /taklaggare-haninge 301
-# -> /taklaggare-vendelso (6)
-/takbyte-vendelso /taklaggare-vendelso 301
-/takrenovering-vendelso /taklaggare-vendelso 301
-/takomlaggning-vendelso /taklaggare-vendelso 301
-/platttak-vendelso /taklaggare-vendelso 301
-/betongpannor-vendelso /taklaggare-vendelso 301
-/tegeltak-vendelso /taklaggare-vendelso 301
 # -> /taklaggare-vasterhaninge (7)
 /takrenovering-vasterhaninge /taklaggare-vasterhaninge 301
 /takomlaggning-vasterhaninge /taklaggare-vasterhaninge 301
@@ -1269,12 +1305,6 @@
 /tegeltak-vasterhaninge /taklaggare-vasterhaninge 301
 /takmalning-vasterhaninge /taklaggare-vasterhaninge 301
 /bandtackning-vasterhaninge /taklaggare-vasterhaninge 301
-# -> /taklaggare-tungelsta (5)
-/takbyte-tungelsta /taklaggare-tungelsta 301
-/takrenovering-tungelsta /taklaggare-tungelsta 301
-/platttak-tungelsta /taklaggare-tungelsta 301
-/betongpannor-tungelsta /taklaggare-tungelsta 301
-/tegeltak-tungelsta /taklaggare-tungelsta 301
 # -> /taklaggare-dalaro (7)
 /takrenovering-dalaro /taklaggare-dalaro 301
 /takomlaggning-dalaro /taklaggare-dalaro 301
@@ -1301,10 +1331,6 @@
 /tegeltak-soderby /taklaggare-soderby 301
 /takmalning-soderby /taklaggare-soderby 301
 /bandtackning-soderby /taklaggare-soderby 301
-# -> /taklaggare-tyreso (3)
-/platttak-tyreso /taklaggare-tyreso 301
-/betongpannor-tyreso /taklaggare-tyreso 301
-/tegeltak-tyreso /taklaggare-tyreso 301
 # -> /taklaggare-brevikshalvon (8)
 /takbyte-brevikshalvon /taklaggare-brevikshalvon 301
 /takrenovering-brevikshalvon /taklaggare-brevikshalvon 301
@@ -1386,16 +1412,6 @@
 /tegeltak-kalvesta /taklaggare-kalvesta 301
 /takmalning-kalvesta /taklaggare-kalvesta 301
 /bandtackning-kalvesta /taklaggare-kalvesta 301
-# -> /taklaggare-stockholm (3)
-/platttak-stockholm /taklaggare-stockholm 301
-/betongpannor-stockholm /taklaggare-stockholm 301
-/tegeltak-stockholm /taklaggare-stockholm 301
-# -> /taklaggare-hasselby (5)
-/takrenovering-hasselby /taklaggare-hasselby 301
-/takomlaggning-hasselby /taklaggare-hasselby 301
-/platttak-hasselby /taklaggare-hasselby 301
-/betongpannor-hasselby /taklaggare-hasselby 301
-/tegeltak-hasselby /taklaggare-hasselby 301
 # -> /taklaggare-alvsjo (7)
 /takrenovering-alvsjo /taklaggare-alvsjo 301
 /takomlaggning-alvsjo /taklaggare-alvsjo 301
@@ -1404,11 +1420,6 @@
 /tegeltak-alvsjo /taklaggare-alvsjo 301
 /takmalning-alvsjo /taklaggare-alvsjo 301
 /bandtackning-alvsjo /taklaggare-alvsjo 301
-# -> /taklaggare-enskede (4)
-/takrenovering-enskede /taklaggare-enskede 301
-/platttak-enskede /taklaggare-enskede 301
-/betongpannor-enskede /taklaggare-enskede 301
-/tegeltak-enskede /taklaggare-enskede 301
 # -> /taklaggare-skarpnack (8)
 /takbyte-skarpnack /taklaggare-skarpnack 301
 /takrenovering-skarpnack /taklaggare-skarpnack 301
@@ -1651,10 +1662,6 @@
 /tegeltak-bagarmossen /taklaggare-bagarmossen 301
 /takmalning-bagarmossen /taklaggare-bagarmossen 301
 /bandtackning-bagarmossen /taklaggare-bagarmossen 301
-# -> /taklaggare-solna (3)
-/takrenovering-solna /taklaggare-solna 301
-/betongpannor-solna /taklaggare-solna 301
-/tegeltak-solna /taklaggare-solna 301
 # -> /taklaggare-viby (8)
 /takbyte-viby /taklaggare-viby 301
 /takrenovering-viby /taklaggare-viby 301
@@ -1676,11 +1683,6 @@
 # -> /taklaggare-sollentuna (2)
 /betongpannor-sollentuna /taklaggare-sollentuna 301
 /takmalning-sollentuna /taklaggare-sollentuna 301
-# -> /taklaggare-haggvik (4)
-/takrenovering-haggvik /taklaggare-haggvik 301
-/platttak-haggvik /taklaggare-haggvik 301
-/betongpannor-haggvik /taklaggare-haggvik 301
-/tegeltak-haggvik /taklaggare-haggvik 301
 # -> /taklaggare-sjoberg (8)
 /takbyte-sjoberg /taklaggare-sjoberg 301
 /takrenovering-sjoberg /taklaggare-sjoberg 301
@@ -1717,16 +1719,6 @@
 /tegeltak-lannersta /taklaggare-lannersta 301
 /takmalning-lannersta /taklaggare-lannersta 301
 /bandtackning-lannersta /taklaggare-lannersta 301
-# -> /taklaggare-nacka (3)
-/platttak-nacka /taklaggare-nacka 301
-/betongpannor-nacka /taklaggare-nacka 301
-/tegeltak-nacka /taklaggare-nacka 301
-# -> /taklaggare-saltsjobaden (5)
-/takrenovering-saltsjobaden /taklaggare-saltsjobaden 301
-/takomlaggning-saltsjobaden /taklaggare-saltsjobaden 301
-/platttak-saltsjobaden /taklaggare-saltsjobaden 301
-/betongpannor-saltsjobaden /taklaggare-saltsjobaden 301
-/tegeltak-saltsjobaden /taklaggare-saltsjobaden 301
 # -> /taklaggare-alta (8)
 /takbyte-alta /taklaggare-alta 301
 /takrenovering-alta /taklaggare-alta 301
@@ -1769,12 +1761,6 @@
 /tegeltak-varmdo /taklaggare-varmdo 301
 /takmalning-varmdo /taklaggare-varmdo 301
 /bandtackning-varmdo /taklaggare-varmdo 301
-# -> /taklaggare-ingaro (5)
-/takrenovering-ingaro /taklaggare-ingaro 301
-/takomlaggning-ingaro /taklaggare-ingaro 301
-/platttak-ingaro /taklaggare-ingaro 301
-/betongpannor-ingaro /taklaggare-ingaro 301
-/tegeltak-ingaro /taklaggare-ingaro 301
 # -> /taklaggare-stavsnas (8)
 /takbyte-stavsnas /taklaggare-stavsnas 301
 /takrenovering-stavsnas /taklaggare-stavsnas 301
@@ -1871,13 +1857,6 @@
 /platttak-spillersboda /taklaggare-spillersboda 301
 /betongpannor-spillersboda /taklaggare-spillersboda 301
 /tegeltak-spillersboda /taklaggare-spillersboda 301
-# -> /taklaggare-abrahamsberg (6)
-/bandtackning-abrahamsberg /taklaggare-abrahamsberg 301
-/takbyte-abrahamsberg /taklaggare-abrahamsberg 301
-/takmalning-abrahamsberg /taklaggare-abrahamsberg 301
-/platttak-abrahamsberg /taklaggare-abrahamsberg 301
-/betongpannor-abrahamsberg /taklaggare-abrahamsberg 301
-/tegeltak-abrahamsberg /taklaggare-abrahamsberg 301
 # -> /taklaggare-rimbo (5)
 /bandtackning-rimbo /taklaggare-rimbo 301
 /takmalning-rimbo /taklaggare-rimbo 301
@@ -1993,12 +1972,6 @@
 /platttak-vallabrink /taklaggare-vallabrink 301
 /betongpannor-vallabrink /taklaggare-vallabrink 301
 /tegeltak-vallabrink /taklaggare-vallabrink 301
-# -> /taklaggare-kungsholmen (5)
-/takmalning-kungsholmen /taklaggare-kungsholmen 301
-/bandtackning-kungsholmen /taklaggare-kungsholmen 301
-/platttak-kungsholmen /taklaggare-kungsholmen 301
-/betongpannor-kungsholmen /taklaggare-kungsholmen 301
-/tegeltak-kungsholmen /taklaggare-kungsholmen 301
 # -> /taklaggare-vega (5)
 /takmalning-vega /taklaggare-vega 301
 /bandtackning-vega /taklaggare-vega 301
@@ -2010,12 +1983,6 @@
 /platttak-sodertalje /taklaggare-sodertalje 301
 /betongpannor-sodertalje /taklaggare-sodertalje 301
 /tegeltak-sodertalje /taklaggare-sodertalje 301
-# -> /taklaggare-grondal (5)
-/takmalning-grondal /taklaggare-grondal 301
-/bandtackning-grondal /taklaggare-grondal 301
-/platttak-grondal /taklaggare-grondal 301
-/betongpannor-grondal /taklaggare-grondal 301
-/tegeltak-grondal /taklaggare-grondal 301
 # -> /taklaggare-edsberg (5)
 /takmalning-edsberg /taklaggare-edsberg 301
 /bandtackning-edsberg /taklaggare-edsberg 301
@@ -2058,36 +2025,37 @@
 /platttak-balsta /taklaggare-balsta 301
 /betongpannor-balsta /taklaggare-balsta 301
 /tegeltak-balsta /taklaggare-balsta 301
-# -> /taklaggare-enkoping (5)
-/takmalning-enkoping /taklaggare-enkoping 301
-/bandtackning-enkoping /taklaggare-enkoping 301
-/platttak-enkoping /taklaggare-enkoping 301
-/betongpannor-enkoping /taklaggare-enkoping 301
-/tegeltak-enkoping /taklaggare-enkoping 301
-# -> /taklaggare-vasteras (5)
-/takmalning-vasteras /taklaggare-vasteras 301
-/bandtackning-vasteras /taklaggare-vasteras 301
-/platttak-vasteras /taklaggare-vasteras 301
-/betongpannor-vasteras /taklaggare-vasteras 301
-/tegeltak-vasteras /taklaggare-vasteras 301
-# -> /taklaggare-eskilstuna (5)
-/takmalning-eskilstuna /taklaggare-eskilstuna 301
-/bandtackning-eskilstuna /taklaggare-eskilstuna 301
-/platttak-eskilstuna /taklaggare-eskilstuna 301
-/betongpannor-eskilstuna /taklaggare-eskilstuna 301
-/tegeltak-eskilstuna /taklaggare-eskilstuna 301
-# -> /taklaggare-strangnas (5)
-/takmalning-strangnas /taklaggare-strangnas 301
-/bandtackning-strangnas /taklaggare-strangnas 301
-/platttak-strangnas /taklaggare-strangnas 301
-/betongpannor-strangnas /taklaggare-strangnas 301
-/tegeltak-strangnas /taklaggare-strangnas 301
-# -> /taklaggare-mariefred (5)
-/takmalning-mariefred /taklaggare-mariefred 301
-/bandtackning-mariefred /taklaggare-mariefred 301
-/platttak-mariefred /taklaggare-mariefred 301
-/betongpannor-mariefred /taklaggare-mariefred 301
-/tegeltak-mariefred /taklaggare-mariefred 301
+# -> /omraden/malardalen (30)
+/takmalning-enkoping /omraden/malardalen 301
+/bandtackning-enkoping /omraden/malardalen 301
+/platttak-enkoping /omraden/malardalen 301
+/betongpannor-enkoping /omraden/malardalen 301
+/tegeltak-enkoping /omraden/malardalen 301
+/takmalning-vasteras /omraden/malardalen 301
+/bandtackning-vasteras /omraden/malardalen 301
+/platttak-vasteras /omraden/malardalen 301
+/betongpannor-vasteras /omraden/malardalen 301
+/tegeltak-vasteras /omraden/malardalen 301
+/takmalning-eskilstuna /omraden/malardalen 301
+/bandtackning-eskilstuna /omraden/malardalen 301
+/platttak-eskilstuna /omraden/malardalen 301
+/betongpannor-eskilstuna /omraden/malardalen 301
+/tegeltak-eskilstuna /omraden/malardalen 301
+/takmalning-strangnas /omraden/malardalen 301
+/bandtackning-strangnas /omraden/malardalen 301
+/platttak-strangnas /omraden/malardalen 301
+/betongpannor-strangnas /omraden/malardalen 301
+/tegeltak-strangnas /omraden/malardalen 301
+/takmalning-mariefred /omraden/malardalen 301
+/bandtackning-mariefred /omraden/malardalen 301
+/platttak-mariefred /omraden/malardalen 301
+/betongpannor-mariefred /omraden/malardalen 301
+/tegeltak-mariefred /omraden/malardalen 301
+/takmalning-nykoping /omraden/malardalen 301
+/bandtackning-nykoping /omraden/malardalen 301
+/platttak-nykoping /omraden/malardalen 301
+/betongpannor-nykoping /omraden/malardalen 301
+/tegeltak-nykoping /omraden/malardalen 301
 # -> /taklaggare-nykvarn (5)
 /takmalning-nykvarn /taklaggare-nykvarn 301
 /bandtackning-nykvarn /taklaggare-nykvarn 301
@@ -2100,12 +2068,6 @@
 /platttak-gnesta /taklaggare-gnesta 301
 /betongpannor-gnesta /taklaggare-gnesta 301
 /tegeltak-gnesta /taklaggare-gnesta 301
-# -> /taklaggare-nykoping (5)
-/takmalning-nykoping /taklaggare-nykoping 301
-/bandtackning-nykoping /taklaggare-nykoping 301
-/platttak-nykoping /taklaggare-nykoping 301
-/betongpannor-nykoping /taklaggare-nykoping 301
-/tegeltak-nykoping /taklaggare-nykoping 301
 # -> /taklaggare-trosa (5)
 /takmalning-trosa /taklaggare-trosa 301
 /bandtackning-trosa /taklaggare-trosa 301
@@ -2172,19 +2134,57 @@
 /platttak-frotuna /taklaggare-frotuna 301
 /betongpannor-frotuna /taklaggare-frotuna 301
 /tegeltak-frotuna /taklaggare-frotuna 301
-
+# -> /takbyte-rimbo (1)
+/takomlaggning-rimbo /takbyte-rimbo 301
+# -> /takbyte-hallstavik (1)
+/takomlaggning-hallstavik /takbyte-hallstavik 301
+# -> /takbyte-akersberga (1)
+/takomlaggning-akersberga /takbyte-akersberga 301
+# -> /takbyte-vallentuna (1)
+/takomlaggning-vallentuna /takbyte-vallentuna 301
+# -> /takbyte-taby (1)
+/takomlaggning-taby /takbyte-taby 301
+# -> /takbyte-solna (1)
+/takomlaggning-solna /takbyte-solna 301
+# -> /takbyte-sundbyberg (1)
+/takomlaggning-sundbyberg /takbyte-sundbyberg 301
+# -> /takbyte-danderyd (1)
+/takomlaggning-danderyd /takbyte-danderyd 301
+# -> /takbyte-sollentuna (1)
+/takomlaggning-sollentuna /takbyte-sollentuna 301
+# -> /takbyte-lidingo (1)
+/takomlaggning-lidingo /takbyte-lidingo 301
+# -> /takbyte-nacka (1)
+/takomlaggning-nacka /takbyte-nacka 301
+# -> /takbyte-varmdo (1)
+/takomlaggning-varmdo /takbyte-varmdo 301
+# -> /takbyte-tyreso (1)
+/takomlaggning-tyreso /takbyte-tyreso 301
+# -> /takbyte-haninge (1)
+/takomlaggning-haninge /takbyte-haninge 301
+# -> /takbyte-ekero (1)
+/takomlaggning-ekero /takbyte-ekero 301
+# -> /takbyte-jarfalla (1)
+/takomlaggning-jarfalla /takbyte-jarfalla 301
+# -> /takbyte-huddinge (1)
+/takomlaggning-huddinge /takbyte-huddinge 301
+# -> /takbyte-enskede (1)
+/takomlaggning-enskede /takbyte-enskede 301
+# -> /takbyte-salem (1)
+/takomlaggning-salem /takbyte-salem 301
+# -> /takbyte-sodertalje (1)
+/takomlaggning-sodertalje /takbyte-sodertalje 301
 # Gren 197 (Vidars stående ja 2026-10-21 för adressändringar, beställning 2026-10-23 23:52): en ägarsida per ort. Tunna tjänst × ort-sidor i bro, botkyrka, sundbyberg, nynashamn, ekero-kommunerna som saknade 301 eller pekade på en riksomfattande
 # tjänste- eller materialsida pekas om till ortens egen ortssida. Sidor med egen text berörs inte. Belägg per rad: ledning/marknad/seo-analys-2026-10-21/belagg/197-agarsidor.md.
-
 # Gren 197 (Vidars stående ja 2026-10-21 för adressändringar, beställning 2026-10-23 23:52): en ägarsida per ort. Tunna tjänst × ort-sidor i akersberga, vaxholm, danderyd, upplands-vasby, sigtuna-kommunerna som saknade 301 eller pekade på en riksomfattande
 # tjänste- eller materialsida pekas om till ortens egen ortssida. Sidor med egen text berörs inte. Belägg per rad: ledning/marknad/seo-analys-2026-10-21/belagg/197-agarsidor.md.
-
-
 # Gren 197 (Vidars stående ja 2026-10-21 för adressändringar, beställning 2026-10-23 23:52): en ägarsida per ort. Tunna tjänst × ort-sidor i lidingo, tyreso, haninge, jarfalla, huddinge-kommunerna som saknade 301 eller pekade på en riksomfattande
 # tjänste- eller materialsida pekas om till ortens egen ortssida. Sidor med egen text berörs inte. Belägg per rad: ledning/marknad/seo-analys-2026-10-21/belagg/197-agarsidor.md.
-
 # Gren 197 (Vidars stående ja 2026-10-21 för adressändringar, beställning 2026-10-23 23:52): en ägarsida per ort. Tunna tjänst × ort-sidor i solna, varmdo, nacka, sollentuna, stockholm-kommunerna som saknade 301 eller pekade på en riksomfattande
 # tjänste- eller materialsida pekas om till ortens egen ortssida. Sidor med egen text berörs inte. Belägg per rad: ledning/marknad/seo-analys-2026-10-21/belagg/197-agarsidor.md.
+
+# Gren P1-6 (förberedd, hålls, väntar på Vidars åtgärdsplan): takomläggning-X pekas om till takbyte-X (22 orter), innerstadens 14 flerbostadsområden till /taklaggare-stockholm och alla rader som pekade på dem pekas om dit direkt (ingen kedja).
+# Mälardalens sex orter (Västerås, Strängnäs, Mariefred, Eskilstuna, Enköping, Nyköping) är avindexerade (noindex, follow); raderna som pekade på deras ortssidor pekar på /omraden/malardalen. Belägg: seo-audit/13 avsnitt 7.
 
 # Reglerna med * kommer SIST (gren 149b): Cloudflare Pages räknar en regel som står efter en dynamisk regel som dynamisk, och högst 100 dynamiska regler gäller.
 # Stod splat-raderna först föll alla exakta rader efter nr 97 bort (livekontroll 2026-10-21: 97 av 208). Ett prov (src/test/ompekning.test.ts) kräver att ingen exakt rad står efter en dynamisk.

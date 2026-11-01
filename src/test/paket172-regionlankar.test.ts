@@ -14,7 +14,7 @@ const sitemap = readFileSync(resolve(__dirname, "../../public/sitemap.xml"), "ut
 describe("gren 172: länkar från regionsidorna", () => {
   it("Stockholmsregionerna länkar till Takläggare i Stockholm, och regionsidorna till kommunernas egna sidor", () => {
     for (const r of ["Södra Stockholm", "Nordvästra Stockholm", "Västerort"]) expect(REGION_EXTRA_LINKS[r].map((l) => l.href), r).toContain("/taklaggare-stockholm");
-    expect(REGION_EXTRA_LINKS["Norra Stockholm"].map((l) => l.href)).toEqual(expect.arrayContaining(["/takbyte-sundbyberg", "/takrenovering-sundbyberg", "/takomlaggning-sundbyberg"]));
+    expect(REGION_EXTRA_LINKS["Norra Stockholm"].map((l) => l.href)).toEqual(expect.arrayContaining(["/takbyte-sundbyberg", "/takrenovering-sundbyberg", "/takbyte-sundbyberg"]));
     expect(REGION_EXTRA_LINKS["Sydvästra Stockholm"].map((l) => l.href)).toEqual(expect.arrayContaining(["/takrenovering-botkyrka", "/takrenovering-tumba", "/takbyte-ekero"]));
     expect(REGION_EXTRA_LINKS["Sydöstra Stockholm"].map((l) => l.href)).toEqual(expect.arrayContaining(["/takbyte-nynashamn", "/takrenovering-nynashamn"]));
   });

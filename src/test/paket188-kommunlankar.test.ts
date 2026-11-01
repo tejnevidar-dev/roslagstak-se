@@ -3,6 +3,7 @@
  * (takbyte, takrenovering, takomläggning) i stället för en grannkommuns, med etiketten "<tjänst> i <kommun>". Noindex-sidor länkas via tjänstens egen sida (combo-links.ts).
  */
 import { describe, expect, it } from "vitest";
+import { p16Mal, P16_INNERSTAD, P16_MALARDALEN } from "../data/konsolidering-p16";
 import { locations } from "../data/locations";
 import { hubLinksFor, kommunLankar } from "../data/hub-links";
 import { prerenderContent } from "../../scripts/prerender-content";
@@ -14,7 +15,10 @@ describe("gren 188: ortssidornas länkar till den egna kommunens tjänstesidor",
   it("Sollentunas orter länkar till Sollentuna, inte Täby", () => {
     for (const s of ["viby", "edsberg", "helenelund", "rotebro", "sjoberg"]) {
       const h = lankar(s).map((l) => l.href);
-      for (const t of ["takbyte", "takrenovering", "takomlaggning"]) expect(h, `${s}: ${t}-sollentuna`).toContain(`/${t}-sollentuna`);
+      for (const t of ["takbyte", "takrenovering", "takomlaggning"]) {
+        if (p16Mal(`/${t}-sollentuna`)) continue; // P1-6: takomläggning i Sollentuna pekas om till takbyte-sollentuna
+        expect(h, `${s}: ${t}-sollentuna`).toContain(`/${t}-sollentuna`);
+      }
       expect(h.some((x) => tjanstOrt.test(x) && x.endsWith("-taby")), `${s}: länk till Täby`).toBe(false);
     }
     expect(lankar("viby").find((l) => l.href === "/takbyte-sollentuna")?.label).toBe("Takbyte i Sollentuna");
@@ -40,7 +44,7 @@ describe("gren 188: ortssidornas länkar till den egna kommunens tjänstesidor",
   });
 
   it("Täbys orter länkar till Täby, och kommunens egen sida får ingen extra rad", () => {
-    expect(hubLinksFor("ensta").map((l) => l.href)).toEqual(expect.arrayContaining(["/takbyte-taby", "/takrenovering-taby", "/takomlaggning-taby"]));
+    expect(hubLinksFor("ensta").map((l) => l.href)).toEqual(expect.arrayContaining(["/takbyte-taby", "/takrenovering-taby", "/takbyte-taby"]));
     expect(kommunLankar("sollentuna")).toEqual([]);
     expect(kommunLankar("stockholm")).toEqual([]);
     expect(kommunLankar("taby")).toEqual([]);

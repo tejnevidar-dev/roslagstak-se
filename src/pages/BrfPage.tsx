@@ -19,6 +19,7 @@ import { toast } from "@/hooks/use-toast";
 import { trackLead } from "@/lib/analytics";
 import { skickaForfragan } from "@/lib/skicka-forfragan";
 import Falla from "@/components/Falla";
+import { ortAvindexerad } from "@/data/avindexerade-orter";
 import heroImg from "@/assets/roof-brf-hero.jpg";
 import {
   BRF_BOENDE,
@@ -379,9 +380,13 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
                   <p key={text}>{text}</p>
                 ))}
                 <p className="text-[16px]">
-                  <Link to={`/taklaggare-${place.slug}`} className="font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4">
-                    Takläggare{inPlace}
-                  </Link>
+                  {ortAvindexerad(place.slug) ? (
+                    <span className="font-semibold text-foreground">Takläggare{inPlace}</span>
+                  ) : (
+                    <Link to={`/taklaggare-${place.slug}`} className="font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4">
+                      Takläggare{inPlace}
+                    </Link>
+                  )}
                   {place.nearby.length > 0 && (
                     <>
                       {" "}· Närliggande:{" "}

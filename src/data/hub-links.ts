@@ -95,7 +95,7 @@ const ENSKILDA_LANKAR: Record<string, HubLink[]> = {
   // SEO-genomgången 2026-10-18 (U1): /taklaggare-uppsala hade 6 inlänkar. Uppsala länkar till Märsta och Sigtuna men de länkade inte tillbaka, och Enköping länkar hit men Uppsala inte dit.
   marsta: [{ href: "/taklaggare-uppsala", label: "Takläggare i Uppsala" }],
   sigtuna: [{ href: "/taklaggare-uppsala", label: "Takläggare i Uppsala" }],
-  uppsala: [{ href: "/taklaggare-enkoping", label: "Takläggare i Enköping" }],
+  // P1-6: Uppsalas länk till Enköping är borttagen (Enköping avindexeras, Mälardalen utanför Vidars område)
 };
 
 /**

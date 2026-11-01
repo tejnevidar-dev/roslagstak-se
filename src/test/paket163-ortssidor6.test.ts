@@ -11,7 +11,7 @@ import { prerenderContent } from "../../scripts/prerender-content";
 const text = (s: string) => { const l = locations.find((x) => x.slug === s)!; return JSON.stringify([l.description, l.longDescription, l.extraSections]); };
 const KRAV: Record<string, { rubrik: string; lankar: string[] }> = {
   alvsjo: { rubrik: "Det här gör vi i Älvsjö", lankar: ["/taklaggare-langsjo", "/taklaggare-langbro", "/taklaggare-orby", "/taklaggare-snattringe", "/takbyte-alvsjo", "/omraden/sodra-stockholm"] },
-  stuvsta: { rubrik: "Det här gör vi i Stuvsta", lankar: ["/takbyte-huddinge", "/takomlaggning-huddinge", "/taklaggare-huddinge"] },
+  stuvsta: { rubrik: "Det här gör vi i Stuvsta", lankar: ["/takbyte-huddinge", "/takbyte-huddinge", "/taklaggare-huddinge"] },
   djursholm: { rubrik: "Det här gör vi i Djursholm", lankar: ["/takbyte-danderyd", "/taklaggare-danderyd"] },
   trangsund: { rubrik: "Det här gör vi i Trångsund", lankar: ["/takbyte-huddinge", "/taklaggare-huddinge"] },
 };

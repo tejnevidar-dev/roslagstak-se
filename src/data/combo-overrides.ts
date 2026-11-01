@@ -1837,7 +1837,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       { to: "/taklaggare-skarpang", label: "Takläggare i Skarpäng" },
       { to: "/tjanster/takrenovering", label: "Takrenovering" },
       { to: "/takbyte-taby", label: "Takbyte i Täby" },
-      { to: "/takomlaggning-taby", label: "Takomläggning i Täby" },
+      { to: "/takbyte-taby", label: "Takomläggning i Täby" },
       { to: "/takproblem/trasiga-takpannor", label: "Trasiga eller förskjutna takpannor" },
       { to: "/takproblem/dalig-underlagspapp", label: "Dålig underlagspapp eller undertak" },
       { to: "/priser", label: "Riktpriser för takarbeten" },

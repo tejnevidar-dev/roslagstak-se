@@ -37,7 +37,7 @@ const ort: LocationHeavy = {
     },
     {
       "heading": "Det här gör vi på Lidingö",
-      "text": "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Lidingö. Ska du byta tak på Lidingö börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om varje tjänst finns på sidorna om takbyte på Lidingö och [takomläggning på Lidingö](/takomlaggning-lidingo). Fler orter i närheten finns på sidan Östra Stockholm."
+      "text": "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Lidingö. Ska du byta tak på Lidingö börjar vi med en kostnadsfri takkontroll utan förpliktelser. Mer om varje tjänst finns på sidorna om takbyte på Lidingö och [takomläggning på Lidingö](/takbyte-lidingo). Fler orter i närheten finns på sidan Östra Stockholm."
     }
   ],
   "process": {
