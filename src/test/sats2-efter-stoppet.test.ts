@@ -73,8 +73,9 @@ describe("sats efter stoppet: J1 en gång per sida", () => {
     expect(j1.villkor).toContain("Högst en gång per sida");
     expect(j1.villkor).toContain("Grisslehamn ligger på fastlandet och nämns aldrig som ö");
     expect(j1.kalla).toContain("2026-10-grisslehamn");
-    // ledning/ ligger två nivåer upp från en arbetskopia i _vy2/ och en nivå upp från webbsida/ och wt-stack/
-    const seoccFil = ["../ledning", "../../ledning"].map((r) => r + "/crm-ombyggnad/seo-cc-tillatna-pastaenden.md").find((f) => existsSync(f)) ?? "../../ledning/crm-ombyggnad/seo-cc-tillatna-pastaenden.md";
+    // ledning/ ligger två nivåer upp från en arbetskopia i _vy2/ och en nivå upp från webbsida/ och wt-stack/. I CI (GitHub Actions) finns ingen ledning/: då görs bara provet ovan.
+    const seoccFil = ["../ledning", "../../ledning"].map((r) => r + "/crm-ombyggnad/seo-cc-tillatna-pastaenden.md").find((f) => existsSync(f));
+    if (!seoccFil) return;
     const seocc = readFileSync(seoccFil, "utf8");
     const rad = seocc.split("\n").find((l) => l.startsWith("| J1 |"))!;
     for (const f of j1.formuleringar.filter((x) => !x.includes("project-texts"))) {
