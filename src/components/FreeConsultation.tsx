@@ -41,7 +41,7 @@ const FreeConsultation = () => {
                     </span>
                     <div>
                       <h3 className="font-display text-xl font-semibold text-accent-foreground">{item.title}</h3>
-                      <p className="mt-1 text-accent-foreground/65">{item.text}</p>
+                      {item.text && <p className="mt-1 text-accent-foreground/65">{item.text}</p>}
                     </div>
                   </div>
                   <a

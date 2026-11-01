@@ -48,6 +48,9 @@ const toSentences = (text: string) =>
     .map((s) => s.trim())
     .filter((s) => s.length > 25);
 
+/** Roten för briefarna (mappar villaomraden/ och innehall/). Standard är de riktiga briefarna; BRIEFROOT=<mapp> läser en kopia där pushdagens briefbyten redan är gjorda (kedjan före pushen, provet på kopia). */
+const BRIEFROOT = (process.env.BRIEFROOT ?? "../ledning/marknad").replace(/[\/]$/, "");
+
 const onlyArgIdx = process.argv.indexOf("--only");
 const only = onlyArgIdx > -1 ? new Set(process.argv[onlyArgIdx + 1].split(",")) : null;
 const verbose = process.argv.includes("--verbose");
@@ -64,7 +67,7 @@ const statusOf = (raw: string, total: number, missing: number, zeroIsNotBuilt: b
 /* ---------- 1) Ortssidor ---------- */
 
 const dirArgIdx = process.argv.indexOf("--dir");
-const locDir = dirArgIdx > -1 ? process.argv[dirArgIdx + 1] : "../ledning/marknad/villaomraden/texter";
+const locDir = dirArgIdx > -1 ? process.argv[dirArgIdx + 1] : `${BRIEFROOT}/villaomraden/texter`;
 
 /** Briefens egen **Slug:**-rad stämmer inte alltid med den slug Marknadschefen senare beslöt
  *  (t.ex. en sammanslagning som i stället blev en egen sida). Känd lista, underhålls manuellt. */
@@ -195,8 +198,8 @@ const pmAcceptedGaps: Record<string, string[]> = {
 
 type PmDir = { dir: string; kind: "takproblem" | "material"; fields: string[] };
 const pmDirs: PmDir[] = [
-  { dir: "../ledning/marknad/innehall/problemtexter", kind: "takproblem", fields: PROBLEM_FIELDS },
-  { dir: "../ledning/marknad/innehall/materialtexter", kind: "material", fields: MATERIAL_FIELDS },
+  { dir: `${BRIEFROOT}/innehall/problemtexter`, kind: "takproblem", fields: PROBLEM_FIELDS },
+  { dir: `${BRIEFROOT}/innehall/materialtexter`, kind: "material", fields: MATERIAL_FIELDS },
 ];
 
 const extractField = (chunk: string, field: string): string | null => {
@@ -272,7 +275,7 @@ const guideAcceptedGaps = [
   "Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
 ];
 
-const guideDir = "../ledning/marknad/innehall/guidetexter";
+const guideDir = `${BRIEFROOT}/innehall/guidetexter`;
 for (const file of readdirSync(resolve(guideDir)).filter((f) => f.endsWith(".md"))) {
   const raw = readFileSync(join(resolve(guideDir), file), "utf8").replace(/\r/g, "");
   const slug = raw.match(/\*\*Slug:\*\*\s*\/blogg\/([a-z0-9-]+)/)?.[1];
@@ -298,7 +301,7 @@ for (const file of readdirSync(resolve(guideDir)).filter((f) => f.endsWith(".md"
 
 /* ---------- 4) Tjänst×ort-texter (/takbyte-<ort> m.fl., ortstexter/) ---------- */
 
-const comboDir = "../ledning/marknad/innehall/ortstexter";
+const comboDir = `${BRIEFROOT}/innehall/ortstexter`;
 for (const file of readdirSync(resolve(comboDir)).filter((f) => f.endsWith(".md") && !f.startsWith("_"))) {
   const raw = readFileSync(join(resolve(comboDir), file), "utf8").replace(/\r/g, "");
   const path = raw.match(/\*\*Slug:\*\*\s*(\/[a-z0-9-]+)/)?.[1];
@@ -340,7 +343,7 @@ for (const file of readdirSync(resolve(comboDir)).filter((f) => f.endsWith(".md"
 
 // Valfri --region-dir <mapp>: regiontexterna ur en arbetskopia där pushdagens briefbyten redan är gjorda (kedjan före pushen). Utan flaggan gäller de riktiga briefarna.
 const regionDirArgIdx = process.argv.indexOf("--region-dir");
-const regionDir = regionDirArgIdx > -1 ? process.argv[regionDirArgIdx + 1] : "../ledning/marknad/innehall/regiontexter";
+const regionDir = regionDirArgIdx > -1 ? process.argv[regionDirArgIdx + 1] : `${BRIEFROOT}/innehall/regiontexter`;
 for (const file of readdirSync(resolve(regionDir)).filter((f) => f.endsWith(".md") && !f.startsWith("_"))) {
   const raw = readFileSync(join(resolve(regionDir), file), "utf8").replace(/\r/g, "");
   const path = raw.match(/\*\*Slug:\*\*\s*(\/omraden\/[a-z0-9-]+)/)?.[1];

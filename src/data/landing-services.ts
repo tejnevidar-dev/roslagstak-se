@@ -198,7 +198,7 @@ export const landingServices: LandingService[] = [
       {
         question: "Gäller ROT-avdraget?",
         answer:
-          "Själva takkontrollen är kostnadsfri. Om du sedan anlitar oss drar vi ROT-avdraget direkt på fakturan: 30 % av arbetskostnaden. Det förutsätter att du har rätt till fullt ROT-avdrag (högst 50 000 kr per person och år) och har betalat tillräckligt med skatt.",
+          "Själva takkontrollen är kostnadsfri. Om du sedan anlitar oss drar vi ROT-avdraget direkt på fakturan: 30 % av arbetskostnaden.",
       },
       {
         question: "Vem har jag kontakt med?",
@@ -231,7 +231,7 @@ export const landingServices: LandingService[] = [
     intro:
       "Som privatperson kan du få ROT-avdrag på arbetskostnaden när vi byter eller renoverar taket på din bostad. Du kan få 30 % av arbetskostnaden i skattereduktion, högst 50 000 kr per person och år. Vi drar av det direkt på fakturan.",
     listHeading: "Så fungerar ROT-avdraget på tak",
-    listIntro: "Det här är det som gäller för dig som privatperson.",
+    listIntro: "Det här är det som gäller för dig som privatperson. Uppgifterna gäller 2026 enligt Skatteverket.",
     list: [
       {
         title: "30 % av arbetskostnaden",

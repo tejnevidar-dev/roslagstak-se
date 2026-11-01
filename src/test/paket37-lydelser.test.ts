@@ -67,7 +67,7 @@ describe("paket 37b: rubriken Om <ort>", () => {
 describe("paket 37c: avståndsmeningen", () => {
   it("'<Ort> ligger cirka <X> km från vår bas i Norrtälje.' utan 'tillhör'", () => {
     const rad = (prerenderContent("/taklaggare-taby")!.paragraphs as string[]).find((p) => typeof p === "string" && p.includes("Närmaste orter i vårt område"))!;
-    expect(rad).toMatch(/^Täby ligger cirka \d+ km från vår bas i Norrtälje\. Närmaste orter/);
+    expect(rad).toMatch(/^Täby ligger cirka \d+ km fågelvägen från vår bas i Norrtälje\. Närmaste orter/); // CV1 (S3): avståndet räknas fågelvägen
     expect(rad).not.toContain("tillhör");
   });
 });
