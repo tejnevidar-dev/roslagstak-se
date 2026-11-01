@@ -34,8 +34,8 @@ describe("regel 5-rättelserna på de prioriterade sidorna (C1–C4)", () => {
 });
 
 describe("CV1: avståndet säger fågelvägen", () => {
-  it("avståndsmallen i prerender (Täby) och alla tre varianterna i location-mall.ts", () => {
-    expect(alltext("/taklaggare-taby")).toMatch(/Täby ligger cirka \d+ km fågelvägen från vår bas i Norrtälje/);
+  it("avståndsmallen i prerender (Edsbro; Täby är en säljsida) och alla tre varianterna i location-mall.ts", () => {
+    expect(alltext("/taklaggare-edsbro")).toMatch(/Edsbro ligger cirka \d+ km fågelvägen från vår bas i Norrtälje/);
     const m = las("src/data/location-mall.ts");
     for (const v of ["ungefär ${km} km fågelvägen från ${ort}", "ungefär ${km} km fågelvägen från Norrtälje", "ungefär ${km} km fågelvägen till ${ort}"]) expect(m).toContain(v);
     expect(m).not.toMatch(/ungefär \$\{km\} km (från|till) /);

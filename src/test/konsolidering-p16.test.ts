@@ -71,9 +71,9 @@ describe("P1-6: avindexering, sajtkarta och länkar", () => {
     expect(sitemap).toContain("<loc>https://roslagstak.se/takbyte-taby</loc>");
     expect(sitemap).toContain("<loc>https://roslagstak.se/taklaggare-stockholm</loc>");
   });
-  it("areaServed i schemat har inte Västerås, Strängnäs, Eskilstuna eller Enköping, men Uppsala och Gnesta står kvar", () => {
+  it("areaServed i schemat har inte Västerås, Strängnäs, Eskilstuna, Enköping, Uppsala, Knivsta eller Bålsta (S-1) och inte Gnesta (p25)", () => {
     for (const n of ["Västerås", "Strängnäs", "Eskilstuna", "Enköping"]) expect(SERVICE_KOMMUNER, n).not.toContain(n);
-    for (const n of ["Uppsala", "Gnesta"]) expect(SERVICE_KOMMUNER, n).toContain(n);
+    for (const n of ["Uppsala", "Gnesta", "Knivsta", "Bålsta"]) expect(SERVICE_KOMMUNER, n).not.toContain(n);
   });
   it("ingen förrenderad sida länkar till en omdirigerad takomläggningssida eller stadsdelssida (stadsdelarnas egna sidor undantagna: de visas aldrig)", () => {
     const fel: string[] = [];
