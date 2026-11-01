@@ -7,7 +7,12 @@ import { cookieBannerContent as c } from "@/lib/cookie-banner-content";
  *  Läser samtycket synkront vid första render (inte i en useEffect) så att rutan inte blinkar
  *  till när React tar över från den statiska kopian (se generate-static-heads.mjs). */
 const CookieBanner = () => {
-  const [open, setOpen] = useState(() => readConsent() === null);
+  // F13 etapp 1: vid hydrering måste första ritningen vara lika serverns (rutan öppen); samtycket läses direkt efter hydreringen
+  const hydrerar = typeof window !== "undefined" && (window as unknown as { __SSR_HYDRATE?: boolean }).__SSR_HYDRATE === true;
+  const [open, setOpen] = useState(() => (hydrerar ? true : readConsent() === null));
+  useEffect(() => {
+    if (hydrerar) setOpen(readConsent() === null);
+  }, [hydrerar]);
 
   useEffect(() => {
     const reopen = () => setOpen(true);

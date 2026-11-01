@@ -15,7 +15,8 @@ describe("paket 62: kritisk CSS", () => {
     expect(m).toContain('addEventListener("error", starta, { once: true })');
     expect(m).toContain("window.setTimeout(starta, 3000)");
     expect(m).toContain("if (startad) return;");
-    expect(m.split('createRoot(document.getElementById("root")!).render(<App />)').length - 1).toBe(1);
+    expect(m.split("createRoot(rot).render(<App />)").length - 1).toBe(1); // F13 etapp 1: rot är #root; sidor med data-ssr hydreras i stället
+    expect(m.split("hydrateRoot(rot, <App />)").length - 1).toBe(1);
   });
   it("byggsteget lägger kritisk CSS, en icke-blockerande länk och en noscript-länk, även på 404-sidan", () => {
     const g = lasa("scripts/generate-static-heads.mjs");

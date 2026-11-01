@@ -1,5 +1,5 @@
 /**
- * Paket 89: ruttabellen i App.tsx har tre parameterrutter i stället för drygt 2 100 egna. Provet bygger den gamla tabellen ur samma listor som förut
+ * Paket 89: ruttabellen i AppRoutes.tsx (utbruten ur App.tsx i gren 199) har tre parameterrutter i stället för drygt 2 100 egna. Provet bygger den gamla tabellen ur samma listor som förut
  * och kräver att varje gammal adress ger samma sida som förut, och att en okänd adress ger NotFound.
  */
 import { readFileSync } from "node:fs";
@@ -43,7 +43,7 @@ describe("paket 89: samma adresser ger samma sidor som den gamla ruttabellen", (
     }
   });
   it("de statiska adresserna är inte med i parameterrutten (de har egna rutter och vinner)", () => {
-    const k = readFileSync("src/App.tsx", "utf8");
+    const k = readFileSync("src/AppRoutes.tsx", "utf8");
     for (const s of ["takkontroll", "takreparation", "offert", "kontakt", "blogg", "projekt", "material", "priser", "brf"]) {
       expect(resolveTopLevelSlug(s), s).toBeNull();
       expect(k).toContain(`path="/${s}"`);
@@ -52,7 +52,7 @@ describe("paket 89: samma adresser ger samma sidor som den gamla ruttabellen", (
 });
 
 describe("paket 89: App.tsx har få rutter och ingen ruttlista byggd ur data", () => {
-  const k = readFileSync("src/App.tsx", "utf8");
+  const k = readFileSync("src/AppRoutes.tsx", "utf8");
   it("de tre parameterrutterna finns", () => {
     expect(k).toContain('<Route path="/:slug" element={<TopLevelRoute />} />');
     expect(k).toContain('<Route path="/offert/:slug" element={<OffertRoute />} />');

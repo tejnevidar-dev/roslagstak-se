@@ -1,5 +1,5 @@
 import "./lib/safe-storage-init"; // först av allt: lagring som kastar (alla kakor blockerade) ska inte stoppa sidan eller formulären
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { initClickTracking, initFormFunnelTracking } from "./lib/analytics";
@@ -17,7 +17,12 @@ const starta = () => {
   startad = true;
   const lat = document.querySelector<HTMLLinkElement>("link[data-css-lazy]");
   if (lat) lat.media = "all";
-  createRoot(document.getElementById("root")!).render(<App />);
+  const rot = document.getElementById("root")!;
+  // F13 etapp 1: sidor som förrenderats av scripts/ssr-ortssidor.ts har data-ssr och hydreras (samma träd som servern ritade); övriga ritas som förut
+  if (rot.hasAttribute("data-ssr")) {
+    (window as unknown as { __SSR_HYDRATE?: boolean }).__SSR_HYDRATE = true;
+    hydrateRoot(rot, <App />);
+  } else createRoot(rot).render(<App />);
 };
 const latCss = document.querySelector<HTMLLinkElement>("link[data-css-lazy]");
 if (latCss && !latCss.sheet) {
