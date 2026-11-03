@@ -27,6 +27,7 @@ const CTA = (name: string, prep: string) =>
   `Boka en kostnadsfri takkontroll för ditt takbyte ${prep} ${name}. Ring 070-154 36 39 eller boka online — vi svarar inom 24 timmar.`;
 
 import { TAKTVATT_COMBO_CONTENT, TAKTVATT_META, taktvattComboTitle } from "./taktvatt-text";
+import { ROT_FORBEHALL, beloppLopande } from "./prices";
 
 /** De tre indexerade taktvätt × ort-sidorna (thin-combos.ts) får samma korta text som /tjanster/taktvatt (backlog 1cl). */
 const taktvattOrt = (prep: string, name: string): ComboOverride => ({
@@ -236,7 +237,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
     description:
       "Takbyte i Huddinge: Stuvsta, Segeltorp, Snättringe, Trångsund och resten av kommunen. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten.",
     content: [
-      "En villa från 1920-talet i Stuvsta, ett hus från 1960-talet i Fullersta och en sommarstuga i Vidja som har blivit åretruntbostad: villorna i Huddinge har kommit till på olika sätt, och det märks på taken. Här går vi igenom hur villaområdena kom till, vad ett takbyte omfattar och hur du får ett fast pris innan något arbete börjar.",
+      "En villa från 1920-talet i Stuvsta, ett hus från 1960-talet i Fullersta och en sommarstuga i Vidja som har blivit åretruntbostad: villorna i [Huddinge](/taklaggare-huddinge) har kommit till på olika sätt, och det märks på taken. Här går vi igenom hur villaområdena kom till, vad ett takbyte omfattar och hur du får ett fast pris innan något arbete börjar.",
       "## Villastäder, stationssamhällen och sommarstugor",
       "Huddinge växte fram som stationssamhälle när järnvägen byggdes på 1860-talet. I Fullersta började tomter säljas 1902 under namnet Huddinge villastad. I Stuvsta bildades 1910 ett bolag som styckade tomter för egnahem, och försäljningen tog fart när stationen öppnade 1918. Snättringe och Segeltorp började bebyggas med villor vid samma tid. Enligt hitta.se är husen i Fullersta i dag främst från 1960- och 1970-talen, med villor från 1920- och 1930-talen längs Fullerstavägen.",
       "I öster, vid Nynäsbanan, skapades över 600 tomter i Trångsund mellan 1911 och 1928. Flera andra villaområden började som fritidshusområden. Vidja styckades 1910 och byggdes mest ut på 1940-talet som sommarstugeområde, och i Gladö kvarn styckades tomter för fritidshus på 1950-talet. I båda har allt fler hus blivit permanentbostäder. I Glömsta byggdes nya villor i snabb takt sedan kommunen på 1990-talet hade dragit fram vägar, vatten och avlopp.",
@@ -539,7 +540,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
     description:
       "Takbyte i Sollentuna, från Norrviken och Häggvik till Viby och Sjöberg. Betongpannor, lertegel eller plåt. Kostnadsfri takkontroll, fast pris.",
     content: [
-      "Till skillnad från kommuner som har vuxit kring en enda kärna är Sollentuna en rad samhällen längs järnvägen, vart och ett med sin egen tid och sina egna hus. Ett takbyte i Norrviken ställer därför andra frågor än ett i Viby eller Sjöberg. Här beskriver vi vad som skiljer, vilka material som finns och hur du får ett fast pris.",
+      "Till skillnad från kommuner som har vuxit kring en enda kärna är [Sollentuna](/taklaggare-sollentuna) en rad samhällen längs järnvägen, vart och ett med sin egen tid och sina egna hus. Ett takbyte i Norrviken ställer därför andra frågor än ett i Viby eller Sjöberg. Här beskriver vi vad som skiljer, vilka material som finns och hur du får ett fast pris.",
       "## Sjöar, sprickdalar och tak",
       "Sollentuna ligger i södra Uppland. Edsviken, en havsvik i Östersjön, sträcker sig in i kommunen, och sjöarna Ravalen och Norrviken ligger i sprickdalar som går i nord-sydlig riktning. Ett hus kan alltså ligga högt och öppet eller lågt och nära vatten inom samma kommundel.",
       "## Längs E4 och pendeltåget",
@@ -657,7 +658,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
     description:
       "Takbyte på villa i Sundbyberg: Duvbo, Lilla Ursvik och övriga villakvarter. Lertegel, betongpannor eller plåt. Kostnadsfri takkontroll, fast pris.",
     content: [
-      "Ett tak som har börjat släppa in vatten på en villa från förra sekelskiftet ställer ägaren inför ett annat slags beslut än samma skada på ett nybyggt hus. Huset har ett uttryck som är värt att behålla, och taket är en stor del av det. I Sundbyberg finns villorna samlade i några få kvarter mitt i en tät stad, och här går vi igenom vad ett takbyte innebär just för dem.",
+      "Ett tak som har börjat släppa in vatten på en villa från förra sekelskiftet ställer ägaren inför ett annat slags beslut än samma skada på ett nybyggt hus. Huset har ett uttryck som är värt att behålla, och taket är en stor del av det. I [Sundbyberg](/taklaggare-sundbyberg) finns villorna samlade i några få kvarter mitt i en tät stad, och här går vi igenom vad ett takbyte innebär just för dem.",
       "## Villorna i Duvbo och Lilla Ursvik",
       "Sundbyberg är en tät stad på 8,8 kvadratkilometer. Villorna finns framför allt i två stadsdelar. Duvbo domineras av cirka 300 äldre villor. Tomterna där började säljas sommaren 1899 av ett bolag, och 1923 tillkom Nya Duvbo på 98 tomter. I Lilla Ursvik byggdes 14 likadana villor åt arbetarna vid en hissfabrik, klara 1907, och senare växte ett villasamhälle fram när resten av marken styckades. En byggnadsplan för området antogs 1938. Villorna i de två stadsdelarna är alltså byggda under en lång tid.",
       "## Lerslätt, sprickdal och tät stad",
@@ -2153,6 +2154,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
     description:
       "Takomläggning i Stockholm: småstugorna i Tallkrogen och Svedmyra, villorna i Stureby och Hässelby villastad. Kostnadsfri takkontroll utan förpliktelser.",
     content: [
+      `**Kort svar.** Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor och TP20-plåt ${beloppLopande("Betongpannetak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. ${ROT_FORBEHALL}`,
       "Många av Stockholms småhus byggdes av dem som skulle bo i dem, efter ritningar som staden tog fram. Det gäller stugorna i Tallkrogen och Svedmyra lika mycket som de första villorna i Stureby. Här går vi igenom vad en takomläggning innebär, och vad som är bra att veta om husen i några av stadens villaområden.",
       "## Stureby och Svedmyra",
       "Stureby kallades först Ersta villastad och fick sitt nuvarande namn 1925. Längs Tussmötevägen, som anlades 1918, restes de första villorna enligt Wikipedia som självbyggen, av hantverkare för sig själva och sina familjer. En busslinje till Södermalm från 1923 satte fart på byggandet, och den första stadsplanen, från 1929, omfattade 36 kvarter för villor med trädgård. Villorna är från 1910-talet fram till i dag, de flesta från 1920- till 1960-talen. Radhusen från början av 1950-talet är blåmärkta av Stadsmuseet i Stockholm.",

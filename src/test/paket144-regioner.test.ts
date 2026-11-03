@@ -8,7 +8,7 @@ import { prerenderContent } from "../../scripts/prerender-content";
 describe("paket 144: Österåker", () => {
   const r = regionTexts["Österåker"];
   it("sökordet i ingressen och en rubrik 'Takläggare i Österåker' med länkarna till Åkersberga-sidorna, före 'Så går det till'", () => {
-    expect(r.intro).toContain("Den här sidan handlar om takläggare i Österåker");
+    expect(r.intro).toContain("Den här sidan handlar om [takläggare i Österåker](/taklaggare-akersberga)") // sökordsluckor: länk till ägarsidan i introt;
     const i = r.body.indexOf("## Takläggare i Österåker");
     expect(i).toBeGreaterThan(-1);
     expect(r.body[i + 1]).toContain("(/takbyte-akersberga)");

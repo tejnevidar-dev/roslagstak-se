@@ -77,7 +77,7 @@ const RegionPage = () => {
               {text?.h1 ?? `Takläggare i ${region}`}
             </h1>
             {intro && (
-              <p className="mt-6 text-lg font-light leading-relaxed text-muted-foreground">{intro}</p>
+              <p className="mt-6 text-lg font-light leading-relaxed text-muted-foreground">{renderInline(intro)}</p>
             )}
             <a
               href="tel:+46701543639"
