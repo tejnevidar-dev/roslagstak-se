@@ -2,6 +2,7 @@ import { useScrollToHash } from "@/lib/use-scroll-to-hash";
 import { ExtraBlocks, ExtraFaq } from "@/components/PageExtras";
 import { SERVICE_EXTRAS } from "@/data/page-extras";
 import { withRotForbehall } from "@/data/prices";
+import { renderInline } from "@/lib/inline-md";
 import {
   SERVICE_COPY,
   SERVICE_DETAIL_PHOTO_SLUGS,
@@ -10,6 +11,7 @@ import {
   goodToKnowBoxes,
   PRIS_SOM_AVSNITT,
   serviceDetails,
+  SERVICE_KORT_SVAR,
   serviceMeta,
   tatskiktChip,
   showsUtforandeChip,
@@ -170,6 +172,9 @@ const ServiceDetail = () => {
                 )}
               </h1>
 
+              {SERVICE_KORT_SVAR[service.slug] && (
+                <p className="max-w-xl text-[19px] font-light leading-relaxed text-muted-foreground">{renderInline(SERVICE_KORT_SVAR[service.slug])}</p>
+              )}
               <p className="max-w-xl text-[19px] font-light leading-relaxed text-muted-foreground">
                 {service.description}
               </p>
