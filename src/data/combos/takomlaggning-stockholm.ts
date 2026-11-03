@@ -6,6 +6,7 @@ const combo: ComboOverride = {
   "title": "Takomläggning i Stockholm – fast pris i offerten",
   "description": "Takomläggning i Stockholm: småstugorna i Tallkrogen och Svedmyra, villorna i Stureby och Hässelby villastad. Kostnadsfri takkontroll utan förpliktelser.",
   "content": [
+    "**Kort svar.** Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor och TP20-plåt från 1 200 kr/m², lertegel och pannplåt från 1 300 kr/m², dubbelfalsat plåttak ca 2 000 kr/m². Priserna förutsätter fullt ROT-avdrag: 30 % av arbetskostnaden, högst 50 000 kr per person och år, och att du har betalat tillräckligt med skatt. Utan ROT, eller med mindre ROT kvar, blir priset högre.",
     "Många av Stockholms småhus byggdes av dem som skulle bo i dem, efter ritningar som staden tog fram. Det gäller stugorna i Tallkrogen och Svedmyra lika mycket som de första villorna i Stureby. Här går vi igenom vad en takomläggning innebär, och vad som är bra att veta om husen i några av stadens villaområden.",
     "## Stureby och Svedmyra",
     "Stureby kallades först Ersta villastad och fick sitt nuvarande namn 1925. Längs Tussmötevägen, som anlades 1918, restes de första villorna enligt Wikipedia som självbyggen, av hantverkare för sig själva och sina familjer. En busslinje till Södermalm från 1923 satte fart på byggandet, och den första stadsplanen, från 1929, omfattade 36 kvarter för villor med trädgård. Villorna är från 1910-talet fram till i dag, de flesta från 1920- till 1960-talen. Radhusen från början av 1950-talet är blåmärkta av Stadsmuseet i Stockholm.",

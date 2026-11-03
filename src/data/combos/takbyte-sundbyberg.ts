@@ -6,7 +6,7 @@ const combo: ComboOverride = {
   "title": "Takbyte i Sundbyberg – villatak i Duvbo och Ursvik",
   "description": "Takbyte på villa i Sundbyberg: Duvbo, Lilla Ursvik och övriga villakvarter. Lertegel, betongpannor eller plåt. Kostnadsfri takkontroll, fast pris.",
   "content": [
-    "Ett tak som har börjat släppa in vatten på en villa från förra sekelskiftet ställer ägaren inför ett annat slags beslut än samma skada på ett nybyggt hus. Huset har ett uttryck som är värt att behålla, och taket är en stor del av det. I Sundbyberg finns villorna samlade i några få kvarter mitt i en tät stad, och här går vi igenom vad ett takbyte innebär just för dem.",
+    "Ett tak som har börjat släppa in vatten på en villa från förra sekelskiftet ställer ägaren inför ett annat slags beslut än samma skada på ett nybyggt hus. Huset har ett uttryck som är värt att behålla, och taket är en stor del av det. I [Sundbyberg](/taklaggare-sundbyberg) finns villorna samlade i några få kvarter mitt i en tät stad, och här går vi igenom vad ett takbyte innebär just för dem.",
     "## Villorna i Duvbo och Lilla Ursvik",
     "Sundbyberg är en tät stad på 8,8 kvadratkilometer. Villorna finns framför allt i två stadsdelar. Duvbo domineras av cirka 300 äldre villor. Tomterna där började säljas sommaren 1899 av ett bolag, och 1923 tillkom Nya Duvbo på 98 tomter. I Lilla Ursvik byggdes 14 likadana villor åt arbetarna vid en hissfabrik, klara 1907, och senare växte ett villasamhälle fram när resten av marken styckades. En byggnadsplan för området antogs 1938. Villorna i de två stadsdelarna är alltså byggda under en lång tid.",
     "## Lerslätt, sprickdal och tät stad",

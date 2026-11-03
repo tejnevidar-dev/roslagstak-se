@@ -1220,7 +1220,9 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
       title: rt?.title ?? `Takläggare i ${region}`,
       description: rt?.description ?? `Takbyte, takrenovering och plåtarbeten i ${region} — ${places.length} orter. Fast pris efter kostnadsfri takkontroll, 10 års utförandegaranti. Ring ${PHONE}.`,
       h1: rt?.h1 ?? `Takläggare i ${region}`,
-      intro: rt?.intro ?? regionIntros[region] ?? `Takbyte, takrenovering och plåtarbeten i ${region}.`,
+      // Länkar i introt (sökordsluckor, grind 418): texten utan markdown, länkarna som inlineLinks och i länklistan
+      intro: stripInlineMd(rt?.intro ?? regionIntros[region] ?? `Takbyte, takrenovering och plåtarbeten i ${region}.`),
+      inlineLinks: rt?.intro ? inlineMdLinks(rt.intro) : undefined,
       ...buildBody([
         ...(rt ? rt.body.map((p) => (isHeading(p) ? { h: stripInlineMd(p) } : stripInlineMd(p))) : []),
         ...(villaAreasParagraph(regionSlugs[region]) ? [villaAreasParagraph(regionSlugs[region])!] : []),
@@ -1238,6 +1240,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         ...primaryLinks,
         { href: "/omraden", label: "Alla områden i Roslagen och Storstockholm" },
         ...villaAreaLinks(regionSlugs[region]),
+        ...(rt?.intro ? inlineMdLinks(rt.intro) : []),
         ...(rt ? rt.body.flatMap(inlineMdLinks) : []),
         ...(regionNeighbors[region] ?? []).map((n) => ({ href: `/omraden/${regionSlugs[n]}`, label: regionLinkLabel(n) })),
         ...(REGION_EXTRA_LINKS[region] ?? []),

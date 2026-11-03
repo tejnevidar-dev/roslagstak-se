@@ -6,7 +6,7 @@ const combo: ComboOverride = {
   "title": "Takbyte i Sollentuna – fast pris och takkontroll",
   "description": "Takbyte i Sollentuna, från Norrviken och Häggvik till Viby och Sjöberg. Betongpannor, lertegel eller plåt. Kostnadsfri takkontroll, fast pris.",
   "content": [
-    "Till skillnad från kommuner som har vuxit kring en enda kärna är Sollentuna en rad samhällen längs järnvägen, vart och ett med sin egen tid och sina egna hus. Ett takbyte i Norrviken ställer därför andra frågor än ett i Viby eller Sjöberg. Här beskriver vi vad som skiljer, vilka material som finns och hur du får ett fast pris.",
+    "Till skillnad från kommuner som har vuxit kring en enda kärna är [Sollentuna](/taklaggare-sollentuna) en rad samhällen längs järnvägen, vart och ett med sin egen tid och sina egna hus. Ett takbyte i Norrviken ställer därför andra frågor än ett i Viby eller Sjöberg. Här beskriver vi vad som skiljer, vilka material som finns och hur du får ett fast pris.",
     "## Sjöar, sprickdalar och tak",
     "Sollentuna ligger i södra Uppland. Edsviken, en havsvik i Östersjön, sträcker sig in i kommunen, och sjöarna Ravalen och Norrviken ligger i sprickdalar som går i nord-sydlig riktning. Ett hus kan alltså ligga högt och öppet eller lågt och nära vatten inom samma kommundel.",
     "## Längs E4 och pendeltåget",
