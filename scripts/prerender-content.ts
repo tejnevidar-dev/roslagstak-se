@@ -1266,7 +1266,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
     const prep = ortPrep(loc);
     const brfPlaceFaqs = brfFaqsFor({ name: loc.name, prep });
     return {
-      title: `Takbyte BRF ${prep} ${loc.name} — bostadsrättsföreningar`,
+      title: `Takbyte BRF ${prep} ${loc.name} – bostadsrättsföreningar`,
       description: `Takbyte och takkontroll för bostadsrättsföreningar ${prep} ${loc.name}. Fast pris efter kostnadsfri takkontroll och 10 års utförandegaranti.`,
       h1: `Takbyte för bostadsrättsföreningar ${prep} ${loc.name}, med underlag styrelsen kan besluta på`,
       intro: brfHeroIntro({ name: loc.name }),

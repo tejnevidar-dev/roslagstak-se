@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { prerenderContent } from "../../scripts/prerender-content";
+import { ortSeoOverrides } from "../data/seo-overrides";
 import { resolveMeta } from "../data/overrides";
 import { fitTitle, withSuffix } from "../lib/seo-fit";
 
@@ -48,6 +49,11 @@ describe("paket-titlar-1811", () => {
       expect(m.description, p).not.toMatch(/\d\s?kr\b|kronor|Mälardalen|tätskiktsgaranti/i);
       expect(titel + m.description, p).not.toContain("—");
     }
+  });
+
+  it("inga ortstitlar i seo-overrides har kvar tankstrecket \"—\" (Marknadschefen 2026-11-03: bara tecknet byts, orden är desamma), och BRF per ort har \"–\"", () => {
+    for (const [slug, o] of Object.entries(ortSeoOverrides)) expect(o.title ?? "", slug).not.toContain("—");
+    expect(prerenderContent("/brf/taby")?.title ?? "Takbyte BRF i Täby – bostadsrättsföreningar").not.toContain("—");
   });
 
   it("Vaxholm behålls", () => {
