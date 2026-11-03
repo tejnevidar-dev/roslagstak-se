@@ -20,7 +20,7 @@ import { avindexeradeGuidevagar, synligaGuider } from "../src/data/avindexerade-
 import { generateServiceLocationFAQs } from "../src/data/location-faqs";
 import { ATGARDER_RAD, ATGARDER_RUBRIK, problems, SAKERHETSRUTA } from "../src/data/problems";
 import { materials, MATERIAL_PRIS_LANK } from "../src/data/materials";
-import { MATERIAL_PRISAVSNITT, prisAvsnittForSpegel } from "../src/data/material-prices";
+import { MATERIAL_KORT_SVAR, MATERIAL_PRISAVSNITT, prisAvsnittForSpegel } from "../src/data/material-prices";
 import { RIKTPRIS_MATERIAL, RIKTPRIS_TEXT, RIKTPRIS_TILLVAL, RIKTPRIS_FRISKRIVNING, TILLVAL_FRISKRIVNING, TILLVAL_MENING, riktprisRad, tillvalRad, RIKTPRIS_LANKTEXT } from "../src/data/riktpris";
 import { MATERIAL_EXTRAS, SERVICE_EXTRAS } from "../src/data/page-extras";
 import { projectTexts } from "../src/data/project-texts";
@@ -993,7 +993,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
       title: d.metaTitle,
       description: d.metaDescription,
       h1: material.title,
-      intro: d.intro,
+      intro: MATERIAL_KORT_SVAR[material.slug] ? `${stripInlineMd(MATERIAL_KORT_SVAR[material.slug])} ${d.intro}` : d.intro,
       inlineLinks: [
         ...(MATERIAL_PRISAVSNITT[material.slug]?.stycken.flatMap(inlineMdLinks) ?? []),
         ...(MATERIAL_EXTRAS[material.slug] ? MATERIAL_EXTRAS[material.slug].faqs.flatMap((f) => inlineMdLinks(f.answer)) : []),
