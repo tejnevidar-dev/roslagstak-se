@@ -309,9 +309,9 @@ for (const path of ["/taklaggare-norrtalje", "/taklaggare-taby", "/taklaggare-ak
 for (const [path, mening, rubrik, inte] of [
   ["/taklaggare-bromma", "bromma hör till västerort i vår områdesindelning.", "om bromma och takläggning i västerort", "västerort i roslagen"],
   ["/taklaggare-solna", "solna hör till norra stockholm i vår områdesindelning.", "om solna och takläggning i norra stockholm", "norra stockholm i roslagen"],
-  // Paket 37 (7a): Blidö och Hallstavik ligger i regioner med rubriken "Om <ort>"
+  // Paket 37 (7a): Blidö och Älmsta ligger i regioner med rubriken "Om <ort>"
   ["/taklaggare-blido", "blidö hör till mellersta skärgården i vår områdesindelning.", "om blidö", "skärgården i roslagen i roslagen"],
-  ["/taklaggare-hallstavik", "hallstavik hör till norra roslagen i vår områdesindelning.", "om hallstavik", "norra roslagen i roslagen"],
+  ["/taklaggare-almsta", "älmsta hör till norra roslagen i vår områdesindelning.", "om älmsta", "norra roslagen i roslagen"], // Hallstavik är en säljsida (saljsidor.ts) utan den här meningen
 ]) {
   const { html } = await hamta(path);
   const stat = synligStatisk(html);
