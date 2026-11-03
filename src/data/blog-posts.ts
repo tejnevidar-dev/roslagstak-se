@@ -1,3 +1,5 @@
+import { ROT_FORBEHALL, beloppLopande } from "./prices";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -222,6 +224,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "3 min",
     keywords: ["betongpannor eller tegel","tegelpannor eller betongpannor","lertegel vs betong","skillnad betongpannor tegel"],
     content: [
+      `**Kort svar.** Båda är takpannor som läggs på samma sätt, och båda är tunga material. Välj lertegel om huset har tegeltak i dag och du vill behålla uttrycket, eller om det traditionella tegelutseendet är viktigt för huset. Välj betongpannor om du vill ha ett pannat tak i en bestämd kulör, till exempel svart, och ett jämnt, stramt intryck. Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}, lertegel ${beloppLopande("Lertegeltak")}. ${ROT_FORBEHALL}`,
       "Ska taket bytas och du vill ha ett pannat tak står valet mellan betongpannor och lertegel. På avstånd kan de se nästan likadana ut, och de läggs på samma sätt. Men materialen är olika, och det märks i utseende, vikt och hur taket åldras. Här går vi igenom skillnaderna så att du kan välja det som passar ditt hus.",
       "## Samma princip, olika material",
       "Båda typerna är takpannor som läggs på bärläkt över ströläkt och ett underlag. Pannorna leder bort vattnet, och underlaget under dem är takets andra skydd. Nockpannor, fotplåt, vindskivor, skorstensbeslag och avvattning hör till samma taksystem oavsett vilken panna du väljer.",
@@ -392,6 +395,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "4 min",
     keywords: ["rot-avdrag takbyte","rotavdrag tak","rot avdrag takomläggning","rotavdrag byta tak","rot takrenovering"],
     content: [
+      `**Kort svar.** Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden för takbyte och takrenovering, och avdraget dras direkt på fakturan. Hur stort avdraget blir avgör Skatteverket. Våra riktpriser är efter ROT-avdrag. ${ROT_FORBEHALL}`,
       "Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden när du byter eller lägger om taket, och avdraget dras direkt på fakturan. Här går vi igenom vilka villkor Skatteverket ställer, vad som inte ger avdrag och hur det går till i praktiken. Mer om hur vi hanterar det finns på sidan om [ROT-avdrag](/rot-avdrag).",
       "## Det här säger Skatteverket",
       "Uppgifterna nedan kommer från Skatteverkets sida \"Så fungerar rotavdraget\".",
@@ -437,6 +441,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "3 min",
     keywords: ["när byta tak","tecken på att taket behöver bytas","dags att byta tak","hur vet man om taket är dåligt"],
     content: [
+      "**Kort svar.** Det finns inget årtal som säger när ett tak är slut. Det som går att lita på är tecknen: pannor som är spruckna, saknas eller har glidit, rost på plåt och beslag, en taklinje som inte är rak, och mörka fläckar eller mjukt trä på vinden. Ett enstaka tecken betyder sällan att hela taket måste bytas. Samma problem på flera ställen, eller nya skador år efter år, talar för att taket som helhet har åldrats.",
       "Det finns inget årtal som säger när ett tak är slut. Två tak som lades samma år kan vara i helt olika skick, beroende på material, utförande, läge och hur de har skötts. Det som går att lita på är tecknen. Här går vi igenom vad du kan se själv, från marken och från vinden, och vad tecknen brukar betyda.",
       "## Börja från marken",
       "Gå runt huset en ljus dag och titta på taket från några olika håll. En kikare eller mobilkamerans zoom räcker långt. Gå aldrig upp på taket själv.",
@@ -548,6 +553,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "2 min",
     keywords: ["hur länge håller tak","livslängd tak","takbyte när","takmaterial skick"],
     content: [
+      "**Kort svar.** Två tak som lades samma år kan vara i helt olika skick. Hur just ditt tak mår går bara att se på taket. Det gör en takkontroll.",
       "Det går inte att svara med ett antal år. Hur länge ett tak håller beror på material, utförande, läge och hur det har skötts, och två tak som lades samma år kan vara i helt olika skick. Tillverkarens uppgifter och garantier gäller för varje material. Det som går att bedöma är taket självt, och det gör en [takkontroll](/takkontroll).",
       "## Vad som avgör hur länge taket håller",
       "**Materialet.** Plåt skyddas av sin ytbehandling, och när den skadas kan stålet rosta, se [rostig plåt](/takproblem/rostig-plat). [Betongpannor](/material/betongpannor) kan få ett poröst ytskikt och påväxt, och [lertegel](/tjanster/tegeltak) åldras med patina. Enskilda pannor kan gå sönder och bytas utan att hela taket behöver göras om.",
@@ -624,7 +630,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "4 min",
     keywords: ["vad kostar ett takbyte","kostnad takbyte","pris takbyte","takbyte pris per kvm","byta tak kostnad"],
     content: [
-      "Det korta svaret: från 1 200 kr per kvadratmeter efter ROT-avdrag, inkl. moms, för betongpannor och TP20-plåt. Priset förutsätter fullt ROT-avdrag. Det längre svaret: det beror på ditt tak, och ett fast pris får du först när någon har tittat på taket på plats. Här går vi igenom våra riktpriser, vad som påverkar priset och vad som ingår. Alla aktuella priser finns på [prissidan](/priser).",
+      `Det korta svaret: från 1 200 kr per kvadratmeter efter ROT-avdrag, inkl. moms, för betongpannor och TP20-plåt. ${ROT_FORBEHALL} Det längre svaret: det beror på ditt tak, och ett fast pris får du först när någon har tittat på taket på plats. Här går vi igenom våra riktpriser, vad som påverkar priset och vad som ingår. Alla aktuella priser finns på [prissidan](/priser).`,
       "## Riktpriser per material",
       "Riktpriser nedan är efter ROT-avdrag och inkl. moms, med standardställning. Byggställning ingår. Tillägg kan tillkomma vid komplex ställning, och det framgår i offerten. Priserna förutsätter fullt ROT-avdrag: 30 % av arbetskostnaden, högst 50 000 kr per person och år, och att du har betalat tillräckligt med skatt. Utan ROT, eller med mindre ROT kvar, blir priset högre.",
       "**[Betongpannor](/material/betongpannor):** från 1 200 kr/m², efter ROT-avdrag, inkl. moms.",
