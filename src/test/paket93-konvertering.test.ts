@@ -87,7 +87,8 @@ describe("paket 93: /tjanster/takomlaggning (T2, T3, T4, T5), T1 orörd", () => 
   });
   it("T1 (raden under rubriken) är orörd: Vidars beslut väntar", () => {
     const s = prerenderContent("/tjanster/takomlaggning")!;
-    expect(s.intro).toBe("Komplett takbyte där vi byter takmaterial, ser över råspont och underlagstäckning och utför allt enligt AMA.");
+    // Kort svar (sökordsluckorna, Innehåll 2026-11-03) står först i introt; raden under rubriken står kvar oförändrad sist
+    expect(s.intro.endsWith("Komplett takbyte där vi byter takmaterial, ser över råspont och underlagstäckning och utför allt enligt AMA.")).toBe(true);
   });
 });
 
