@@ -3416,6 +3416,174 @@
       "fore": "Takläggare i Åkersberga, Österskär och Brevik i Österåkers kommun. Kostnadsfri takkontroll och fast pris i offerten.",
       "efter": "Takläggare i Åkersberga, Österskär och Brevik i Österåkers kommun. Kostnadsfri takkontroll och fast pris i offerten. Svar inom 24 timmar.",
       "tid": "2026-10-18T21:36:00+02:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0001",
+      "path": "/taklaggare-norrtalje",
+      "falt": "title",
+      "fore": "Takläggare i Norrtälje – takläggning till fast pris",
+      "efter": "Takläggare i Norrtälje – byta tak, takläggning | RoslagsTak",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0002",
+      "path": "/taklaggare-norrtalje",
+      "falt": "description",
+      "fore": "Takfirma med bas i Norrtälje. Takläggning i staden, i Rimbo, Hallstavik och på öarna. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten.",
+      "efter": "Takfirma med bas i Norrtälje. Byta tak, takläggning och takarbeten i Norrtälje kommun. Kostnadsfri takkontroll och fast pris i offerten.",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0003",
+      "path": "/taklaggare-taby",
+      "falt": "title",
+      "fore": "Takläggare i Täby – takläggning, fast pris",
+      "efter": "Takläggare i Täby – takarbeten, takrenovering | RoslagsTak",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0004",
+      "path": "/taklaggare-taby",
+      "falt": "description",
+      "fore": "Takbyte och takomläggning i Täby. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Svar inom 24 timmar.",
+      "efter": "Takarbeten, takrenovering och takbyte i Täby. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten. Vi svarar inom 24 timmar.",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0005",
+      "path": "/taklaggare-akersberga",
+      "falt": "title",
+      "fore": "Takläggare i Åkersberga – takläggning, fast pris",
+      "efter": "Takläggare i Åkersberga – takläggning, takbyte | RoslagsTak",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0006",
+      "path": "/taklaggare-akersberga",
+      "falt": "description",
+      "fore": "Takläggare i Åkersberga: takbyte och takomläggning i centralorten i Österåker, mellan Täby och Norrtälje. Kostnadsfri takkontroll och fast pris.",
+      "efter": "Takläggning och takbyte i Åkersberga och Österåker. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten. Bas i Norrtälje.",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0007",
+      "path": "/taklaggare-vallentuna",
+      "falt": "title",
+      "fore": "Takläggare i Vallentuna – takläggning, fast pris",
+      "efter": "Takläggare i Vallentuna – byta tak, fast pris | RoslagsTak",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0008",
+      "path": "/taklaggare-vallentuna",
+      "falt": "description",
+      "fore": "Takbyte och takomläggning i Vallentuna. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Svar inom 24 timmar.",
+      "efter": "Byta tak eller renovera taket i Vallentuna. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten. Vi svarar inom 24 timmar.",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0009",
+      "path": "/taklaggare-danderyd",
+      "falt": "title",
+      "fore": "Takläggare i Danderyd — Takbyte & Takrenovering",
+      "efter": "Takläggare i Danderyd – takrenovering, takbyte | RoslagsTak",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0010",
+      "path": "/taklaggare-danderyd",
+      "falt": "description",
+      "fore": "Takläggare i Danderyd: takbyte och takomläggning i villastäderna Djursholm, Stocksund, Enebyberg och Danderyd. Kostnadsfri takkontroll och fast pris.",
+      "efter": "Takrenovering och takbyte i Djursholm, Stocksund, Enebyberg och Danderyd. Kostnadsfri takkontroll och fast pris i offerten.",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0011",
+      "path": "/taklaggare-lidingo",
+      "falt": "title",
+      "fore": "Takläggare på Lidingö — Takbyte & Takrenovering",
+      "efter": "Takläggare på Lidingö – byta tak, fast pris | RoslagsTak",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0012",
+      "path": "/taklaggare-lidingo",
+      "falt": "description",
+      "fore": "Takläggare på Lidingö. Takfirma med bas i Norrtälje. Kostnadsfri takkontroll utan förpliktelser, fast pris i offerten och 10 års utförandegaranti.",
+      "efter": "Takbyte och takrenovering på Lidingö. Takfirma med bas i Norrtälje. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten.",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0013",
+      "path": "/taklaggare-stockholm",
+      "falt": "title",
+      "fore": "Takläggare i Stockholm – takbyte, fast pris",
+      "efter": "Takläggare i Stockholm – byta tak, fast pris | RoslagsTak",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0014",
+      "path": "/taklaggare-stockholm",
+      "falt": "description",
+      "fore": "Takläggare i Stockholm: takbyte och takomläggning i ytterstadens villor, från Bromma och Hässelby till Enskede. Kostnadsfri takkontroll och fast pris.",
+      "efter": "Byta tak på villa i Stockholm, från Bromma och Hässelby till Enskede. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten.",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0015",
+      "path": "/taklaggare-norrtalje",
+      "falt": "h1",
+      "fore": "Takläggare i Norrtälje — takbyte & takrenovering",
+      "efter": "Takläggare i Norrtälje – byta tak, takläggning",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0016",
+      "path": "/taklaggare-taby",
+      "falt": "h1",
+      "fore": "Takläggare i Täby — takbyte & takrenovering",
+      "efter": "Takläggare i Täby – takarbeten, takrenovering",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0017",
+      "path": "/taklaggare-akersberga",
+      "falt": "h1",
+      "fore": "Takläggare i Åkersberga — takbyte & takrenovering",
+      "efter": "Takläggare i Åkersberga – takläggning, takbyte",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0018",
+      "path": "/taklaggare-vallentuna",
+      "falt": "h1",
+      "fore": "Takläggare i Vallentuna — takbyte & takrenovering",
+      "efter": "Takläggare i Vallentuna – byta tak, fast pris",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0019",
+      "path": "/taklaggare-danderyd",
+      "falt": "h1",
+      "fore": "Takläggare i Danderyd — takbyte & takrenovering",
+      "efter": "Takläggare i Danderyd – takrenovering, takbyte",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0020",
+      "path": "/taklaggare-lidingo",
+      "falt": "h1",
+      "fore": "Takläggare på Lidingö — takbyte & takrenovering",
+      "efter": "Takläggare på Lidingö – byta tak, fast pris",
+      "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-11-18-0021",
+      "path": "/taklaggare-stockholm",
+      "falt": "h1",
+      "fore": "Takläggare i Stockholm — takbyte & takrenovering",
+      "efter": "Takläggare i Stockholm – byta tak, fast pris",
+      "tid": "2026-11-18T07:00:00+01:00"
     }
   ]
 }

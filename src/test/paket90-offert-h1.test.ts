@@ -17,6 +17,6 @@ describe("paket 90: /offert har samma h1 före och efter React", () => {
   });
   it("det gamla h1 är borta ur serverns HTML för /offert och titeln är orörd", () => {
     expect(sida.h1).not.toContain("Roslagen");
-    expect(sida.title).toBe("Offert på takbyte — fast pris efter kostnadsfri takkontroll");
+    expect(sida.title).toBe("Offert på takbyte – fast pris efter kostnadsfri takkontroll");
   });
 });

@@ -21,7 +21,7 @@ const ProjectsPage = () => {
   return (
     <>
       <SEOHead
-        title="Referensjobb — riktiga takprojekt i Roslagen"
+        title="Referensjobb – riktiga takprojekt i Roslagen"
         description="Se riktiga takprojekt vi har utfört i Roslagen, med bilder och fakta om material, omfattning och plats."
         canonical="https://roslagstak.se/projekt"
       />

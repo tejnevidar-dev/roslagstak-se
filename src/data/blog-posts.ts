@@ -762,7 +762,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "eternittak-asbest-sanering",
-    title: "Eternittak och asbest: det här gäller inför takbyte",
+    title: "Eternittak och asbest: behörig saneringsfirma",
     excerpt: "Har du eternittak? Det här säger Arbetsmiljöverket om asbest, och så går ett takbyte till när saneringen görs av en behörig saneringsfirma.",
     date: "2026-04-11",
     updated: "2026-10-03",

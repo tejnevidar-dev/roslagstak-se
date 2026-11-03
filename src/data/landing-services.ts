@@ -31,7 +31,7 @@ export const landingServices: LandingService[] = [
   {
     slug: "takreparation",
     path: "/takreparation",
-    seoTitle: "Takreparation — läckage och trasiga takpannor",
+    seoTitle: "Takreparation – läckage och trasiga takpannor",
     seoDescription:
       "Läcker taket eller är pannor trasiga? Vi gör en kostnadsfri takkontroll, lämnar fast pris och lagar. 10 års utförandegaranti. Svar inom 24 timmar.",
     breadcrumb: "Takreparation",
@@ -138,7 +138,7 @@ export const landingServices: LandingService[] = [
   {
     slug: "takkontroll",
     path: "/takkontroll",
-    seoTitle: "Kostnadsfri takkontroll av ditt tak — fast pris",
+    seoTitle: "Kostnadsfri takkontroll av ditt tak – fast pris",
     seoDescription:
       "Kostnadsfri takkontroll: en av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Utan förpliktelser. Fast pris i offerten om något behöver åtgärdas. Svar inom 24 timmar.",
     breadcrumb: "Kostnadsfri takkontroll",
@@ -221,7 +221,7 @@ export const landingServices: LandingService[] = [
   {
     slug: "rot-avdrag",
     path: "/rot-avdrag",
-    seoTitle: "ROT-avdrag på tak — 30 % av arbetskostnaden",
+    seoTitle: "ROT-avdrag på tak – 30 % av arbetskostnaden",
     seoDescription:
       "ROT-avdrag på takbyte och takarbeten: 30 % av arbetskostnaden, högst 50 000 kr per person och år. Vi drar av det direkt på fakturan. Fast pris.",
     breadcrumb: "ROT-avdrag",
@@ -407,7 +407,7 @@ export const landingServices: LandingService[] = [
   {
     slug: "hangrannor",
     path: "/hangrannor",
-    seoTitle: "Hängrännor och stuprör — byte och nyinstallation",
+    seoTitle: "Hängrännor och stuprör – byte och nyinstallation",
     seoDescription:
       "Nya hängrännor och stuprör. Fast pris efter kostnadsfri takkontroll och 10 års utförandegaranti.",
     breadcrumb: "Hängrännor och stuprör",

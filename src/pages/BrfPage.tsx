@@ -246,7 +246,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
   return (
     <>
       <SEOHead
-        title={place ? `Takbyte BRF${inPlace} — bostadsrättsföreningar` : "Takbyte för BRF — bostadsrättsföreningar"}
+        title={place ? `Takbyte BRF${inPlace} — bostadsrättsföreningar` : "Takbyte för BRF – bostadsrättsföreningar"}
         description={
           place
             ? `Takbyte och takkontroll för bostadsrättsföreningar${inPlace}. Fast pris efter kostnadsfri takkontroll och 10 års utförandegaranti.`

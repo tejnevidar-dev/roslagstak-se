@@ -24,7 +24,7 @@ describe("paket 162: titlar", () => {
   });
   it("Västerås och Vallentuna är orörda (nej respektive väntar), och beskrivningen på Stockholm är densamma som förut", () => {
     expect(ortSeoOverrides.vasteras.title).toBe("Takläggare i Västerås – fast pris efter takkontroll");
-    expect(resolveMeta("/taklaggare-vallentuna", bas).title).toBe("Takläggare i Vallentuna – takläggning, fast pris");
+    expect(resolveMeta("/taklaggare-vallentuna", bas).title).toBe("Takläggare i Vallentuna – byta tak, fast pris | RoslagsTak");
     expect(ortSeoOverrides.stockholm.description).toBe("Takläggare i Stockholm: takbyte och takomläggning i ytterstadens villor, från Bromma och Hässelby till Enskede. Kostnadsfri takkontroll och fast pris.");
   });
 });

@@ -467,6 +467,7 @@ export const locations: LocationData[] = [
   {
     slug: "norrtalje",
     name: "Norrtälje",
+    h1Override: "Takläggare i Norrtälje – byta tak, takläggning",
     region: "Kusten",
     isIsland: false,
     description:
@@ -748,6 +749,7 @@ export const locations: LocationData[] = [
   {
     slug: "akersberga",
     name: "Åkersberga",
+    h1Override: "Takläggare i Åkersberga – takläggning, takbyte",
     region: "Österåker",
     isIsland: false,
     description:
@@ -792,6 +794,7 @@ export const locations: LocationData[] = [
   {
     slug: "vallentuna",
     name: "Vallentuna",
+    h1Override: "Takläggare i Vallentuna – byta tak, fast pris",
     region: "Roslagens inland",
     isIsland: false,
     description:
@@ -813,6 +816,7 @@ export const locations: LocationData[] = [
   {
     slug: "taby",
     name: "Täby",
+    h1Override: "Takläggare i Täby – takarbeten, takrenovering",
     region: "Roslagens inland",
     isIsland: false,
     description:
@@ -1570,6 +1574,7 @@ export const locations: LocationData[] = [
   {
     slug: "stockholm",
     name: "Stockholm",
+    h1Override: "Takläggare i Stockholm – byta tak, fast pris",
     region: "Stockholms stad",
     isIsland: false,
     description:
@@ -1783,6 +1788,7 @@ export const locations: LocationData[] = [
   {
     slug: "danderyd",
     name: "Danderyd",
+    h1Override: "Takläggare i Danderyd – takrenovering, takbyte",
     region: "Norra Stockholm",
     isIsland: false,
     description:
@@ -1825,6 +1831,7 @@ export const locations: LocationData[] = [
   {
     slug: "lidingo",
     name: "Lidingö",
+    h1Override: "Takläggare på Lidingö – byta tak, fast pris",
     region: "Östra Stockholm",
     isIsland: true,
     description:

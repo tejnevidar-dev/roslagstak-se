@@ -109,38 +109,86 @@
     },
     "/taklaggare-akersberga": {
       "title": {
-        "id": "manuell-2026-10-18-0007",
-        "text": "Takläggare i Åkersberga – takläggning, fast pris",
-        "andrad": "2026-10-18",
-        "orsak": "Manuell ändring (Marknadschefens grind 2026-10-18, SEO-genomgången Roslagen), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-11-18-0005",
+        "text": "Takläggare i Åkersberga – takläggning, takbyte | RoslagsTak",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
+      },
+      "description": {
+        "id": "manuell-2026-11-18-0006",
+        "text": "Takläggning och takbyte i Åkersberga och Österåker. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten. Bas i Norrtälje.",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
+      }
+    },
+    "/taklaggare-danderyd": {
+      "title": {
+        "id": "manuell-2026-11-18-0009",
+        "text": "Takläggare i Danderyd – takrenovering, takbyte | RoslagsTak",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
+      },
+      "description": {
+        "id": "manuell-2026-11-18-0010",
+        "text": "Takrenovering och takbyte i Djursholm, Stocksund, Enebyberg och Danderyd. Kostnadsfri takkontroll och fast pris i offerten.",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
+      }
+    },
+    "/taklaggare-lidingo": {
+      "title": {
+        "id": "manuell-2026-11-18-0011",
+        "text": "Takläggare på Lidingö – byta tak, fast pris | RoslagsTak",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
+      },
+      "description": {
+        "id": "manuell-2026-11-18-0012",
+        "text": "Takbyte och takrenovering på Lidingö. Takfirma med bas i Norrtälje. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten.",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
       }
     },
     "/taklaggare-norrtalje": {
       "title": {
-        "id": "manuell-2026-10-04-0029",
-        "text": "Takläggare i Norrtälje – takläggning till fast pris",
-        "andrad": "2026-10-04",
-        "orsak": "Manuell ändring (Marknadschefens beslut 2026-10-04, backlog 1cd), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-11-18-0001",
+        "text": "Takläggare i Norrtälje – byta tak, takläggning | RoslagsTak",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
       },
       "description": {
-        "id": "manuell-2026-10-04-0030",
-        "text": "Takfirma med bas i Norrtälje. Takläggning i staden, i Rimbo, Hallstavik och på öarna. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten.",
-        "andrad": "2026-10-04",
-        "orsak": "Manuell ändring (Marknadschefens beslut 2026-10-04, backlog 1cd), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-11-18-0002",
+        "text": "Takfirma med bas i Norrtälje. Byta tak, takläggning och takarbeten i Norrtälje kommun. Kostnadsfri takkontroll och fast pris i offerten.",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
+      }
+    },
+    "/taklaggare-stockholm": {
+      "title": {
+        "id": "manuell-2026-11-18-0013",
+        "text": "Takläggare i Stockholm – byta tak, fast pris | RoslagsTak",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
+      },
+      "description": {
+        "id": "manuell-2026-11-18-0014",
+        "text": "Byta tak på villa i Stockholm, från Bromma och Hässelby till Enskede. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten.",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
       }
     },
     "/taklaggare-taby": {
       "title": {
-        "id": "manuell-2026-10-18-0002",
-        "text": "Takläggare i Täby – takläggning, fast pris",
-        "andrad": "2026-10-18",
-        "orsak": "Manuell ändring (Marknadschefens grind 2026-10-18, SEO-genomgången), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-11-18-0003",
+        "text": "Takläggare i Täby – takarbeten, takrenovering | RoslagsTak",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
       },
       "description": {
-        "id": "manuell-2026-10-04-0004",
-        "text": "Takbyte och takomläggning i Täby. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Svar inom 24 timmar.",
-        "andrad": "2026-10-04",
-        "orsak": "Manuell ändring (Marknadschefens beslut 2026-10-04), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-11-18-0004",
+        "text": "Takarbeten, takrenovering och takbyte i Täby. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten. Vi svarar inom 24 timmar.",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
       }
     },
     "/taklaggare-upplands-vasby": {
@@ -159,16 +207,16 @@
     },
     "/taklaggare-vallentuna": {
       "title": {
-        "id": "manuell-2026-10-18-0006",
-        "text": "Takläggare i Vallentuna – takläggning, fast pris",
-        "andrad": "2026-10-18",
-        "orsak": "Manuell ändring (Marknadschefens grind 2026-10-18, SEO-genomgången Roslagen), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-11-18-0007",
+        "text": "Takläggare i Vallentuna – byta tak, fast pris | RoslagsTak",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
       },
       "description": {
-        "id": "manuell-2026-10-04-0006",
-        "text": "Takbyte och takomläggning i Vallentuna. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Svar inom 24 timmar.",
-        "andrad": "2026-10-04",
-        "orsak": "Manuell ändring (Marknadschefens beslut 2026-10-04), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-11-18-0008",
+        "text": "Byta tak eller renovera taket i Vallentuna. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten. Vi svarar inom 24 timmar.",
+        "andrad": "2026-11-18",
+        "orsak": "Titlar efter mätfönstret 2026-11-18 (Marknadschefens ruta 2026-11-01 21:58 och 2026-11-03): sökordsluckor"
       }
     },
     "/taklaggare-vaxholm": {

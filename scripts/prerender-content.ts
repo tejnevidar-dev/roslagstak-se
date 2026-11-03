@@ -501,7 +501,7 @@ const staticPages: Record<string, PrerenderPage> = {
   ...landingPages,
   "/": home,
   "/offert": {
-    title: "Offert på takbyte — fast pris efter kostnadsfri takkontroll",
+    title: "Offert på takbyte – fast pris efter kostnadsfri takkontroll",
     description:
       "Beskriv ditt tak i några steg, så svarar vi inom 24 timmar, eller boka kostnadsfri takkontroll. Fast pris och 10 års utförandegaranti.",
     h1: "Få pris på ditt takprojekt",
@@ -573,7 +573,7 @@ const staticPages: Record<string, PrerenderPage> = {
     jsonLd: [faqLd(roofTypeFaqs, "/taktyper")],
   },
   "/brf": {
-    title: "Takbyte för BRF — bostadsrättsföreningar",
+    title: "Takbyte för BRF – bostadsrättsföreningar",
     description:
       "Takbyte och takkontroll för bostadsrättsföreningar i Storstockholm och Roslagen. Fast pris och 10 års utförandegaranti.",
     h1: "Takbyte för bostadsrättsföreningar, med underlag styrelsen kan besluta på",
@@ -733,7 +733,7 @@ const staticPages: Record<string, PrerenderPage> = {
     links: primaryLinks,
   },
   "/projekt": {
-    title: "Referensjobb — riktiga takprojekt i Roslagen",
+    title: "Referensjobb – riktiga takprojekt i Roslagen",
     description:
       "Se riktiga takprojekt vi har utfört i Roslagen, med bilder och fakta om material, omfattning och plats.",
     h1: "Riktiga takprojekt i Roslagen",

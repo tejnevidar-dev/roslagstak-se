@@ -30,7 +30,7 @@ describe("paket 120: Norrtälje (F1, F2)", () => {
     expect(c.description).toContain("10 års utförandegaranti. Vi har vår bas här");
   });
   it("sidor utan godkänd ändring är orörda", () => {
-    expect(resolveMeta("/taklaggare-norrtalje", bas).title).toBe("Takläggare i Norrtälje – takläggning till fast pris");
+    expect(resolveMeta("/taklaggare-norrtalje", bas).title).toBe("Takläggare i Norrtälje – byta tak, takläggning | RoslagsTak") // paket-titlar-1811;
     expect(comboOverrides["takrenovering-norrtalje"].title).toBe("Takrenovering i Norrtälje – takfirma med bas här");
   });
 });
@@ -38,7 +38,7 @@ describe("paket 120: Norrtälje (F1, F2)", () => {
 describe("paket 120: Täby (T1, T2)", () => {
   it("T1: ortssidans titel har inte längre 'byta tak' och /takbyte-taby behåller sin", () => {
     const m = resolveMeta("/taklaggare-taby", bas);
-    expect(m.title).toBe("Takläggare i Täby – takläggning, fast pris");
+    expect(m.title).toBe("Takläggare i Täby – takarbeten, takrenovering | RoslagsTak") // paket-titlar-1811;
     expect(m.title).not.toContain("byta tak");
     expect(resolveMeta("/takbyte-taby", bas).description).toContain("Byta tak i Täby?");
   });

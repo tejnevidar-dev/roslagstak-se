@@ -14,10 +14,10 @@ const lankar = (p: string) => prerenderContent(p)!.links.map((l) => l.href);
 
 describe("paket 126: Roslagen", () => {
   it("RV1 och RÅ1: ortssidornas titlar utan 'byta tak'", () => {
-    expect(resolveMeta("/taklaggare-vallentuna", bas).title).toBe("Takläggare i Vallentuna – takläggning, fast pris");
-    expect(resolveMeta("/taklaggare-akersberga", bas).title).toBe("Takläggare i Åkersberga – takläggning, fast pris");
-    // beskrivningarna är orörda
-    expect(resolveMeta("/taklaggare-vallentuna", bas).description).toBe("Takbyte och takomläggning i Vallentuna. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Svar inom 24 timmar.");
+    // paket-titlar-1811: nya titlar och beskrivningar efter mätfönstret (innehall/sokordsluckor-2026-11-03.md avsnitt 2)
+    expect(resolveMeta("/taklaggare-vallentuna", bas).title).toBe("Takläggare i Vallentuna – byta tak, fast pris | RoslagsTak");
+    expect(resolveMeta("/taklaggare-akersberga", bas).title).toBe("Takläggare i Åkersberga – takläggning, takbyte | RoslagsTak");
+    expect(resolveMeta("/taklaggare-vallentuna", bas).description).toBe("Byta tak eller renovera taket i Vallentuna. Kostnadsfri takkontroll utan förpliktelser och fast pris i offerten. Vi svarar inom 24 timmar.");
   });
   it("RÅ2: takbytessidan i Åkersberga börjar med 'Byta tak i Åkersberga?'", () => {
     expect(comboOverrides["takbyte-akersberga"].description).toBe("Byta tak i Åkersberga? Takbyte med plåt, betongpannor eller lertegel till fast pris. Boka en kostnadsfri takkontroll utan förpliktelser.");
