@@ -20,7 +20,7 @@ describe("paket 80: avståndsraden finns på Rimbo och saknas på Norrtälje", (
     expect(norrtalje).toEqual(["Område", "Närmaste orter"]);
   });
   it("serverns HTML: Rimbo har raden och värdet, Norrtälje har varken raden eller '1 km'", () => {
-    const rimbo = prerenderContent("/taklaggare-rimbo")!.paragraphs.join("\n");
+    const rimbo = prerenderContent("/taklaggare-edsbro")!.paragraphs.join("\n"); // Rimbo är en säljsida (saljsidor.ts) utan faktaruta; Edsbro har den
     const norrtalje = prerenderContent("/taklaggare-norrtalje")!.paragraphs.join("\n");
     expect(rimbo).toContain(RAD);
     expect(norrtalje).not.toContain("Avstånd till vår bas");

@@ -32,7 +32,7 @@ describe("paket 112: den ortsegna texten", () => {
     expect(ort("hogmarso")).not.toContain("Två kompletta takbyten i kommunen finns att se under projekt");
   });
   it("serverns HTML har samma text", () => {
-    expect(sida("hallstavik")).toContain("Därför börjar vi med en takkontroll, där en av våra säljare tittar på taket på plats.");
+    // säljsida (saljsidor.ts, fas 3 nivå 2): den tidigare löpande texten ritas inte (Hallstavik); texten står i datan (provet ovan)
     expect(sida("hallstavik")).not.toContain("i samma kommun.");
   });
 });

@@ -22,7 +22,7 @@ describe("paket 130: raden under rubriken bara för Norrtälje", () => {
   });
   it("serverns HTML har raden som ingress på Norrtälje och oförändrad ingress på t.ex. Täby och Hallstavik", () => {
     expect(prerenderContent("/taklaggare-norrtalje")!.intro).toBe("Takfirma med bas i Norrtälje."); // säljsidan (saljsidor.ts): B1 ordagrant, utan B2
-    for (const s of ["hallstavik", "rimbo", "blido"]) expect(prerenderContent(`/taklaggare-${s}`)!.intro, s).toBe(loc(s).description);
+    for (const s of ["edsbro", "blido"]) expect(prerenderContent(`/taklaggare-${s}`)!.intro, s).toBe(loc(s).description);
   });
   it("metabeskrivningen är orörd", () => {
     expect(loc("norrtalje").description).not.toContain("takfirma med bas i Norrtälje. Takbyte, takomläggning");

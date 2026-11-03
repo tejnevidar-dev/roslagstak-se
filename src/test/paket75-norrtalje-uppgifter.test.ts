@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { locations } from "@/data/locations";
+import { buildLocalSections } from "@/data/local-sections";
 import { distanceFromBaseKm } from "@/data/service-reach";
 import { villaAreasByPage } from "@/data/villa-areas";
 import { prerenderContent } from "../../scripts/prerender-content";
@@ -62,8 +63,10 @@ describe("paket 75: avståndet till Hallstavik: texten är vägen, rutan är få
   it("rutans värde är 33 km fågelvägen och etiketten säger det; ortstexten (källan anger cirka 41 km, vägen) säger omkring fyra mil", () => {
     const h = locations.find((l) => l.slug === "hallstavik")!;
     expect(Math.round(distanceFromBaseKm(h))).toBe(33);
-    expect(text("/taklaggare-hallstavik")).toContain("omkring fyra mil från Norrtälje");
-    expect(text("/taklaggare-hallstavik")).toContain("Avstånd till vår bas i Norrtälje (fågelvägen)");
-    expect(text("/taklaggare-hallstavik")).not.toContain("drygt tre mil");
+    // Hallstavik är en säljsida (saljsidor.ts): serverns HTML har inte ortstexten och rutan, så provet gäller datan
+    const data = JSON.stringify(h);
+    expect(data).toContain("omkring fyra mil från Norrtälje");
+    expect(data).not.toContain("drygt tre mil");
+    expect(buildLocalSections(h).facts.map((f) => f.label)).toContain("Avstånd till vår bas i Norrtälje (fågelvägen)");
   });
 });

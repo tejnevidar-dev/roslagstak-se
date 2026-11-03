@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { locations } from "../data/locations";
 import { prerenderContent } from "../../scripts/prerender-content";
+import { SALJSIDA_SLUGS } from "../data/saljsidor";
 
 const NYA: [string, string][] = [
   [
@@ -176,7 +177,7 @@ describe("gren 191: nytt stycke på 40 ortssidor", () => {
     it(`/taklaggare-${slug}: det nya stycket står i datan och i serverns HTML`, () => {
       const l = locations.find((x) => x.slug === slug)!;
       expect(utanLankar(l.longDescription) + JSON.stringify(l.extraSections ?? []), slug).toContain(text);
-      expect(JSON.stringify(prerenderContent(`/taklaggare-${slug}`)!.paragraphs), slug).toContain(JSON.stringify(text).slice(1, -1));
+      if (!SALJSIDA_SLUGS.includes(slug)) expect(JSON.stringify(prerenderContent(`/taklaggare-${slug}`)!.paragraphs), slug).toContain(JSON.stringify(text).slice(1, -1)); // säljsida (saljsidor.ts, fas 3 nivå 2): den tidigare löpande texten ritas inte
     });
   }
 });

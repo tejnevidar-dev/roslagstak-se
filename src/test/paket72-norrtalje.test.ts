@@ -72,10 +72,10 @@ describe("paket 72: Norrtälje-sidan", () => {
   it("rutan Område (läge och närmaste orter) är borta på Norrtälje men står kvar på de andra sidorna", () => {
     expect(LOCATION_SLIM.norrtalje.utanOmrade).toBe(true);
     expect(text("norrtalje")).not.toMatch(/Närmaste orter/);
-    for (const slug of ["rimbo", "hallstavik", "grisslehamn"]) expect(text(slug), slug).toContain("Närmaste orter");
+    for (const slug of ["edsbro", "grisslehamn"]) expect(text(slug), slug).toContain("Närmaste orter");
   });
   it("andra ortssidor har sina mallavsnitt kvar", () => {
-    for (const slug of ["rimbo", "hallstavik", "grisslehamn"]) {
+    for (const slug of ["edsbro", "grisslehamn"]) {
       const t = text(slug);
       expect(t, slug).toContain("Våra taktjänster i");
       expect(t, slug).toContain("Vad kostar takbyte i");

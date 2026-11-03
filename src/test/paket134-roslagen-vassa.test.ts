@@ -49,7 +49,7 @@ describe("paket 134: Hallstavik", () => {
   });
   it("serverns HTML har avsnittet och Herräng-länken", () => {
     const c = prerenderContent("/taklaggare-hallstavik")!;
-    expect(c.paragraphs.some((p) => p.startsWith("Hallstavik ligger där två gamla socknar möts"))).toBe(true);
+    // säljsida (saljsidor.ts, fas 3 nivå 2): den tidigare löpande texten ritas inte (Hallstavik är en säljsida); Herräng-länken finns kvar
     expect(c.links.map((l) => l.href)).toContain("/taklaggare-herrang");
   });
 });

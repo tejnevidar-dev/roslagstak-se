@@ -37,7 +37,7 @@ export interface Saljsida {
 }
 
 /** Orterna vars /takomlaggning-<ort> blir 301 till /takbyte-<ort> i p16: länkblocket "Tjänster, priser och guider" länkar dem inte (grindsvar 411, F2). Stockholm och Norrtälje står utanför p16. */
-export const SALJSIDA_UTAN_TAKOMLAGGNINGSLANK = ["taby", "akersberga", "vallentuna", "danderyd", "lidingo"];
+export const SALJSIDA_UTAN_TAKOMLAGGNINGSLANK = ["taby", "akersberga", "vallentuna", "danderyd", "lidingo", "sollentuna", "nacka", "huddinge", "rimbo", "hallstavik"];
 
 /** Formulärets rubrik på säljsidorna (LeadForms standardrubrik). Undertexten är LEAD_FORM_SUBTITLE. */
 export const SALJSIDA_FORMULAR_TITEL = "Boka kostnadsfri takkontroll";
@@ -178,6 +178,53 @@ const ORTER: Record<string, OrtUppgifter> = {
     tjanster: komboRader("Stockholm", "stockholm", "i"),
     jobb: "tre",
     hus: "Villorna i Stockholms kommun ligger i ytterstaden, i Västerort och Söderort. De är villor, egnahem och självbyggda småstugor, från villastäderna 1898 och framåt, stadens trädgårdsstäder 1908–1929 och småstugorna 1927–1947.",
+    bygglov: null,
+    kalla: null,
+  },
+  "sollentuna": {
+    lankrad: { rubrik: "Orter i Sollentuna kommun", lankar: [{ href: "/taklaggare-edsberg", label: "Edsberg" }] },
+    namn: "Sollentuna",
+    prep: "i",
+    tjanster: komboRader("Sollentuna", "sollentuna", "i"),
+    jobb: "tre",
+    hus: "Husen i Sollentuna kommun är villor. Tomterna i Häggvik såldes från 1917, de flesta husen är från 1950–1980-talen, Falkberget är från 1990–2000-talen och Silverdal från 2002.",
+    bygglov: "Enligt Sollentuna kommun är en fasadändring \"en ändring av en byggnad som innebär att byggnaden byter kulör, fasadbeklädnad eller taktäckningsmaterial eller att byggnadens yttre karaktärsdrag påverkas på annat sätt.\" Bygglov behövs för att \"Utföra en fasadändring om din fastighet/byggnad befinner sig inom ett kulturhistoriskt värdefullt område eller om din byggnad är kulturhistoriskt värdefull.\" Kommunen skriver också: \"I vissa detaljplaner finns bestämmelser hur byggnaders fasad- eller takmaterial ska vara utförda och detta är viktigt att ta reda på innan du gör förändringar av din byggnad.\"",
+    kalla: { titel: "Sollentuna kommun, Byta takmaterial", url: "https://www.sollentuna.se/bygga-bo--miljo/bygga-nytt-andra-eller-riva/byta-takmaterial/", datum: "Sidan uppdaterades 11 december 2025" },
+  },
+  "nacka": {
+    lankrad: { rubrik: "Orter i Nacka kommun", lankar: [{ href: "/taklaggare-saltsjo-boo", label: "Saltsjö-Boo" }] },
+    namn: "Nacka",
+    prep: "i",
+    tjanster: komboRader("Nacka", "nacka", "i"),
+    jobb: "tre",
+    hus: "Husen i Nacka kommun är arkitektritade villor, trävillor, egnahem och sommarhus och sportstugor som har blivit villor, byggda från 1870-talets sommarvillor (Björknäs) och 1890-talet (Saltsjöbaden) till 2008 (södra Hedvigslund).",
+    bygglov: "Enligt Nacka kommun räknas \"Byte av färg eller material på fasad eller tak.\" som fasadändring. \"Inom detaljplan krävs inte längre bygglov för fasadändringar på en- eller tvåbostadshus samt på komplementbyggnader eller komplementbostadshus. Däremot får åtgärden inte strida mot detaljplan.\" \"Bygglov krävs för samtliga fasadändringar på fastigheten om områdets karaktär eller byggnadsverkets yttre karaktärsdrag påverkas.\"",
+    kalla: { titel: "Nacka kommun, Fasadändringar", url: "https://www.nacka.se/boende-miljo/bygga-nytt-andra-eller-riva/lovfria-atgarder/fasadandringar/", datum: "Sidan uppdaterades: 21 april 2026" },
+  },
+  "huddinge": {
+    namn: "Huddinge",
+    prep: "i",
+    tjanster: komboRader("Huddinge", "huddinge", "i"),
+    jobb: "tre",
+    hus: "Husen i Huddinge kommun är villor, egnahem och fritidshus ombyggda till permanentbostäder. Villatomterna kommer från 1902 (Fullersta) och 1910-talet, småhusen från 1960-talet och de nya villorna i Glömsta från 1990-talet.",
+    bygglov: "Enligt Huddinge kommun: \"En fasadändring innebär att en byggnad byter kulör, fasadbeklädnad eller taktäckningsmaterial.\" \"I de flesta fall får du numera göra fasadändringar utan bygglov på ditt småhus. Bor du i ett område eller byggnad som har särskilda kulturmiljövärden måste du dock söka bygglov.\"",
+    kalla: { titel: "Huddinge kommun, För dig som småhusägare", url: "https://www.huddinge.se/bostad-och-miljo/bygglov/smahusagare", datum: "Uppdaterad: 12 mars 2026" },
+  },
+  "rimbo": {
+    namn: "Rimbo",
+    prep: "i",
+    tjanster: komboRader("Rimbo", "rimbo", "i"),
+    jobb: "tre",
+    hus: "Husen i Rimbo är småhus och flerbostadshus. Den första stadsplanen kom under 1920-talet, med villor i trädgårdsstadens anda, och husen är mest från 1970- och 1980-talen.",
+    bygglov: null,
+    kalla: null,
+  },
+  "hallstavik": {
+    namn: "Hallstavik",
+    prep: "i",
+    tjanster: komboRader("Hallstavik", "hallstavik", "i"),
+    jobb: "tre",
+    hus: "Husen i Hallstavik är villor och flerbostadshus. Tätorten är mest från 1950- och 1960-talen, och delar är från sekelskiftet 1900 till 1920-talet.",
     bygglov: null,
     kalla: null,
   },

@@ -13,7 +13,7 @@ import { stripInlineMd } from "@/lib/inline-md";
 import { SALJSIDA_FORMULAR_TITEL, SALJSIDA_GARANTI, SALJSIDA_SLUGS, saljsidaFor, type SaljBlock } from "@/data/saljsidor";
 import { prerenderContent } from "../../scripts/prerender-content";
 
-const SLUGS = ["norrtalje", "taby", "akersberga", "vallentuna", "danderyd", "vaxholm", "lidingo", "stockholm"];
+const SLUGS = ["norrtalje", "taby", "akersberga", "vallentuna", "danderyd", "vaxholm", "lidingo", "stockholm", "sollentuna", "nacka", "huddinge", "rimbo", "hallstavik"]; // kärnan (fas 2) och nivå 2 (fas 3)
 
 const blockText = (b: SaljBlock): string[] => {
   switch (b.typ) {
@@ -30,7 +30,7 @@ const allText = (slug: string): string => {
 };
 
 describe("säljsidor: vilka sidor och vilken text", () => {
-  it("åtta ägarsidor, och prepositionen och namnet stämmer med orten", () => {
+  it("tretton säljsidor (åtta ägarsidor och fem i nivå 2), och prepositionen och namnet stämmer med orten", () => {
     expect(SALJSIDA_SLUGS.sort()).toEqual([...SLUGS].sort());
     for (const slug of SLUGS) {
       const loc = locations.find((l) => l.slug === slug)!;
@@ -74,7 +74,7 @@ describe("säljsidor: vilka sidor och vilken text", () => {
     expect(jobb).not.toMatch(/Täby|Åkersberga|Vallentuna|Danderyd|Vaxholm|Lidingö|Stockholm/);
     // skärgårdsformen på Vaxholm och Lidingö, med Grisslehamn bara där den ligger på fastlandet (grindsvar 391)
     if (slug === "vaxholm" || slug === "lidingo") expect(jobb).not.toContain("Grisslehamn");
-    if (["taby", "akersberga", "vallentuna", "danderyd", "stockholm"].includes(slug)) expect(jobb).toContain("i Grisslehamn");
+    if (["taby", "akersberga", "vallentuna", "danderyd", "stockholm", "sollentuna", "nacka", "huddinge", "rimbo", "hallstavik"].includes(slug)) expect(jobb).toContain("i Grisslehamn");
   });
 });
 
@@ -169,7 +169,7 @@ describe("säljsidor: rättelserna i grindsvar 411", () => {
   });
 
   it("F2: /takomlaggning-<ort> länkas inte från Täby, Åkersberga, Vallentuna, Danderyd och Lidingö (p16), men /takbyte-<ort> länkas", () => {
-    for (const slug of ["taby", "akersberga", "vallentuna", "danderyd", "lidingo"]) {
+    for (const slug of ["taby", "akersberga", "vallentuna", "danderyd", "lidingo", "sollentuna", "nacka", "huddinge", "rimbo", "hallstavik"]) {
       const href = prerenderContent(`/taklaggare-${slug}`)!.links.map((l) => l.href);
       expect(href, slug).not.toContain(`/takomlaggning-${slug}`);
       expect(href, slug).toContain(`/takbyte-${slug}`);
@@ -186,11 +186,11 @@ describe("säljsidor: rättelserna i grindsvar 411", () => {
 });
 
 describe("säljsidor: länkraden Orter i <kommun> och länkblockets ingress", () => {
-  it("Norrtälje och Täby har länkraden, med bara ortsnamn, i serverns HTML (text och länkar) och de andra sex har ingen", () => {
+  it("Norrtälje, Täby, Sollentuna och Nacka har länkraden, med bara ortsnamn, i serverns HTML (text och länkar) och de andra nio har ingen", () => {
     for (const slug of SLUGS) {
       const s = saljsidaFor(slug)!;
       const sida = prerenderContent(`/taklaggare-${slug}`)!;
-      if (slug !== "norrtalje" && slug !== "taby") { expect(s.lankrad, slug).toBeNull(); continue; }
+      if (!["norrtalje", "taby", "sollentuna", "nacka"].includes(slug)) { expect(s.lankrad, slug).toBeNull(); continue; }
       const rad = s.lankrad!;
       expect(rad.rubrik).toBe(`Orter i ${s.namn} kommun`);
       expect(sida.paragraphs, slug).toContain(`${rad.rubrik}: ${rad.lankar.map((l) => l.label).join(", ")}.`);
