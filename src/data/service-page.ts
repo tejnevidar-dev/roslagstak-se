@@ -572,7 +572,7 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
     title: blocks.seoTitle,
     description: blocks.seoDescription,
     h1: `${meta.h1Namn ?? service.title}${meta.h1Sep ?? ""} ${meta.accentLine}`.trim(),
-    intro: service.description,
+    intro: SERVICE_KORT_SVAR[slug] ? `${stripInlineMd(SERVICE_KORT_SVAR[slug])} ${service.description}` : service.description,
     paragraphs,
     headingAt,
     relatedLinks: serviceRelatedLinks(slug, services),
@@ -584,6 +584,15 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
           ? SERVICE_EXTRAS[slug].faqs.map((f) => stripInlineMd(f.answer))
           : [],
   };
+};
+
+/**
+ * Kort svar först i introt (Innehåll 2026-11-03, innehall/kortsvar-tjanstesidor-2026-11-03.md, sökordsluckorna): ett eget stycke före den nuvarande introtexten.
+ * Priserna kommer ur prices.ts och R2 (ROT_FORBEHALL) står ordagrant i samma stycke. Betongpannor (materials.ts) väntar på Marknadschefens besked om R2 två gånger.
+ */
+export const SERVICE_KORT_SVAR: Record<string, string> = {
+  takavvattning: `**Kort svar.** Hängrännor med stuprör, komplett: ${beloppLopande("Takavvattning (hängrännor)")}, efter ROT-avdrag och inkl. moms, beroende på husets storlek och våningar. ${ROT_FORBEHALL} Du får ett fast pris i offerten efter en kostnadsfri takkontroll.`,
+  takomlaggning: `**Kort svar.** En takomläggning innebär att det gamla ytmaterialet rivs, att underlag och läkt byts och att taket läggs på nytt. Det är i stort sett samma arbete som ett takbyte. Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor och TP20-plåt ${beloppLopande("Betongpannetak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. ${ROT_FORBEHALL}`,
 };
 
 /** Brödsmula, Service och HowTo för en tjänstesida. Samma noder i React och i den statiska HTML:en. */
