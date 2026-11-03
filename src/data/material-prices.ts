@@ -4,6 +4,7 @@
  * materialets beskrivning, riktpriset med R2 och ställningsmeningen i samma stycke, vad som påverkar priset, ROT, nästa steg och länkar, byggt i
  * riktpris.ts ur prices.ts (aldrig belopp för hand). Inga räkneexempel, inga totalsummor, inga normalspann. Delas av MaterialPage.tsx och scripts/prerender-content.ts.
  */
+import { ROT_FORBEHALL, beloppLopande } from "./prices";
 import { PRISAVSNITT_NASTA_STEG, PRISAVSNITT_ROT, RIKTPRIS_LANKTEXT, RIKTPRIS_SIDA, prisavsnittFor } from "./riktpris";
 
 export interface PrisAvsnitt {
@@ -48,6 +49,14 @@ export const MATERIAL_PRISAVSNITT: Record<string, PrisAvsnitt> = {
 
 /** Ankaret på prisavsnittet (och på prisrutan på tjänstesidorna): /material/<slug>#pris. */
 export const PRIS_ANKARE = "pris";
+
+/**
+ * Kort svar först i introt (Innehåll 2026-11-03, innehall/kortsvar-tjanstesidor-2026-11-03.md, grind 420): priset ur prices.ts och R2 ordagrant i samma stycke.
+ * Prisavsnittet längre ned har sin egen R2 (Marknadschefen: R2 ska stå i samma stycke som varje pris), så R2 står två gånger på sidan.
+ */
+export const MATERIAL_KORT_SVAR: Record<string, string> = {
+  betongpannor: `**Kort svar.** Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}. ${ROT_FORBEHALL} Exakt pris beror på takets storlek, lutning, material och skick.`,
+};
 
 /** Prisavsnittet som stycken för den statiska HTML:en (länkar borttagna ur texten; länkarna läggs som inlineLinks). */
 export const prisAvsnittForSpegel = (a: PrisAvsnitt, strip: (s: string) => string): string[] => a.stycken.map(strip);

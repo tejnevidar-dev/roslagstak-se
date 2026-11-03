@@ -9,7 +9,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { MATERIAL_PAGE_TEXT } from "@/data/material-page-text";
 import NotFound from "@/pages/NotFound";
 import { getMaterial, MATERIAL_PRIS_LANK, type MaterialDetail } from "@/data/materials";
-import { MATERIAL_PRISAVSNITT, PRIS_ANKARE } from "@/data/material-prices";
+import { MATERIAL_KORT_SVAR, MATERIAL_PRISAVSNITT, PRIS_ANKARE } from "@/data/material-prices";
 import { MATERIAL_EXTRAS } from "@/data/page-extras";
 import { renderInline } from "@/lib/inline-md";
 import { ExtraBlocks, ExtraFaq } from "@/components/PageExtras";
@@ -81,6 +81,9 @@ const MaterialPage = () => {
 
         <div className="mx-auto max-w-3xl px-6 pt-6 pb-16">
           <h1 className="font-display text-3xl text-foreground md:text-4xl">{material.title}</h1>
+          {MATERIAL_KORT_SVAR[material.slug] && (
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{renderInline(MATERIAL_KORT_SVAR[material.slug])}</p>
+          )}
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{detail.intro}</p>
 
           <div className="mt-10 space-y-8">

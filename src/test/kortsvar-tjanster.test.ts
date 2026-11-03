@@ -29,6 +29,16 @@ describe("kort svar på tjänstesidor", () => {
     expect(p.intro.endsWith(services.find((s) => s.slug === "takomlaggning")!.description)).toBe(true);
   });
 
+  it("betongpannor: priset ur prices.ts och R2 i det korta svaret, introt kvar efter, och prisdelen längre ned har sin egen R2 (grind 420)", () => {
+    const p = prerenderContent("/material/betongpannor")!;
+    expect(p.intro.startsWith("Kort svar. Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor " + beloppLopande("Betongpannetak") + ".")).toBe(true);
+    expect(p.intro).toContain("Exakt pris beror på takets storlek, lutning, material och skick.");
+    expect(antal(p.intro, ROT_FORBEHALL)).toBe(1);
+    expect(p.intro.endsWith("De är tunga, så konstruktionen behöver klara vikten.")).toBe(true);
+    expect(antal([p.intro, ...p.paragraphs].join(" "), ROT_FORBEHALL)).toBeGreaterThanOrEqual(2);
+    expect(prerenderContent("/material/tp20-plattak")!.intro).not.toContain("Kort svar.");
+  });
+
   it("övriga tjänstesidor har inget kort svar", () => {
     for (const s of ["takrenovering", "platarbeten", "takkupor"]) expect(prerenderContent(`/tjanster/${s}`)!.intro).not.toContain("Kort svar.");
   });
