@@ -220,7 +220,7 @@ export const blogPosts: BlogPost[] = [
     title: "Betongpannor eller lertegel? Så väljer du takpannor",
     excerpt: "Betongpannor och lertegel ger båda ett klassiskt pannat tak. Så skiljer de sig i material, vikt, utseende och underhåll, och så väljer du rätt för ditt hus.",
     date: "2026-09-30",
-    updated: "2026-10-05",
+    updated: "2026-11-20",
     readTime: "3 min",
     keywords: ["betongpannor eller tegel","tegelpannor eller betongpannor","lertegel vs betong","skillnad betongpannor tegel"],
     content: [
@@ -391,7 +391,7 @@ export const blogPosts: BlogPost[] = [
     title: "ROT-avdrag vid takbyte: så fungerar det",
     excerpt: "ROT-avdrag på takbyte: 30 % av arbetskostnaden, villkoren enligt Skatteverket, vad som inte ger avdrag och hur det dras direkt på fakturan.",
     date: "2026-01-20",
-    updated: "2026-10-03",
+    updated: "2026-11-20",
     readTime: "4 min",
     keywords: ["rot-avdrag takbyte","rotavdrag tak","rot avdrag takomläggning","rotavdrag byta tak","rot takrenovering"],
     content: [
@@ -437,7 +437,7 @@ export const blogPosts: BlogPost[] = [
     title: "När är det dags att byta tak? Tecken att titta efter",
     excerpt: "Så ser du om taket behöver bytas: tecken från marken och från vinden, vad de kan betyda och när en kostnadsfri takkontroll är nästa steg.",
     date: "2025-12-10",
-    updated: "2026-10-04",
+    updated: "2026-11-20",
     readTime: "3 min",
     keywords: ["när byta tak","tecken på att taket behöver bytas","dags att byta tak","hur vet man om taket är dåligt"],
     content: [
@@ -549,7 +549,7 @@ export const blogPosts: BlogPost[] = [
     title: "Hur länge håller ett tak? Det avgör skicket, inte årtalet",
     excerpt: "Hur länge ett tak håller beror på material, underlag, utförande och fukt. Så bedömer du skicket och när en kostnadsfri takkontroll är nästa steg.",
     date: "2026-02-15",
-    updated: "2026-10-04",
+    updated: "2026-11-20",
     readTime: "2 min",
     keywords: ["hur länge håller tak","livslängd tak","takbyte när","takmaterial skick"],
     content: [
@@ -626,7 +626,7 @@ export const blogPosts: BlogPost[] = [
     title: "Kostnad för takbyte: vad kostar ett takbyte per material?",
     excerpt: "Kostnad för takbyte per material: riktpriser efter ROT-avdrag, inkl. moms. Vad som påverkar priset, vad som ingår och hur du får ett fast pris i offerten.",
     date: "2026-04-01",
-    updated: "2026-10-05",
+    updated: "2026-11-20",
     readTime: "4 min",
     keywords: ["vad kostar ett takbyte","kostnad takbyte","pris takbyte","takbyte pris per kvm","byta tak kostnad"],
     content: [
