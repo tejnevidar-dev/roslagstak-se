@@ -3,7 +3,7 @@
  * Läser bara. Skickar inget formulär (formulär fylls aldrig i och ingen skicka-knapp trycks).
  * Körning: CHROME_PATH=... bun scripts/kontroll-efter-slapp.mjs [--base=https://roslagstak.se] [--ut=<fil>]
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const args = process.argv.slice(2);
@@ -473,11 +473,12 @@ for (const path of ["/takproblem/fukt-pa-vinden", "/priser"]) {
 // 28. AG4/paket 27: de 19 ortssidornas metabeskrivning står både i statisk HTML och efter att React har kört (ordagrant ur seo-overrides.ts)
 {
   const { ortSeoOverrides } = await import("../src/data/seo-overrides.ts");
+  const metaManuell = JSON.parse(readFileSync(new URL("../src/data/overrides/meta.json", import.meta.url), "utf8"));
   const SLUGS = ["akersberga", "danderyd", "vaxholm", "stockholm", "solna", "sundbyberg", "sollentuna", "nacka", "varmdo", "tyreso", "haninge", "jarfalla", "huddinge", "sigtuna", "nynashamn", "botkyrka", "salem", "sodertalje", "upplands-bro"];
   const metaBeskr = (h) => (h.match(/<meta name="description" content="([^"]*)"/) ?? [])[1]?.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
   const statNej = [], reactNej = [];
   for (const slug of SLUGS) {
-    const vantat = ortSeoOverrides[slug]?.description;
+    const vantat = metaManuell.poster?.["/taklaggare-" + slug]?.description ?? ortSeoOverrides[slug]?.description; // en manuell beskrivning i overrides/meta.json gäller före seo-overrides.ts (titlar-1811: säljsidorna)
     const { html } = await hamta("/taklaggare-" + slug);
     if (metaBeskr(html) !== vantat) statNej.push(slug);
     const p = await renderad(ctx, "/taklaggare-" + slug);
