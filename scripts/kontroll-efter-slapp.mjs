@@ -478,7 +478,7 @@ for (const path of ["/takproblem/fukt-pa-vinden", "/priser"]) {
   const metaBeskr = (h) => (h.match(/<meta name="description" content="([^"]*)"/) ?? [])[1]?.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
   const statNej = [], reactNej = [];
   for (const slug of SLUGS) {
-    const vantat = metaManuell.poster?.["/taklaggare-" + slug]?.description ?? ortSeoOverrides[slug]?.description; // en manuell beskrivning i overrides/meta.json gäller före seo-overrides.ts (titlar-1811: säljsidorna)
+    const vantat = metaManuell.poster?.["/taklaggare-" + slug]?.description?.text ?? ortSeoOverrides[slug]?.description; // en manuell beskrivning i overrides/meta.json gäller före seo-overrides.ts (titlar-1811: säljsidorna)
     const { html } = await hamta("/taklaggare-" + slug);
     if (metaBeskr(html) !== vantat) statNej.push(slug);
     const p = await renderad(ctx, "/taklaggare-" + slug);
