@@ -431,7 +431,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
                   }`}
                 >
                   <span>
-                    <span className="mr-3 text-[11px] font-bold text-accent">
+                    <span className="mr-3 text-xs font-bold text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {link.label}

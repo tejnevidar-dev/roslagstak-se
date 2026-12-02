@@ -331,7 +331,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
                 key={f.label}
                 className={`px-6 py-8 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l" : ""} border-border`}
               >
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{f.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{f.label}</dt>
                 <dd className="mt-2 font-display text-[1.2rem] leading-snug text-foreground">{f.value}</dd>
               </div>
             ))}

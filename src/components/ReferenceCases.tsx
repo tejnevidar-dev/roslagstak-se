@@ -92,7 +92,7 @@ const ReferenceCases = () => {
                         className="h-full w-full object-cover"
                       />
                     </picture>
-                    <span className="absolute bottom-0 left-0 inline-flex items-center gap-1.5 bg-primary px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-foreground">
+                    <span className="absolute bottom-0 left-0 inline-flex items-center gap-1.5 bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground">
                       <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" /> {p.locationName}
                     </span>
                   </div>
@@ -102,19 +102,19 @@ const ReferenceCases = () => {
                       {p.title}
                     </h3>
                     <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-y border-border py-4 text-[15px]">
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{HOME_REFERENS.labels.job}</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{HOME_REFERENS.labels.job}</dt>
                       <dd className="text-foreground">{p.serviceName}</dd>
                       {p.area && (
                         <>
-                          <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{HOME_REFERENS.labels.area}</dt>
+                          <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{HOME_REFERENS.labels.area}</dt>
                           <dd className="text-foreground">{p.area}</dd>
                         </>
                       )}
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{HOME_REFERENS.labels.material}</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{HOME_REFERENS.labels.material}</dt>
                       <dd className="text-foreground">{p.material}</dd>
                       {p.period && (
                         <>
-                          <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{HOME_REFERENS.labels.period}</dt>
+                          <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{HOME_REFERENS.labels.period}</dt>
                           <dd className="text-foreground">{p.period}</dd>
                         </>
                       )}

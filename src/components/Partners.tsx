@@ -26,11 +26,11 @@ const Partners = () => (
       </div>
 
       {/* Fem loggor: två kolumner på mobil där den sista tar hela raden (ingen tom ruta), alla fem på en rad från sm. */}
-      <ul className="mt-10 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-5">
+      <ul className="mt-10 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
         {HOME_LEVERANTORER.map((l) => (
           <li
             key={l.namn}
-            className="group flex flex-col items-center justify-between gap-4 bg-background px-5 py-7 last:col-span-2 sm:px-3 sm:last:col-span-1 lg:px-5"
+            className="group flex flex-col items-center justify-between gap-4 bg-background px-5 py-7 last:col-span-2 lg:last:col-span-1"
           >
             <div className="flex h-14 w-full items-center justify-center">
               <img
@@ -43,7 +43,7 @@ const Partners = () => (
                 className="max-h-full w-auto max-w-[80%] object-contain opacity-75 grayscale transition-[filter,opacity] duration-500 group-hover:opacity-100 group-hover:grayscale-0"
               />
             </div>
-            <span className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               {l.roll}
             </span>
           </li>
@@ -51,7 +51,7 @@ const Partners = () => (
       </ul>
 
       <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-baseline sm:gap-10">
-        <h3 className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">
+        <h3 className="shrink-0 text-xs font-semibold uppercase tracking-[0.24em] text-accent">
           {HOME_PARTNERS_TEXT.partnersRubrik}
         </h3>
         <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">
