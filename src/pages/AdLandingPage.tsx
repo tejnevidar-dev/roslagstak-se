@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { ArrowRight, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import NotFound from "@/pages/NotFound";
 import {
@@ -34,11 +34,11 @@ const AdLandingPage = () => {
       />
 
       <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6">
           <img src={logo} alt="RoslagsTak" width={1437} height={535} className="h-9 w-auto" />
           <a
             href={PHONE_HREF}
-            className="inline-flex items-center gap-2 bg-primary px-5 py-2.5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn-cta gap-2 px-5 text-[0.9375rem]"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
@@ -49,27 +49,26 @@ const AdLandingPage = () => {
 
       <main className="pb-28 md:pb-0">
         <section className="border-b border-border bg-secondary">
-          <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-10 md:py-16 lg:grid-cols-12 lg:gap-14">
+          <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 py-12 md:py-20 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <p className="mb-4 text-[13px] font-bold uppercase tracking-[0.16em] text-primary">
+              <p className="rule-label mb-6">
                 Takläggare {inPlace}
               </p>
               <h1 className="max-w-[20ch] font-display text-[clamp(2.1rem,6vw,3.4rem)] font-semibold leading-[1.07] tracking-[-0.025em] text-balance text-foreground">
                 {copy.h1Lead} <span className="text-accent">{copy.h1Accent}</span>
               </h1>
-              <p className="mt-5 max-w-[50ch] text-[18px] leading-relaxed text-muted-foreground">
+              <p className="mt-6 max-w-[50ch] text-[1.125rem] leading-[1.7] text-muted-foreground">
                 {copy.intro}
               </p>
               <a
                 href={PHONE_HREF}
-                className="mt-7 inline-flex items-center justify-center gap-2.5 bg-cta px-8 py-4 text-[18px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                className="btn-cta mt-8 gap-2.5 px-8 text-[1.0625rem]"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" /> Ring {PHONE_DISPLAY}
               </a>
-              <ul className="mt-8 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+              <ul className="mt-10 max-w-xl border-t border-border">
                 {trust.map((t) => (
-                  <li key={t} className="flex items-start gap-2.5 text-[15px] text-foreground">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <li key={t} className="border-b border-border py-3 text-[0.9375rem] leading-snug text-foreground">
                     {t}
                   </li>
                 ))}
@@ -86,21 +85,21 @@ const AdLandingPage = () => {
           </div>
         </section>
 
-        <section className="bg-background py-14 md:py-20" aria-labelledby="ad-steps-heading">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-12 lg:gap-14">
+        <section className="bg-background py-20 md:py-28" aria-labelledby="ad-steps-heading">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16">
             <h2
               id="ad-steps-heading"
-              className="font-display text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-balance text-foreground lg:col-span-4"
+              className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.12] text-foreground lg:col-span-4"
             >
               {AD_TEXT.stepsHeading}
             </h2>
-            <ol className="lg:col-span-8">
+            <ol className="border-t-2 border-foreground lg:col-span-8">
               {steps.map((s, i) => (
-                <li key={s.title} className="grid gap-x-6 border-t border-border py-6 last:border-b sm:grid-cols-[3rem_1fr]">
+                <li key={s.title} className="grid gap-x-6 border-b border-border py-6 sm:grid-cols-[3rem_1fr]">
                   <span className="font-display text-3xl leading-none text-accent tabular-nums">{i + 1}</span>
                   <div>
-                    <h3 className="font-display text-[1.25rem] text-foreground">{s.title}</h3>
-                    <p className="mt-1.5 max-w-[56ch] leading-relaxed text-muted-foreground">{s.text}</p>
+                    <h3 className="text-[1.25rem] leading-snug text-foreground">{s.title}</h3>
+                    <p className="mt-2 max-w-[56ch] text-[1rem] leading-[1.65] text-muted-foreground">{s.text}</p>
                   </div>
                 </li>
               ))}
@@ -112,64 +111,66 @@ const AdLandingPage = () => {
             "från ca 1 200/1 300/2 000 kr/m²", under CRM:s golv (MFL 10 §, vilseledande).
             Återställ med riktpriser när Vidar beslutat P1 (ledning/jurist/prisjamforelse-mfl-bedomning.md) —
             se git-historiken för den borttagna `prices`-listan och <ul>-renderingen. */}
-        <section className="border-y border-border bg-secondary py-14 md:py-20" aria-labelledby="ad-price-heading">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-12 lg:gap-14">
+        <section className="border-y border-border bg-secondary py-20 md:py-28" aria-labelledby="ad-price-heading">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
               <h2
                 id="ad-price-heading"
-                className="font-display text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-balance text-foreground"
+                className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.12] text-foreground"
               >
                 {AD_TEXT.priceHeading}
               </h2>
             </div>
             <div className="lg:col-span-8">
-              <p className="max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">
+              <p className="max-w-[60ch] text-[1.0625rem] leading-[1.7] text-muted-foreground">
                 {AD_TEXT.priceText}
               </p>
             </div>
           </div>
         </section>
 
-        <section className="bg-background py-14 md:py-20" aria-labelledby="ad-faq-heading">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-12 lg:gap-14">
+        <section className="bg-background py-20 md:py-28" aria-labelledby="ad-faq-heading">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16">
             <h2
               id="ad-faq-heading"
-              className="font-display text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-balance text-foreground lg:col-span-4"
+              className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.12] text-foreground lg:col-span-4"
             >
               {AD_TEXT.faqHeading}
             </h2>
-            <Accordion type="single" collapsible className="border-t border-border lg:col-span-8">
+            <Accordion type="single" collapsible className="border-t-2 border-foreground lg:col-span-8">
               {faqs.map((f, i) => (
                 <AccordionItem key={f.q} value={`f-${i}`} className="border-b border-border">
-                  <AccordionTrigger className="py-5 text-left font-display text-lg text-foreground hover:no-underline">
+                  <AccordionTrigger className="py-5 text-left font-display text-[1.125rem] text-foreground hover:no-underline md:text-[1.25rem]">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-5 leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+                  <AccordionContent className="max-w-3xl pb-6 text-[1.0625rem] leading-[1.7] text-muted-foreground">{f.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
           </div>
         </section>
 
-        <section className="bg-primary py-14 text-primary-foreground md:py-16">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center">
-            <h2 className="max-w-[24ch] font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight text-balance">
+        <section className="bg-background pb-20 md:pb-28">
+          <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-col items-start justify-between gap-6 border border-border border-t-2 border-t-accent bg-background p-6 md:flex-row md:items-center md:p-10">
+            <h2 className="max-w-[24ch] text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] leading-tight text-foreground">
               {AD_TEXT.finalHeading}
             </h2>
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href={PHONE_HREF}
-                className="inline-flex items-center justify-center gap-2 bg-cta px-7 py-3.5 text-[16px] font-semibold text-cta-foreground hover:bg-cta/90"
+                className="btn-cta gap-2 px-7 text-[1rem]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> {PHONE_DISPLAY}
               </a>
               <a
                 href="#forfragan"
-                className="inline-flex items-center justify-center gap-2 border-2 border-primary-foreground/40 px-7 py-3.5 text-[16px] font-semibold hover:bg-primary-foreground/10"
+                className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-foreground px-6 text-[1rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 Skicka förfrågan <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+          </div>
           </div>
         </section>
       </main>
@@ -192,13 +193,13 @@ const AdLandingPage = () => {
       >
         <a
           href={PHONE_HREF}
-          className="flex flex-1 items-center justify-center gap-2 bg-primary py-3.5 text-[15px] font-semibold text-primary-foreground"
+          className="flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-foreground bg-background text-[0.9375rem] font-semibold text-foreground"
         >
           <Phone className="h-4 w-4" aria-hidden="true" /> Ring
         </a>
         <a
           href="#forfragan"
-          className="flex flex-1 items-center justify-center gap-2 bg-cta py-3.5 text-[15px] font-semibold text-cta-foreground"
+          className="flex min-h-12 flex-1 items-center justify-center gap-2 bg-cta text-[0.9375rem] font-semibold text-cta-foreground"
         >
           Boka takkontroll
         </a>
