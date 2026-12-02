@@ -227,7 +227,7 @@ const QuoteConfigurator = () => {
                       type="button"
                       onClick={() => setCurrentRoof(opt)}
                       aria-pressed={currentRoof === opt}
-                      className={`min-h-12 px-3 py-2.5 text-[0.9375rem] border transition-colors ${
+                      className={`min-h-12 px-3 py-2.5 text-[0.9375rem] leading-snug border transition-colors last:col-span-2 sm:last:col-span-1 ${
                         currentRoof === opt
                           ? "border-accent bg-accent text-accent-foreground"
                           : "border-border bg-background text-foreground hover:border-foreground"
@@ -249,7 +249,7 @@ const QuoteConfigurator = () => {
                       type="button"
                       onClick={() => setNewRoof(opt)}
                       aria-pressed={newRoof === opt}
-                      className={`min-h-12 px-3 py-2.5 text-[0.9375rem] border transition-colors ${
+                      className={`min-h-12 px-3 py-2.5 text-[0.9375rem] leading-snug border transition-colors last:col-span-2 sm:last:col-span-1 ${
                         newRoof === opt
                           ? "border-accent bg-accent text-accent-foreground"
                           : "border-border bg-background text-foreground hover:border-foreground"

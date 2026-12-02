@@ -152,20 +152,20 @@ const AdLandingPage = () => {
 
         <section className="bg-background pb-20 md:pb-28">
           <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-col items-start justify-between gap-6 border border-border border-t-2 border-t-accent bg-background p-6 md:flex-row md:items-center md:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 border border-border border-t-2 border-t-accent bg-background p-6 md:p-10 lg:flex-row lg:items-center">
             <h2 className="max-w-[24ch] text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] leading-tight text-foreground">
               {AD_TEXT.finalHeading}
             </h2>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <a
                 href={PHONE_HREF}
-                className="btn-cta gap-2 px-7 text-[1rem]"
+                className="btn-cta gap-2 whitespace-nowrap px-7 text-[1rem]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> {PHONE_DISPLAY}
               </a>
               <a
                 href="#forfragan"
-                className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-foreground px-6 text-[1rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap border-2 border-foreground px-6 text-[1rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 Skicka förfrågan <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
