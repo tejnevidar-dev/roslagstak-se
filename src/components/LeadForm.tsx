@@ -105,13 +105,15 @@ const LeadForm = ({
     <form
       onSubmit={handleSubmit}
       aria-label={title}
-      className="space-y-4 rounded-2xl border border-border bg-card p-6 md:p-8"
+      className="space-y-4 border border-border border-t-2 border-t-foreground bg-card p-6 md:p-8"
     >
       <div>
         <h2 className="font-display text-2xl text-foreground">{title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{LEAD_FORM_SUBTITLE}</p>
       </div>
       <Falla />
+      {/* Fälten paras två och två från sm, så att formuläret inte blir högre än texten bredvid (Trappan 2026-12). */}
+      <div className="grid gap-4 sm:grid-cols-2">
       <div>
         <label htmlFor="lead-name" className={labelClass}>Namn</label>
         <input id="lead-name" required autoComplete="name" value={form.name} onChange={set("name")} className={inputClass} />
@@ -120,6 +122,8 @@ const LeadForm = ({
         <label htmlFor="lead-phone" className={labelClass}>Telefon</label>
         <input id="lead-phone" type="tel" inputMode="tel" required autoComplete="tel" value={form.phone} onChange={set("phone")} className={inputClass} />
       </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
       <div>
         <label htmlFor="lead-email" className={labelClass}>E-post</label>
         <input id="lead-email" type="email" required autoComplete="email" value={form.email} onChange={set("email")} className={inputClass} />
@@ -127,6 +131,7 @@ const LeadForm = ({
       <div>
         <label htmlFor="lead-address" className={labelClass}>Adress</label>
         <input id="lead-address" required autoComplete="street-address" value={form.address} onChange={set("address")} className={inputClass} placeholder={addressPlaceholder} />
+      </div>
       </div>
       <div>
         <label htmlFor="lead-topic" className={labelClass}>Vad gäller det?</label>
@@ -146,7 +151,7 @@ const LeadForm = ({
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-[17px] font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex w-full items-center justify-center gap-2 bg-accent px-7 py-4 text-[17px] font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <>

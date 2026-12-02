@@ -77,7 +77,7 @@ const ContactLanding = () => {
             <Link
               to="/"
               aria-label="Gå till hemsidan"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2.5 md:px-5 md:py-3 rounded-full text-sm md:text-base font-semibold hover:bg-primary/90 transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2.5 md:px-5 md:py-3 text-sm md:text-base font-semibold hover:bg-primary/90 transition-colors shadow-sm"
             >
               <Home className="w-5 h-5" />
               <span>Till hemsidan</span>
@@ -90,7 +90,7 @@ const ContactLanding = () => {
         {/* Hero */}
         <section className="bg-accent py-12 md:py-16">
           <div className="container mx-auto px-4 max-w-3xl text-center space-y-5">
-            <div className="inline-flex items-center gap-2 bg-primary/20 text-primary px-4 py-2 rounded-full text-sm font-semibold">
+            <div className="inline-flex items-center gap-2 bg-primary/20 text-primary px-4 py-2 text-sm font-semibold">
               <MessageCircle className="w-4 h-4" />
               Kostnadsfri takkontroll
             </div>
@@ -102,7 +102,7 @@ const ContactLanding = () => {
             </p>
             <a
               href="tel:+46701543639"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full text-base font-semibold hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 text-base font-semibold hover:bg-primary/90 transition-colors"
             >
               <Phone className="w-5 h-5" />
               Ring 070-154 36 39
@@ -205,7 +205,7 @@ const ContactLanding = () => {
                   type="submit"
                   disabled={submitting}
                   aria-busy={submitting}
-                  className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold text-sm hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:animate-none"
+                  className="w-full bg-primary text-primary-foreground px-6 py-3 font-semibold text-sm hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:animate-none"
                 >
                   {submitting ? (
                     <>
@@ -241,7 +241,7 @@ const ContactLanding = () => {
             <Link
               to="/"
               aria-label="Gå tillbaka till hemsidan"
-              className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-full text-base md:text-lg font-semibold hover:bg-primary/90 transition-colors shadow-md"
+              className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 text-base md:text-lg font-semibold hover:bg-primary/90 transition-colors shadow-md"
             >
               <Home className="w-6 h-6" />
               Tillbaka till hemsidan

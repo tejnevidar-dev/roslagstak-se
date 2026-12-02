@@ -147,7 +147,7 @@ const ServiceLocationPage = () => {
         <div className="container mx-auto px-4 pt-10 pb-20">
           {/* Hero */}
           <div className="max-w-4xl mb-12">
-            <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-xs font-medium px-3 py-1.5 rounded-full mb-4">
+            <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-xs font-medium px-3 py-1.5 mb-4">
               <MapPin className="w-3 h-3" />
               {loc?.region || "Roslagen"}
             </div>
@@ -290,13 +290,13 @@ const ServiceLocationPage = () => {
                 </p>
                 <Link
                   to="/takkontroll"
-                  className="inline-flex items-center justify-center gap-2 bg-white text-primary w-full px-6 py-3 rounded-full text-sm font-semibold hover:bg-white/90 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 bg-white text-primary w-full px-6 py-3 text-sm font-semibold hover:bg-white/90 transition-colors"
                 >
                   Boka kostnadsfri takkontroll <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+46701543639"
-                  className="inline-flex items-center justify-center gap-2 border border-white/30 text-white w-full px-6 py-3 rounded-full text-sm font-semibold hover:bg-white/10 transition-colors mt-3"
+                  className="inline-flex items-center justify-center gap-2 border border-white/30 text-white w-full px-6 py-3 text-sm font-semibold hover:bg-white/10 transition-colors mt-3"
                 >
                   <Phone className="w-4 h-4" /> Ring 070-154 36 39
                 </a>
@@ -349,7 +349,7 @@ const ServiceLocationPage = () => {
                 <Link
                   key={l.slug}
                   to={comboOrtHref(combo.serviceSlug, combo.locationSlug, l)}
-                  className={`inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full transition-colors ${
+                  className={`inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 transition-colors ${
                     l.slug === combo.locationSlug
                       ? "bg-primary text-primary-foreground"
                       : "bg-primary/10 text-primary hover:bg-primary/20"

@@ -76,7 +76,7 @@ const ReferenceCases = () => {
               <li key={p.slug} className="flex">
                 <Link
                   to={`/projekt/${p.slug}`}
-                  className="group flex w-full flex-col overflow-hidden bg-card transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5"
+                  className="group flex w-full flex-col overflow-hidden bg-card"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
                     <picture className="contents">
@@ -89,7 +89,7 @@ const ReferenceCases = () => {
                         height={600}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover"
                       />
                     </picture>
                     <span className="absolute bottom-0 left-0 inline-flex items-center gap-1.5 bg-primary px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-foreground">

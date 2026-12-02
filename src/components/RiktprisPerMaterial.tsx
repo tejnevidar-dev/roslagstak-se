@@ -89,7 +89,7 @@ const RiktprisPerMaterial = () => {
 
       <Link
         to={RIKTPRIS_TEXT.knappTill}
-        className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        className="mt-6 inline-flex items-center justify-center gap-2 bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
       >
         {RIKTPRIS_TEXT.knapp} <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>

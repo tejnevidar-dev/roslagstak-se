@@ -202,7 +202,7 @@ const BrfForm = ({ place }: { place?: BrfPlace }) => {
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-[16px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex w-full items-center justify-center gap-2 bg-primary px-7 py-4 text-[16px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <>
@@ -286,7 +286,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
                 className="max-w-[21ch] font-display text-[clamp(2.2rem,4.4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-balance text-foreground"
               >
                 Takbyte för bostadsrättsföreningar{inPlace},{" "}
-                <span className="italic text-accent">med underlag styrelsen kan besluta på</span>
+                <span className="text-accent">med underlag styrelsen kan besluta på</span>
               </h1>
               <p className="mt-7 max-w-[52ch] text-[18px] leading-relaxed text-muted-foreground md:text-[19px]">
                 {brfHeroIntro(place)}
@@ -294,13 +294,13 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#forfragan"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-[16px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                  className="inline-flex items-center justify-center gap-2 bg-cta px-8 py-4 text-[16px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
                 >
                   Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="tel:0701543639"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary/20 px-7 py-4 text-[16px] font-semibold text-foreground transition-colors hover:bg-background"
+                  className="inline-flex items-center justify-center gap-2 border-2 border-primary/20 px-7 py-4 text-[16px] font-semibold text-foreground transition-colors hover:bg-background"
                 >
                   <Phone className="h-4 w-4 text-accent" aria-hidden="true" /> 070-154 36 39
                 </a>

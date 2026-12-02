@@ -85,13 +85,13 @@ const Reviews = () => {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
                   to="/takkontroll"
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-primary/90 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-3 text-sm font-semibold hover:bg-primary/90 transition-colors"
                 >
                   Boka kostnadsfri takkontroll <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/offert#radgivning"
-                  className="inline-flex items-center justify-center gap-2 border border-primary text-primary px-8 py-3 rounded-full text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors"
+                  className="inline-flex items-center justify-center gap-2 border border-primary text-primary px-8 py-3 text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors"
                 >
                   Kostnadsfri takkontroll
                 </Link>

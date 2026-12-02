@@ -8,7 +8,7 @@ export const SaljsidaTopp = ({ sida, ort }: { sida: Saljsida; ort: string }) => 
   <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
     <div className="lg:col-span-7">
       {sida.topp.map((text) => (
-        <p key={text} className="mb-4 text-lg leading-relaxed text-muted-foreground">
+        <p key={text} className="mb-5 text-[1.1875rem] leading-[1.6] text-muted-foreground first:text-[1.3125rem] first:text-foreground">
           {renderInline(text)}
         </p>
       ))}
@@ -42,7 +42,7 @@ const Block = ({ block }: { block: SaljBlock }) => {
       );
     case "tabell":
       return (
-        <div className="mb-6 max-w-full overflow-x-auto rounded-2xl border border-border">
+        <div className="mb-6 max-w-full overflow-x-auto border border-border">
           {/* Under md: ett kort per jobb med etikett före varje värde (data-label), så att alla fem uppgifterna syns utan sidled. Från md: vanlig tabell. */}
           <table className="block w-full border-collapse text-left text-sm md:table md:min-w-[40rem]">
             <thead className="hidden bg-card md:table-header-group">

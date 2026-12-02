@@ -14,7 +14,7 @@ describe("paket 91: den fasta knappraden är ett namngivet landmärke", () => {
   });
   it("annonssidornas knapprad (AdLandingPage) har role=region och aria-label, klasserna är oförändrade", () => {
     const k = kalla("src/pages/AdLandingPage.tsx");
-    expect(k).toMatch(/role="region"\s+aria-label="Ring eller boka takkontroll"\s+className="fixed inset-x-0 bottom-0 z-50 flex gap-3 border-t border-border bg-background\/95 px-4 py-3 backdrop-blur md:hidden"/);
+    expect(k).toMatch(/role="region"\s+aria-label="Ring eller boka takkontroll"\s+className="fixed inset-x-0 bottom-0 z-50 flex gap-3 border-t border-border bg-background px-4 py-3 md:hidden"/); // Trappan 2026-12: ingen genomskinlighet eller oskärpa
   });
   it("LeadForm.tsx är orörd av den här grenen (spärrad)", () => {
     expect(kalla("src/components/LeadForm.tsx")).not.toContain("Ring eller boka takkontroll");

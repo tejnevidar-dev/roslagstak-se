@@ -174,13 +174,13 @@ const ProjectPage = () => {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/takkontroll"
-              className="inline-flex items-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+              className="inline-flex items-center gap-2 bg-cta px-6 py-3 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
             >
               Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
               href="tel:+46701543639"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-primary/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+              className="inline-flex items-center gap-2 border-2 border-primary/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
             >
               <Phone className="h-4 w-4" aria-hidden="true" /> Ring 070-154 36 39
             </a>
@@ -275,25 +275,25 @@ const ProjectPage = () => {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/takkontroll"
-                className="inline-flex items-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                className="inline-flex items-center gap-2 bg-cta px-6 py-3 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
               >
                 Boka takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="tel:+46701543639"
-                className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/40 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+                className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> Ring 070-154 36 39
               </a>
               <Link
                 to={`/taklaggare-${project.locationSlug}`}
-                className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/40 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+                className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
                 {projektOrtLank(project)}
               </Link>
               <Link
                 to="/takbyte-norrtalje"
-                className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/40 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+                className="inline-flex items-center gap-2 border border-primary-foreground/40 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
               >
                 Byta tak i Norrtälje
               </Link>

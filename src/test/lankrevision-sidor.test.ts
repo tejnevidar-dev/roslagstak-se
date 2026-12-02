@@ -89,7 +89,7 @@ describe("gren 205/205b: länkrevision av de ritade sidorna", () => {
         // listan "<tjänst> i alla orter": en rad per ort (alla 244 orter), med målen från comboOrtHref
         const svc = url.slice(1).split("-")[0];
         const ort = url.slice(svc.length + 2);
-        const antalRader = [...html.matchAll(/class="inline-flex items-center gap-1 text-xs font-medium px-3 py-1\.5 rounded-full/g)].length;
+        const antalRader = [...html.matchAll(/class="inline-flex items-center gap-1 text-xs font-medium px-3 py-1\.5 transition-colors/g)].length;
         expect(antalRader, `${url}: raderna i listan över alla orter`).toBe(locations.length);
         for (const l of locations) {
           const h = comboOrtHref(svc, ort, l as { slug: string; region: string; lat: number; lng: number });

@@ -114,13 +114,13 @@ const ProblemPage = () => {
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <Link
                 to="/takkontroll"
-                className="inline-flex items-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                className="inline-flex items-center gap-2 bg-cta px-6 py-3 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
               >
                 Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="tel:0701543639"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-primary-foreground/40 px-6 py-3 text-sm font-semibold transition-colors hover:bg-primary-foreground/10"
+                className="inline-flex items-center gap-2 border-2 border-primary-foreground/40 px-6 py-3 text-sm font-semibold transition-colors hover:bg-primary-foreground/10"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> 070-154 36 39
               </a>
@@ -138,7 +138,7 @@ const ProblemPage = () => {
               <Link
                 key={r.to}
                 to={r.to}
-                className="inline-flex items-center gap-2 rounded-full border border-primary/25 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+                className="inline-flex items-center gap-2 border border-primary/25 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
               >
                 {r.label}
               </Link>
@@ -153,7 +153,7 @@ const ProblemPage = () => {
               <Link
                 key={r.to}
                 to={r.to}
-                className="inline-flex items-center rounded-full border border-primary/25 px-4 py-2 text-sm text-foreground transition-colors hover:bg-primary/10"
+                className="inline-flex items-center border border-primary/25 px-4 py-2 text-sm text-foreground transition-colors hover:bg-primary/10"
               >
                 {r.label}
               </Link>

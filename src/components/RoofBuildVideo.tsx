@@ -99,7 +99,7 @@ const RoofBuildVideo = () => {
               className="absolute inset-0 h-full w-full object-cover"
             />
             <span className="absolute inset-0 bg-ink/30 transition-colors group-hover:bg-ink/15" aria-hidden="true" />
-            <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink-foreground text-ink transition-transform group-hover:scale-105">
+            <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink-foreground text-ink transition-transform">
               <Play className="h-7 w-7 translate-x-0.5" aria-hidden="true" />
             </span>
           </button>

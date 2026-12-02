@@ -42,7 +42,7 @@ const BookingPage = () => (
               id="booking-heading"
               className="max-w-[20ch] font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-semibold leading-[1.07] tracking-[-0.025em] text-balance text-foreground"
             >
-              {bookingCopy.h1Lead} <span className="italic text-accent">{bookingCopy.h1Accent}</span>
+              {bookingCopy.h1Lead} <span className="text-accent">{bookingCopy.h1Accent}</span>
             </h1>
             <p className="mt-6 max-w-[54ch] text-[18px] leading-relaxed text-muted-foreground">
               {bookingCopy.intro}
@@ -50,7 +50,7 @@ const BookingPage = () => (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:0701543639"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-[17px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                className="inline-flex items-center justify-center gap-2 bg-cta px-8 py-4 text-[17px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" /> Ring 070-154 36 39
               </a>

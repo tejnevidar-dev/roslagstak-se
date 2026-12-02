@@ -227,13 +227,13 @@ const RoofBuildAnimation = () => {
                   <m.div className="h-full bg-ink-foreground" animate={{ width: `${progress}%` }} transition={{ duration: 0.6 }} />
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <button type="button" aria-label="Föregående steg" onClick={() => goTo(step - 1)} disabled={step === 0} className="inline-flex min-h-12 items-center gap-3 rounded-full border border-ink-foreground/20 px-6 text-sm font-medium transition-colors hover:bg-ink-foreground hover:text-ink disabled:pointer-events-none disabled:opacity-30">
+                  <button type="button" aria-label="Föregående steg" onClick={() => goTo(step - 1)} disabled={step === 0} className="inline-flex min-h-12 items-center gap-3 border border-ink-foreground/20 px-6 text-sm font-medium transition-colors hover:bg-ink-foreground hover:text-ink disabled:pointer-events-none disabled:opacity-30">
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Föregående
                   </button>
-                  <button type="button" onClick={() => goTo(step + 1)} disabled={step === STEPS.length - 1} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-ink-foreground px-6 text-sm font-medium text-ink transition-opacity hover:opacity-85 disabled:pointer-events-none disabled:opacity-30">
+                  <button type="button" onClick={() => goTo(step + 1)} disabled={step === STEPS.length - 1} className="inline-flex min-h-12 items-center gap-3 bg-ink-foreground px-6 text-sm font-medium text-ink transition-opacity hover:opacity-85 disabled:pointer-events-none disabled:opacity-30">
                     Nästa steg <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
-                  <button type="button" onClick={() => step === STEPS.length - 1 ? restart() : setPlaying((value) => !value)} className="inline-flex min-h-12 items-center gap-3 rounded-full border border-ink-foreground/20 px-6 text-sm font-medium transition-colors hover:bg-ink-foreground hover:text-ink">
+                  <button type="button" onClick={() => step === STEPS.length - 1 ? restart() : setPlaying((value) => !value)} className="inline-flex min-h-12 items-center gap-3 border border-ink-foreground/20 px-6 text-sm font-medium transition-colors hover:bg-ink-foreground hover:text-ink">
                     {step === STEPS.length - 1 ? <><RotateCcw className="h-4 w-4" /> Spela om</> : playing ? <><Pause className="h-4 w-4" /> Pausa</> : <><Play className="h-4 w-4" /> Spela</>}
                   </button>
                 </div>
@@ -269,8 +269,8 @@ const RoofBuildAnimation = () => {
             </ol>
 
             <div className="mt-10 flex flex-col gap-3">
-              <a href="/offert" className="inline-flex items-center justify-center gap-3 rounded-full bg-primary px-9 py-4 font-medium text-primary-foreground transition-transform hover:scale-[1.02] active:scale-95">Räkna på ditt takbyte <ArrowRight className="h-4 w-4" /></a>
-              <a href="tel:0701543639" className="inline-flex items-center justify-center gap-3 rounded-full border border-ink-foreground/20 px-9 py-4 font-medium text-ink-foreground transition-colors hover:bg-ink-foreground hover:text-ink"><Phone className="h-4 w-4" />070-154 36 39</a>
+              <a href="/offert" className="inline-flex items-center justify-center gap-3 bg-primary px-9 py-4 font-medium text-primary-foreground active:scale-95">Räkna på ditt takbyte <ArrowRight className="h-4 w-4" /></a>
+              <a href="tel:0701543639" className="inline-flex items-center justify-center gap-3 border border-ink-foreground/20 px-9 py-4 font-medium text-ink-foreground transition-colors hover:bg-ink-foreground hover:text-ink"><Phone className="h-4 w-4" />070-154 36 39</a>
             </div>
           </div>
         </div>

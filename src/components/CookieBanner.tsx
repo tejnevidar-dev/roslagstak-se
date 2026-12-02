@@ -47,7 +47,7 @@ const CookieBanner = () => {
         <button
           type="button"
           onClick={() => choose({ analytics: true, marketing: true })}
-          className="w-full rounded-full bg-primary px-4 py-3 text-[14px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          className="w-full bg-primary px-4 py-3 text-[14px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           {c.acceptAll}
         </button>
@@ -55,14 +55,14 @@ const CookieBanner = () => {
           <button
             type="button"
             onClick={() => choose({ analytics: false, marketing: false })}
-            className="rounded-full border-2 border-primary/25 px-4 py-3 text-[14px] font-semibold text-foreground transition-colors hover:bg-secondary"
+            className="border-2 border-primary/25 px-4 py-3 text-[14px] font-semibold text-foreground transition-colors hover:bg-secondary"
           >
             {c.necessaryOnly}
           </button>
           <button
             type="button"
             onClick={() => choose({ analytics: true, marketing: false })}
-            className="rounded-full border-2 border-primary/25 px-4 py-3 text-[14px] font-semibold text-foreground transition-colors hover:bg-secondary"
+            className="border-2 border-primary/25 px-4 py-3 text-[14px] font-semibold text-foreground transition-colors hover:bg-secondary"
           >
             {c.analyticsOnly}
           </button>

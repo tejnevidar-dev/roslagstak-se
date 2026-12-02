@@ -53,7 +53,7 @@ const AreasPage = () => {
 
         <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-3xl py-14">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
+            <span className="inline-flex items-center gap-1.5 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
               <MapPin className="h-3 w-3" aria-hidden="true" /> Verksamhetsområde
             </span>
             <h1 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.1] text-foreground">

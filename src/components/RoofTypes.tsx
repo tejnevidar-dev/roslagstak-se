@@ -90,7 +90,7 @@ const RoofTypes = () => {
         <SectionHeading
           meta={ROOF_TYPES_HEADING.meta}
           id="rooftypes-heading"
-          title={<>{ROOF_TYPES_HEADING.titleA} <em className="font-normal italic text-primary">{ROOF_TYPES_HEADING.titleB}</em></>}
+          title={<>{ROOF_TYPES_HEADING.titleA} <span className="text-accent">{ROOF_TYPES_HEADING.titleB}</span></>}
           intro={
             <>
               {ROOF_TYPES_INTRO.before}
@@ -156,13 +156,13 @@ const RoofTypes = () => {
                     <div className="flex flex-wrap gap-3">
                       <a
                         href="/takkontroll"
-                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-primary/90 transition-colors"
+                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 text-sm font-semibold hover:bg-primary/90 transition-colors"
                       >
                         Boka takkontroll för {roof.name.toLowerCase()}
                       </a>
                       <a
                         href={roof.to}
-                        className="inline-flex items-center gap-2 border border-foreground/20 text-foreground px-6 py-2.5 rounded-full text-sm font-semibold hover:border-foreground/40 transition-colors"
+                        className="inline-flex items-center gap-2 border border-foreground/20 text-foreground px-6 py-2.5 text-sm font-semibold hover:border-foreground/40 transition-colors"
                       >
                         {roof.linkLabel}
                       </a>

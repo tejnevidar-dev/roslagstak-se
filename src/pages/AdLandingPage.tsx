@@ -33,12 +33,12 @@ const AdLandingPage = () => {
         noindex
       />
 
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           <img src={logo} alt="RoslagsTak" width={1437} height={535} className="h-9 w-auto" />
           <a
             href={PHONE_HREF}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center gap-2 bg-primary px-5 py-2.5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
@@ -55,14 +55,14 @@ const AdLandingPage = () => {
                 Takläggare {inPlace}
               </p>
               <h1 className="max-w-[20ch] font-display text-[clamp(2.1rem,6vw,3.4rem)] font-semibold leading-[1.07] tracking-[-0.025em] text-balance text-foreground">
-                {copy.h1Lead} <span className="italic text-accent">{copy.h1Accent}</span>
+                {copy.h1Lead} <span className="text-accent">{copy.h1Accent}</span>
               </h1>
               <p className="mt-5 max-w-[50ch] text-[18px] leading-relaxed text-muted-foreground">
                 {copy.intro}
               </p>
               <a
                 href={PHONE_HREF}
-                className="mt-7 inline-flex items-center justify-center gap-2.5 rounded-full bg-cta px-8 py-4 text-[18px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                className="mt-7 inline-flex items-center justify-center gap-2.5 bg-cta px-8 py-4 text-[18px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" /> Ring {PHONE_DISPLAY}
               </a>
@@ -159,13 +159,13 @@ const AdLandingPage = () => {
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href={PHONE_HREF}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-3.5 text-[16px] font-semibold text-cta-foreground hover:bg-cta/90"
+                className="inline-flex items-center justify-center gap-2 bg-cta px-7 py-3.5 text-[16px] font-semibold text-cta-foreground hover:bg-cta/90"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> {PHONE_DISPLAY}
               </a>
               <a
                 href="#forfragan"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary-foreground/40 px-7 py-3.5 text-[16px] font-semibold hover:bg-primary-foreground/10"
+                className="inline-flex items-center justify-center gap-2 border-2 border-primary-foreground/40 px-7 py-3.5 text-[16px] font-semibold hover:bg-primary-foreground/10"
               >
                 Skicka förfrågan <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -188,17 +188,17 @@ const AdLandingPage = () => {
       <div
         role="region"
         aria-label="Ring eller boka takkontroll"
-        className="fixed inset-x-0 bottom-0 z-50 flex gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 flex gap-3 border-t border-border bg-background px-4 py-3 md:hidden"
       >
         <a
           href={PHONE_HREF}
-          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-[15px] font-semibold text-primary-foreground"
+          className="flex flex-1 items-center justify-center gap-2 bg-primary py-3.5 text-[15px] font-semibold text-primary-foreground"
         >
           <Phone className="h-4 w-4" aria-hidden="true" /> Ring
         </a>
         <a
           href="#forfragan"
-          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-cta py-3.5 text-[15px] font-semibold text-cta-foreground"
+          className="flex flex-1 items-center justify-center gap-2 bg-cta py-3.5 text-[15px] font-semibold text-cta-foreground"
         >
           Boka takkontroll
         </a>
