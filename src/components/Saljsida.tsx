@@ -1,14 +1,16 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import LeadForm from "@/components/LeadForm";
 import { renderInline } from "@/lib/inline-md";
 import type { SaljBlock, Saljsida } from "@/data/saljsidor";
 
 /** Säljsidans överdel: texten och formuläret sida vid sida (SEO-revisionen P1-4). Ersätter ingressen, förtroenderaden och telefonraden i heron på de åtta ägarsidorna. */
-export const SaljsidaTopp = ({ sida, ort }: { sida: Saljsida; ort: string }) => (
+export const SaljsidaTopp = ({ sida, ort, children }: { sida: Saljsida; ort: string; children?: ReactNode }) => (
   <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
     <div className="lg:col-span-7">
+      {children}
       {sida.topp.map((text) => (
-        <p key={text} className="mb-5 text-[1.1875rem] leading-[1.6] text-muted-foreground first:text-[1.3125rem] first:text-foreground">
+        <p key={text} className="mb-5 text-[1.1875rem] leading-[1.6] text-muted-foreground first-of-type:text-[1.3125rem] first-of-type:text-foreground">
           {renderInline(text)}
         </p>
       ))}

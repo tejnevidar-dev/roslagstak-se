@@ -12,7 +12,7 @@ import { isThinCombo } from "@/data/thin-combos";
 import { isBrfLocation } from "@/data/brf-locations";
 import { isNearBase } from "@/data/service-reach";
 import { Fragment, useEffect } from "react";
-import { ArrowRight, CheckCircle, Phone, Shield, Clock } from "lucide-react";
+import { ArrowRight, CheckCircle, Phone } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -196,7 +196,26 @@ const LocationPage = () => {
 
         <div className="container mx-auto px-4 pt-10 pb-20">
           {/* Hero */}
-          <div className={saljsida ? "max-w-6xl mb-16" : "max-w-4xl mb-16"}>
+          {/* Trappan 2026-12: på ägarsidorna står formuläret bredvid rubriken (ingen tom vänsterkolumn); övriga orter har en linjerad faktarad. Samma text och ordning som förut. */}
+          {saljsida ? (
+            <div className="mb-16 max-w-6xl">
+              <SaljsidaTopp sida={saljsida} ort={location.name}>
+                <Link
+                  to={location.parentLocation ? `/taklaggare-${location.parentLocation.slug}` : regionHref}
+                  className="rule-label mb-6 transition-colors hover:text-accent"
+                >
+                  {location.parentLocation ? `Takläggare ${ortPrepNamn(location.parentLocation.name)} ${location.parentLocation.name}` : regionLinkLabel(location.region)}
+                </Link>
+                <h1 className="mb-8 max-w-[22ch] text-balance text-[clamp(2.25rem,1.5rem+3vw,4rem)] text-foreground">
+                  {location.h1Override ??
+                    (location.parentLocation
+                      ? `Takläggare ${prep} ${location.name}, ${location.parentLocation.name}`
+                      : `Takläggare ${prep} ${location.name} — takbyte & takrenovering`)}
+                </h1>
+              </SaljsidaTopp>
+            </div>
+          ) : (
+          <div className="mb-16 max-w-4xl">
             <Link
               to={location.parentLocation ? `/taklaggare-${location.parentLocation.slug}` : regionHref}
               className="rule-label mb-6 transition-colors hover:text-accent"
@@ -209,11 +228,7 @@ const LocationPage = () => {
                   ? `Takläggare ${prep} ${location.name}, ${location.parentLocation.name}`
                   : `Takläggare ${prep} ${location.name} — takbyte & takrenovering`)}
             </h1>
-            {saljsida ? (
-              <SaljsidaTopp sida={saljsida} ort={location.name} />
-            ) : (
-              <>
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
+                <p className="max-w-3xl text-[1.1875rem] leading-[1.6] text-muted-foreground">
                   {radUnderRubrik(location, prep, usesMall(locations.find((l) => l.slug === location.slug) ?? location))}
                 </p>
                 <div className="mt-5">
@@ -221,40 +236,29 @@ const LocationPage = () => {
                     href="https://www.google.com/search?q=RoslagsTak+recensioner"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
+                    className="text-[0.9375rem] font-semibold text-foreground underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:text-accent hover:decoration-accent"
                   >
                     Läs våra omdömen på Google
                   </a>
                 </div>
-                {/* Trust signals */}
-                <div className="flex flex-wrap gap-4 mt-6">
-                  <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Shield className="w-4 h-4 text-primary" /> 10 års utförandegaranti
-                  </div>
-                  <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Clock className="w-4 h-4 text-primary" /> Svar inom 24 timmar
-                  </div>
-                  <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <CheckCircle className="w-4 h-4 text-primary" /> En kontaktperson hela vägen · utan förpliktelser
-                  </div>
-                </div>
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                <ul className="mt-8 grid border-y border-border sm:grid-cols-3">
+                  <li className="py-4 text-[0.9375rem] font-medium text-foreground sm:pr-6">10 års utförandegaranti</li>
+                  <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:border-l sm:border-t-0 sm:px-6">Svar inom 24 timmar</li>
+                  <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:border-l sm:border-t-0 sm:pl-6">En kontaktperson hela vägen · utan förpliktelser</li>
+                </ul>
+                <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                   <a
                     href="tel:0701543639"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
+                    className="inline-flex items-center gap-2 text-[1.0625rem] font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent"
                   >
-                    <Phone className="w-4 h-4 text-primary" /> Ring 070-154 36 39
+                    <Phone className="h-4 w-4 text-accent" aria-hidden="true" /> Ring 070-154 36 39
                   </a>
-                  <Link
-                    to="/takkontroll"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-                  >
-                    Boka kostnadsfri takkontroll <ArrowRight className="w-3.5 h-3.5" />
+                  <Link to="/takkontroll" className="btn-cta">
+                    Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
-              </>
-            )}
           </div>
+          )}
 
           {/* Content */}
           <div className="grid lg:grid-cols-3 gap-12 mb-20">
