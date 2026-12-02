@@ -1,6 +1,6 @@
 import { useScrollToHash } from "@/lib/use-scroll-to-hash";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle, HelpCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -61,32 +61,32 @@ const Prices = () => {
           text={PRICE_HERO_TEXT}
         />
 
-        <div className="container mx-auto px-4 pt-2 pb-20">
-          <div className="max-w-4xl mx-auto mb-12">
+        <div className="mx-auto max-w-7xl px-6 pb-20 pt-2 md:pb-28">
+          <div className="mb-14 max-w-5xl">
             <QuickContactFacts />
           </div>
           {/* Price tables */}
-          <p className="max-w-4xl mx-auto text-xs text-muted-foreground mb-4">
+          <p className="mb-8 max-w-3xl text-[0.875rem] leading-[1.6] text-muted-foreground">
             {PRICE_NOTE}
           </p>
-          <div className="max-w-4xl mx-auto space-y-8 mb-16">
+          <div className="mb-16 max-w-5xl space-y-12 md:mb-20 md:space-y-14">
             {priceData.map((category) => (
-              <div key={category.category} className="bg-card border border-border rounded-2xl overflow-hidden">
-                <div className="bg-primary/5 px-6 py-4 border-b border-border">
-                  <h2 className="font-display text-lg text-foreground">{category.category}</h2>
+              <div key={category.category} className="border-t-2 border-foreground">
+                <div className="border-b border-border py-4">
+                  <h2 className="text-[1.375rem] leading-snug text-foreground md:text-[1.5rem]">{category.category}</h2>
                 </div>
-                <div className="divide-y divide-border">
+                <div>
                   {category.items.map((item) => (
                     <div
                       key={item.name}
                       id={"anchor" in item ? (item as { anchor: string }).anchor : undefined}
-                      className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 scroll-mt-28"
+                      className="flex scroll-mt-28 flex-col gap-2 border-b border-border py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10"
                     >
                       <div>
-                        <h3 className="font-semibold text-sm text-card-foreground">{item.name}</h3>
-                        <p className="text-xs text-muted-foreground">{item.description}</p>
+                        <h3 className="text-[1rem] font-semibold text-foreground">{item.name}</h3>
+                        <p className="mt-1 text-[0.9375rem] leading-[1.6] text-muted-foreground">{item.description}</p>
                       </div>
-                      <span className="text-primary font-display text-lg whitespace-nowrap">{item.priceRange}</span>
+                      <span className="text-[1.0625rem] font-semibold tabular-nums text-foreground sm:shrink-0 sm:whitespace-nowrap sm:text-right md:text-[1.125rem]">{item.priceRange}</span>
                     </div>
                   ))}
                 </div>
@@ -96,50 +96,52 @@ const Prices = () => {
 
           <RiktprisPerMaterial />
 
+          <div className="mb-16 grid max-w-5xl gap-10 md:mb-20 md:grid-cols-2 md:gap-12">
           {/* ROT info */}
-          <div className="max-w-4xl mx-auto bg-primary/5 border border-primary/20 rounded-2xl p-8 mb-16">
-            <h2 className="font-display text-xl text-foreground mb-4 flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-primary" /> {PRICE_ROT_TITLE}
+          <div className="border-t-2 border-foreground pt-6">
+            <h2 className="text-balance text-[1.5rem] leading-snug text-foreground">
+              {PRICE_ROT_TITLE}
             </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+            <p className="mt-4 text-[1.0625rem] leading-[1.7] text-muted-foreground">
               {PRICE_ROT_TEXT}
             </p>
             <Link
               to="/blogg/rot-avdrag-takbyte"
-              className="inline-flex items-center gap-1 text-primary text-sm font-semibold hover:gap-2 transition-all"
+              className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
             >
-              Läs mer om ROT-avdrag <ArrowRight className="w-4 h-4" />
+              Läs mer om ROT-avdrag <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
           {/* Vad påverkar priset */}
-          <div className="max-w-4xl mx-auto bg-card border border-border rounded-2xl p-8 mb-16">
-            <h2 className="font-display text-xl text-foreground mb-4">
+          <div className="border-t-2 border-foreground pt-6">
+            <h2 className="text-balance text-[1.5rem] leading-snug text-foreground">
               {PRICE_FACTORS_TITLE}
             </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+            <p className="mt-4 text-[1.0625rem] leading-[1.7] text-muted-foreground">
               {PRICE_FACTORS_TEXT}
             </p>
             <Link
               to="/blogg/kostnad-takbyte-2026"
-              className="inline-flex items-center gap-1 text-primary text-sm font-semibold hover:gap-2 transition-all"
+              className="mt-5 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
             >
-              Läs hela guiden: Vad kostar ett takbyte? <ArrowRight className="w-4 h-4" />
+              Läs hela guiden: Vad kostar ett takbyte? <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+          </div>
           </div>
 
           {/* FAQ */}
-          <div className="max-w-3xl mx-auto mb-16">
-            <h2 className="font-display text-2xl text-foreground mb-6 text-center flex items-center justify-center gap-2">
-              <HelpCircle className="w-5 h-5 text-primary" /> {PRICES_PAGE_TEXT.faqHeading}
+          <div className="mb-16 max-w-5xl md:mb-20">
+            <h2 className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
+              {PRICES_PAGE_TEXT.faqHeading}
             </h2>
-            <Accordion type="single" collapsible className="space-y-3">
+            <Accordion type="single" collapsible className="mt-8 border-t-2 border-foreground">
               {priceFaqs.map((faq, i) => (
-                <AccordionItem key={i} value={`faq-${i}`} className="bg-card border border-border rounded-2xl px-6">
-                  <AccordionTrigger className="text-left font-semibold text-sm text-card-foreground hover:text-primary">
+                <AccordionItem key={i} value={`faq-${i}`} className="border-b border-border">
+                  <AccordionTrigger className="py-5 text-left font-display text-[1.125rem] text-foreground hover:no-underline md:text-[1.25rem]">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground text-sm leading-relaxed">
+                  <AccordionContent className="max-w-3xl pb-6 text-[1.0625rem] leading-[1.7] text-muted-foreground">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -148,24 +150,24 @@ const Prices = () => {
           </div>
 
           {/* CTA */}
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="bg-accent rounded-2xl p-8">
-              <h2 className="font-display text-2xl text-accent-foreground mb-2">
+          <div className="max-w-5xl">
+            <div className="border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+              <h2 className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">
                 {PRICES_PAGE_TEXT.ctaHeading}
               </h2>
-              <p className="text-accent-foreground/70 text-sm mb-6">
+              <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
                 {PRICES_PAGE_TEXT.ctaText}
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   to="/offert"
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-3 text-sm font-semibold hover:bg-primary/90 transition-colors"
+                  className="btn-cta"
                 >
-                  Konfigurera din offert <ArrowRight className="w-4 h-4" />
+                  Konfigurera din offert <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
                   href="tel:+46701543639"
-                  className="inline-flex items-center justify-center gap-2 border border-primary text-primary px-8 py-3 text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors"
+                  className="inline-flex min-h-12 items-center gap-2 border-2 border-foreground px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                 >
                   Ring 070-154 36 39
                 </a>

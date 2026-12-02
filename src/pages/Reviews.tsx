@@ -56,42 +56,42 @@ const Reviews = () => {
           title="Omdömen om RoslagsTak"
           text="Våra omdömen finns på Google. Följ länken till vår Google-profil för att läsa dem. Vi publicerar inga egenskrivna recensioner och kan inte kontrollera vem som skriver på Google."
         />
-        <div className="container mx-auto px-4 pt-2 pb-20">
-          <div className="max-w-4xl">
+        <div className="mx-auto max-w-7xl px-6 pb-20 pt-2 md:pb-28">
+          <div className="max-w-5xl">
             <QuickContactFacts />
-            <div className="mt-10">
+            <div className="mt-12">
               <GoogleReviews />
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mt-14">
+          <div className="mt-16 grid max-w-5xl gap-10 md:mt-20 md:grid-cols-3 md:gap-10">
             {points.map((p) => (
-              <div key={p.title} className="bg-card border border-border rounded-2xl p-6">
-                <p.icon className="w-6 h-6 text-primary mb-4" />
-                <h2 className="font-display text-lg text-card-foreground mb-2">{p.title}</h2>
-                <p className="text-sm text-muted-foreground leading-relaxed">{p.text}</p>
+              <div key={p.title} className="border-t-2 border-foreground pt-6">
+                <p.icon className="h-5 w-5 text-accent" aria-hidden="true" />
+                <h2 className="mt-4 text-balance text-[1.375rem] leading-snug text-foreground">{p.title}</h2>
+                <p className="mt-3 text-[1rem] leading-[1.65] text-muted-foreground">{p.text}</p>
               </div>
             ))}
           </div>
 
-          <div className="max-w-2xl mx-auto text-center mt-16">
-            <div className="bg-accent rounded-2xl p-8">
-              <h2 className="font-display text-2xl text-accent-foreground mb-2">
+          <div className="mt-16 max-w-5xl md:mt-20">
+            <div className="border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+              <h2 className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">
                 Vill du ha ett pris på ditt tak?
               </h2>
-              <p className="text-accent-foreground/70 text-sm mb-6">
+              <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
                 Boka en kostnadsfri takkontroll. Behöver taket åtgärdas får du en offert med fast pris.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   to="/takkontroll"
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-3 text-sm font-semibold hover:bg-primary/90 transition-colors"
+                  className="btn-cta"
                 >
-                  Boka kostnadsfri takkontroll <ArrowRight className="w-4 h-4" />
+                  Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/offert#radgivning"
-                  className="inline-flex items-center justify-center gap-2 border border-primary text-primary px-8 py-3 text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors"
+                  className="inline-flex min-h-12 items-center gap-2 border-2 border-foreground px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                 >
                   Kostnadsfri takkontroll
                 </Link>
