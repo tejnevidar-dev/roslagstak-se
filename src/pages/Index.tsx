@@ -9,6 +9,7 @@ import Services from "@/components/Services";
 import QuickAccess from "@/components/QuickAccess";
 import TrustBar from "@/components/TrustBar";
 import ReferenceCases from "@/components/ReferenceCases";
+import Partners from "@/components/Partners";
 import DeferMount from "@/components/DeferMount";
 
 const About = lazy(() => import("@/components/About"));
@@ -96,6 +97,11 @@ const Index = () => {
         <div className="cv-auto">
           <DeferMount minHeight={900}>
             <ReferenceCases />
+          </DeferMount>
+        </div>
+        <div className="cv-auto">
+          <DeferMount minHeight={520}>
+            <Partners />
           </DeferMount>
         </div>
         <div className="cv-auto">
