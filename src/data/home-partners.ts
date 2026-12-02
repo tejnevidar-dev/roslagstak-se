@@ -78,9 +78,9 @@ export const HOME_PARTNERS: HomePartner[] = [
   {
     namn: "StegMontören",
     beskrivning: "Montering av brandstegar och utrymningsstegar",
-    url: "https://stegmontoren.se",
-    // stegmontoren.se fanns inte i DNS 2026-12-02. Sätt true när sajten är live.
-    lankad: false,
+    // Domänen stavas med ö (stegmontören.se). Länken går till sajtens canonical, www-adressen i punycode, så att ingen omdirigering ligger emellan (kontrollerat 2026-12-02).
+    url: "https://www.xn--stegmontren-yfb.se",
+    lankad: true,
   },
 ];
 
