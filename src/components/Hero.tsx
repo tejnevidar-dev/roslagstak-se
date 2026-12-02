@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { HOME_HERO } from "@/data/home-sections";
 import { ArrowRight, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
-import { m, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import heroDroneVideo from "@/assets/hero-drone.mp4";
 import heroDronePoster from "@/assets/hero-drone-poster.jpg";
 import heroDronePosterAvif480 from "@/assets/hero-drone-poster-480.avif";
@@ -12,29 +12,23 @@ import heroDronePosterWebp480 from "@/assets/hero-drone-poster-480.webp";
 import heroDronePosterWebp768 from "@/assets/hero-drone-poster-768.webp";
 import heroDronePosterWebp1080 from "@/assets/hero-drone-poster-1080.webp";
 
-/* Startsidans LCP-element på mobil sedan cookie-bannern slutade blockera paint (#1ag punkt 1,
-   Marknadschefen 2026-10-01) — srcset/sizes + moderna format håller nere bytes för just den
-   skärmstorlek som faktiskt visar bilden. */
+/* Startsidans LCP-element på mobil. Bilden tar hela bredden på mobil och drygt halva på desktop. */
 export const heroPosterSrcSet = {
   avif: `${heroDronePosterAvif480} 480w, ${heroDronePosterAvif768} 768w, ${heroDronePosterAvif1080} 1080w`,
   webp: `${heroDronePosterWebp480} 480w, ${heroDronePosterWebp768} 768w, ${heroDronePosterWebp1080} 1080w`,
-  sizes: "100vw",
+  sizes: "(min-width: 1024px) 55vw, 100vw",
 };
-
-/* Äkta drönarfoto/video från ett genomfört RoslagsTak-jobb (Singö: betongpannor och TP20-plåt) —
-   inte längre en platshållare. Videon (tyst, loopad, 10s) visas på md+ skärmar;
-   mobil och "minska rörelse" faller tillbaka på stillbilden för att spara data. */
 
 const areaTeaser = ["Norrtälje", "Vaxholm", "Ljusterö", "Blidö", "Väddö"];
 
-/* Fältrapport: fullbild-video med mörk slöja, rubrik nedåtankrad i Fraunces,
-   liten ortlista som länkar vidare till hela områdeshubben. */
+/* Redesign "Trappan" (2026-12): texten står på ljus yta, drönarbilden från ett riktigt jobb (Singö) visas utan slöja,
+   med loggans trappa uthuggen i nedre vänstra hörnet och en bildtext. Filmen (tyst, loopad) spelas i samma ram på md+;
+   mobil och "minska rörelse" visar stillbilden. Inga intoningar: allt syns direkt. */
 const Hero = () => {
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  /* Filmen (4–5 MB) hämtas bara på skärmar där den visas (md och uppåt). Förut låg <source> i markupen och
-     webbläsaren hämtade filmen också på mobil, där elementet är dolt. Stillbilden (poster) syns oförändrat tills filmen startar. */
+  /* Filmen (4–5 MB) hämtas bara på skärmar där den visas (md och uppåt). */
   useEffect(() => {
     const v = videoRef.current;
     if (!v || reduce) return;
@@ -50,112 +44,100 @@ const Hero = () => {
     mq.addEventListener("change", start);
     return () => mq.removeEventListener("change", start);
   }, [reduce]);
-  const fade = (delay: number) => ({
-    initial: reduce ? undefined : { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
-  });
 
   return (
-    <section
-      className="relative flex min-h-[620px] items-end overflow-hidden bg-primary lg:min-h-[min(80vh,900px)]"
-      aria-label="Huvudsektion"
-    >
-      <div className="absolute inset-0 z-0">
-        <picture>
-          <source type="image/avif" srcSet={heroPosterSrcSet.avif} sizes={heroPosterSrcSet.sizes} />
-          <source type="image/webp" srcSet={heroPosterSrcSet.webp} sizes={heroPosterSrcSet.sizes} />
-          <img
-            src={heroDronePoster}
-            alt="Drönarfoto rakt uppifrån av ett hus på Singö med röda betongpannor på huvudtaket och röd TP20-plåt på de lägre takdelarna"
-            width={1920}
-            height={1080}
-            fetchPriority="high"
-            decoding="async"
-            className={`h-full w-full object-cover ${reduce ? "" : "md:hidden"}`}
-          />
-        </picture>
-        {!reduce && (
-          <video
-            ref={videoRef}
-            muted
-            loop
-            playsInline
-            poster={heroDronePoster}
-            preload="none"
-            aria-hidden="true"
-            className="hidden h-full w-full object-cover md:block"
-          />
-        )}
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-primary via-primary/75 to-primary/15"
-          aria-hidden="true"
-        />
-      </div>
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-10 pt-24 lg:pb-14 lg:pt-48">
-        <m.div className="max-w-[38rem]" {...fade(0)}>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
-            {HOME_HERO.eyebrow}
-          </p>
-          <h1 className="mt-3 max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.015em] text-primary-foreground">
+    <section className="overflow-hidden border-b border-border bg-secondary" aria-label="Huvudsektion">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 pt-24 md:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-stretch lg:gap-14 lg:pt-20">
+        <div className="lg:pb-14 lg:pt-14 xl:pt-16">
+          <p className="rule-label">{HOME_HERO.eyebrow}</p>
+          <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.25rem,1.2rem+3.6vw,4rem)] text-foreground">
             Takläggare i Roslagen — takbyte & takrenovering
           </h1>
-          <p className="mt-3 max-w-[46ch] text-[17px] leading-[1.65] text-primary-foreground/80 lg:mt-6">
+          <p className="mt-5 max-w-[48ch] text-[1.125rem] leading-[1.6] text-muted-foreground lg:text-[1.1875rem]">
             {HOME_HERO.text}
           </p>
 
-          <p className="mt-3 text-[14px] text-primary-foreground/80 lg:mt-4">
-            <Link to="/takkontroll" className="font-semibold text-accent underline-offset-4 hover:underline">
-              Boka kostnadsfri takkontroll
-            </Link>
-            <span aria-hidden="true"> · </span>
-            <Link to="/rot-avdrag" className="underline-offset-4 hover:underline">
-              ROT-avdrag på tak
-            </Link>
-          </p>
-          <ul className="mt-3 flex max-w-[46ch] flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-primary-foreground/75 lg:mt-6" aria-label="Fakta om RoslagsTak">
-            {HOME_HERO.chips.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-
-          <div className="mt-4 flex flex-wrap gap-4 lg:mt-8">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="/takkontroll"
-              className="hero-offer-pulse group inline-flex items-center gap-3 bg-cta px-8 py-4 text-[17px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+              className="hero-offer-pulse btn-cta group inline-flex min-h-[56px] items-center justify-center gap-3 px-7 text-[1.0625rem] font-semibold"
             >
               Boka kostnadsfri takkontroll
-              <ArrowRight
-                className="h-5 w-5 transition-transform duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-                aria-hidden="true"
-              />
+              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
             <a
               href="tel:0701543639"
-              className="inline-flex items-center gap-3 border-2 border-primary-foreground/40 px-8 py-4 text-[17px] font-semibold text-primary-foreground transition-colors duration-500 hover:bg-primary-foreground/10"
+              className="inline-flex min-h-[56px] items-center justify-center gap-3 border border-foreground/25 bg-background px-7 text-[1.0625rem] font-semibold text-foreground transition-colors hover:border-foreground"
             >
               <Phone className="h-5 w-5" aria-hidden="true" />
               Ring 070-154 36 39
             </a>
           </div>
-        </m.div>
-      </div>
 
-      <m.div
-        className="relative z-10 w-full border-t border-primary-foreground/15 bg-primary/70 backdrop-blur-sm"
-        {...fade(0.15)}
-      >
-        <div className="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-3 gap-y-2 px-6 py-4">
-          <span className="text-[13px] font-semibold text-primary-foreground">Vi finns här</span>
-          <span className="text-[13px] leading-relaxed text-primary-foreground/70">
+          <p className="mt-5 text-[0.9375rem] text-muted-foreground">
+            <Link to="/takkontroll" className="font-semibold text-accent underline underline-offset-4 hover:text-cta-hover">
+              Boka kostnadsfri takkontroll
+            </Link>
+            <span aria-hidden="true"> · </span>
+            <Link to="/rot-avdrag" className="underline underline-offset-4 hover:text-foreground">
+              ROT-avdrag på tak
+            </Link>
+          </p>
+
+          <ul
+            className="mt-8 grid border-t border-line-2 text-[0.9375rem] text-foreground sm:grid-cols-2 sm:gap-x-8"
+            aria-label="Fakta om RoslagsTak"
+          >
+            {HOME_HERO.chips.map((t) => (
+              <li key={t} className="flex items-baseline gap-3 border-b border-border py-3">
+                <span aria-hidden="true" className="h-2 w-2 flex-none -translate-y-px bg-accent" />
+                {t}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 text-[0.875rem] leading-relaxed text-muted-foreground">
+            <span className="font-semibold text-foreground">Vi finns här</span>{" "}
             {areaTeaser.join(" · ")} · och Storstockholm —{" "}
-            <Link to="/omraden" className="font-semibold text-accent underline-offset-4 hover:underline">
+            <Link to="/omraden" className="font-semibold text-accent underline underline-offset-4 hover:text-cta-hover">
               se alla områden
             </Link>
-          </span>
+          </p>
         </div>
-      </m.div>
+
+        <figure className="hero-bleed flex flex-col max-lg:-mx-6">
+          <div className="clip-trappa relative aspect-[4/3] bg-primary lg:aspect-auto lg:min-h-[600px] lg:flex-1">
+            <picture>
+              <source type="image/avif" srcSet={heroPosterSrcSet.avif} sizes={heroPosterSrcSet.sizes} />
+              <source type="image/webp" srcSet={heroPosterSrcSet.webp} sizes={heroPosterSrcSet.sizes} />
+              <img
+                src={heroDronePoster}
+                alt="Drönarfoto rakt uppifrån av ett hus på Singö med röda betongpannor på huvudtaket och röd TP20-plåt på de lägre takdelarna"
+                width={1920}
+                height={1080}
+                fetchPriority="high"
+                decoding="async"
+                className={`absolute inset-0 h-full w-full object-cover ${reduce ? "" : "md:hidden"}`}
+              />
+            </picture>
+            {!reduce && (
+              <video
+                ref={videoRef}
+                muted
+                loop
+                playsInline
+                poster={heroDronePoster}
+                preload="none"
+                aria-hidden="true"
+                className="absolute inset-0 hidden h-full w-full object-cover md:block"
+              />
+            )}
+          </div>
+          <figcaption className="px-6 pb-4 pt-2.5 text-[0.8125rem] leading-snug text-muted-foreground lg:px-0">
+            Singö, september 2026. Betongpannor och TP20-plåt.
+          </figcaption>
+        </figure>
+      </div>
     </section>
   );
 };

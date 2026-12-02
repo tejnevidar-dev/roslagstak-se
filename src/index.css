@@ -32,67 +32,65 @@
 
 @layer base {
   :root {
-    /* Djup marin identitet — "Nautisk asymmetri" */
-    --background: 210 40% 98%;
-    --foreground: 212 68% 15%;
+    /* Premiumredesign 2026-12 (riktning A "Trappan", ledning/marknad/redesign/plan.md).
+       Logotypens blå bär identiteten: sky #99DAFF, mid #5CA3FF, blue #1F48FF, indigo #1800AD.
+       Navy är bas för mörka band (högst två per sida). Blue är enda handlingsfärg. Ingen koppar, inga gradienter. */
+    --background: 0 0% 100%;
+    --foreground: 224 63% 12%;          /* ink #0B1530 */
 
     --card: 0 0% 100%;
-    --card-foreground: 212 68% 15%;
+    --card-foreground: 224 63% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 212 68% 15%;
+    --popover-foreground: 224 63% 12%;
 
-    /* #0c2340 */
-    --primary: 212 68% 15%;
+    --primary: 221 69% 13%;             /* navy #0A1836 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 205 45% 95%;
-    --secondary-foreground: 205 61% 27%;
+    --secondary: 220 38% 96%;           /* paper */
+    --secondary-foreground: 221 60% 18%;
 
-    --muted: 205 45% 95%;
-    --muted-foreground: 210 20% 42%;
+    --muted: 220 38% 96%;               /* paper #F4F6FA */
+    --muted-foreground: 222 17% 37%;    /* ca 7:1 mot vitt */
 
-    /* #b96a3a — koppar (bytte ut den gamla tealen #2d8a9e i D-riktningen) */
-    --accent: 24 58% 47%;
+    --accent: 229 100% 56%;             /* blue #1F48FF, 6,1:1 mot vitt */
     --accent-foreground: 0 0% 100%;
 
-    /* #a95e2d — mörkare koppar, bara för knappbakgrunder med vit text (kontrast ca 4,8:1, backlog #0c 2026-09-28).
-       Samma kulör som --accent, men separat token så att rubriker, linjer och illustrationer (text-accent)
-       inte påverkas. */
-    --cta: 24 58% 42%;
+    --cta: 229 100% 56%;                /* blue #1F48FF med vit text */
     --cta-foreground: 0 0% 100%;
+    --cta-hover: 248 100% 34%;          /* indigo #1800AD */
 
-    /* #5cbdb9 */
-    --seafoam: 178 41% 55%;
-    --seafoam-light: 178 45% 68%;
+    --seafoam: 202 100% 80%;            /* sky #99DAFF, bara mot mörk botten */
+    --seafoam-light: 214 100% 68%;      /* mid #5CA3FF */
 
-    /* #1a4a6e */
-    --marine: 205 61% 27%;
+    --marine: 221 60% 18%;              /* navy-2 #13254B */
     --marine-foreground: 0 0% 100%;
 
-    --ink: 212 68% 12%;
+    --ink: 224 63% 10%;
     --ink-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 208 30% 89%;
-    --input: 208 30% 89%;
-    --ring: 24 58% 47%;
+    --border: 220 27% 89%;              /* line #DCE1EB */
+    --input: 220 22% 80%;
+    --ring: 229 100% 56%;
 
-    --radius: 0.125rem;
+    --radius: 0rem;
 
-    --font-display: 'Fraunces', Georgia, serif;
-    --font-body: 'Karla', sans-serif;
+    /* Archivo med variabel bredd. LOKAL FÖRHANDSVISNING: laddas via Google Fonts-länk i index.html.
+       Före publicering: självhosta woff2 i public/fonts (kräver Vidars ja för nedladdning). */
+    --font-display: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Archivo', 'Segoe UI', system-ui, sans-serif;
 
-    --hero-overlay: linear-gradient(120deg, hsla(212, 68%, 15%, 0.78), hsla(205, 61%, 27%, 0.42));
-    --section-warm: 205 45% 96%;
-    --trust-glow: 178 41% 55%;
+    --hero-overlay: linear-gradient(0deg, hsla(221, 69%, 13%, 0.55), hsla(221, 69%, 13%, 0.55));
+    --section-warm: 220 38% 96%;
+    --trust-glow: 202 100% 80%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(212 68% 15%), hsl(205 61% 27%));
-    --gradient-accent: linear-gradient(135deg, hsl(190 56% 40%), hsl(178 41% 55%));
-    --shadow-card: 0 1px 2px hsl(212 60% 25% / 0.04), 0 12px 32px -18px hsl(212 60% 25% / 0.16);
-    --shadow-elevated: 0 2px 4px hsl(212 60% 25% / 0.06), 0 28px 64px -28px hsl(212 60% 25% / 0.22);
+    --gradient-primary: hsl(221 69% 13%);
+    --gradient-accent: hsl(229 100% 56%);
+    --shadow-card: none;
+    --shadow-elevated: none;
   }
 }
 
@@ -105,29 +103,51 @@
     @apply bg-background text-foreground;
     font-family: var(--font-body);
     font-size: 1.125rem;
-    line-height: 1.68;
-    letter-spacing: 0.002em;
+    line-height: 1.6;
+    font-variation-settings: "wdth" 100;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
+  /* Rubriker: Archivo i kondenserad bredd, ekar logotypens text. */
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.018em;
+    font-weight: 640;
+    font-variation-settings: "wdth" 82;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
+  /* Siffror och värden som ska se ut som rubriker utan att vara rubriker (faktarader, priser). */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-variation-settings: "wdth" 82;
+    letter-spacing: -0.01em;
+  }
+
   h1 {
-    letter-spacing: -0.024em;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
   }
 
   h2 {
-    line-height: 1.16;
+    line-height: 1.08;
   }
 
   h3 {
-    line-height: 1.24;
+    line-height: 1.2;
+    font-variation-settings: "wdth" 90;
+  }
+
+  /* Kursiva accentord i rubriker hör till den gamla riktningen. */
+  h1 em, h2 em, h3 em, h1 i, h2 i, h3 i, h1 .italic, h2 .italic, h3 .italic {
+    font-style: normal;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--accent));
+    outline-offset: 3px;
   }
 
   /* Läsbar radlängd — max ~68 tecken per rad (utan att störa layoutstyrd text) */
@@ -154,7 +174,7 @@
 
 
   ::selection {
-    background: hsl(var(--primary));
+    background: hsl(var(--accent));
     color: hsl(var(--primary-foreground));
   }
 }
@@ -164,14 +184,13 @@
     text-wrap: balance;
   }
 
+  /* Inga lyft eller skuggor: ett objekt markeras med linje, hover byter linjefärg. */
   .card-lift {
-    box-shadow: var(--shadow-card);
-    transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+    transition: border-color 200ms ease;
   }
 
   .card-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-elevated);
+    border-color: hsl(var(--foreground) / 0.45);
   }
 
   .bg-gradient-accent {
@@ -190,47 +209,79 @@
     background-size: 72px 72px;
   }
 
+  /* Avsnittsmarkör: logotypens trappa (fyra stigande staplar i de fyra blå) före en versal etikett. */
   .rule-label {
-    @apply inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-seafoam;
+    @apply inline-flex items-center gap-3 text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground;
   }
 
   .rule-label::before {
     content: "";
     display: inline-block;
-    width: 3rem;
-    height: 1px;
-    background: hsl(var(--seafoam-light));
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    background:
+      linear-gradient(hsl(202 100% 80%), hsl(202 100% 80%)) 0 100% / 22% 25% no-repeat,
+      linear-gradient(hsl(214 100% 68%), hsl(214 100% 68%)) 26% 100% / 22% 50% no-repeat,
+      linear-gradient(hsl(229 100% 56%), hsl(229 100% 56%)) 52% 100% / 22% 75% no-repeat,
+      linear-gradient(hsl(248 100% 34%), hsl(248 100% 34%)) 78% 100% / 22% 100% no-repeat;
+  }
+
+  .trappa {
+    display: inline-block;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    background:
+      linear-gradient(hsl(202 100% 80%), hsl(202 100% 80%)) 0 100% / 22% 25% no-repeat,
+      linear-gradient(hsl(214 100% 68%), hsl(214 100% 68%)) 26% 100% / 22% 50% no-repeat,
+      linear-gradient(hsl(229 100% 56%), hsl(229 100% 56%)) 52% 100% / 22% 75% no-repeat,
+      linear-gradient(hsl(248 100% 34%), hsl(248 100% 34%)) 78% 100% / 22% 100% no-repeat;
+  }
+
+  /* Snittet i herobilden: trappsteg uthuggna i nedre vänstra hörnet. */
+  .clip-trappa {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 72px 100%, 72px calc(100% - 24px), 48px calc(100% - 24px), 48px calc(100% - 48px), 24px calc(100% - 48px), 24px calc(100% - 72px), 0 calc(100% - 72px));
+  }
+
+  /* Herobilden blöder ut till fönstrets högerkant från lg (sektionen har overflow-hidden). */
+  @media (min-width: 1024px) {
+    .hero-bleed {
+      margin-right: min(-1.5rem, calc((80rem - 100vw) / 2 - 1.5rem));
+    }
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
   }
 }
 
 @layer components {
-  a:not(.hero-offer-pulse):not([class*="animate-subtle-pulse"]):not([data-nav-link]):hover,
-  button:not(.hero-offer-pulse):not([class*="animate-subtle-pulse"]):hover {
-    animation: subtle-pulse 2.5s ease-in-out infinite;
-  }
-
-  /* Hero CTA: deliberately slow enough to feel calm rather than urgent. */
+  /* Hover-pulsen på alla länkar och knappar är borttagen (redesign 2026-12: sparsamma animationer).
+     Klassnamnen finns kvar i komponenterna och gör inget. */
   .hero-offer-pulse {
-    animation: hero-offer-pulse 12s ease-in-out infinite;
+    animation: none;
   }
 
-  @keyframes hero-offer-pulse {
-    0%, 100% {
-      transform: scale(1);
-      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.16);
-    }
-    50% {
-      transform: scale(1.008);
-      box-shadow: 0 0 0 4px hsl(var(--primary) / 0);
-    }
+  /* Knappar: kantiga, blå, mörkare indigo vid hover. bg-cta-hover används av knappkomponenten. */
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-3 bg-cta px-6 font-semibold text-cta-foreground transition-colors;
+    min-height: 3.25rem;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-offer-pulse {
-      animation: none;
-    }
+  .btn-cta:hover {
+    background-color: hsl(var(--cta-hover));
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Hoppa över layout och målning av sektioner utanför skärmen tills de närmar sig (content-visibility). Höjden reserveras. */
 .cv-auto {
   content-visibility: auto;
@@ -247,4 +298,16 @@
   form button[type="submit"] {
     scroll-margin-bottom: 6rem;
   }
+}
+
+/* Redesign: accentblå (#1F48FF) har för låg kontrast på marin botten. På mörka ytor blir accenttext loggans ljusblå,
+   och ljusa kort inuti en mörk yta får tillbaka accentblå. */
+:is(.bg-primary, .bg-ink, .bg-marine, .bg-navy, .bg-foreground) :is(.text-accent, .text-cta) {
+  color: hsl(var(--seafoam));
+}
+:is(.bg-primary, .bg-ink, .bg-marine, .bg-navy, .bg-foreground) :is(.bg-background, .bg-card, .bg-white, .bg-secondary, .bg-muted, .bg-paper) :is(.text-accent, .text-cta) {
+  color: hsl(var(--accent));
+}
+:is(.bg-primary, .bg-ink, .bg-marine, .bg-navy, .bg-foreground) :is(.bg-accent\/50, .bg-accent\/40, .bg-accent\/30) {
+  background-color: hsl(var(--seafoam) / 0.5);
 }

@@ -54,8 +54,7 @@ const ReferenceCases = () => {
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-12 items-end gap-y-6 lg:gap-8">
           <div className="col-span-12 lg:col-span-7">
-            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-accent">
-              <span aria-hidden="true" className="h-px w-12 bg-accent/50" />
+            <p className="rule-label">
               {HOME_REFERENS.eyebrow}
             </p>
             <h2
@@ -77,7 +76,7 @@ const ReferenceCases = () => {
               <li key={p.slug} className="flex">
                 <Link
                   to={`/projekt/${p.slug}`}
-                  className="group flex w-full flex-col overflow-hidden bg-card shadow-[0_30px_70px_-50px_rgba(12,35,64,0.6)] transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5"
+                  className="group flex w-full flex-col overflow-hidden bg-card transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
                     <picture className="contents">

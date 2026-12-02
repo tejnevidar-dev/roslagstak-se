@@ -61,7 +61,7 @@ describe("startsidans sektioner: statisk HTML = React", () => {
         HOME_SERVICES_INTRO.eyebrow,
         `${HOME_SERVICES_INTRO.headingA} ${HOME_SERVICES_INTRO.headingB}`,
         HOME_SERVICES_INTRO.text,
-        ...services.filter((s) => !s.hideOnHome).flatMap((s, i) => [`${String(i + 1).padStart(2, "0")} — ${s.short}`, s.title, s.description]),
+        ...services.filter((s) => !s.hideOnHome).flatMap((s) => [s.short, s.title, s.description]),
       ],
     },
   ];

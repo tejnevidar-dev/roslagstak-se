@@ -26,23 +26,23 @@ const StickyMobileCTA = () => {
     <div
       role="region"
       aria-label="Ring eller boka takkontroll"
-      className={`fixed bottom-0 left-0 right-0 z-50 md:hidden bg-accent/95 backdrop-blur-sm border-t border-border shadow-[0_-8px_24px_-4px_hsl(var(--foreground)/0.15)] px-4 py-3 flex gap-3 transition-transform duration-500 ease-out ${
+      className={`fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background border-t border-border px-4 py-3 flex gap-3 transition-transform duration-300 ease-out ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
       <a
         href="tel:0701543639"
-        className="flex-1 flex items-center justify-center gap-2 bg-primary text-primary-foreground py-3 rounded-full text-sm font-semibold animate-subtle-pulse"
+        className="flex-1 flex items-center justify-center gap-2 min-h-[48px] border border-foreground/25 text-foreground text-[0.9375rem] font-semibold"
       >
-        <Phone className="w-4 h-4" />
+        <Phone className="w-4 h-4" aria-hidden="true" />
         Ring oss
       </a>
       <a
         href={pathname === "/takkontroll" ? "#forfragan" : "/takkontroll"}
-        className="flex-1 flex items-center justify-center gap-2 border border-primary text-primary py-3 rounded-full text-sm font-semibold animate-subtle-pulse"
+        className="flex-1 flex items-center justify-center gap-2 min-h-[48px] bg-cta text-cta-foreground text-[0.9375rem] font-semibold"
       >
         Boka takkontroll
-        <ArrowRight className="w-4 h-4" />
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </a>
     </div>
   );

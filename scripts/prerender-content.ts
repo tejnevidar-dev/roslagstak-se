@@ -389,7 +389,7 @@ const homeServiceCards = [
     HOME_SERVICES_INTRO.eyebrow,
     { h: `${HOME_SERVICES_INTRO.headingA} ${HOME_SERVICES_INTRO.headingB}` },
     HOME_SERVICES_INTRO.text,
-    ...homeServiceCards.flatMap((c, i) => [`${String(i + 1).padStart(2, "0")} — ${c.short}`, { h: c.title, level: 3 as const }, c.description, "Läs mer"]),
+    ...homeServiceCards.flatMap((c) => [c.short, { h: c.title, level: 3 as const }, c.description, "Läs mer"]),
   ]);
   // Om RoslagsTak och Så jobbar vi (About.tsx)
   const about = buildBody([
@@ -404,7 +404,7 @@ const homeServiceCards = [
     HOME_WORKFLOW.eyebrow,
     { h: HOME_WORKFLOW.heading, level: 3 as const },
     HOME_WORKFLOW.intro,
-    ...HOME_CORE_VALUES.flatMap((v, i) => [String(i + 1).padStart(2, "0"), v.title, v.description]),
+    ...HOME_CORE_VALUES.flatMap((v) => [v.title, v.description]),
   ]);
   // Vart finns vi (ServiceArea.tsx): regionerna med orter, samma ordning och samma beskrivningar som React
   const areas = regionOrder
@@ -419,7 +419,7 @@ const homeServiceCards = [
     HOME_AREA_PANEL.unit,
     HOME_AREA_PANEL.workflow,
     `${HOME_AREA_PANEL.islandLead} ${HOME_AREA_PANEL.islandText}`,
-    ...areas.flatMap((a, i) => [String(i + 1).padStart(2, "0"), { h: a.region, level: 3 as const }, a.description]),
+    ...areas.flatMap((a) => [{ h: a.region, level: 3 as const }, a.description]),
     HOME_AREA_PANEL.allLink,
     { h: HOME_AREA_SEO_HEADING, level: 3 as const },
     ...HOME_AREA_SEO_PARAGRAPHS.map(stripBold),
@@ -433,7 +433,7 @@ const homeServiceCards = [
     ...featured.flatMap((post, i) =>
       i === 0
         ? [homeGuideLeadCaption(post), { h: post.title, level: 3 as const }, post.excerpt, HOME_GUIDES.leadReadMore]
-        : [String(i + 1).padStart(2, "0"), { h: post.title, level: 3 as const }, post.excerpt, homeGuideReadTime(post)],
+        : [{ h: post.title, level: 3 as const }, post.excerpt, homeGuideReadTime(post)],
     ),
   ]);
   const delar: Delar[] = [{ paragraphs: [para0], headingAt: {} }, pre, ref, svc, { paragraphs: extras, headingAt: {} }, about, area, guides, { paragraphs: [slut], headingAt: {} }];

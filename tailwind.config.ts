@@ -7,15 +7,15 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: { DEFAULT: "1.5rem", lg: "2.5rem" },
       screens: {
-        "2xl": "1400px",
+        "2xl": "1240px",
       },
     },
     extend: {
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        body: ['Karla', 'sans-serif'],
+        display: ['Archivo', 'Segoe UI', 'system-ui', 'sans-serif'],
+        body: ['Archivo', 'Segoe UI', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -46,7 +46,16 @@ export default {
         cta: {
           DEFAULT: "hsl(var(--cta))",
           foreground: "hsl(var(--cta-foreground))",
+          hover: "hsl(var(--cta-hover))",
         },
+        // Logotypens fyra blå + baser (redesign 2026-12). Använd namnen i ny kod.
+        sky: "#99DAFF",
+        mid: "#5CA3FF",
+        royal: "#1F48FF",
+        indigo: "#1800AD",
+        navy: { DEFAULT: "#0A1836", 2: "#13254B" },
+        paper: "#F4F6FA",
+        line: { DEFAULT: "#DCE1EB", 2: "#C6CEDC" },
         ink: {
           DEFAULT: "hsl(var(--ink))",
           foreground: "hsl(var(--ink-foreground))",
@@ -73,10 +82,27 @@ export default {
         },
         warm: "hsl(var(--section-warm))",
       },
+      // Redesign "Trappan": raka hörn överallt (loggans kvadrater). rounded-full behålls för punkter och ikonringar.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        none: "0px",
+        sm: "0px",
+        DEFAULT: "0px",
+        md: "0px",
+        lg: "0px",
+        xl: "0px",
+        "2xl": "0px",
+        "3xl": "0px",
+      },
+      // Inga fallskuggor: hierarkin bärs av hårlinjer och ytor.
+      boxShadow: {
+        sm: "none",
+        DEFAULT: "none",
+        md: "none",
+        lg: "none",
+        xl: "none",
+        "2xl": "none",
+        elevated: "none",
+        card: "none",
       },
       keyframes: {
         "accordion-down": {
@@ -95,7 +121,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "subtle-pulse": "subtle-pulse 7s ease-in-out infinite",
+        // Pulsen är avstängd i redesignen (sparsamma animationer). Klassen finns kvar i komponenter.
+        "subtle-pulse": "none",
       },
     },
   },

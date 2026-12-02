@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Phone } from "lucide-react";
-import Reveal from "@/components/Reveal";
 import { canonicalPath } from "@/lib/canonical";
 import { HOME_SERVICES_INTRO } from "@/data/home-sections";
 import {
@@ -109,38 +108,32 @@ export const services: Service[] = [
 ];
 
 
+/* Redesign "Trappan" (2026-12): nio tjänster i ett 3 × 3-rutnät med hårlinjer, så ingen ruta blir ensam på sista raden.
+   Tjänsterna är ingen följd, så ingen numrering. Hover: rubriken blir blå och en blå linje markerar överkanten, utan lyft. */
 const Services = () => {
   return (
-    <section id="tjanster" className="bg-card pt-20 lg:pt-24" aria-labelledby="services-heading">
+    <section id="tjanster" className="bg-background py-20 lg:py-28" aria-labelledby="services-heading">
       <div className="mx-auto max-w-7xl px-6">
-        {/* Förskjuten rubrikkomposition */}
-        <div className="mb-14 grid grid-cols-12 items-end gap-x-8 gap-y-10 lg:mb-18">
-          <div className="col-span-12 lg:col-span-6">
-            <p className="mb-6 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-accent"><span aria-hidden="true" className="h-px w-12 bg-accent/50" />{HOME_SERVICES_INTRO.eyebrow}</p>
+        <div className="mb-12 grid grid-cols-12 items-end gap-x-8 gap-y-8 lg:mb-16">
+          <div className="col-span-12 lg:col-span-7">
+            <p className="rule-label">{HOME_SERVICES_INTRO.eyebrow}</p>
             <h2
               id="services-heading"
-              className="max-w-[24ch] font-display text-[clamp(1.95rem,3.4vw,2.9rem)] font-bold leading-[1.14] tracking-[-0.02em] text-foreground"
+              className="mt-5 max-w-[22ch] text-balance text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground"
             >
-              {HOME_SERVICES_INTRO.headingA}{" "}
-              <span className="text-accent">{HOME_SERVICES_INTRO.headingB}</span>
+              {HOME_SERVICES_INTRO.headingA} <span className="text-accent">{HOME_SERVICES_INTRO.headingB}</span>
             </h2>
           </div>
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-            <p className="max-w-[46ch] text-[17px] font-light leading-[1.68] text-muted-foreground">
-              {HOME_SERVICES_INTRO.text}
-            </p>
-
+          <div className="col-span-12 lg:col-span-5">
+            <p className="max-w-[46ch] text-[1.0625rem] leading-[1.65] text-muted-foreground">{HOME_SERVICES_INTRO.text}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="/offert"
-                className="inline-flex items-center justify-center gap-3 border-b-4 border-accent bg-primary px-7 py-4 text-[17px] font-semibold text-primary-foreground transition-colors duration-500 hover:bg-marine animate-subtle-pulse"
-              >
+              <a href="/offert" className="btn-cta">
                 Räkna på ditt tak
                 <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
               </a>
               <a
                 href="tel:0701543639"
-                className="inline-flex items-center justify-center gap-2.5 border-2 border-primary/15 px-6 py-4 text-[17px] font-semibold text-foreground transition-colors duration-500 hover:bg-secondary"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 border border-foreground/25 px-6 py-3 text-[1rem] font-semibold text-foreground transition-colors hover:border-foreground"
               >
                 <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
                 070-154 36 39
@@ -149,44 +142,25 @@ const Services = () => {
           </div>
         </div>
 
-        {/* Fast rutnät med hårstreck — gemensam baslinje för alla kort */}
-        <ul className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
-          {services.filter((s) => !s.hideOnHome).map((service, i) => (
-            <li
-              key={service.slug}
-              className="border-b border-r border-border"
-            >
-              <Reveal className="h-full" delay={Math.min(i, 5) * 0.05}>
-                <Link
-                  to={canonicalPath(`/tjanster/${service.slug}`)}
-                  className="group relative flex h-full min-h-[19rem] flex-col p-8 transition-colors duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-secondary/70 lg:p-9"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-[3px] w-0 bg-accent transition-[width] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full"
-                  />
-                  <service.icon
-                    className="h-9 w-9 text-accent transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1"
-                    aria-hidden="true"
-                  />
-                  <span className="mt-7 block text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")} — {service.short}
-                  </span>
-                  <h3 className="mt-3 font-display text-[1.28rem] font-bold leading-[1.28] tracking-[-0.015em] text-foreground">
-                    {service.title}
-                  </h3>
-                  <p className="mt-4 flex-1 text-[15.5px] font-light leading-[1.62] text-muted-foreground">
-                    {service.description}
-                  </p>
-                  <span className="mt-7 inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent">
-                    Läs mer
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              </Reveal>
+        <ul className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+          {services.filter((s) => !s.hideOnHome).map((service) => (
+            <li key={service.slug} className="border-b border-r border-border">
+              <Link
+                to={canonicalPath(`/tjanster/${service.slug}`)}
+                className="group relative flex h-full flex-col p-7 transition-colors hover:bg-secondary lg:p-9"
+              >
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
+                <service.icon className="h-9 w-9 text-accent" aria-hidden="true" />
+                <span className="mt-7 block text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                  {service.short}
+                </span>
+                <h3 className="mt-3 text-[1.375rem] text-foreground transition-colors group-hover:text-accent">{service.title}</h3>
+                <p className="mt-4 flex-1 text-[1rem] leading-[1.62] text-muted-foreground">{service.description}</p>
+                <span className="mt-7 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-accent">
+                  Läs mer
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

@@ -3,7 +3,6 @@ import { Phone, Menu, X, MapPin, ArrowRight, ChevronDown } from "lucide-react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import logo from "@/assets/roslagstak-logo.png";
-import logoWhite from "@/assets/roslagstak-logo-white.png";
 
 type MenuItem = { label: string; to?: string; href?: string; note?: string };
 
@@ -90,13 +89,9 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
 
   const onHome = location.pathname === "/";
   const activeRoute = routeActiveLabel(location.pathname);
-  /* Sidor med mörk hero-topp → ljus text i overlay-läget */
-  const darkHero = location.pathname === "/taktvatt" || location.pathname === "/";
-
-  /* Transparent header ovanpå sidans topp — solid när man scrollat (gäller alla sidor) */
-  const overlay = !scrolled;
-  /* Ljus text/logga bara när headern ligger över en mörk hero */
-  const light = overlay && darkHero;
+  /* Redesign "Trappan" (2026-12): headern är alltid solid vit med en hårlinje, på alla sidor och i alla lägen.
+     Inget genomskinligt läge ovanpå heron längre. light behålls som konstant så att de ljusa varianterna nedan inte används. */
+  const light = false;
 
   useEffect(() => {
     const onScroll = () => {
@@ -168,19 +163,8 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-        overlay
-          ? `bg-transparent ${darkHero ? "text-primary-foreground" : "text-foreground"}`
-          : "bg-background/90 text-foreground shadow-[0_1px_0_0_hsl(var(--border)),0_10px_30px_-24px_hsl(var(--primary)/0.5)] backdrop-blur-xl"
-      }`}
+      className="fixed left-0 right-0 top-0 z-50 border-b border-border bg-background text-foreground"
     >
-      {/* Nästan osynlig fade så headern smälter in i den mörka heron */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-[190%] bg-gradient-to-b from-primary/35 via-primary/10 to-transparent transition-opacity duration-700 ${
-          overlay && darkHero ? "opacity-100" : "opacity-0"
-        }`}
-      />
 
 
       <div
@@ -198,7 +182,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
           aria-label="RoslagsTak — till startsidan"
         >
           <img
-            src={light ? logoWhite : logo}
+            src={logo}
             alt="RoslagsTak logotyp"
             width={1437}
             height={535}
@@ -279,7 +263,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
                       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                       className={`absolute left-0 top-full z-50 pt-3 ${link.wide ? "w-[22rem]" : "w-[19rem]"}`}
                     >
-                      <div className="border-t-2 border-accent bg-primary p-2 text-primary-foreground shadow-[0_28px_60px_-28px_hsl(var(--primary)/0.6)]">
+                      <div className="border-t-2 border-accent bg-primary p-2 text-primary-foreground">
                         <ul className={link.wide ? "grid grid-cols-1" : ""}>
                           {link.items!.map((item) => {
                             const itemActive = Boolean(item.to && item.to === location.pathname);
@@ -363,7 +347,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
             className={`group flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-colors animate-subtle-pulse ${
               light
                 ? "bg-cta text-primary-foreground hover:bg-cta/85"
-                : "bg-primary text-primary-foreground hover:bg-cta"
+                : "bg-cta text-cta-foreground hover:bg-cta-hover"
             }`}
           >
             Begär offert
@@ -375,7 +359,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
           <a
             href="tel:0701543639"
             className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold ${
-              light ? "bg-cta text-primary-foreground" : "bg-primary text-primary-foreground"
+              light ? "bg-cta text-primary-foreground" : "bg-cta text-cta-foreground"
             }`}
           >
             <Phone className="h-4 w-4" aria-hidden="true" />

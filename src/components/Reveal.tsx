@@ -1,29 +1,15 @@
-import { m, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface RevealProps {
   children: ReactNode;
+  /** Används inte längre (redesign 2026-12). Behålls så att befintliga anrop fungerar. */
   delay?: number;
   y?: number;
   className?: string;
 }
 
-/** Scroll-triggered fade/rise used across marketing sections. */
-const Reveal = ({ children, delay = 0, y = 28, className }: RevealProps) => {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
-  return (
-    <m.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </m.div>
-  );
-};
+/** Redesign "Trappan" (2026-12): ingen scroll-intoning. Innehållet syns direkt, även för sökmotorer och skärmbilder.
+    Komponenten finns kvar som en vanlig wrapper så att sektionerna inte behöver skrivas om. */
+const Reveal = ({ children, className }: RevealProps) => <div className={className}>{children}</div>;
 
 export default Reveal;

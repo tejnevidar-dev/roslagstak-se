@@ -3,34 +3,30 @@ import { HOME_TRUST_ITEMS } from "@/data/home-sections";
 
 const items = HOME_TRUST_ITEMS;
 
-
-/* Mörk marin faktamatris — vertikala accentlinjer istället för kort */
+/* Redesign "Trappan" (2026-12): faktarad på vit yta direkt under heron. Tre värden åtskilda av hårlinjer,
+   siffran i rubrikstil och förklaringen i vanlig text. Inga kort, ingen rörelse. Mörka band sparas till längre ned. */
 const TrustBar = () => (
-  <section className="relative z-20 bg-primary py-12 lg:py-14" aria-label="Våra löften">
-    <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-10 px-6 text-primary-foreground md:grid-cols-3 md:gap-12">
-      {items.map((item) => (
-        <li
-          key={item.label}
-          className="group flex flex-col border-l-2 border-accent/60 py-1 pl-5 transition-[border-color,padding] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent hover:pl-6"
-        >
-          <span
-            className={`font-display text-2xl font-bold tracking-[-0.015em] lg:text-[1.75rem] ${
-              item.accent ? "text-accent" : ""
-            }`}
-          >
-            {item.value}
-          </span>
-          <span className="mt-1.5 text-[11.5px] font-medium uppercase leading-[1.5] tracking-[0.18em] text-accent/85">
-            {item.label}
-          </span>
-        </li>
-      ))}
-    </ul>
-    <div className="mx-auto mt-10 flex max-w-5xl justify-center px-6 lg:mt-12">
-      <GoogleReviews variant="inline" className="text-accent" />
+  <section className="relative z-20 border-b border-border bg-background" aria-label="Våra löften">
+    <div className="mx-auto max-w-7xl px-6">
+      <ul className="grid grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+        {items.map((item) => (
+          <li key={item.label} className="flex flex-col gap-1.5 py-6 md:px-8 md:py-9 md:first:pl-0 md:last:pr-0">
+            <span
+              className={`display text-[1.75rem] leading-none lg:text-[2.25rem] ${
+                item.accent ? "text-accent" : "text-foreground"
+              }`}
+            >
+              {item.value}
+            </span>
+            <span className="text-[0.9375rem] leading-snug text-muted-foreground">{item.label}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex border-t border-border py-4">
+        <GoogleReviews variant="inline" className="text-foreground underline-offset-4 hover:underline" />
+      </div>
     </div>
   </section>
 );
-
 
 export default TrustBar;

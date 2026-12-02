@@ -10,8 +10,7 @@ const Partners = () => (
     <div className="mx-auto max-w-7xl px-6">
       <div className="grid grid-cols-12 items-end gap-y-5 lg:gap-8">
         <div className="col-span-12 lg:col-span-7">
-          <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-accent">
-            <span aria-hidden="true" className="h-px w-12 bg-accent/50" />
+          <p className="rule-label">
             {HOME_PARTNERS_TEXT.eyebrow}
           </p>
           <h2

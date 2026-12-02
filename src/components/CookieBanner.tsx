@@ -32,7 +32,7 @@ const CookieBanner = () => {
       role="dialog"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-text"
-      className="fixed inset-x-3 bottom-3 z-[60] rounded-2xl border border-border bg-card p-5 shadow-[0_24px_60px_-20px_rgba(12,35,64,0.45)] md:inset-x-auto md:bottom-5 md:left-5 md:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-[60] rounded-2xl border border-border bg-card p-5 md:inset-x-auto md:bottom-5 md:left-5 md:max-w-md"
     >
       <p id="cookie-title" className="font-display text-lg text-foreground">
         {c.title}

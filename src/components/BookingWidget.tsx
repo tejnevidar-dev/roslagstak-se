@@ -113,7 +113,7 @@ const BookingWidget = ({ title = "Boka kostnadsfri takkontroll" }: { title?: str
     <form
       onSubmit={handleSubmit}
       aria-label={title}
-      className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-[0_30px_70px_-45px_rgba(12,35,64,0.55)] md:p-8"
+      className="space-y-4 rounded-2xl border border-border bg-card p-6 md:p-8"
     >
       <div>
         <h2 className="font-display text-2xl text-foreground">{title}</h2>
