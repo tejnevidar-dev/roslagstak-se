@@ -79,30 +79,35 @@ const MaterialPage = () => {
           />
         </div>
 
-        <div className="mx-auto max-w-3xl px-6 pt-6 pb-16">
-          <h1 className="font-display text-3xl text-foreground md:text-4xl">{material.title}</h1>
+        <section className="border-b border-border bg-secondary">
+          <div className="mx-auto max-w-7xl px-6 pb-12 pt-12 md:pb-16 md:pt-16">
+          <h1 className="max-w-[20ch] text-balance text-[clamp(2.25rem,1.5rem+3vw,4rem)] text-foreground">{material.title}</h1>
           {MATERIAL_KORT_SVAR[material.slug] && (
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{renderInline(MATERIAL_KORT_SVAR[material.slug])}</p>
+            <p className="mt-6 max-w-2xl text-[1.125rem] leading-relaxed text-foreground md:text-[1.25rem]">{renderInline(MATERIAL_KORT_SVAR[material.slug])}</p>
           )}
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{detail.intro}</p>
+          <p className="mt-4 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">{detail.intro}</p>
+          </div>
+        </section>
 
-          <div className="mt-10 space-y-8">
+        <div className="mx-auto max-w-7xl px-6 pb-20 pt-10 md:pb-28 md:pt-14">
+        <div className="max-w-5xl">
+          <div className="border-t-2 border-foreground">
             {sections.map((s) => (
-              <div key={s.heading}>
-                <h2 className="font-display text-xl text-foreground">{s.heading}</h2>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{renderInline(detail[s.key] as string)}</p>
+              <div key={s.heading} className="grid gap-2 border-b border-border py-7 md:grid-cols-[13rem_1fr] md:gap-10">
+                <h2 className="text-[1.375rem] leading-snug text-foreground">{s.heading}</h2>
+                <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">{renderInline(detail[s.key] as string)}</p>
               </div>
             ))}
             {!MATERIAL_EXTRAS[material.slug] && (
-            <div>
-              <h2 className="font-display text-xl text-foreground">Kostnadsdrivare</h2>
-              <p className="mt-2 leading-relaxed text-muted-foreground">
+            <div className="grid gap-2 border-b border-border py-7 md:grid-cols-[13rem_1fr] md:gap-10">
+              <h2 className="text-[1.375rem] leading-snug text-foreground">Kostnadsdrivare</h2>
+              <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">
                 {detail.kostnadsdrivare}{" "}
-                <Link to="/priser" className="font-semibold text-primary hover:underline">
+                <Link to="/priser" className="font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                   Se riktpriser på /priser
                 </Link>
                 . Läs också om{" "}
-                <Link to="/tjanster/takomlaggning" className="font-semibold text-primary hover:underline">
+                <Link to="/tjanster/takomlaggning" className="font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                   takbyte och takomläggning
                 </Link>
                 .
@@ -112,23 +117,23 @@ const MaterialPage = () => {
           </div>
 
           {detail.hallIsar && (
-            <div className="mt-8 rounded-2xl border border-border bg-secondary/40 p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Håll isär</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-foreground">{detail.hallIsar}</p>
+            <div className="mt-10 border-l-2 border-accent bg-secondary px-6 py-5">
+              <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Håll isär</p>
+              <p className="mt-2 text-[1rem] leading-[1.65] text-foreground">{detail.hallIsar}</p>
             </div>
           )}
 
           {detail.hosOss && !MATERIAL_EXTRAS[material.slug] && (
-            <div className="mt-8 rounded-2xl border border-border bg-card p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Hos oss</p>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{detail.hosOss}</p>
+            <div className="mt-10 border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+              <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Hos oss</p>
+              <p className="mt-3 text-[1.0625rem] leading-[1.7] text-muted-foreground">{detail.hosOss}</p>
               {relatedProjects.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   {relatedProjects.map((p) => (
                     <Link
                       key={p.slug}
                       to={`/projekt/${p.slug}`}
-                      className="inline-flex items-center gap-2 border border-primary/25 px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+                      className="inline-flex min-h-12 items-center gap-2 border border-border px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-foreground hover:text-accent"
                     >
                       {p.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
@@ -139,10 +144,10 @@ const MaterialPage = () => {
           )}
 
           {MATERIAL_PRISAVSNITT[material.slug] && (
-            <section id={PRIS_ANKARE} className="mt-10 scroll-mt-28">
-              <h2 className="font-display text-xl text-foreground">{MATERIAL_PRISAVSNITT[material.slug].rubrik}</h2>
+            <section id={PRIS_ANKARE} className="mt-16 scroll-mt-28 md:mt-20">
+              <h2 className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">{MATERIAL_PRISAVSNITT[material.slug].rubrik}</h2>
               {MATERIAL_PRISAVSNITT[material.slug].stycken.map((t) => (
-                <p key={t} className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                <p key={t} className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
                   {renderInline(t)}
                 </p>
               ))}
@@ -152,14 +157,14 @@ const MaterialPage = () => {
           {MATERIAL_EXTRAS[material.slug] && (
             <>
               <ExtraBlocks blocks={MATERIAL_EXTRAS[material.slug].blocks} />
-              <div className="mt-10">
-                <h2 className="font-display text-xl text-foreground">{MATERIAL_PAGE_TEXT.readMoreHeading}</h2>
-                <ul className="mt-3 flex flex-wrap gap-3">
+              <div className="mt-16 md:mt-20">
+                <h2 className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">{MATERIAL_PAGE_TEXT.readMoreHeading}</h2>
+                <ul className="mt-6 flex flex-wrap gap-3">
                   {(MATERIAL_EXTRAS[material.slug].links ?? []).map((l) => (
                     <li key={l.to}>
                       <Link
                         to={l.to}
-                        className="inline-flex items-center gap-2 border border-primary/25 px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+                        className="inline-flex min-h-12 items-center gap-2 border border-border px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-foreground hover:text-accent"
                       >
                         {l.label}
                       </Link>
@@ -171,33 +176,34 @@ const MaterialPage = () => {
           )}
 
           {!MATERIAL_PRISAVSNITT[material.slug] && MATERIAL_PRIS_LANK[material.slug] && (
-            <p className="mt-8 text-[15px] leading-relaxed text-muted-foreground">
+            <p className="mt-10 text-[1.0625rem] leading-[1.7] text-muted-foreground">
               Riktpris efter ROT-avdrag:{" "}
-              <Link to={MATERIAL_PRIS_LANK[material.slug].to} className="font-semibold text-primary underline underline-offset-4">
+              <Link to={MATERIAL_PRIS_LANK[material.slug].to} className="font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                 {MATERIAL_PRIS_LANK[material.slug].label}
               </Link>
             </p>
           )}
 
-          <div className="mt-8 rounded-2xl bg-primary p-8 text-center text-primary-foreground">
-            <p className="leading-relaxed">
+          <div className="mt-16 border border-border border-t-2 border-t-accent bg-background p-6 md:mt-20 md:p-8">
+            <p className="max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
               {MATERIAL_PAGE_TEXT.ctaText}
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/takkontroll"
-                className="inline-flex items-center gap-2 bg-cta px-6 py-3 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                className="btn-cta"
               >
                 Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="tel:0701543639"
-                className="inline-flex items-center gap-2 border-2 border-primary-foreground/40 px-6 py-3 text-sm font-semibold transition-colors hover:bg-primary-foreground/10"
+                className="inline-flex min-h-12 items-center gap-2 border-2 border-foreground px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> 070-154 36 39
               </a>
             </div>
           </div>
+        </div>
         </div>
 
         {MATERIAL_EXTRAS[material.slug] && <ExtraFaq extras={MATERIAL_EXTRAS[material.slug]} path={material.href} />}

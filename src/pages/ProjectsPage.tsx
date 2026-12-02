@@ -36,27 +36,27 @@ const ProjectsPage = () => {
           title="Riktiga takprojekt i Roslagen"
           text="Här visar vi jobb vi har utfört, med kundens samtycke. Riktiga bilder, riktiga material."
         />
-        <div className="container mx-auto px-4 pb-20 pt-4">
-          <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+          <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
             {projects.map((p) => (
               <Link
                 key={p.slug}
                 to={`/projekt/${p.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-[var(--shadow-elevated)]"
+                className="group flex flex-col"
               >
                 <img
                   src={p.heroImage}
                   alt={p.heroAlt}
                   loading="lazy"
-                  className="h-56 w-full object-cover"
+                  className="aspect-[3/2] h-auto w-full object-cover"
                 />
-                <div className="flex flex-1 flex-col gap-2 p-6">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {p.locationName}
+                <div className="flex flex-1 flex-col gap-2 border-b border-border pb-7 pt-6">
+                  <p className="inline-flex items-center gap-2 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" /> {p.locationName}
                   </p>
-                  <h2 className="font-display text-xl text-card-foreground">{p.title}</h2>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
-                  <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  <h2 className="mt-1 text-balance text-[1.5rem] leading-snug text-foreground transition-colors group-hover:text-accent">{p.title}</h2>
+                  <p className="text-[1rem] leading-[1.65] text-muted-foreground">{p.summary}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-3 text-[0.9375rem] font-semibold text-accent">
                     Se projektet
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
