@@ -236,7 +236,7 @@ const LocationPage = () => {
                     href="https://www.google.com/search?q=RoslagsTak+recensioner"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[0.9375rem] font-semibold text-foreground underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:text-accent hover:decoration-accent"
+                    className="inline-flex min-h-6 items-center text-[0.9375rem] font-semibold text-foreground underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:text-accent hover:decoration-accent"
                   >
                     Läs våra omdömen på Google
                   </a>

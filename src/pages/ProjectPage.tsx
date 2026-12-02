@@ -130,7 +130,7 @@ const ProjectPage = () => {
             <div className="border-b border-border py-4">
               <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Jobb</dt>
               <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-foreground">
-                <Link to={`/tjanster/${project.serviceSlug}`} className="inline-flex items-center gap-1.5 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
+                <Link to={`/tjanster/${project.serviceSlug}`} className="inline-flex min-h-6 items-center gap-1.5 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                   {project.serviceName} <ArrowRight className="h-3 w-3" aria-hidden="true" />
                 </Link>
               </dd>
@@ -153,7 +153,7 @@ const ProjectPage = () => {
                   const m = materials.find((mat) => mat.slug === slug);
                   if (!m) return null;
                   return (
-                    <Link key={slug} to={m.href} className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-accent hover:underline">
+                    <Link key={slug} to={m.href} className="inline-flex min-h-6 items-center gap-1 text-[0.8125rem] font-semibold text-accent hover:underline">
                       {m.title} <ArrowRight className="h-3 w-3" aria-hidden="true" />
                     </Link>
                   );
