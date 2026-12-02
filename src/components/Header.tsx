@@ -325,7 +325,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 md:ml-auto md:flex lg:ml-0">
           <a
             href="tel:0701543639"
             className={`hidden items-center gap-2 text-sm font-semibold transition-colors xl:flex ${
@@ -344,7 +344,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
           <a
             href="/offert"
             onClick={(e) => { e.preventDefault(); setOpenMenu(null); navigate("/offert"); }}
-            className={`group flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-colors ${
+            className={`group flex items-center gap-2 whitespace-nowrap px-5 py-3 text-sm font-semibold transition-colors ${
               light
                 ? "bg-cta text-primary-foreground hover:bg-cta/85"
                 : "bg-cta text-cta-foreground hover:bg-cta-hover"

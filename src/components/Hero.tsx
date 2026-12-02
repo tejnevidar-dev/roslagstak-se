@@ -75,11 +75,11 @@ const Hero = () => {
           </div>
 
           <p className="mt-5 text-[0.9375rem] text-muted-foreground">
-            <Link to="/takkontroll" className="font-semibold text-accent underline underline-offset-4 hover:text-cta-hover">
+            <Link to="/takkontroll" className="whitespace-nowrap font-semibold text-accent underline underline-offset-4 hover:text-cta-hover">
               Boka kostnadsfri takkontroll
             </Link>
             <span aria-hidden="true"> · </span>
-            <Link to="/rot-avdrag" className="underline underline-offset-4 hover:text-foreground">
+            <Link to="/rot-avdrag" className="whitespace-nowrap underline underline-offset-4 hover:text-foreground">
               ROT-avdrag på tak
             </Link>
           </p>
