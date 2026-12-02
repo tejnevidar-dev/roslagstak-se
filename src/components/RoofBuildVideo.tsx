@@ -51,17 +51,17 @@ const RoofBuildVideo = () => {
   }, [active]);
 
   return (
-    <figure className="relative m-0 mt-10 overflow-hidden rounded-2xl border border-ink-foreground/15 bg-ink-foreground/[0.04]">
-      <figcaption className="flex items-center justify-between gap-4 border-b border-ink-foreground/12 px-5 py-5 sm:px-8">
-        <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-ink-foreground/50">
+    <figure className="relative m-0 mt-6 border-t-2 border-foreground lg:mt-2">
+      <figcaption className="flex items-center justify-between gap-4 py-3">
+        <span className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Filmen — takbyte i ett svep
         </span>
-        <span className="text-[10px] font-bold uppercase tracking-[0.4em] tabular-nums text-ink-foreground/35">
+        <span className="tabular-nums text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           20 sek
         </span>
       </figcaption>
 
-      <div ref={wrapRef} className="relative aspect-[3/2] bg-ink">
+      <div ref={wrapRef} className="relative aspect-[3/2] overflow-hidden bg-secondary">
         {active ? (
           <video
             ref={videoRef}
@@ -98,15 +98,15 @@ const RoofBuildVideo = () => {
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <span className="absolute inset-0 bg-ink/30 transition-colors group-hover:bg-ink/15" aria-hidden="true" />
-            <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink-foreground text-ink transition-transform">
+            <span className="absolute inset-0 bg-foreground/20 transition-colors group-hover:bg-foreground/10" aria-hidden="true" />
+            <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-cta text-cta-foreground transition-colors group-hover:bg-cta-hover group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-background">
               <Play className="h-7 w-7 translate-x-0.5" aria-hidden="true" />
             </span>
           </button>
         )}
 
         {failed && (
-          <p className="absolute inset-x-0 bottom-0 bg-ink/85 px-5 py-3 text-center text-sm text-ink-foreground">
+          <p className="absolute inset-x-0 bottom-0 bg-foreground px-5 py-3 text-center text-sm text-background">
             Filmen kunde inte spelas upp här.{" "}
             <a href="/takbyte-animation-h264.mp4" className="underline" target="_blank" rel="noopener">
               Öppna filmen i ett nytt fönster

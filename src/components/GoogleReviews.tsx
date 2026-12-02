@@ -10,7 +10,7 @@ const ReviewCards = () => {
   return (
     <ul className="mt-8 grid gap-4 sm:grid-cols-2">
       {googleReviews.map((r) => (
-        <li key={`${r.author}-${r.date}`} className="rounded-2xl border border-border bg-card p-5">
+        <li key={`${r.author}-${r.date}`} className="border-t-2 border-foreground bg-background py-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex gap-0.5" aria-hidden="true">
               {[...Array(5)].map((_, i) => (
@@ -32,7 +32,7 @@ interface GoogleReviewsProps {
   title?: string;
   /** Kort förklarande text. */
   intro?: string;
-  /** "panel" = ljust kort, "band" = mörkt helbredds-avsnitt, "inline" = smal rad. */
+  /** "panel" = ljus ruta, "band" = helbredds-avsnitt (ljust sedan redesignen Trappan 2026-12), "inline" = smal rad. */
   variant?: "panel" | "band" | "inline";
   /** Ort eller tjänst som nämns i texten, t.ex. "Blidö". */
   place?: string;
@@ -72,18 +72,17 @@ const GoogleReviews = ({
     return (
       <section
         aria-label="Omdömen på Google"
-        className={`bg-primary py-16 text-primary-foreground lg:py-20 ${className}`}
+        className={`border-y border-border bg-background py-16 lg:py-20 ${className}`}
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-12 items-center gap-y-10 lg:gap-10 px-6">
+        <div className="mx-auto grid max-w-7xl grid-cols-12 items-end gap-y-8 px-6 lg:gap-10">
           <div className="col-span-12 lg:col-span-7">
-            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-accent">
-              <span aria-hidden="true" className="h-px w-10 bg-accent/50" />
+            <p className="rule-label">
               {GOOGLE_REVIEWS_TEXT.bandEyebrow}
             </p>
-            <h2 className="mt-5 max-w-[28ch] font-display text-[clamp(1.6rem,2.6vw,2.25rem)] font-bold leading-[1.16] tracking-[-0.02em]">
+            <h2 className="mt-5 max-w-[28ch] text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
               {title}
             </h2>
-            <p className="mt-5 max-w-[58ch] text-[17px] font-light leading-[1.7] text-primary-foreground/80">
+            <p className="mt-5 max-w-[58ch] text-[1.0625rem] leading-[1.7] text-muted-foreground">
               {text}
             </p>
           </div>
@@ -92,7 +91,7 @@ const GoogleReviews = ({
               href={GOOGLE_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-accent px-8 py-4 text-sm font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:bg-accent/90"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-3 border-2 border-foreground px-6 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
             >
               Läs omdömena på Google
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,18 +103,18 @@ const GoogleReviews = ({
   }
 
   return (
-    <div className={`border border-border bg-card p-8 md:p-10 ${className}`}>
-      <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+    <div className={`border-t-2 border-accent bg-secondary p-6 md:p-10 ${className}`}>
+      <span className="rule-label">
         Läs våra omdömen på Google
       </span>
-      <h2 className="mt-5 font-display text-2xl text-foreground">{title}</h2>
-      <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{text}</p>
+      <h2 className="mt-5 text-balance text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">{title}</h2>
+      <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">{text}</p>
       <ReviewCards />
       <a
         href={GOOGLE_REVIEWS_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-7 inline-flex items-center gap-2 bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        className="btn-cta mt-7"
       >
         Läs våra omdömen på Google
         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

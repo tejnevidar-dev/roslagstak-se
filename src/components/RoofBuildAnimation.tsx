@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Phone, Play, RotateCcw } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import RoofBuildVideo from "@/components/RoofBuildVideo";
@@ -98,6 +98,12 @@ const STEPS: Step[] = [
 
 const AUTOPLAY_MS = 2400;
 
+/* Redesign "Trappan" (2026-12): ljus sektion, kraftig linje över bild och steglista, inga gradienter, skuggor eller rundningar.
+   Stegen är en verklig följd, så numreringen står kvar. Bara bildbytet tonar, och inte alls vid reducerad rörelse. */
+const colHeadCls = "text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground";
+const ctrlCls =
+  "inline-flex min-h-12 items-center gap-3 border-2 px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
+
 const RoofBuildAnimation = () => {
   const reduce = Boolean(useReducedMotion());
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -150,36 +156,33 @@ const RoofBuildAnimation = () => {
   const progress = ((step + 1) / STEPS.length) * 100;
 
   return (
-    <section id="hur-det-gar-till" aria-label="Så går ett takbyte till" className="relative overflow-hidden bg-ink py-28 text-ink-foreground lg:py-44">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-primary/15 to-transparent" />
-      <div ref={sectionRef} className="relative mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
-        <div className="mb-16 grid items-end gap-10 border-b border-ink-foreground/15 pb-10 lg:mb-24 lg:grid-cols-12">
+    <section id="hur-det-gar-till" aria-label="Så går ett takbyte till" className="border-b border-border bg-background py-20 lg:py-28">
+      <div ref={sectionRef} className="mx-auto max-w-7xl px-6">
+        <div className="mb-12 grid items-end gap-8 lg:mb-16 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <SectionHeading
               meta="Metodik"
-              index="02 / 04"
-              tone="dark"
               title="Så byggs taket upp, lager för lager"
               intro="Följ ett komplett takbyte lager för lager."
             />
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <div className="font-display text-[clamp(4rem,11vw,9rem)] font-medium leading-[0.78] tabular-nums text-ink-foreground">
-              {String(step + 1).padStart(2, "0")}<span className="text-ink-foreground/25">/{String(STEPS.length).padStart(2, "0")}</span>
-            </div>
-            <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.4em] text-ink-foreground/50">{current.label}</p>
+            <p className="display text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] leading-none tabular-nums text-accent">
+              {String(step + 1).padStart(2, "0")}<span className="text-muted-foreground/50">/{String(STEPS.length).padStart(2, "0")}</span>
+            </p>
+            <p className={`mt-3 ${colHeadCls}`}>{current.label}</p>
           </div>
         </div>
 
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
-            <figure className="relative m-0 overflow-hidden rounded-2xl border border-ink-foreground/15 bg-ink-foreground/[0.04] shadow-elevated">
-              <figcaption className="flex items-center justify-between gap-4 border-b border-ink-foreground/12 px-5 py-5 sm:px-8">
-                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-ink-foreground/50">Takbyte — visuell arbetsgång</span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.4em] tabular-nums text-ink-foreground/35">RT / 0{step + 1}</span>
+            <figure className="m-0 border-t-2 border-foreground">
+              <figcaption className="flex items-center justify-between gap-4 py-3">
+                <span className={colHeadCls}>Takbyte — visuell arbetsgång</span>
+                <span className={`tabular-nums ${colHeadCls}`}>RT / 0{step + 1}</span>
               </figcaption>
 
-              <div className="relative aspect-[3/2] overflow-hidden bg-ink">
+              <div className="relative aspect-[3/2] overflow-hidden bg-secondary">
                 <img
                   src={roofPoster}
                   alt="Förhandsvisning: så går ett takbyte till, steg för steg"
@@ -200,78 +203,67 @@ const RoofBuildAnimation = () => {
                     aria-hidden={index === step ? undefined : true}
                     initial={false}
                     animate={{ opacity: index <= step ? 1 : 0 }}
-                    transition={{ duration: reduce ? 0.12 : 1.1, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: reduce ? 0 : 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="absolute inset-0 h-full w-full object-cover"
                     style={{ zIndex: index + 1 }}
                   />
                 ))}
-                <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-ink/85 via-transparent to-ink/15" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 sm:p-9">
-                  <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.4em] text-ink-foreground/55">Steg {String(step + 1).padStart(2, "0")}</p>
-                  <AnimatePresence mode="wait" initial={false}>
-                    <m.h3
-                      key={current.title}
-                      initial={reduce ? undefined : { opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      className="max-w-2xl font-display text-3xl font-medium sm:text-5xl"
-                    >
-                      {current.title}
-                    </m.h3>
-                  </AnimatePresence>
-                </div>
               </div>
 
-              <div className="border-t border-ink-foreground/12 px-5 py-7 sm:px-8">
-                <div className="h-px overflow-hidden bg-ink-foreground/15">
-                  <m.div className="h-full bg-ink-foreground" animate={{ width: `${progress}%` }} transition={{ duration: 0.6 }} />
+              <div className="border-b border-border py-6">
+                <p className={colHeadCls}>Steg {String(step + 1).padStart(2, "0")}</p>
+                <h3 aria-live="polite" className="mt-2 text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] text-foreground">
+                  {current.title}
+                </h3>
+                <div className="mt-6 h-0.5 bg-border">
+                  <div className="h-full bg-accent transition-[width] duration-500" style={{ width: `${progress}%` }} />
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <button type="button" aria-label="Föregående steg" onClick={() => goTo(step - 1)} disabled={step === 0} className="inline-flex min-h-12 items-center gap-3 border border-ink-foreground/20 px-6 text-sm font-medium transition-colors hover:bg-ink-foreground hover:text-ink disabled:pointer-events-none disabled:opacity-30">
+                  <button type="button" aria-label="Föregående steg" onClick={() => goTo(step - 1)} disabled={step === 0} className={`${ctrlCls} border-border`}>
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Föregående
                   </button>
-                  <button type="button" onClick={() => goTo(step + 1)} disabled={step === STEPS.length - 1} className="inline-flex min-h-12 items-center gap-3 bg-ink-foreground px-6 text-sm font-medium text-ink transition-opacity hover:opacity-85 disabled:pointer-events-none disabled:opacity-30">
+                  <button type="button" onClick={() => goTo(step + 1)} disabled={step === STEPS.length - 1} className={`${ctrlCls} border-foreground`}>
                     Nästa steg <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
-                  <button type="button" onClick={() => step === STEPS.length - 1 ? restart() : setPlaying((value) => !value)} className="inline-flex min-h-12 items-center gap-3 border border-ink-foreground/20 px-6 text-sm font-medium transition-colors hover:bg-ink-foreground hover:text-ink">
-                    {step === STEPS.length - 1 ? <><RotateCcw className="h-4 w-4" /> Spela om</> : playing ? <><Pause className="h-4 w-4" /> Pausa</> : <><Play className="h-4 w-4" /> Spela</>}
+                  <button type="button" onClick={() => step === STEPS.length - 1 ? restart() : setPlaying((value) => !value)} className={`${ctrlCls} border-border`}>
+                    {step === STEPS.length - 1 ? <><RotateCcw className="h-4 w-4" aria-hidden="true" /> Spela om</> : playing ? <><Pause className="h-4 w-4" aria-hidden="true" /> Pausa</> : <><Play className="h-4 w-4" aria-hidden="true" /> Spela</>}
                   </button>
                 </div>
               </div>
             </figure>
-            <RoofBuildVideo />
           </div>
 
-          <div className="lg:col-span-4">
-            <ol className="border-t border-ink-foreground/15">
+          <div className="lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
+            <ol className="border-t-2 border-foreground">
               {STEPS.map((item, index) => {
                 const selected = index === step;
                 return (
-                  <li key={item.id} className="border-b border-ink-foreground/15">
-                    <button type="button" onClick={() => goTo(index)} aria-current={selected ? "step" : undefined} className="group relative w-full py-5 text-left">
-                      {selected && <m.span layoutId="step-line" className="absolute inset-y-0 left-0 w-0.5 bg-ink-foreground" />}
-                      <div className="flex items-baseline gap-4 pl-5">
-                        <span className={`text-[10px] font-bold tabular-nums tracking-[0.3em] ${selected ? "text-ink-foreground" : "text-ink-foreground/35"}`}>{String(index + 1).padStart(2, "0")}</span>
-                        <span className={`font-display text-lg font-medium sm:text-xl ${selected ? "text-ink-foreground" : "text-ink-foreground/55 group-hover:text-ink-foreground"}`}>{item.title}</span>
-                      </div>
-                      <AnimatePresence initial={false}>
-                        {selected && (
-                          <m.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                            <p className="pl-14 pr-3 pt-4 text-base font-light leading-relaxed text-ink-foreground/70">{item.body}</p>
-                            {item.detail && <p className="pl-14 pr-3 pt-3 text-sm leading-relaxed text-ink-foreground/45">{item.detail}</p>}
-                          </m.div>
-                        )}
-                      </AnimatePresence>
+                  <li key={item.id} className="border-b border-border">
+                    <button type="button" onClick={() => goTo(index)} aria-current={selected ? "step" : undefined} className={`group w-full border-l-2 pl-4 pr-2 ${selected ? "pb-3 pt-4" : "py-4"} text-left transition-colors ${selected ? "border-accent" : "border-transparent hover:border-border"}`}>
+                      <span className="flex items-baseline gap-4">
+                        <span className={`display w-6 shrink-0 text-[0.9375rem] tabular-nums ${selected ? "text-accent" : "text-muted-foreground"}`}>{String(index + 1).padStart(2, "0")}</span>
+                        <span className={`text-[1.0625rem] font-semibold ${selected ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>{item.title}</span>
+                      </span>
                     </button>
+                    {selected && (
+                      <div className="border-l-2 border-accent pb-5 pl-14 pr-2">
+                        <p className="text-[0.9375rem] leading-[1.65] text-foreground">{item.body}</p>
+                        {item.detail && <p className="pt-2 text-[0.875rem] leading-[1.6] text-muted-foreground">{item.detail}</p>}
+                      </div>
+                    )}
                   </li>
                 );
               })}
             </ol>
 
-            <div className="mt-10 flex flex-col gap-3">
-              <a href="/offert" className="inline-flex items-center justify-center gap-3 bg-primary px-9 py-4 font-medium text-primary-foreground active:scale-95">Räkna på ditt takbyte <ArrowRight className="h-4 w-4" /></a>
-              <a href="tel:0701543639" className="inline-flex items-center justify-center gap-3 border border-ink-foreground/20 px-9 py-4 font-medium text-ink-foreground transition-colors hover:bg-ink-foreground hover:text-ink"><Phone className="h-4 w-4" />070-154 36 39</a>
+            <div className="mt-8 flex flex-col gap-3">
+              <a href="/offert" className="btn-cta">Räkna på ditt takbyte <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+              <a href="tel:0701543639" className="inline-flex min-h-[3.25rem] items-center justify-center gap-3 border-2 border-foreground px-6 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"><Phone className="h-4 w-4" aria-hidden="true" />070-154 36 39</a>
             </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <RoofBuildVideo />
           </div>
         </div>
       </div>

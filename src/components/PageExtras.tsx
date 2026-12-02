@@ -7,19 +7,19 @@ import type { ExtraBlock, PageExtras } from "@/data/page-extras";
 /** Förstärkningsavsnitten (rubrik, stycken och punktlistor) under prisavsnittet. Texten ligger i src/data/page-extras.ts. */
 export const ExtraBlocks = ({ blocks, wide = false }: { blocks: ExtraBlock[]; wide?: boolean }) => {
   const inner = (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {blocks.map((b) => (
         <div key={b.heading}>
-          <h2 className="font-display text-xl text-foreground">{b.heading}</h2>
+          <h2 className="text-[1.375rem] leading-snug text-foreground">{b.heading}</h2>
           {b.items.map((it, i) =>
             typeof it === "string" ? (
-              <p key={i} className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+              <p key={i} className="mt-3 text-[1rem] leading-[1.7] text-muted-foreground">
                 {renderInline(it)}
               </p>
             ) : (
-              <ul key={i} className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-muted-foreground">
+              <ul key={i} className="mt-3 space-y-2 text-[1rem] leading-[1.7] text-muted-foreground">
                 {it.list.map((li) => (
-                  <li key={li}>{renderInline(li)}</li>
+                  <li key={li} className="flex before:mr-3 before:mt-[0.6em] before:inline-block before:h-1.5 before:w-1.5 before:shrink-0 before:bg-accent before:content-['']"><span>{renderInline(li)}</span></li>
                 ))}
               </ul>
             ),
@@ -29,8 +29,10 @@ export const ExtraBlocks = ({ blocks, wide = false }: { blocks: ExtraBlock[]; wi
     </div>
   );
   return wide ? (
-    <section className="bg-background pb-8 lg:pb-12">
-      <div className="mx-auto max-w-3xl px-6">{inner}</div>
+    <section className="bg-background pb-12 lg:pb-16">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="max-w-3xl">{inner}</div>
+      </div>
     </section>
   ) : (
     <div className="mt-10">{inner}</div>

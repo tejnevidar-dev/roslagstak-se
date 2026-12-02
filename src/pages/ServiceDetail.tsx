@@ -21,7 +21,7 @@ import {
 import { RENOVERING_SERVICE_SLUGS } from "@/data/guarantee";
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Award, Clock, Phone, PlayCircle, Shield } from "lucide-react";
+import { ArrowLeft, ArrowRight, Phone } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -153,16 +153,15 @@ const ServiceDetail = () => {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
 
-        {/* Hero — asymmetriskt dokumentärt rutnät */}
+        {/* Hero — Trappan: trappetikett, Archivo-rubrik, linjerad faktarad, foto utan ram */}
         <section className="bg-background pb-16 pt-12 lg:pb-20 lg:pt-16">
           <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
             <div className="flex flex-col gap-4 lg:gap-8">
-              <p className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-primary">
-                <span aria-hidden="true" className="h-px w-10 bg-primary" />
+              <p className="rule-label">
                 {SERVICE_COPY.heroEyebrow}
               </p>
 
-              <h1 className="font-display text-[clamp(2.6rem,6.4vw,5.6rem)] font-extrabold leading-[0.88] tracking-[-0.045em] text-foreground">
+              <h1 className="max-w-[18ch] text-balance text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)] text-foreground">
                 {meta.h1Namn ?? service.title}{meta.h1Sep}
                 {meta.accentLine && (
                   <>
@@ -173,17 +172,17 @@ const ServiceDetail = () => {
               </h1>
 
               {SERVICE_KORT_SVAR[service.slug] && (
-                <p className="max-w-xl text-[19px] font-light leading-relaxed text-muted-foreground">{renderInline(SERVICE_KORT_SVAR[service.slug])}</p>
+                <p className="max-w-xl text-[1.1875rem] leading-[1.6] text-muted-foreground">{renderInline(SERVICE_KORT_SVAR[service.slug])}</p>
               )}
-              <p className="max-w-xl text-[19px] font-light leading-relaxed text-muted-foreground">
+              <p className="max-w-xl text-[1.1875rem] leading-[1.6] text-muted-foreground">
                 {service.description}
               </p>
 
-              <div className="flex flex-wrap gap-x-8 gap-y-5">
+              <div className="flex flex-wrap border-y border-border">
                 {meta.specs.map((s) => (
-                  <div key={s.k} className="flex flex-col border-l-2 border-accent py-1 pl-4">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{s.k}</span>
-                    <span className="text-[15px] font-medium text-foreground">{s.v}</span>
+                  <div key={s.k} className="flex min-w-[9rem] flex-1 flex-col gap-1 border-l border-border py-3.5 pl-4 pr-4 first:border-l-0 first:pl-0">
+                    <span className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{s.k}</span>
+                    <span className="text-[1rem] font-semibold text-foreground">{s.v}</span>
                   </div>
                 ))}
               </div>
@@ -191,43 +190,40 @@ const ServiceDetail = () => {
               <div>
                 <Link
                   to="/takkontroll"
-                  className="text-[14px] font-semibold text-accent underline-offset-4 hover:underline"
+                  className="text-[0.9375rem] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
                 >
                   {SERVICE_COPY.takkontrollLink}
                 </Link>
-                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground" aria-label="Fakta om RoslagsTak">
+                <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-[0.875rem] text-muted-foreground" aria-label="Fakta om RoslagsTak">
                   {showsUtforandeChip(service.slug) && (
-                    <li className="inline-flex items-center gap-1.5">
-                      <Shield className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> {SERVICE_COPY.chipUtforande}
+                    <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-accent before:align-middle before:content-['']">
+                      {SERVICE_COPY.chipUtforande}
                     </li>
                   )}
                   {tatskiktChip(service.slug) && (
-                    <li className="inline-flex items-center gap-1.5">
-                      <Shield className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> {tatskiktChip(service.slug)}
+                    <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-accent before:align-middle before:content-['']">
+                      {tatskiktChip(service.slug)}
                     </li>
                   )}
-                  <li className="inline-flex items-center gap-1.5">
-                    <Award className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> {SERVICE_COPY.chipFastPris}
+                  <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-accent before:align-middle before:content-['']">
+                    {SERVICE_COPY.chipFastPris}
                   </li>
-                  <li className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> {SERVICE_COPY.chipSvar}
+                  <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-accent before:align-middle before:content-['']">
+                    {SERVICE_COPY.chipSvar}
                   </li>
                 </ul>
               </div>
 
-              <div className="mt-2 flex flex-col gap-4 sm:flex-row">
-                <Link
-                  to="/takkontroll"
-                  className="group inline-flex items-center justify-center gap-3 whitespace-nowrap bg-primary px-9 py-5 text-[18px] font-bold text-primary-foreground shadow-[var(--shadow-elevated)] transition-all hover:bg-accent"
-                >
+              <div className="mt-2 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+                <Link to="/takkontroll" className="btn-cta text-[1.0625rem]">
                   {SERVICE_COPY.offertButton}
-                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
                 <a
                   href="tel:0701543639"
-                  className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap border border-border px-9 py-5 text-[18px] font-bold text-foreground transition-colors hover:bg-secondary"
+                  className="inline-flex items-center gap-2.5 whitespace-nowrap text-[1.0625rem] font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent"
                 >
-                  <Phone className="h-5 w-5 text-primary" aria-hidden="true" />
+                  <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
                   {SERVICE_COPY.phone}
                 </a>
               </div>
@@ -235,18 +231,17 @@ const ServiceDetail = () => {
               {!NO_HOW_LINK_SERVICE_SLUGS.includes(service.slug) && (
                 <Link
                   to="/hur-det-gar-till"
-                  className="group inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-primary"
+                  className="inline-flex items-center gap-2 self-start text-[0.9375rem] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
                 >
-                  <PlayCircle className="h-4 w-4" aria-hidden="true" />
                   {SERVICE_COPY.howLink}
-                  <span aria-hidden="true" className="h-px w-8 bg-primary transition-all group-hover:w-14" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               )}
             </div>
 
-            {/* Dokumentärt foto */}
+            {/* Foto utan ram, skugga eller rundning */}
             <figure className="relative m-0">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-secondary shadow-[var(--shadow-elevated)]">
+              <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
                 <img
                   src={serviceImage}
                   alt={(slug && HERO_ALT[slug]) ?? "Drönarfoto av ett hus med rött tak."}
@@ -262,44 +257,23 @@ const ServiceDetail = () => {
         </section>
 
         {/* Faktaband — tjänstspecifika nyckeltal */}
-        <section aria-label="Snabbfakta" className="bg-background pb-20 lg:pb-24">
-          <dl className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 md:grid-cols-2 lg:grid-cols-4">
-            {blocks.factCards.map((f) => {
-              const tone =
-                f.tone === "primary"
-                  ? "bg-primary text-primary-foreground"
-                  : f.tone === "accent"
-                    ? "bg-accent text-accent-foreground"
-                    : f.tone === "outline"
-                      ? "border-2 border-primary bg-card"
-                      : "border border-border bg-card";
-              const label =
-                f.tone === "primary"
-                  ? "text-accent"
-                  : f.tone === "accent"
-                    ? "text-accent-foreground/80"
-                    : f.tone === "outline"
-                      ? "text-primary"
-                      : "text-muted-foreground";
-              const body =
-                f.tone === "primary"
-                  ? "text-primary-foreground/70"
-                  : f.tone === "accent"
-                    ? "opacity-90"
-                    : "text-muted-foreground";
-              return (
-                <div key={f.label} className={`flex min-h-[11.5rem] flex-col justify-between rounded-2xl p-8 ${tone}`}>
-                  <dt className={`text-[10px] font-bold uppercase tracking-[0.2em] ${label}`}>{f.label}</dt>
+        <section aria-label="Snabbfakta" className="bg-background pb-4 lg:pb-6">
+          {/* Trappan: en linjerad faktarad i stället för färgade kort. Tonen från datan avgör bara om värdet blir blått. */}
+          <div className="mx-auto max-w-7xl px-6">
+          <dl className="grid border-t-2 border-foreground md:grid-cols-2 lg:grid-cols-4">
+            {blocks.factCards.map((f) => (
+                <div key={f.label} className="flex flex-col gap-3 border-b border-border py-6 md:odd:pr-6 md:even:border-l md:even:pl-6 lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0">
+                  <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{f.label}</dt>
                   <dd>
-                    <span className="mb-1.5 block font-display text-[1.6rem] font-extrabold leading-none tracking-[-0.03em]">
+                    <span className={`mb-2 block display text-[1.75rem] leading-none ${f.tone === "primary" || f.tone === "accent" ? "text-accent" : "text-foreground"}`}>
                       {f.value}
                     </span>
-                    <p className={`text-[13px] leading-relaxed ${body}`}>{f.text}</p>
+                    <p className="text-[0.9375rem] leading-relaxed text-muted-foreground">{f.text}</p>
                   </dd>
                 </div>
-              );
-            })}
+            ))}
           </dl>
+          </div>
         </section>
 
         {blocks.blockPlacement === "before-spec" && specificBlock}
@@ -314,37 +288,36 @@ const ServiceDetail = () => {
           <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1.9fr_1fr] lg:gap-20">
             <div className="space-y-16">
               <Reveal>
-                <p className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-                  <span aria-hidden="true" className="h-px w-12 bg-primary" />
+                <p className="rule-label">
                   {SERVICE_COPY.specEyebrow}
                 </p>
-                <h2 className="mt-6 max-w-[24ch] font-display text-[clamp(1.8rem,2.8vw,2.6rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-foreground">
+                <h2 className="mt-6 max-w-[24ch] text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
                   {meta.specHeading}
                 </h2>
-                <p className="mt-8 max-w-[46ch] font-display text-[1.15rem] font-semibold leading-[1.5] tracking-[-0.02em] text-foreground">
+                <p className="mt-8 max-w-[56ch] text-[1.25rem] font-medium leading-[1.55] text-foreground">
                   {meta.lead}
                 </p>
-                <div className="mt-8 gap-12 text-[15px] leading-[1.85] text-muted-foreground md:columns-2 [&>p]:mb-6">
+                <div className="mt-6 max-w-[68ch] text-[1.0625rem] leading-[1.75] text-muted-foreground [&>p]:mb-6">
                   <p>{details.longDesc}</p>
                 </div>
               </Reveal>
 
               <Reveal>
-                <div className="border-y border-border py-12">
-                  <h3 className="font-display text-[1.35rem] font-extrabold uppercase tracking-[0.16em] text-foreground">
+                <div className="border-t-2 border-foreground pt-8">
+                  <h3 className="text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] text-foreground">
                     {SERVICE_COPY.processHeading(details.process.length)}
                   </h3>
-                  <ol className="mt-8 grid gap-x-12 md:grid-cols-2">
+                  <ol className="mt-6 grid border-t border-border md:grid-cols-2 md:gap-x-12">
                     {details.process.map((step, i) => (
                       <li
                         key={step}
                         id={`steg-${i + 1}`}
-                        className="group flex items-start gap-4 border-b border-border/70 py-3.5"
+                        className="flex items-start gap-4 border-b border-border py-3.5"
                       >
-                        <span className="mt-px font-mono text-[13px] tabular-nums text-primary transition-all group-hover:pl-1.5">
+                        <span className="display mt-0.5 min-w-[2ch] text-[0.9375rem] tabular-nums text-accent">
                           {String(i + 1).padStart(2, "0")}.
                         </span>
-                        <span className="text-[15px] font-medium leading-[1.6] text-foreground">{step}</span>
+                        <span className="text-[1rem] leading-[1.6] text-foreground">{step}</span>
                       </li>
                     ))}
                   </ol>
@@ -354,30 +327,30 @@ const ServiceDetail = () => {
 
             {/* Offertkolumn */}
             <aside className="flex flex-col gap-10 lg:sticky lg:top-28 lg:self-start">
-              <div className="flex flex-col gap-6 rounded-2xl bg-primary p-9 text-primary-foreground">
-                <h3 className="font-display text-[1.55rem] font-extrabold tracking-[-0.03em]">{SERVICE_COPY.asideTitle}</h3>
-                <p className="text-[15px] font-light leading-relaxed text-primary-foreground/75">
+              <div className="flex flex-col gap-5 border-t-2 border-accent bg-secondary p-6 lg:p-7">
+                <h3 className="text-[1.375rem] text-foreground">{SERVICE_COPY.asideTitle}</h3>
+                <p className="text-[0.9375rem] leading-relaxed text-muted-foreground">
                   {SERVICE_COPY.asideText}
                 </p>
                 <Link
                   to="/takkontroll"
-                  className="inline-flex w-full items-center justify-center gap-2.5 bg-cta px-6 py-4 text-[12px] font-bold uppercase tracking-[0.2em] text-cta-foreground transition-colors hover:bg-primary-foreground hover:text-primary"
+                  className="btn-cta w-full justify-center"
                 >
                   {SERVICE_COPY.asideCta}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
                   href="tel:0701543639"
-                  className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-primary-foreground/90 transition-colors hover:text-primary-foreground"
+                  className="inline-flex items-center gap-2.5 text-[1rem] font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent"
                 >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                   {SERVICE_COPY.phone}
                 </a>
               </div>
 
               {detailImage && (
               <figure className="m-0 space-y-5">
-                <div className="overflow-hidden rounded-2xl bg-secondary">
+                <div className="overflow-hidden bg-secondary">
                   <img
                     src={detailImage}
                     alt={(slug && DETAIL_ALT[slug]) ?? "Tak."}
@@ -385,19 +358,19 @@ const ServiceDetail = () => {
                     height={900}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/3] w-full object-cover grayscale transition-all duration-700 hover:grayscale-0"
+                    className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
                 {meta.photoNote && (
                   <figcaption className="flex items-start gap-3 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">
-                    <span className="mt-px text-[10px] font-bold uppercase tracking-[0.24em] text-primary">{SERVICE_COPY.photoLabel}</span>
+                    <span className="mt-px shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-accent">{SERVICE_COPY.photoLabel}</span>
                     {meta.photoNote}
                   </figcaption>
                 )}
               </figure>
               )}
 
-              <p className="border-l-2 border-accent pl-6 text-[15px] leading-relaxed text-muted-foreground">
+              <p className="border-t border-border pt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">
                 {SERVICE_COPY.asideNote}
               </p>
             </aside>
@@ -409,14 +382,13 @@ const ServiceDetail = () => {
         {slug === "platarbeten" && (
           <section id="falsat" className="scroll-mt-24 border-b border-border bg-background py-20 lg:py-28">
             <div className="mx-auto max-w-3xl px-6">
-              <p className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-                <span aria-hidden="true" className="h-px w-12 bg-primary" />
+              <p className="rule-label">
                 {SERVICE_COPY.falsat.eyebrow}
               </p>
-              <h2 className="mt-5 font-display text-[clamp(1.6rem,2.3vw,2.2rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-foreground">
+              <h2 className="mt-5 text-balance text-[clamp(1.6rem,1.3rem+1.2vw,2.25rem)] text-foreground">
                 {SERVICE_COPY.falsat.heading}
               </h2>
-              <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-[1.0625rem] leading-[1.7] text-muted-foreground">
                 {SERVICE_COPY.falsat.text}
               </p>
             </div>
@@ -424,34 +396,27 @@ const ServiceDetail = () => {
         )}
 
         {/* Vad ingår — faktarutor */}
-        <section className="border-y border-border bg-secondary/40 py-20 lg:py-28">
+        <section className="bg-secondary py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-6">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div className="max-w-xl">
-                <p className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-                  <span aria-hidden="true" className="h-px w-12 bg-primary" />
+                <p className="rule-label">
                   {SERVICE_COPY.scopeEyebrow}
                 </p>
-                <h2 className="mt-5 font-display text-[clamp(1.6rem,2.3vw,2.2rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-foreground">
+                <h2 className="mt-5 text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
                   {SERVICE_COPY.scopeHeading}
                 </h2>
               </div>
-              <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground">
+              <p className="max-w-md text-[1rem] leading-relaxed text-muted-foreground">
                 {SERVICE_COPY.scopeNote}
               </p>
             </div>
 
-            <ul className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-              {details.benefits.map((b, i) => (
-                <li key={b} className="bg-background">
-                  <Reveal delay={(i % 3) * 0.05}>
-                    <div className="flex h-full flex-col gap-3 p-7">
-                      <span className="font-display text-[11px] font-bold tabular-nums tracking-[0.24em] text-primary">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-[15px] leading-[1.6] text-foreground">{b}</span>
-                    </div>
-                  </Reveal>
+            {/* Ingen numrering: det här är en mängd, inte en ordningsföljd. */}
+            <ul className="mt-12 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+              {details.benefits.map((b) => (
+                <li key={b} className="border-b border-border py-5 text-[1rem] leading-[1.6] text-foreground">
+                  {b}
                 </li>
               ))}
             </ul>
@@ -462,8 +427,9 @@ const ServiceDetail = () => {
 
 
 
-        {/* Fullbreddsfoto — dokumentärt band */}
-        <section aria-label="Hantverket" className="relative h-[38vh] min-h-[280px] overflow-hidden lg:h-[46vh]">
+        {/* Fullbreddsfoto — fotot för sig, texten under på ljus botten (Trappan: inga blå övertoner utöver ServiceArea och sidfoten) */}
+        <section aria-label="Hantverket" className="bg-background">
+          <div className="h-[38vh] min-h-[280px] overflow-hidden lg:h-[46vh]">
           <img
             src={bandImage}
             alt={bandAlt}
@@ -473,24 +439,21 @@ const ServiceDetail = () => {
             decoding="async"
             className="h-full w-full object-cover"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-primary/70"
-          />
-          <div className="absolute inset-0 flex items-center">
-            <div className="mx-auto w-full max-w-7xl px-6">
-              <p className="rule-label !text-primary-foreground/80">
+          </div>
+          <div className="border-b border-border">
+            <div className="mx-auto w-full max-w-7xl px-6 py-10 lg:py-14">
+              <p className="rule-label">
                 {SERVICE_COPY.craftEyebrow}
               </p>
               {meta.craftLine && (
-                <p className="mt-5 max-w-2xl display text-balance text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] text-primary-foreground">
+                <p className="mt-5 max-w-2xl display text-balance text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] leading-[1.2] text-foreground">
                   {meta.craftLine}
                 </p>
               )}
+              <p className="mt-6 text-[0.8125rem] uppercase tracking-[0.12em] text-muted-foreground">
+                <span>{SERVICE_COPY.craftCaption(service.title, service.slug)}</span>
+              </p>
             </div>
-          </div>
-          <div className="absolute inset-x-0 bottom-0 bg-primary px-6 py-3 text-[0.75rem] uppercase tracking-[0.14em] text-primary-foreground/85">
-            <span>{SERVICE_COPY.craftCaption(service.title, service.slug)}</span>
           </div>
         </section>
 
@@ -498,24 +461,21 @@ const ServiceDetail = () => {
         {/* Bra att veta — faktarutor */}
         <section className="bg-background py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-6">
-            <p className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-              <span aria-hidden="true" className="h-px w-12 bg-primary" />
+            <p className="rule-label">
               {SERVICE_COPY.goodToKnowEyebrow}
             </p>
             {PRIS_SOM_AVSNITT.includes(service.slug) && (
               <div id="pris" className="mt-12 max-w-3xl scroll-mt-28">
-                <h2 className="font-display text-2xl text-foreground">{goodToKnowBoxes(service.slug)[0].t}</h2>
-                <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">{goodToKnowBoxes(service.slug)[0].d}</p>
+                <h2 className="text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">{goodToKnowBoxes(service.slug)[0].t}</h2>
+                <p className="mt-3 text-[1.0625rem] leading-[1.7] text-muted-foreground">{goodToKnowBoxes(service.slug)[0].d}</p>
               </div>
             )}
-            <div className={`mt-12 grid gap-px border-y border-border bg-border ${PRIS_SOM_AVSNITT.includes(service.slug) ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+            <div className={`mt-12 grid border-t-2 border-foreground md:gap-x-10 ${PRIS_SOM_AVSNITT.includes(service.slug) ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
               {goodToKnowBoxes(service.slug).slice(PRIS_SOM_AVSNITT.includes(service.slug) ? 1 : 0).map((f, i) => (
-                <Reveal key={f.t} delay={i * 0.06}>
-                  <div id={i === 0 && !PRIS_SOM_AVSNITT.includes(service.slug) ? "pris" : undefined} className="h-full scroll-mt-28 bg-card p-8">
-                    <h3 className="font-display text-[1.05rem] font-bold tracking-[-0.02em] text-foreground">{f.t}</h3>
-                    <p className="mt-3 text-[14px] leading-[1.7] text-muted-foreground">{f.d}</p>
-                  </div>
-                </Reveal>
+                <div key={f.t} id={i === 0 && !PRIS_SOM_AVSNITT.includes(service.slug) ? "pris" : undefined} className="scroll-mt-28 border-b border-border py-6">
+                  <h3 className="text-[1.125rem] text-foreground">{f.t}</h3>
+                  <p className="mt-3 text-[0.9375rem] leading-[1.7] text-muted-foreground">{f.d}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -528,31 +488,23 @@ const ServiceDetail = () => {
         {slug && SERVICE_EXTRAS[slug] && <ExtraFaq extras={SERVICE_EXTRAS[slug]} path={`/tjanster/${slug}`} />}
 
         {slug === "eternit-asbest" && (
-          <section className="border-t border-border bg-secondary/40 py-20">
+          <section className="border-t border-border bg-secondary py-20">
             <div className="mx-auto max-w-7xl px-6">
               <EternitSEOContent />
             </div>
           </section>
         )}
 
-        {/* CTA-band */}
-        <section className="relative overflow-hidden py-16 text-primary-foreground lg:py-20">
-          <img
-            src={serviceImage}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-primary/90" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.07] bg-grid-fine" />
-          <div className="relative mx-auto max-w-7xl px-6">
+        {/* CTA — ljus ruta med blå överkant (Trappan), inte ett tredje blått band */}
+        <section className="bg-background py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-6">
+          <div className="border-t-2 border-accent bg-secondary p-6 md:p-10">
             <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
               <div className="max-w-2xl">
-                <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.3rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
+                <h2 className="text-balance text-[clamp(1.6rem,1.3rem+1.2vw,2.25rem)] text-foreground">
                   {SERVICE_COPY.ctaHeading(service.slug, service.title)}
                 </h2>
-                <p className="mt-4 text-[17px] leading-[1.7] text-primary-foreground/75">
+                <p className="mt-4 text-[1.0625rem] leading-[1.7] text-muted-foreground">
                   {SERVICE_COPY.ctaText(service.slug)}
                 </p>
               </div>
@@ -560,19 +512,19 @@ const ServiceDetail = () => {
                 {slug !== "eternit-asbest" && (
                   <Link
                     to="/takkontroll"
-                    className="group inline-flex items-center justify-center gap-3 bg-card px-8 py-4 text-sm font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:bg-secondary"
+                    className="btn-cta"
                   >
                     {SERVICE_COPY.ctaOffert}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 )}
                 <Link
                   to="/takkontroll"
-                  className={`inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] transition-colors ${
+                  className={
                     slug === "eternit-asbest"
-                      ? "bg-card text-primary hover:bg-secondary"
-                      : "border border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
-                  }`}
+                      ? "btn-cta"
+                      : "inline-flex min-h-[3.25rem] items-center justify-center gap-3 border-2 border-foreground px-6 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                  }
                 >
                   {SERVICE_COPY.ctaAdvice}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -580,28 +532,28 @@ const ServiceDetail = () => {
               </div>
             </div>
           </div>
+          </div>
         </section>
 
         {/* Relaterat innehåll */}
         <section className="bg-background py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-6">
-            <p className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
-              <span aria-hidden="true" className="h-px w-12 bg-primary" />
+            <p className="rule-label">
               {SERVICE_COPY.relatedEyebrow}
             </p>
-            <h2 className="mt-5 max-w-xl font-display text-[clamp(1.5rem,2.1vw,2rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-foreground">
+            <h2 className="mt-5 max-w-xl text-balance text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">
               {SERVICE_COPY.relatedHeading}
             </h2>
-            <ul className="mt-10 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
               {serviceRelatedLinks(service.slug, services).map((link) => (
-                <li key={link.to} className="border-b border-border sm:border-r sm:last:border-r-0">
+                <li key={link.to} className="border-b border-border">
                   <Link
                     to={link.to}
-                    className="group flex h-full items-center justify-between gap-4 px-1 py-5 text-[15px] font-semibold text-foreground transition-colors hover:text-primary sm:px-6"
+                    className="flex h-full items-center justify-between gap-4 py-4 text-[1rem] font-semibold text-foreground transition-colors hover:text-accent"
                   >
                     {link.label}
                     <ArrowRight
-                      className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1"
+                      className="h-4 w-4 shrink-0 text-accent"
                       aria-hidden="true"
                     />
                   </Link>
@@ -612,9 +564,9 @@ const ServiceDetail = () => {
             <div className="mt-14 border-t border-border pt-8">
               <Link
                 to="/#tjanster"
-                className="group inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-foreground transition-colors hover:text-primary"
+                className="inline-flex items-center gap-2.5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:text-accent"
               >
-                <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                <ArrowLeft className="h-4 w-4 text-accent" aria-hidden="true" />
                 {SERVICE_COPY.backToServices}
               </Link>
             </div>
