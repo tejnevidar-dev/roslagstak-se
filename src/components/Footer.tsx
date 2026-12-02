@@ -42,8 +42,8 @@ const Footer = () => {
     <ContentOverrides />
     <footer className="bg-ink text-primary-foreground" role="contentinfo">
       <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 border-b border-primary-foreground/15 pb-12 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="grid gap-12 border-b border-primary-foreground/15 pb-12 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5">
             <img
               src={logoWhite}
               alt="RoslagsTak logotyp"
@@ -57,7 +57,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <nav className="md:col-span-3" aria-label="Tjänster">
+          <nav className="lg:col-span-3" aria-label="Tjänster">
             <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">Tjänster</h3>
             <ul className="space-y-3 text-[17px] text-primary-foreground/75">
               {tjanster.map((item) => (
@@ -68,7 +68,7 @@ const Footer = () => {
             </ul>
           </nav>
 
-          <nav className="md:col-span-2" aria-label="Genvägar">
+          <nav className="lg:col-span-2" aria-label="Genvägar">
             <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">Genvägar</h3>
             <ul className="space-y-3 text-[17px] text-primary-foreground/75">
               {genvagar.map((item) => (
@@ -79,7 +79,7 @@ const Footer = () => {
             </ul>
           </nav>
 
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">Kontakt</h3>
             <ul className="space-y-3 text-[17px] text-primary-foreground/75">
               <li>

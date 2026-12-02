@@ -265,7 +265,8 @@
 
   /* Knappar: kantiga, blå, mörkare indigo vid hover. bg-cta-hover används av knappkomponenten. */
   .btn-cta {
-    @apply inline-flex items-center justify-center gap-3 bg-cta px-6 font-semibold text-cta-foreground transition-colors;
+    @apply inline-flex items-center justify-center gap-3 bg-cta px-5 py-3 font-semibold leading-tight text-cta-foreground transition-colors sm:px-6;
+    text-wrap: balance;
     min-height: 3.25rem;
   }
   .btn-cta:hover {

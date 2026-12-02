@@ -283,7 +283,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
               </p>
               <h1
                 id="brf-heading"
-                className="max-w-[21ch] font-display text-[clamp(2.2rem,4.4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-balance text-foreground"
+                className="max-w-[21ch] font-display text-[clamp(2.2rem,4.4vw,3.5rem)] max-[359px]:text-[1.875rem] font-semibold leading-[1.06] tracking-[-0.025em] text-balance text-foreground"
               >
                 Takbyte för bostadsrättsföreningar{inPlace},{" "}
                 <span className="text-accent">med underlag styrelsen kan besluta på</span>

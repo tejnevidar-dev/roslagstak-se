@@ -91,7 +91,7 @@ const GoogleReviews = ({
               href={GOOGLE_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-3 border-2 border-foreground px-6 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-3 border-2 border-foreground px-5 py-3 font-semibold leading-tight text-foreground sm:px-6 transition-colors hover:border-accent hover:text-accent"
             >
               Läs omdömena på Google
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

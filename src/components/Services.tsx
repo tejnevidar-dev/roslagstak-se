@@ -114,7 +114,7 @@ const Services = () => {
   return (
     <section id="tjanster" className="bg-background py-20 lg:py-28" aria-labelledby="services-heading">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 grid grid-cols-12 items-end gap-x-8 gap-y-8 lg:mb-16">
+        <div className="mb-12 grid grid-cols-12 items-end gap-y-8 lg:mb-16 lg:gap-x-8">
           <div className="col-span-12 lg:col-span-7">
             <p className="rule-label">{HOME_SERVICES_INTRO.eyebrow}</p>
             <h2
