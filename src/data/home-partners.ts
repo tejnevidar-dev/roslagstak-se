@@ -72,7 +72,8 @@ export const HOME_PARTNERS: HomePartner[] = [
   {
     namn: "Kompentra",
     beskrivning: "Digitala kurser för bygg, väg och transport",
-    url: "https://kompentra.se",
+    // Canonical är www (kompentra.se svarar 301 dit, kontrollerat 2026-12-02).
+    url: "https://www.kompentra.se",
     lankad: true,
   },
   {
