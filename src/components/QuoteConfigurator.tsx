@@ -419,7 +419,7 @@ const QuoteConfigurator = () => {
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
-            className="w-full bg-primary text-primary-foreground px-6 py-4 rounded-xl font-semibold text-base hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 animate-subtle-pulse disabled:opacity-70 disabled:cursor-not-allowed disabled:animate-none"
+            className="w-full bg-primary text-primary-foreground px-6 py-4 rounded-xl font-semibold text-base hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:animate-none"
           >
             {submitting ? (
               <>

@@ -344,7 +344,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
           <a
             href="/offert"
             onClick={(e) => { e.preventDefault(); setOpenMenu(null); navigate("/offert"); }}
-            className={`group flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-colors animate-subtle-pulse ${
+            className={`group flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-colors ${
               light
                 ? "bg-cta text-primary-foreground hover:bg-cta/85"
                 : "bg-cta text-cta-foreground hover:bg-cta-hover"
@@ -478,7 +478,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
               <a
                 href="/offert"
                 onClick={(e) => { e.preventDefault(); setMenuOpen(false); navigate("/offert"); }}
-                className="flex items-center justify-center gap-2 bg-cta px-5 py-4 text-base font-semibold text-primary-foreground animate-subtle-pulse"
+                className="flex items-center justify-center gap-2 bg-cta px-5 py-4 text-base font-semibold text-primary-foreground"
               >
                 Begär kostnadsfri offert
               </a>

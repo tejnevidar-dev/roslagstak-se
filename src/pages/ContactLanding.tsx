@@ -102,7 +102,7 @@ const ContactLanding = () => {
             </p>
             <a
               href="tel:+46701543639"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full text-base font-semibold hover:bg-primary/90 transition-colors animate-subtle-pulse"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full text-base font-semibold hover:bg-primary/90 transition-colors"
             >
               <Phone className="w-5 h-5" />
               Ring 070-154 36 39
@@ -205,7 +205,7 @@ const ContactLanding = () => {
                   type="submit"
                   disabled={submitting}
                   aria-busy={submitting}
-                  className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold text-sm hover:bg-primary/90 transition-colors animate-subtle-pulse flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:animate-none"
+                  className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold text-sm hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:animate-none"
                 >
                   {submitting ? (
                     <>

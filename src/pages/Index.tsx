@@ -1,8 +1,7 @@
-import { useEffect, useState, useCallback, lazy, Suspense } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import SEOHead from "@/components/SEOHead";
-import SplashScreen, { shouldShowSplash } from "@/components/SplashScreen";
 import Header from "@/components/Header";
 import Hero, { heroPosterSrcSet } from "@/components/Hero";
 import Services from "@/components/Services";
@@ -33,9 +32,8 @@ const hashRoutes: Record<string, string> = {
 const Index = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [showSplash, setShowSplash] = useState(() => shouldShowSplash());
-
-  const handleSplashDone = useCallback(() => setShowSplash(false), []);
+  /* Redesign "Trappan" (2026-12): den svarta förladdaren (SplashScreen, 2,5 s) visas inte längre. Den fördröjde första
+     intrycket och LCP och hör till den gamla riktningen. Komponenten ligger kvar (paket 58-testet läser shouldShowSplash). */
 
   /* Guide-teasern ligger under vecket, så den monteras först när webbläsaren är i vila (eller efter 3 s som tak),
      inte under första inläsningen. Den läser sex kort ur home-guide-cards.ts, inte hela guidetexten (paket 74a). */
@@ -65,7 +63,6 @@ const Index = () => {
 
   return (
     <>
-      {showSplash && <SplashScreen onDone={handleSplashDone} />}
       <SEOHead
         title="Takläggare Roslagen – takbyte i Norrtälje, fast pris"
         description="Takfirma med bas i Norrtälje. Takbyte och takomläggning i Roslagen och Storstockholm. Kostnadsfri takkontroll, fast pris och 10 års utförandegaranti."

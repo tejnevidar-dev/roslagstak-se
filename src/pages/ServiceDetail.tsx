@@ -218,7 +218,7 @@ const ServiceDetail = () => {
               <div className="mt-2 flex flex-col gap-4 sm:flex-row">
                 <Link
                   to="/takkontroll"
-                  className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-9 py-5 text-[18px] font-bold text-primary-foreground shadow-[var(--shadow-elevated)] transition-all hover:-translate-y-0.5 hover:bg-accent animate-subtle-pulse"
+                  className="group inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-9 py-5 text-[18px] font-bold text-primary-foreground shadow-[var(--shadow-elevated)] transition-all hover:-translate-y-0.5 hover:bg-accent"
                 >
                   {SERVICE_COPY.offertButton}
                   <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -361,7 +361,7 @@ const ServiceDetail = () => {
                 </p>
                 <Link
                   to="/takkontroll"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-cta px-6 py-4 text-[12px] font-bold uppercase tracking-[0.2em] text-cta-foreground transition-colors hover:bg-primary-foreground hover:text-primary animate-subtle-pulse"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-cta px-6 py-4 text-[12px] font-bold uppercase tracking-[0.2em] text-cta-foreground transition-colors hover:bg-primary-foreground hover:text-primary"
                 >
                   {SERVICE_COPY.asideCta}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -561,7 +561,7 @@ const ServiceDetail = () => {
                 {slug !== "eternit-asbest" && (
                   <Link
                     to="/takkontroll"
-                    className="group inline-flex items-center justify-center gap-3 rounded-full bg-card px-8 py-4 text-sm font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:bg-secondary animate-subtle-pulse"
+                    className="group inline-flex items-center justify-center gap-3 rounded-full bg-card px-8 py-4 text-sm font-bold uppercase tracking-[0.16em] text-primary transition-colors hover:bg-secondary"
                   >
                     {SERVICE_COPY.ctaOffert}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -571,7 +571,7 @@ const ServiceDetail = () => {
                   to="/takkontroll"
                   className={`inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] transition-colors ${
                     slug === "eternit-asbest"
-                      ? "rounded-full bg-card text-primary hover:bg-secondary animate-subtle-pulse"
+                      ? "rounded-full bg-card text-primary hover:bg-secondary"
                       : "rounded-full border border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
                   }`}
                 >

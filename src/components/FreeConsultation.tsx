@@ -21,7 +21,7 @@ const FreeConsultation = () => {
             </p>
             <a
               href="tel:+46701543639"
-              className="mt-8 inline-flex items-center gap-3 bg-primary px-7 py-4 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 animate-subtle-pulse"
+              className="mt-8 inline-flex items-center gap-3 bg-primary px-7 py-4 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               <Phone className="h-4 w-4" aria-hidden="true" /> 070-154 36 39
             </a>

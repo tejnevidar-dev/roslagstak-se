@@ -220,7 +220,7 @@ const BlogPost = () => {
               <p className="text-muted-foreground text-sm mb-4">{BLOG_TEMPLATE.ctaText}</p>
               <Link
                 to="/takkontroll"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-primary/90 transition-colors hover:animate-subtle-pulse"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full text-sm font-semibold hover:bg-primary/90 transition-colors"
               >
                 Boka kostnadsfri takkontroll <ArrowRight className="w-4 h-4" />
               </Link>
