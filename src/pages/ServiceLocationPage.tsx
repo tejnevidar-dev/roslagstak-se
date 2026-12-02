@@ -148,7 +148,7 @@ const ServiceLocationPage = () => {
           />
         </div>
 
-        <div className="container mx-auto px-4 pt-10 pb-20">
+        <div className="mx-auto max-w-7xl px-6 pb-20 pt-10">
           {/* Hero */}
           {/* Trappan 2026-12: samma text och ordning som förut; trappetiketten ersätter pillret, fakta i en linjerad rad. */}
           <div className="mb-16 max-w-4xl">

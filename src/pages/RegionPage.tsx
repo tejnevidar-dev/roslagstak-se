@@ -110,7 +110,7 @@ const RegionPage = () => {
                     <h3 id="villaomraden" className="mt-10 font-display text-xl text-foreground mb-3">
                       Villaområden {ortPrepNamn(villaAreasByPage[regionSlugs[region]].municipality)} {villaAreasByPage[regionSlugs[region]].municipality}
                     </h3>
-                    <dl className="mb-3 grid gap-x-6 gap-y-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2">
+                    <dl className="mb-3 grid gap-x-6 gap-y-3 border border-border bg-card p-5 sm:grid-cols-2">
                       {villaAreasByPage[regionSlugs[region]].areas.map((area) => (
                         <div key={area.name}>
                           <dt className="text-xs font-semibold uppercase tracking-wider text-primary">

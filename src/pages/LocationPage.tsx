@@ -194,11 +194,11 @@ const LocationPage = () => {
           />
         </div>
 
-        <div className="container mx-auto px-4 pt-10 pb-20">
+        <div className="mx-auto max-w-7xl px-6 pb-20 pt-10">
           {/* Hero */}
           {/* Trappan 2026-12: på ägarsidorna står formuläret bredvid rubriken (ingen tom vänsterkolumn); övriga orter har en linjerad faktarad. Samma text och ordning som förut. */}
           {saljsida ? (
-            <div className="mb-16 max-w-6xl">
+            <div className="mb-16">
               <SaljsidaTopp sida={saljsida} ort={location.name}>
                 <Link
                   to={location.parentLocation ? `/taklaggare-${location.parentLocation.slug}` : regionHref}

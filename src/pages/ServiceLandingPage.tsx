@@ -168,7 +168,7 @@ const ServiceLandingPage = ({ slug }: { slug: string }) => {
               {service.extraParagraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <p className="rounded-2xl border border-border bg-card p-6 text-[16px]">{service.priceNote}</p>
+              <p className="border-l-2 border-accent bg-secondary px-6 py-5 text-[16px] text-foreground">{service.priceNote}</p>
             </div>
           </div>
         </section>
@@ -183,7 +183,7 @@ const ServiceLandingPage = ({ slug }: { slug: string }) => {
         <section className="border-b border-border bg-muted/30 py-16 md:py-20" aria-label="Relaterade sidor">
           <div className="mx-auto max-w-7xl px-6">
             <h2 className="font-display text-2xl text-foreground md:text-3xl">{LANDING_TEXT.relatedHeading}</h2>
-            <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+            <ul className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
               {service.related.map((link) => (
                 <li key={link.to} className="bg-background">
                   <Link
