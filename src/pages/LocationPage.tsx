@@ -12,7 +12,7 @@ import { isThinCombo } from "@/data/thin-combos";
 import { isBrfLocation } from "@/data/brf-locations";
 import { isNearBase } from "@/data/service-reach";
 import { Fragment, useEffect } from "react";
-import { ArrowRight, CheckCircle, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -348,7 +348,7 @@ const LocationPage = () => {
                               ) : (
                                 <>
                                   {linkPhone(before)}
-                                  <Link to="/takkontroll" className="text-primary underline underline-offset-4 hover:no-underline">
+                                  <Link to="/takkontroll" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                                     roslagstak.se/takkontroll
                                   </Link>
                                   {linkPhone(after)}
@@ -362,13 +362,13 @@ const LocationPage = () => {
 
                     {/* Faktaruta — villaområden med egen, källbelagd data (SEO-programmet våg 0+) */}
                     {location.factBox && (
-                      <dl className="mb-6 grid gap-x-6 gap-y-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2">
+                      <dl className="mb-8 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8">
                         {location.factBox.map((fact) => (
-                          <div key={fact.label}>
-                            <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
+                          <div key={fact.label} className="border-b border-border py-3">
+                            <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                               {fact.label}
                             </dt>
-                            <dd className="text-sm text-muted-foreground">{fact.value}</dd>
+                            <dd className="mt-1 text-[0.9375rem] leading-[1.6] text-foreground">{fact.value}</dd>
                           </div>
                         ))}
                       </dl>
@@ -381,7 +381,7 @@ const LocationPage = () => {
                           href={location.sourceLink.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-primary underline underline-offset-4 hover:no-underline"
+                          className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
                         >
                           {location.sourceLink.label}
                         </a>
@@ -397,19 +397,19 @@ const LocationPage = () => {
                     <h3 id="villaomraden" className="font-display text-xl text-foreground mb-3">
                       Villaområden {ortPrepNamn(villaAreasByPage[location.slug].municipality)} {villaAreasByPage[location.slug].municipality}
                     </h3>
-                    <dl className="mb-3 grid gap-x-6 gap-y-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2">
+                    <dl className="mb-3 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8">
                       {villaAreasByPage[location.slug].areas.map((area) => (
-                        <div key={area.name}>
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
+                        <div key={area.name} className="border-b border-border py-3">
+                          <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                             {lankbarHref(area.href) ? (
-                              <Link to={lankbarHref(area.href)!} className="underline underline-offset-4 hover:no-underline">
+                              <Link to={lankbarHref(area.href)!} className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                                 {area.name}
                               </Link>
                             ) : (
                               area.name
                             )}
                           </dt>
-                          <dd className="text-sm text-muted-foreground">
+                          <dd className="mt-1 text-[0.9375rem] leading-[1.6] text-foreground">
                             {area.note ?? `${area.types}. ${area.period}.`}
                           </dd>
                         </div>
@@ -432,13 +432,13 @@ const LocationPage = () => {
                 ))}
 
                 {!slim.utanOmrade && (
-                <dl className="mb-6 grid gap-x-6 gap-y-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-2">
+                <dl className="mb-8 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8">
                   {localSections.facts.map((fact) => (
-                    <div key={fact.label}>
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
+                    <div key={fact.label} className="border-b border-border py-3">
+                      <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                         {fact.label}
                       </dt>
-                      <dd className="text-sm text-muted-foreground">{fact.value}</dd>
+                      <dd className="mt-1 text-[0.9375rem] leading-[1.6] text-foreground">{fact.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -449,11 +449,10 @@ const LocationPage = () => {
                 <h3 className="font-display text-xl text-foreground mb-3">
                   {LOCATION_PAGE_TEXT.servicesHeading(prep, location.name)}
                 </h3>
-                <ul className="space-y-2 mb-6">
+                <ul className="mb-8 border-t-2 border-foreground">
                   {LOCATION_PAGE_TEXT.serviceItems(prep, location.name).map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-muted-foreground">
-                      <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                      <span>{item}</span>
+                    <li key={item} className="border-b border-border py-2.5 text-[0.9375rem] leading-[1.6] text-foreground">
+                      {item}
                     </li>
                   ))}
                 </ul>
@@ -472,8 +471,8 @@ const LocationPage = () => {
                 )}
 
                 {/* Deep internal links */}
-                <div className="bg-card border border-border rounded-2xl p-5 mb-6">
-                  <h3 className="font-display text-lg text-card-foreground mb-3">
+                <div className="mb-10 mt-2 border-t-2 border-foreground pt-5">
+                  <h3 className="mb-3 text-[1.25rem] text-foreground">
                     {LOCATION_PAGE_TEXT.linksHeading(prep, location.name)}
                   </h3>
                   {indexedServiceNames.length > 0 && (
@@ -481,92 +480,92 @@ const LocationPage = () => {
                       Vi har egna sidor för {indexedServiceNames.join(", ").toLowerCase()} {prep} {location.name}.
                     </p>
                   )}
-                  <div className="grid sm:grid-cols-2 gap-2">
+                  <div className="grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
                     {hasServiceCombos(location.region) && (
                     <>
                     {comboLinksA.map((l) => (
-                      <Link key={`${l.href}|${l.label}`} to={l.href} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                        <ArrowRight className="w-3 h-3" /> {l.label}
+                      <Link key={`${l.href}|${l.label}`} to={l.href} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> {l.label}
                       </Link>
                     ))}
-                    <Link to={MATERIAL_OWN_PAGE.platttak.to} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> {MATERIAL_OWN_PAGE.platttak.label}
+                    <Link to={MATERIAL_OWN_PAGE.platttak.to} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> {MATERIAL_OWN_PAGE.platttak.label}
                     </Link>
-                    <Link to={MATERIAL_OWN_PAGE.bandtackning.to} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> {MATERIAL_OWN_PAGE.bandtackning.label}
+                    <Link to={MATERIAL_OWN_PAGE.bandtackning.to} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> {MATERIAL_OWN_PAGE.bandtackning.label}
                     </Link>
-                    <Link to={MATERIAL_OWN_PAGE.betongpannor.to} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> {MATERIAL_OWN_PAGE.betongpannor.label}
+                    <Link to={MATERIAL_OWN_PAGE.betongpannor.to} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> {MATERIAL_OWN_PAGE.betongpannor.label}
                     </Link>
-                    <Link to={MATERIAL_OWN_PAGE.tegeltak.to} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> {MATERIAL_OWN_PAGE.tegeltak.label}
+                    <Link to={MATERIAL_OWN_PAGE.tegeltak.to} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> {MATERIAL_OWN_PAGE.tegeltak.label}
                     </Link>
                     {comboLinksB.map((l) => (
-                      <Link key={`${l.href}|${l.label}`} to={l.href} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                        <ArrowRight className="w-3 h-3" /> {l.label}
+                      <Link key={`${l.href}|${l.label}`} to={l.href} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> {l.label}
                       </Link>
                     ))}
                     </>
                     )}
                     {hubLinksFor(location.slug).map((h) => (
-                      <Link key={h.href} to={h.href} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                        <ArrowRight className="w-3 h-3" /> {h.label}
+                      <Link key={h.href} to={h.href} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> {h.label}
                       </Link>
                     ))}
                     {isBrfLocation(location.slug) && (
-                      <Link to={`/brf/${location.slug}`} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                        <ArrowRight className="w-3 h-3" /> Takbyte för BRF {prep} {location.name}
+                      <Link to={`/brf/${location.slug}`} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Takbyte för BRF {prep} {location.name}
                       </Link>
                     )}
                     {locationProject && (
-                      <Link to={`/projekt/${locationProject.slug}`} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                        <ArrowRight className="w-3 h-3" /> Referensjobb: {locationProject.title}
+                      <Link to={`/projekt/${locationProject.slug}`} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Referensjobb: {locationProject.title}
                       </Link>
                     )}
                     {nearbyProject && (
-                      <Link to={`/projekt/${nearbyProject.slug}`} className="flex items-center gap-1 text-sm text-primary hover:underline">
-                        <ArrowRight className="w-3 h-3" /> Referensjobb i närområdet: {nearbyProject.title}
+                      <Link to={`/projekt/${nearbyProject.slug}`} className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Referensjobb i närområdet: {nearbyProject.title}
                         {nearbyProjectKommun ? `, ${nearbyProjectKommun}` : ""}
                       </Link>
                     )}
-                    <Link to="/tjanster/takrenovering" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Takrenovering
+                    <Link to="/tjanster/takrenovering" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Takrenovering
                     </Link>
-                    <Link to="/tjanster/eternit-asbest" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Byta eternittak
+                    <Link to="/tjanster/eternit-asbest" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Byta eternittak
                     </Link>
-                    <Link to="/tjanster/taktvatt" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Taktvätt & takmålning
+                    <Link to="/tjanster/taktvatt" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Taktvätt & takmålning
                     </Link>
-                    <Link to="/priser" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Se prislista för takbyte
+                    <Link to="/priser" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Se prislista för takbyte
                     </Link>
-                    <Link to="/taktyper" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Taktyper & material
+                    <Link to="/taktyper" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Taktyper & material
                     </Link>
-                    <Link to="/hur-det-gar-till" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Så går ett takbyte till
+                    <Link to="/hur-det-gar-till" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Så går ett takbyte till
                     </Link>
-                    <Link to="/offert#faq" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Vanliga frågor om takarbete
+                    <Link to="/offert#faq" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Vanliga frågor om takarbete
                     </Link>
-                    <Link to="/offert" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Räkna ut pris på ditt tak
+                    <Link to="/offert" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Räkna ut pris på ditt tak
                     </Link>
-                    <Link to="/blogg/valja-ratt-tak-roslagen" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Guide: Välj rätt tak
+                    <Link to="/blogg/valja-ratt-tak-roslagen" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Guide: Välj rätt tak
                     </Link>
-                    <Link to="/blogg/rot-avdrag-takbyte" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> ROT-avdrag vid takbyte
+                    <Link to="/blogg/rot-avdrag-takbyte" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> ROT-avdrag vid takbyte
                     </Link>
-                    <Link to="/blogg/tecken-byta-tak" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> 7 tecken att byta tak
+                    <Link to="/blogg/tecken-byta-tak" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> 7 tecken att byta tak
                     </Link>
-                    <Link to="/blogg/kostnad-takbyte-2026" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Vad kostar takbyte 2026?
+                    <Link to="/blogg/kostnad-takbyte-2026" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Vad kostar takbyte 2026?
                     </Link>
-                    <Link to="/recensioner" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> Omdömen på Google
+                    <Link to="/recensioner" className="flex items-baseline gap-2 border-b border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent">
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" /> Omdömen på Google
                     </Link>
                   </div>
                 </div>
@@ -584,13 +583,13 @@ const LocationPage = () => {
                 <h2 className="font-display text-2xl text-foreground mb-6">
                   Vanliga frågor om takbyte {prep} {location.name}
                 </h2>
-                <Accordion type="single" collapsible className="space-y-2">
+                <Accordion type="single" collapsible className="border-t-2 border-foreground">
                   {faqs.map((faq, i) => (
-                    <AccordionItem key={i} value={`faq-${i}`} className="border border-border rounded-2xl px-4">
-                      <AccordionTrigger className="text-left text-sm font-medium text-foreground hover:no-underline">
+                    <AccordionItem key={i} value={`faq-${i}`} className="border-b border-border">
+                      <AccordionTrigger className="py-5 text-left text-[1.0625rem] font-semibold text-foreground hover:no-underline">
                         {faq.question}
                       </AccordionTrigger>
-                      <AccordionContent className="text-sm text-muted-foreground leading-relaxed">
+                      <AccordionContent className="pb-5 text-[0.9375rem] leading-[1.7] text-muted-foreground">
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>

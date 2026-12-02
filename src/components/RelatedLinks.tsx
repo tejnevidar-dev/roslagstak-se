@@ -26,28 +26,24 @@ const RelatedLinks = ({
 }: RelatedLinksProps) => {
   const links = [...extraLinks, ...getRelatedLinks(currentPath, { serviceCount, hubCount })];
 
+  /* Redesign "Trappan" (2026-12): linjerad lista i stället för kortrutnät. Kraftig linje överst, tunn linje
+     under varje rad, inga rutor, ingen bakgrundsfärg på hover och ingen pil som flyttar sig. */
   return (
     <section
-      className="border-b border-border bg-muted/30 py-20 md:py-24"
+      className="border-t border-border bg-background py-20 md:py-24"
       aria-labelledby="related-links-heading"
     >
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading meta="Relaterat" id="related-links-heading" title={title} intro={intro} />
-        <ul className="mt-12 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
           {links.map((link) => (
-            <li key={link.to} className="bg-background">
-              <Link
-                to={link.to}
-                className="group flex h-full flex-col gap-2 p-6 transition-colors hover:bg-muted/50"
-              >
-                <span className="flex items-center justify-between gap-4 font-display text-lg text-foreground transition-colors group-hover:text-primary">
+            <li key={link.to} className="border-b border-border">
+              <Link to={link.to} className="group flex h-full flex-col gap-1.5 py-5">
+                <span className="flex items-baseline justify-between gap-4 text-[1.0625rem] font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
                   {link.label}
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
+                  <ArrowRight className="h-4 w-4 shrink-0 translate-y-0.5 text-accent" aria-hidden="true" />
                 </span>
-                <span className="text-sm leading-relaxed text-muted-foreground">
+                <span className="text-[0.9375rem] leading-[1.6] text-muted-foreground">
                   {link.description}
                 </span>
               </Link>
