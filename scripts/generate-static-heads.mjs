@@ -329,7 +329,8 @@ stripped = stripped.replace(
    hittar den renderingskritiska koden. Vi lägger därför tidiga preload-hintar för samma CSS- och
    JS-fil högst upp i <head> (rätt efter charset), så att hämtningen börjar direkt, utan att flytta
    eller ta bort själva Vite-taggarna längre ner. */
-const mainCss = stripped.match(/<link rel="stylesheet"[^>]*href="([^"]+)"/)?.[1];
+/* Bara Vites eget stilblad (/assets/...css): en extern typsnittslänk före det får inte väljas. */
+const mainCss = stripped.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"/)?.[1];
 const mainJs = stripped.match(/<script type="module"[^>]*src="([^"]+)"/)?.[1];
 /* crossorigin måste matcha exakt det Vite-taggen längre ner har (annars räknar webbläsaren
    preload och den riktiga hämtningen som två olika förfrågningar och laddar filen två gånger). */
@@ -371,7 +372,7 @@ const kritiskCss = (html) => {
   const kropp = html.slice(html.indexOf('<div id="root">'));
   const klasser = new Set([...kropp.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/).filter(Boolean)));
   const regler = valjRegler(cssRot.nodes, klasser).join("");
-  const lank = html.match(/<link rel="stylesheet"([^>]*?)href="([^"]+)"([^>]*)\/?>/);
+  const lank = html.match(/<link rel="stylesheet"([^>]*?)href="(\/assets\/[^"]+\.css)"([^>]*)\/?>/);
   if (!lank || lank[2] !== mainCss) return html;
   const lat = `<style data-kritisk-css>${regler}</style>
     <link rel="stylesheet"${lank[1]}href="${mainCss}"${lank[3]} media="print" onload="this.media='all'" data-css-lazy />
