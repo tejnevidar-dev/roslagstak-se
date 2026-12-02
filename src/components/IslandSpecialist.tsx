@@ -15,41 +15,39 @@ const IslandSpecialist = () => {
       className="border-b border-border bg-background py-24 md:py-36"
       aria-labelledby="island-heading"
     >
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">{ISLAND_TEXT.eyebrow}</p>
-          <h2 id="island-heading" className="font-display text-3xl md:text-4xl text-foreground mb-4">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-14 max-w-3xl lg:mb-20">
+          <p className="rule-label mb-6">{ISLAND_TEXT.eyebrow}</p>
+          <h2 id="island-heading" className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
             {ISLAND_TEXT.heading}
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="mb-16 grid gap-10 md:mb-20 md:grid-cols-3 md:gap-10">
           {highlights.map((item) => (
             <div
               key={item.title}
-              className="bg-card border border-border rounded-2xl p-8 text-center hover:shadow-md transition-shadow"
+              className="border-t-2 border-foreground pt-6"
             >
-              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
-                <item.icon className="w-7 h-7 text-primary" />
-              </div>
-              <h3 className="font-display text-lg text-card-foreground mb-3">{item.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
+              <item.icon className="h-5 w-5 text-accent" aria-hidden="true" />
+              <h3 className="mt-4 text-balance text-[1.375rem] leading-snug text-foreground">{item.title}</h3>
+              <p className="mt-3 text-[1rem] leading-[1.65] text-muted-foreground">{item.description}</p>
             </div>
           ))}
         </div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-card border border-border rounded-2xl p-8 md:p-10">
-            <p className="text-muted-foreground text-sm leading-relaxed">
+        <div className="max-w-5xl">
+          <div className="border-l-2 border-accent bg-secondary px-6 py-6 md:px-8">
+            <p className="max-w-3xl text-[1.0625rem] leading-[1.7] text-foreground">
               {ISLAND_TEXT.note}
             </p>
-            <div className="mt-8">
+            <div className="mt-6">
               <a
                 href="/takkontroll"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold hover:bg-primary/90 transition-colors"
+                className="btn-cta text-[0.9375rem]"
               >
                 Boka kostnadsfri takkontroll
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>

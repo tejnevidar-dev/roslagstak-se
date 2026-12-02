@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ChevronUp, Coins } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { ROT_FORBEHALL, STALLNING_MENING, belopp } from "@/data/prices";
 import SectionHeading from "@/components/SectionHeading";
 import { ROOF_PRICE_HEADING, ROOF_TYPES_HEADING, ROOF_TYPES_INTRO, ROOF_TYPE_TEXTS, roofPriceText } from "@/data/taktyper-text";
@@ -103,30 +103,27 @@ const RoofTypes = () => {
           className="mb-14 lg:mb-20"
         />
 
-        <div className="border-t border-foreground/10">
-          {roofTypes.map((roof, i) => {
+        <div className="border-t-2 border-foreground">
+          {roofTypes.map((roof) => {
             const isExpanded = expandedId === roof.id;
             return (
-              <article key={roof.id} className="border-b border-foreground/10">
+              <article key={roof.id} className="border-b border-border">
                 <button
                   onClick={() => setExpandedId(isExpanded ? null : roof.id)}
                   className="group w-full flex items-center justify-between gap-6 py-7 text-left"
                   aria-expanded={isExpanded}
                 >
-                  <div className="flex items-baseline gap-5">
-                    <span className="text-[10px] font-semibold tabular-nums tracking-[0.2em] text-muted-foreground pt-1">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                  <div>
                     <div>
-                      <h3 className="font-display text-2xl md:text-[1.75rem] tracking-[-0.02em] text-foreground transition-colors group-hover:text-primary">
+                      <h3 className="text-[1.5rem] leading-snug text-foreground transition-colors group-hover:text-accent md:text-[1.75rem]">
                         {roof.name}
                       </h3>
-                      <p className="text-muted-foreground text-sm mt-1.5 max-w-xl">{roof.sentence}</p>
+                      <p className="mt-2 max-w-2xl text-[1rem] leading-[1.65] text-muted-foreground">{roof.sentence}</p>
                     </div>
                   </div>
                   <span
-                    className={`w-10 h-10 shrink-0 rounded-full border flex items-center justify-center transition-colors ${
-                      isExpanded ? "bg-accent text-primary-foreground border-accent" : "border-foreground/20 text-foreground group-hover:border-foreground/40"
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center border transition-colors ${
+                      isExpanded ? "border-foreground bg-foreground text-background" : "border-border text-foreground group-hover:border-foreground"
                     }`}
                   >
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -134,7 +131,7 @@ const RoofTypes = () => {
                 </button>
 
                 {isExpanded && (
-                  <div className="pb-9 pt-2 md:pl-12 space-y-7 animate-fade-in">
+                  <div className="space-y-7 pb-9 pt-2 animate-fade-in">
                     <div className={roof.image ? "grid gap-7 sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-start" : ""}>
                       {roof.image && (
                         <img
@@ -143,11 +140,10 @@ const RoofTypes = () => {
                           width={480}
                           height={360}
                           loading="lazy"
-                          className="aspect-[4/3] w-full rounded-2xl object-cover sm:max-w-[15rem]"
+                          className="aspect-[4/3] w-full object-cover sm:max-w-[15rem]"
                         />
                       )}
-                      <div className="flex items-center gap-2 text-sm">
-                        <Coins className="w-4 h-4 text-primary" />
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[1rem]">
                         <span className="text-muted-foreground">Riktpris (efter ROT, inkl. moms):</span>
                         <span className="font-semibold text-foreground">{belopp(roof.post)}</span>
                       </div>
@@ -156,13 +152,13 @@ const RoofTypes = () => {
                     <div className="flex flex-wrap gap-3">
                       <a
                         href="/takkontroll"
-                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2.5 text-sm font-semibold hover:bg-primary/90 transition-colors"
+                        className="btn-cta text-[0.9375rem]"
                       >
                         Boka takkontroll för {roof.name.toLowerCase()}
                       </a>
                       <a
                         href={roof.to}
-                        className="inline-flex items-center gap-2 border border-foreground/20 text-foreground px-6 py-2.5 text-sm font-semibold hover:border-foreground/40 transition-colors"
+                        className="inline-flex min-h-12 items-center gap-2 border-2 border-foreground px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                       >
                         {roof.linkLabel}
                       </a>
@@ -175,9 +171,9 @@ const RoofTypes = () => {
         </div>
 
         {/* Vad kostar takbyte? */}
-        <div className="max-w-2xl mx-auto mt-16 text-center">
-          <h3 className="font-display text-2xl text-foreground mb-4">{ROOF_PRICE_HEADING}</h3>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+        <div className="mt-16 max-w-3xl border-t-2 border-foreground pt-6 md:mt-20">
+          <h3 className="text-balance text-[1.5rem] leading-snug text-foreground">{ROOF_PRICE_HEADING}</h3>
+          <p className="mt-4 text-[1.0625rem] leading-[1.7] text-muted-foreground">
             {roofPriceText(STALLNING_MENING, ROT_FORBEHALL)}
           </p>
         </div>
