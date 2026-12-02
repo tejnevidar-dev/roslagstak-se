@@ -11,7 +11,7 @@ const k = readFileSync("src/components/LeadForm.tsx", "utf8").replace(/\r\n/g, "
 describe("paket 44a: integritetsraden i LeadForm", () => {
   it("raden står direkt efter skicka-knappen, före formulärets slut, med länk till /cookies", () => {
     expect(k).toContain(
-      '      </button>\n      <p className="text-xs text-muted-foreground">\n        Vi sparar dina uppgifter för att kunna kontakta dig om din förfrågan. Läs mer i vår{" "}\n        <a href="/cookies" className="underline hover:text-foreground">integritetsinformation</a>.\n      </p>\n    </form>',
+      '      </button>\n      <p className="text-[0.8125rem] leading-[1.6] text-muted-foreground">\n        Vi sparar dina uppgifter för att kunna kontakta dig om din förfrågan. Läs mer i vår{" "}\n        <a href="/cookies" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">integritetsinformation</a>.\n      </p>\n    </form>',
     );
   });
   it("lydelsen är samma som i offertkonfiguratorn", () => {

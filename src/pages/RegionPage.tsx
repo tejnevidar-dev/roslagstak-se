@@ -115,7 +115,7 @@ const RegionPage = () => {
                         <div key={area.name}>
                           <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
                             {lankbarHref(area.href) ? (
-                              <Link to={lankbarHref(area.href)!} className="underline underline-offset-4 hover:no-underline">
+                              <Link to={lankbarHref(area.href)!} className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                                 {area.name}
                               </Link>
                             ) : (

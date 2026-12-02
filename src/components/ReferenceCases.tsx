@@ -132,10 +132,10 @@ const ReferenceCases = () => {
         </ul>
 
         <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          <Link to="/projekt" className="text-[15px] font-semibold text-primary underline underline-offset-4 hover:no-underline">
+          <Link to="/projekt" className="text-[15px] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
             {HOME_REFERENS.allLink}
           </Link>
-          <Link to="/takbyte-norrtalje" className="text-[15px] font-semibold text-primary underline underline-offset-4 hover:no-underline">
+          <Link to="/takbyte-norrtalje" className="text-[15px] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
             {HOME_REFERENS.nearLink}
           </Link>
         </p>

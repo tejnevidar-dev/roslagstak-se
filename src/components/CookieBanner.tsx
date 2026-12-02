@@ -32,14 +32,14 @@ const CookieBanner = () => {
       role="dialog"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-text"
-      className="fixed inset-x-3 bottom-3 z-[60] rounded-2xl border border-border bg-card p-5 md:inset-x-auto md:bottom-5 md:left-5 md:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-[60] border border-border border-t-2 border-t-accent bg-background p-5 md:inset-x-auto md:bottom-5 md:left-5 md:max-w-md"
     >
       <p id="cookie-title" className="font-display text-lg text-foreground">
         {c.title}
       </p>
       <p id="cookie-text" className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
         {c.text}{" "}
-        <Link to={c.linkHref} className="font-medium text-primary underline underline-offset-4">
+        <Link to={c.linkHref} className="font-medium text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
           {c.linkLabel}
         </Link>
       </p>
@@ -47,7 +47,7 @@ const CookieBanner = () => {
         <button
           type="button"
           onClick={() => choose({ analytics: true, marketing: true })}
-          className="w-full bg-primary px-4 py-3 text-[14px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          className="min-h-12 w-full bg-primary px-4 py-3 text-[0.9375rem] font-semibold text-primary-foreground transition-colors hover:bg-ink"
         >
           {c.acceptAll}
         </button>
@@ -55,14 +55,14 @@ const CookieBanner = () => {
           <button
             type="button"
             onClick={() => choose({ analytics: false, marketing: false })}
-            className="border-2 border-primary/25 px-4 py-3 text-[14px] font-semibold text-foreground transition-colors hover:bg-secondary"
+            className="min-h-12 border-2 border-foreground px-4 py-3 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {c.necessaryOnly}
           </button>
           <button
             type="button"
             onClick={() => choose({ analytics: true, marketing: false })}
-            className="border-2 border-primary/25 px-4 py-3 text-[14px] font-semibold text-foreground transition-colors hover:bg-secondary"
+            className="min-h-12 border-2 border-foreground px-4 py-3 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             {c.analyticsOnly}
           </button>

@@ -393,7 +393,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
                       {place.nearby.map((n, i) => (
                         <span key={n.slug}>
                           {i > 0 && ", "}
-                          <Link to={`/brf/${n.slug}`} className="text-primary underline underline-offset-4 hover:no-underline">
+                          <Link to={`/brf/${n.slug}`} className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                             {n.name}
                           </Link>
                         </span>

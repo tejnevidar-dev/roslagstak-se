@@ -31,8 +31,8 @@ interface LeadFormProps {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-input bg-background px-4 py-3 text-[16px] text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring";
-const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
+  "min-h-12 w-full border border-input bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring";
+const labelClass = "mb-1.5 block text-[0.9375rem] font-semibold text-foreground";
 
 /** Kort förfrågningsformulär för privatkund. Sparas i quote_requests som "consultation". */
 const LeadForm = ({
@@ -91,7 +91,7 @@ const LeadForm = ({
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-8" role="status">
+      <div className="flex flex-col items-start gap-4 border border-border border-t-2 border-t-accent bg-background p-8" role="status">
         <CheckCircle className="h-9 w-9 text-accent" aria-hidden="true" />
         <h2 className="font-display text-2xl text-foreground">Tack, vi har tagit emot din förfrågan.</h2>
         <p className="leading-relaxed text-muted-foreground">
@@ -105,7 +105,7 @@ const LeadForm = ({
     <form
       onSubmit={handleSubmit}
       aria-label={title}
-      className="space-y-4 border border-border border-t-2 border-t-foreground bg-card p-6 md:p-8"
+      className="space-y-5 border border-border border-t-2 border-t-accent bg-background p-6 md:p-8"
     >
       <div>
         <h2 className="font-display text-2xl text-foreground">{title}</h2>
@@ -151,7 +151,7 @@ const LeadForm = ({
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 bg-accent px-7 py-4 text-[17px] font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-70"
+        className="btn-cta w-full gap-2 text-[1.0625rem] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <>
@@ -163,9 +163,9 @@ const LeadForm = ({
           </>
         )}
       </button>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-[0.8125rem] leading-[1.6] text-muted-foreground">
         Vi sparar dina uppgifter för att kunna kontakta dig om din förfrågan. Läs mer i vår{" "}
-        <a href="/cookies" className="underline hover:text-foreground">integritetsinformation</a>.
+        <a href="/cookies" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">integritetsinformation</a>.
       </p>
     </form>
   );

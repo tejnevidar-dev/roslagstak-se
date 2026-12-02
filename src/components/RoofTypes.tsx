@@ -94,7 +94,7 @@ const RoofTypes = () => {
           intro={
             <>
               {ROOF_TYPES_INTRO.before}
-              <a href="/takkontroll" className="text-primary underline decoration-primary/40 hover:no-underline">
+              <a href="/takkontroll" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                 {ROOF_TYPES_INTRO.link}
               </a>
               {ROOF_TYPES_INTRO.after}

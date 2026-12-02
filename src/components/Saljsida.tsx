@@ -78,7 +78,7 @@ const Block = ({ block }: { block: SaljBlock }) => {
       return (
         <p className="mb-6 text-xs text-muted-foreground">
           Källa:{" "}
-          <a href={block.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:no-underline">
+          <a href={block.url} target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
             {block.titel}
           </a>
           {block.datum ? ` (${block.datum})` : ""}
@@ -106,7 +106,7 @@ export const SaljsidaSektioner = ({ sida }: { sida: Saljsida }) => (
         {sida.lankrad.lankar.map((l, i) => (
           <span key={l.href}>
             {i > 0 && ", "}
-            <Link to={l.href} className="text-primary underline underline-offset-4 hover:no-underline">
+            <Link to={l.href} className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
               {l.label}
             </Link>
           </span>

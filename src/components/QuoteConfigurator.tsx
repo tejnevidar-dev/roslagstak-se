@@ -108,17 +108,17 @@ const QuoteConfigurator = () => {
 
   if (submitted) {
     return (
-      <section ref={sectionRef} id="offert" className="border-b border-border bg-warm py-24 md:py-36" aria-labelledby="quote-heading">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center space-y-4">
-            <CheckCircle className="w-16 h-16 text-primary mx-auto" />
-            <h2 className="font-display text-3xl text-foreground">Tack för din förfrågan!</h2>
+      <section ref={sectionRef} id="offert" className="border-b border-border bg-background py-20 md:py-28" aria-labelledby="quote-heading">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="max-w-2xl space-y-4 border-t-2 border-accent pt-8">
+            <CheckCircle className="h-10 w-10 text-accent" aria-hidden="true" />
+            <h2 className="text-balance font-display text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground">Tack för din förfrågan!</h2>
             {mode === "configure" ? (
-              <p className="text-muted-foreground">
+              <p className="text-[1.125rem] leading-relaxed text-muted-foreground">
                 Vi svarar inom <strong>24 timmar</strong>.
               </p>
             ) : (
-              <p className="text-muted-foreground">
+              <p className="text-[1.125rem] leading-relaxed text-muted-foreground">
                 Vi svarar <strong>inom 24 timmar</strong> från och med nu.
               </p>
             )}
@@ -129,34 +129,39 @@ const QuoteConfigurator = () => {
   }
 
   return (
-    <section ref={sectionRef} id="offert" className="border-b border-border bg-warm py-24 md:py-36" aria-labelledby="quote-heading">
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto text-center mb-12">
-          <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">{QUOTE_CONFIG.eyebrow}</p>
-          <h2 id="quote-heading" className="font-display text-3xl md:text-4xl text-foreground mb-4">
+    <section ref={sectionRef} id="offert" className="border-b border-border bg-background py-20 md:py-28" aria-labelledby="quote-heading">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-32">
+          <p className="rule-label mb-5">{QUOTE_CONFIG.eyebrow}</p>
+          <h2 id="quote-heading" className="text-balance font-display text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground">
             {QUOTE_CONFIG.heading}
           </h2>
-          <p className="text-muted-foreground leading-relaxed">
+          <p className="mt-5 text-[1.125rem] leading-relaxed text-muted-foreground">
             {QUOTE_CONFIG.intro}
           </p>
+          </div>
         </div>
+        <div className="lg:col-span-8">
 
         {/* Tab switcher */}
-        <div className="max-w-3xl mx-auto mb-8">
-          <div className="flex rounded-2xl border border-border overflow-hidden">
+        <div className="mb-10">
+          <div className="grid grid-cols-2 border-b border-border">
             <button
               type="button"
               onClick={() => setMode("configure")}
-              className={`flex-1 flex items-center justify-center gap-2 px-6 py-4 text-sm font-semibold transition-colors ${
+              aria-pressed={mode === "configure"}
+              className={`-mb-px flex items-start gap-3 border-b-2 py-4 pr-4 text-left text-[1.0625rem] font-semibold transition-colors ${
                 mode === "configure"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-card text-foreground hover:bg-muted"
+                  ? "border-accent text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Mail className="w-4 h-4" />
+              <Mail className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
               <div className="text-left">
                 <div>Konfigurera själv</div>
-                <div className={`text-xs font-normal ${mode === "configure" ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
+                <div className="mt-0.5 text-[0.875rem] font-normal text-muted-foreground">
                   Vi svarar inom 24 timmar
                 </div>
               </div>
@@ -164,16 +169,17 @@ const QuoteConfigurator = () => {
             <button
               type="button"
               onClick={() => setMode("consultation")}
-              className={`flex-1 flex items-center justify-center gap-2 px-6 py-4 text-sm font-semibold transition-colors ${
+              aria-pressed={mode === "consultation"}
+              className={`-mb-px flex items-start gap-3 border-b-2 py-4 pr-4 text-left text-[1.0625rem] font-semibold transition-colors ${
                 mode === "consultation"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-card text-foreground hover:bg-muted"
+                  ? "border-accent text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
               <div className="text-left">
                 <div>Kostnadsfri takkontroll</div>
-                <div className={`text-xs font-normal ${mode === "consultation" ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
+                <div className="mt-0.5 text-[0.875rem] font-normal text-muted-foreground">
                   Vi svarar inom 24 timmar
                 </div>
               </div>
@@ -181,25 +187,25 @@ const QuoteConfigurator = () => {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="max-w-3xl mx-auto bg-card border border-border rounded-2xl p-8 space-y-8">
+        <form onSubmit={handleSubmit} className="space-y-10">
           
           {/* Info banner */}
           {mode === "configure" ? (
-            <div className="flex items-start gap-3 bg-primary/5 border border-primary/20 rounded-xl p-4">
-              <Mail className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 border-l-2 border-accent bg-secondary px-5 py-4">
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
               <div>
-                <p className="text-sm font-semibold text-foreground">{QUOTE_CONFIG.bannerTitle}</p>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-[0.9375rem] font-semibold text-foreground">{QUOTE_CONFIG.bannerTitle}</p>
+                <p className="mt-1 text-[0.875rem] leading-[1.6] text-muted-foreground">
                   {QUOTE_CONFIG.bannerText}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex items-start gap-3 bg-primary/5 border border-primary/20 rounded-xl p-4">
-              <Clock className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 border-l-2 border-accent bg-secondary px-5 py-4">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
               <div>
-                <p className="text-sm font-semibold text-foreground">Vi svarar inom 24 timmar</p>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-[0.9375rem] font-semibold text-foreground">Vi svarar inom 24 timmar</p>
+                <p className="mt-1 text-[0.875rem] leading-[1.6] text-muted-foreground">
                   Beskriv ditt takprojekt eller ställ en fråga. Vi svarar inom 24 timmar från att formuläret skickas in. Helt kostnadsfritt.
                 </p>
               </div>
@@ -210,8 +216,8 @@ const QuoteConfigurator = () => {
             <>
               {/* Current roof */}
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">
-                  <Home className="w-4 h-4 inline mr-2 text-primary" />
+                <label className="mb-3 block text-[0.9375rem] font-semibold text-foreground">
+                  <Home className="mr-2 inline h-4 w-4 text-accent" aria-hidden="true" />
                   Befintlig taktyp
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -220,10 +226,11 @@ const QuoteConfigurator = () => {
                       key={opt}
                       type="button"
                       onClick={() => setCurrentRoof(opt)}
-                      className={`px-3 py-2.5 rounded-xl text-sm border transition-colors ${
+                      aria-pressed={currentRoof === opt}
+                      className={`min-h-12 px-3 py-2.5 text-[0.9375rem] border transition-colors ${
                         currentRoof === opt
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-background border-border text-foreground hover:border-primary/50"
+                          ? "border-accent bg-accent text-accent-foreground"
+                          : "border-border bg-background text-foreground hover:border-foreground"
                       }`}
                     >
                       {opt}
@@ -234,17 +241,18 @@ const QuoteConfigurator = () => {
 
               {/* New roof */}
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">Önskad ny taktyp</label>
+                <label className="mb-3 block text-[0.9375rem] font-semibold text-foreground">Önskad ny taktyp</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {roofTypeOptions.map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setNewRoof(opt)}
-                      className={`px-3 py-2.5 rounded-xl text-sm border transition-colors ${
+                      aria-pressed={newRoof === opt}
+                      className={`min-h-12 px-3 py-2.5 text-[0.9375rem] border transition-colors ${
                         newRoof === opt
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-background border-border text-foreground hover:border-primary/50"
+                          ? "border-accent bg-accent text-accent-foreground"
+                          : "border-border bg-background text-foreground hover:border-foreground"
                       }`}
                     >
                       {opt}
@@ -255,17 +263,18 @@ const QuoteConfigurator = () => {
 
               {/* Råspontbyte */}
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">Råspontbyte (underlagsbyte)</label>
-                <div className="flex gap-3">
+                <label className="mb-3 block text-[0.9375rem] font-semibold text-foreground">Råspontbyte (underlagsbyte)</label>
+                <div className="flex flex-wrap gap-2">
                   {["Ja", "Nej", "Vet ej"].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setRaspont(opt)}
-                      className={`px-6 py-2.5 rounded-xl text-sm border transition-colors ${
+                      aria-pressed={raspont === opt}
+                      className={`min-h-12 px-6 py-2.5 text-[0.9375rem] border transition-colors ${
                         raspont === opt
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-background border-border text-foreground hover:border-primary/50"
+                          ? "border-accent bg-accent text-accent-foreground"
+                          : "border-border bg-background text-foreground hover:border-foreground"
                       }`}
                     >
                       {opt}
@@ -276,15 +285,16 @@ const QuoteConfigurator = () => {
 
               {/* Taksäkerhet */}
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">Taksäkerhet</label>
-                <div className="flex flex-wrap gap-3">
+                <label className="mb-3 block text-[0.9375rem] font-semibold text-foreground">Taksäkerhet</label>
+                <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => setGangbrygga(!gangbrygga)}
-                    className={`px-5 py-2.5 rounded-xl text-sm border transition-colors ${
+                    aria-pressed={gangbrygga}
+                    className={`min-h-12 px-5 py-2.5 text-[0.9375rem] border transition-colors ${
                       gangbrygga
-                        ? "bg-primary text-primary-foreground border-primary"
-                        : "bg-background border-border text-foreground hover:border-primary/50"
+                        ? "border-accent bg-accent text-accent-foreground"
+                        : "border-border bg-background text-foreground hover:border-foreground"
                     }`}
                   >
                     Gångbrygga
@@ -292,10 +302,11 @@ const QuoteConfigurator = () => {
                   <button
                     type="button"
                     onClick={() => setTakstege(!takstege)}
-                    className={`px-5 py-2.5 rounded-xl text-sm border transition-colors ${
+                    aria-pressed={takstege}
+                    className={`min-h-12 px-5 py-2.5 text-[0.9375rem] border transition-colors ${
                       takstege
-                        ? "bg-primary text-primary-foreground border-primary"
-                        : "bg-background border-border text-foreground hover:border-primary/50"
+                        ? "border-accent bg-accent text-accent-foreground"
+                        : "border-border bg-background text-foreground hover:border-foreground"
                     }`}
                   >
                     Takstege
@@ -305,17 +316,18 @@ const QuoteConfigurator = () => {
 
               {/* Avvattning */}
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">Byte av avvattning (hängrännor & stuprör)</label>
-                <div className="flex gap-3">
+                <label className="mb-3 block text-[0.9375rem] font-semibold text-foreground">Byte av avvattning (hängrännor & stuprör)</label>
+                <div className="flex flex-wrap gap-2">
                   {["Ja", "Nej", "Vet ej"].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setAvvattning(opt)}
-                      className={`px-6 py-2.5 rounded-xl text-sm border transition-colors ${
+                      aria-pressed={avvattning === opt}
+                      className={`min-h-12 px-6 py-2.5 text-[0.9375rem] border transition-colors ${
                         avvattning === opt
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-background border-border text-foreground hover:border-primary/50"
+                          ? "border-accent bg-accent text-accent-foreground"
+                          : "border-border bg-background text-foreground hover:border-foreground"
                       }`}
                     >
                       {opt}
@@ -326,17 +338,18 @@ const QuoteConfigurator = () => {
 
               {/* Antal våningar */}
               <div>
-                <label className="block text-sm font-semibold text-foreground mb-3">Antal våningar</label>
-                <div className="flex gap-3">
+                <label className="mb-3 block text-[0.9375rem] font-semibold text-foreground">Antal våningar</label>
+                <div className="flex flex-wrap gap-2">
                   {["1", "1.5", "2", "2.5", "3+"].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setFloors(opt)}
-                      className={`px-5 py-2.5 rounded-xl text-sm border transition-colors ${
+                      aria-pressed={floors === opt}
+                      className={`min-h-12 px-5 py-2.5 text-[0.9375rem] border transition-colors ${
                         floors === opt
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-background border-border text-foreground hover:border-primary/50"
+                          ? "border-accent bg-accent text-accent-foreground"
+                          : "border-border bg-background text-foreground hover:border-foreground"
                       }`}
                     >
                       {opt}
@@ -349,7 +362,7 @@ const QuoteConfigurator = () => {
 
           {mode === "consultation" && (
             <div>
-              <label htmlFor="quote-message" className="block text-sm font-semibold text-foreground mb-3">
+              <label htmlFor="quote-message" className="mb-3 block text-[0.9375rem] font-semibold text-foreground">
                 Beskriv ditt takprojekt eller ställ en fråga
               </label>
               <textarea
@@ -358,14 +371,14 @@ const QuoteConfigurator = () => {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={4}
-                className="w-full rounded-xl border border-input bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none"
+                className="w-full resize-none border border-input bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
           )}
 
           {/* Kontaktuppgifter */}
-          <div className="border-t border-border pt-6">
-            <label className="block text-sm font-semibold text-foreground mb-4">Dina kontaktuppgifter</label>
+          <div className="border-t-2 border-foreground pt-6">
+            <label className="mb-4 block text-[0.9375rem] font-semibold text-foreground">Dina kontaktuppgifter</label>
             <div className="grid sm:grid-cols-2 gap-4">
               <input
                 type="text"
@@ -377,7 +390,7 @@ const QuoteConfigurator = () => {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className="min-h-12 w-full border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
               <input
                 type="tel"
@@ -389,7 +402,7 @@ const QuoteConfigurator = () => {
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className="min-h-12 w-full border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
               <input
                 type="email"
@@ -400,7 +413,7 @@ const QuoteConfigurator = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className="min-h-12 w-full border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
               <input
                 type="text"
@@ -410,7 +423,7 @@ const QuoteConfigurator = () => {
                 enterKeyHint="done"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className="min-h-12 w-full border border-input bg-background px-4 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
           </div>
@@ -419,7 +432,7 @@ const QuoteConfigurator = () => {
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
-            className="w-full bg-primary text-primary-foreground px-6 py-4 rounded-xl font-semibold text-base hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:animate-none"
+            className="btn-cta w-full gap-2 text-[1.0625rem] disabled:cursor-not-allowed disabled:opacity-70"
           >
             {submitting ? (
               <>
@@ -443,24 +456,26 @@ const QuoteConfigurator = () => {
             <div
               role="status"
               aria-live="polite"
-              className="flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-medium text-foreground"
+              className="flex items-center gap-2 border-l-2 border-accent bg-secondary px-4 py-3 text-sm font-medium text-foreground"
             >
-              <Loader2 className="w-4 h-4 animate-spin text-primary" />
+              <Loader2 className="h-4 w-4 animate-spin text-accent" aria-hidden="true" />
               <span>Vi tar emot din förfrågan – ett ögonblick...</span>
             </div>
           )}
 
-          <p className="text-xs text-muted-foreground text-center">
+          <p className="text-[0.8125rem] leading-[1.6] text-muted-foreground">
             {mode === "configure"
               ? QUOTE_CONFIG.finePrintConfigure
               : QUOTE_CONFIG.finePrintConsultation}
           </p>
-          <p className="text-xs text-muted-foreground text-center">
+          <p className="text-[0.8125rem] leading-[1.6] text-muted-foreground">
             {QUOTE_CONFIG.privacy}{" "}
-            <a href="/cookies" className="underline hover:text-foreground">{QUOTE_CONFIG.privacyLink}</a>.
+            <a href="/cookies" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">{QUOTE_CONFIG.privacyLink}</a>.
           </p>
           <Falla />
         </form>
+        </div>
+        </div>
       </div>
     </section>
   );

@@ -34,7 +34,7 @@ const BookingPage = () => (
     />
     <Header />
     <main>
-      <section className="border-b border-border bg-secondary" aria-labelledby="booking-heading">
+      <section className="border-b border-border bg-secondary pt-20" aria-labelledby="booking-heading">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <p className="mb-5 text-[13px] font-bold uppercase tracking-[0.16em] text-primary">Boka takkontroll</p>

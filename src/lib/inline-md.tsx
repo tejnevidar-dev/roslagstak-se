@@ -11,7 +11,7 @@ const PHONE_RE = /(070[- ]?154[ ]?36[ ]?39)/;
 export const linkPhone = (text: string) =>
   text.split(PHONE_RE).map((part, i) =>
     PHONE_RE.test(part) ? (
-      <a key={i} href="tel:+46701543639" className="text-primary underline underline-offset-4 hover:no-underline">
+      <a key={i} href="tel:+46701543639" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
         {part}
       </a>
     ) : (
@@ -27,7 +27,7 @@ export const renderInline = (text: string) =>
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
     if (link)
       return link[2].startsWith("/") ? (
-        <Link key={i} to={link[2]} className="text-primary underline underline-offset-4 hover:no-underline">
+        <Link key={i} to={link[2]} className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
           {link[1]}
         </Link>
       ) : (

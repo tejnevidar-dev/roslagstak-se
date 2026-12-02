@@ -59,11 +59,11 @@ const About = () => (
             <p>{HOME_ABOUT_P2}</p>
             <p>
               {HOME_ABOUT_P3.before}
-              <Link to="/projekt" className="text-accent underline underline-offset-4 hover:no-underline">
+              <Link to="/projekt" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                 {HOME_ABOUT_P3.linkProjects}
               </Link>
               {HOME_ABOUT_P3.middle}
-              <Link to="/recensioner" className="text-accent underline underline-offset-4 hover:no-underline">
+              <Link to="/recensioner" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                 {HOME_ABOUT_P3.linkReviews}
               </Link>
               {HOME_ABOUT_P3.after}

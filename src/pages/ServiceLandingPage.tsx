@@ -108,16 +108,16 @@ const ServiceLandingPage = ({ slug }: { slug: string }) => {
           </div>
         </section>
 
-        <section className="bg-background py-20 md:py-28" aria-labelledby="svc-list-heading">
+        <section className={`bg-background ${service.list.length > 0 ? "py-20 md:py-28" : "py-16 md:py-20"}`} aria-labelledby="svc-list-heading">
           <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-4">
+            <Reveal className={service.list.length > 0 ? "lg:col-span-4" : "lg:col-span-12 lg:grid lg:grid-cols-12 lg:items-baseline lg:gap-16"}>
               <h2
                 id="svc-list-heading"
-                className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
+                className="lg:col-span-4 font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
               >
                 {service.listHeading}
               </h2>
-              {service.listIntro && <p className="mt-5 max-w-[36ch] text-[17px] leading-relaxed text-muted-foreground">{service.listIntro}</p>}
+              {service.listIntro && <p className={service.list.length > 0 ? "mt-5 max-w-[36ch] text-[17px] leading-relaxed text-muted-foreground" : "mt-5 max-w-[48ch] text-[1.25rem] leading-relaxed text-muted-foreground lg:col-span-8 lg:mt-0"}>{service.listIntro}</p>}
             </Reveal>
             {service.list.length > 0 && (
             <ul className="border-t border-border lg:col-span-8">
