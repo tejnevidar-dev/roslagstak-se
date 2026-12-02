@@ -10,7 +10,7 @@ import { ortAvindexerad } from "@/data/avindexerade-orter";
 import { comboOrtHref } from "@/data/combo-ort-href";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { MapPin, ArrowRight, CheckCircle, Phone, Shield, Clock, Award } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -28,6 +28,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ortPrep } from "@/data/ort-prep";
+
+/* Trappan 2026-12: länklistorna är linjerade rader med pilen sist, inga kort. */
+const relCls =
+  "flex items-center justify-between gap-3 border-t border-border py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent";
 
 const ServiceLocationPage = () => {
   const pathname = useLocation().pathname;
@@ -146,53 +150,40 @@ const ServiceLocationPage = () => {
 
         <div className="container mx-auto px-4 pt-10 pb-20">
           {/* Hero */}
-          <div className="max-w-4xl mb-12">
-            <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-xs font-medium px-3 py-1.5 mb-4">
-              <MapPin className="w-3 h-3" />
-              {loc?.region || "Roslagen"}
-            </div>
-            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
+          {/* Trappan 2026-12: samma text och ordning som förut; trappetiketten ersätter pillret, fakta i en linjerad rad. */}
+          <div className="mb-16 max-w-4xl">
+            <p className="rule-label mb-6">{loc?.region || "Roslagen"}</p>
+            <h1 className="mb-8 max-w-[22ch] text-balance text-[clamp(2.25rem,1.5rem+3vw,4rem)] text-foreground">
               {comboDefaultH1(combo)}
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
+            <p className="max-w-3xl text-[1.1875rem] leading-[1.6] text-muted-foreground">
               {override?.description ?? combo.description}
             </p>
-            <div className="mt-4">
+            <div className="mt-5">
               <a
                 href="https://www.google.com/search?q=RoslagsTak+recensioner"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
+                className="text-[0.9375rem] font-semibold text-foreground underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:text-accent hover:decoration-accent"
               >
                 Läs våra omdömen på Google
               </a>
             </div>
-            <div className="flex flex-wrap gap-4 mt-4">
-              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Shield className="w-4 h-4 text-primary" /> 10 års utförandegaranti
-              </div>
-              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Clock className="w-4 h-4 text-primary" /> Svar inom 24 timmar
-              </div>
-              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Award className="w-4 h-4 text-primary" /> Arbete enligt AMA
-              </div>
-              <div className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                <CheckCircle className="w-4 h-4 text-primary" /> En kontaktperson hela vägen
-              </div>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="mt-8 grid border-y border-border sm:grid-cols-2 lg:grid-cols-4">
+              <li className="py-4 text-[0.9375rem] font-medium text-foreground sm:pr-5">10 års utförandegaranti</li>
+              <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:border-l sm:border-t-0 sm:px-5">Svar inom 24 timmar</li>
+              <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:pr-5 lg:border-l lg:border-t-0 lg:px-5">Arbete enligt AMA</li>
+              <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:border-l sm:px-5 lg:border-t-0">En kontaktperson hela vägen</li>
+            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
                 href="tel:0701543639"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
+                className="inline-flex items-center gap-2 text-[1.0625rem] font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent"
               >
-                <Phone className="w-4 h-4 text-primary" /> Ring 070-154 36 39
+                <Phone className="h-4 w-4 text-accent" aria-hidden="true" /> Ring 070-154 36 39
               </a>
-              <Link
-                to="/takkontroll"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-              >
-                Boka kostnadsfri takkontroll — utan förpliktelser <ArrowRight className="w-3.5 h-3.5" />
+              <Link to="/takkontroll" className="btn-cta">
+                Boka kostnadsfri takkontroll — utan förpliktelser <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -202,76 +193,76 @@ const ServiceLocationPage = () => {
             <div className="lg:col-span-2 space-y-6">
               {innehall.map((paragraph, i) =>
                 isHeading(paragraph) ? (
-                  <h2 key={i} className="font-display text-xl text-foreground pt-2">{paragraph.slice(3)}</h2>
+                  <h2 key={i} className="pt-6 text-[clamp(1.5rem,1.2rem+1vw,1.875rem)] text-foreground">{paragraph.slice(3)}</h2>
                 ) : (
-                  <p key={i} className="text-muted-foreground leading-relaxed">{renderInline(paragraph)}</p>
+                  <p key={i} className="max-w-[68ch] text-[1.0625rem] leading-[1.7] text-muted-foreground">{renderInline(paragraph)}</p>
                 ),
               )}
 
               {/* Internal links to related services */}
-              <div className="bg-card border border-border rounded-2xl p-6 mt-8">
-                <h2 className="font-display text-lg text-card-foreground mb-4">
+              <div className="mt-12 border-t-2 border-foreground pt-6">
+                <h2 className="mb-4 text-[1.375rem] text-foreground">
                   {SERVICE_LOCATION_TEXT.relatedHeading(combo.prep, combo.locationName)}
                 </h2>
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid border-b border-border sm:grid-cols-2 sm:gap-x-10">
                   <Link
                     to={`/taklaggare-${combo.locationSlug}`}
-                    className="flex items-center gap-2 text-sm text-primary hover:underline"
+                    className={relCls}
                   >
-                    <ArrowRight className="w-3 h-3" /> Takläggare {combo.prep} {combo.locationName}
+                    <span>Takläggare {combo.prep} {combo.locationName}</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
                   {mapOverrideLinks(override?.links ?? []).map((l) => (
-                    <Link key={l.to} to={l.to} className="flex items-center gap-2 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> {l.label}
+                    <Link key={l.to} to={l.to} className={relCls}>
+                      <span>{l.label}</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                     </Link>
                   ))}
                   {COMBO_SERVICE_PAGE[combo.serviceSlug] && (
                     <Link
                       to={COMBO_SERVICE_PAGE[combo.serviceSlug].to}
-                      className="flex items-center gap-2 text-sm text-primary hover:underline"
+                      className={relCls}
                     >
-                      <ArrowRight className="w-3 h-3" /> {COMBO_SERVICE_PAGE[combo.serviceSlug].label}
+                      <span>{COMBO_SERVICE_PAGE[combo.serviceSlug].label}</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                     </Link>
                   )}
                   {otherLinks.map((l) => (
-                    <Link key={`${l.href}|${l.label}`} to={l.href} className="flex items-center gap-2 text-sm text-primary hover:underline">
-                      <ArrowRight className="w-3 h-3" /> {l.label}
+                    <Link key={`${l.href}|${l.label}`} to={l.href} className={relCls}>
+                      <span>{l.label}</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                     </Link>
                   ))}
-                  <Link to="/tjanster/takavvattning" className="flex items-center gap-2 text-sm text-primary hover:underline">
-                    <ArrowRight className="w-3 h-3" /> Takavvattning
+                  <Link to="/tjanster/takavvattning" className={relCls}>
+                    <span>Takavvattning</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
-                  <Link to="/tjanster/takinspektion" className="flex items-center gap-2 text-sm text-primary hover:underline">
-                    <ArrowRight className="w-3 h-3" /> Kostnadsfri takkontroll
+                  <Link to="/tjanster/takinspektion" className={relCls}>
+                    <span>Kostnadsfri takkontroll</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
-                  <Link to="/tjanster/eternit-asbest" className="flex items-center gap-2 text-sm text-primary hover:underline">
-                    <ArrowRight className="w-3 h-3" /> Byta eternittak
+                  <Link to="/tjanster/eternit-asbest" className={relCls}>
+                    <span>Byta eternittak</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
-                  <Link to="/blogg/rot-avdrag-takbyte" className="flex items-center gap-2 text-sm text-primary hover:underline">
-                    <ArrowRight className="w-3 h-3" /> ROT-avdrag vid takbyte
+                  <Link to="/blogg/rot-avdrag-takbyte" className={relCls}>
+                    <span>ROT-avdrag vid takbyte</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
-                  <Link to="/blogg/kostnad-takbyte-2026" className="flex items-center gap-2 text-sm text-primary hover:underline">
-                    <ArrowRight className="w-3 h-3" /> Vad kostar takbyte 2026?
+                  <Link to="/blogg/kostnad-takbyte-2026" className={relCls}>
+                    <span>Vad kostar takbyte 2026?</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
-                  <Link to="/priser" className="flex items-center gap-2 text-sm text-primary hover:underline">
-                    <ArrowRight className="w-3 h-3" /> Se vår prislista
+                  <Link to="/priser" className={relCls}>
+                    <span>Se vår prislista</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
 
               {/* FAQ Section: bara när briefen inte har en egen frågedel (AG2) */}
               {!briefFaq && (
-              <div className="mt-8">
-                <h2 className="font-display text-2xl text-foreground mb-6">
+              <div className="mt-12">
+                <h2 className="mb-6 text-[clamp(1.5rem,1.2rem+1vw,1.875rem)] text-foreground">
                   Vanliga frågor om {combo.serviceName.toLowerCase()} {combo.prep} {combo.locationName}
                 </h2>
-                <Accordion type="single" collapsible className="space-y-2">
+                <Accordion type="single" collapsible className="border-t border-border">
                   {faqs.map((faq, i) => (
-                    <AccordionItem key={i} value={`faq-${i}`} className="border border-border rounded-2xl px-4">
-                      <AccordionTrigger className="text-left text-sm font-medium text-foreground hover:no-underline">
+                    <AccordionItem key={i} value={`faq-${i}`} className="border-b border-border">
+                      <AccordionTrigger className="text-left text-[1rem] font-semibold text-foreground hover:text-accent hover:no-underline">
                         {faq.question}
                       </AccordionTrigger>
-                      <AccordionContent className="text-sm text-muted-foreground leading-relaxed">
+                      <AccordionContent className="text-[0.9375rem] leading-relaxed text-muted-foreground">
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>
@@ -282,33 +273,32 @@ const ServiceLocationPage = () => {
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-6">
-              <div className="bg-primary text-primary-foreground rounded-2xl p-6">
-                <h3 className="font-display text-lg mb-2">{SERVICE_LOCATION_TEXT.asideHeading}</h3>
-                <p className="text-sm opacity-90 mb-4">
+            <aside className="space-y-10">
+              <div className="border-t-2 border-accent bg-secondary p-6">
+                <h3 className="mb-2 text-[1.375rem] text-foreground">{SERVICE_LOCATION_TEXT.asideHeading}</h3>
+                <p className="mb-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
                   {SERVICE_LOCATION_TEXT.asideText(combo.serviceName, combo.prep, combo.locationName)}
                 </p>
                 <Link
                   to="/takkontroll"
-                  className="inline-flex items-center justify-center gap-2 bg-white text-primary w-full px-6 py-3 text-sm font-semibold hover:bg-white/90 transition-colors"
+                  className="btn-cta w-full justify-center"
                 >
-                  Boka kostnadsfri takkontroll <ArrowRight className="w-4 h-4" />
+                  Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
                   href="tel:+46701543639"
-                  className="inline-flex items-center justify-center gap-2 border border-white/30 text-white w-full px-6 py-3 text-sm font-semibold hover:bg-white/10 transition-colors mt-3"
+                  className="mt-4 inline-flex items-center gap-2 text-[1rem] font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent"
                 >
-                  <Phone className="w-4 h-4" /> Ring 070-154 36 39
+                  <Phone className="h-4 w-4 text-accent" aria-hidden="true" /> Ring 070-154 36 39
                 </a>
               </div>
 
               {/* USPs */}
-              <div className="bg-card border border-border rounded-2xl p-6">
-                <h3 className="font-display text-lg text-card-foreground mb-4">{SERVICE_LOCATION_TEXT.uspHeading}</h3>
-                <ul className="space-y-2">
+              <div className="border-t-2 border-foreground pt-5">
+                <h3 className="mb-2 text-[1.25rem] text-foreground">{SERVICE_LOCATION_TEXT.uspHeading}</h3>
+                <ul className="divide-y divide-border">
                   {SERVICE_LOCATION_TEXT.usps(combo.serviceSlug).map((usp) => (
-                    <li key={usp} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                    <li key={usp} className="py-2.5 text-[0.9375rem] leading-snug text-foreground">
                       {usp}
                     </li>
                   ))}
@@ -317,19 +307,19 @@ const ServiceLocationPage = () => {
 
               {/* Nearby combos */}
               {nearbyInService.length > 0 && (
-                <div className="bg-card border border-border rounded-2xl p-6">
-                  <h3 className="font-display text-lg text-card-foreground mb-4">
+                <div className="border-t-2 border-foreground pt-5">
+                  <h3 className="mb-2 text-[1.25rem] text-foreground">
                     {SERVICE_LOCATION_TEXT.nearbyHeading(combo.serviceName)}
                   </h3>
-                  <div className="space-y-2">
+                  <div className="divide-y divide-border">
                     {nearbyInService.map((n: any) => (
                       <Link
                         key={n.slug}
                         to={nearbyComboLink(combo.serviceSlug, combo.serviceName, n).href}
-                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors py-1"
+                        className="flex items-center justify-between gap-3 py-2.5 text-[0.9375rem] text-foreground transition-colors hover:text-accent"
                       >
-                        <MapPin className="w-3.5 h-3.5" />
-                        {nearbyComboLink(combo.serviceSlug, combo.serviceName, n).label}
+                        <span>{nearbyComboLink(combo.serviceSlug, combo.serviceName, n).label}</span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                       </Link>
                     ))}
                   </div>
@@ -339,23 +329,23 @@ const ServiceLocationPage = () => {
           </div>
 
           {/* All locations for this service */}
-          <div className="border-t border-border pt-12">
-            <h2 className="font-display text-2xl text-foreground mb-6 text-center">
+          <div className="border-t-2 border-foreground pt-10">
+            <h2 className="mb-8 text-[clamp(1.5rem,1.2rem+1vw,1.875rem)] text-foreground">
               {SERVICE_LOCATION_TEXT.allLocationsHeading(combo.serviceName)}
             </h2>
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="columns-2 gap-x-8 sm:columns-3 md:columns-4 lg:columns-6">
               {/* Gren 205b: raderna står kvar med samma etikett, men en ort vars sida för tjänsten är tunn, ompekad eller saknas länkar till sin indexerbara motsvarighet (ortssidan), så att ingen intern länk går via en 301 eller till en noindex-sida. */}
               {locations.map((l) => (
                 <Link
                   key={l.slug}
                   to={comboOrtHref(combo.serviceSlug, combo.locationSlug, l)}
-                  className={`inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 transition-colors ${
+                  className={`block break-inside-avoid py-1 text-[0.875rem] transition-colors ${
                     l.slug === combo.locationSlug
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-primary/10 text-primary hover:bg-primary/20"
+                      ? "font-semibold text-accent"
+                      : "text-muted-foreground hover:text-accent"
                   }`}
+                  aria-current={l.slug === combo.locationSlug ? "page" : undefined}
                 >
-                  <MapPin className="w-3 h-3" />
                   {l.name}
                 </Link>
               ))}
