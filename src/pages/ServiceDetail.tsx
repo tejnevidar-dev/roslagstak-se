@@ -190,7 +190,7 @@ const ServiceDetail = () => {
               <div>
                 <Link
                   to="/takkontroll"
-                  className="text-[0.9375rem] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
+                  className="inline-flex min-h-6 items-center text-[0.9375rem] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
                 >
                   {SERVICE_COPY.takkontrollLink}
                 </Link>

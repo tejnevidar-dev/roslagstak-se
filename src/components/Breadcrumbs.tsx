@@ -35,7 +35,7 @@ const Breadcrumbs = ({ items, withSchema = true, className = "" }: BreadcrumbsPr
             <span key={`${item.name}-${index}`} className="flex items-center gap-2">
               {index > 0 && <ChevronRight className="h-3.5 w-3.5 text-border" aria-hidden="true" />}
               {item.path && !isLast ? (
-                <Link to={item.path} className="inline-flex items-center gap-1.5 transition-colors hover:text-primary">
+                <Link to={item.path} className="inline-flex min-h-6 items-center gap-1.5 transition-colors hover:text-primary">
                   {index === 0 && <Home className="h-3.5 w-3.5" aria-hidden="true" />}
                   {item.name}
                 </Link>

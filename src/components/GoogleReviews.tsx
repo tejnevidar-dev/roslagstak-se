@@ -60,7 +60,7 @@ const GoogleReviews = ({
         href={GOOGLE_REVIEWS_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2.5 text-[15px] font-semibold transition-colors hover:text-accent ${className}`}
+        className={`inline-flex min-h-6 items-center gap-2.5 text-[15px] font-semibold transition-colors hover:text-accent ${className}`}
       >
         Läs våra omdömen på Google
         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

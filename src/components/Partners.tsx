@@ -62,7 +62,7 @@ const Partners = () => (
                   href={p.url}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-1 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
+                  className="inline-flex min-h-6 items-center gap-1 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
                 >
                   {p.namn}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

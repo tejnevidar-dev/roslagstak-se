@@ -402,7 +402,7 @@ const LocationPage = () => {
                         <div key={area.name} className="border-b border-border py-3">
                           <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                             {lankbarHref(area.href) ? (
-                              <Link to={lankbarHref(area.href)!} className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
+                              <Link to={lankbarHref(area.href)!} className="inline-flex min-h-6 items-center text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                                 {area.name}
                               </Link>
                             ) : (

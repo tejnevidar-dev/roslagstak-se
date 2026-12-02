@@ -99,7 +99,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 pt-6 text-xs text-primary-foreground/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 pt-6 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} RoslagsTak. Alla rättigheter förbehållna.</span>
         </div>
       </div>
