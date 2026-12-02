@@ -49,8 +49,8 @@ export interface BrfPlace {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-input bg-background px-4 py-3 text-[15px] text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring";
-const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
+  "min-h-12 w-full border border-input bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring";
+const labelClass = "mb-1.5 block text-[0.9375rem] font-semibold text-foreground";
 
 const initialForm = {
   forening: "",
@@ -121,7 +121,7 @@ const BrfForm = ({ place }: { place?: BrfPlace }) => {
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-8 md:p-10" role="status">
+      <div className="flex flex-col items-start gap-4 border border-border border-t-2 border-t-accent bg-background p-8 md:p-10" role="status">
         <CheckCircle className="h-8 w-8 text-accent" aria-hidden="true" />
         <h3 className="font-display text-2xl text-foreground">Tack, vi har tagit emot förfrågan.</h3>
         <p className="max-w-md leading-relaxed text-muted-foreground">
@@ -131,7 +131,7 @@ const BrfForm = ({ place }: { place?: BrfPlace }) => {
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-2 text-sm font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4"
+          className="mt-2 text-[0.9375rem] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
         >
           Skicka en ny förfrågan
         </button>
@@ -143,7 +143,7 @@ const BrfForm = ({ place }: { place?: BrfPlace }) => {
     <form
       onSubmit={handleSubmit}
       aria-label="Förfrågan från bostadsrättsförening"
-      className="space-y-5 rounded-2xl border border-border bg-card p-6 md:p-10"
+      className="space-y-5 border border-border border-t-2 border-t-accent bg-background p-6 md:p-10"
     >
       <div>
         <label htmlFor="brf-forening" className={labelClass}>Bostadsrättsförening</label>
@@ -202,7 +202,7 @@ const BrfForm = ({ place }: { place?: BrfPlace }) => {
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 bg-primary px-7 py-4 text-[16px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
+        className="btn-cta w-full gap-2 text-[1.0625rem] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <>
@@ -278,7 +278,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         <section className="border-b border-border bg-secondary" aria-labelledby="brf-heading">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <p className="mb-6 text-[13px] font-bold uppercase tracking-[0.16em] text-primary">
+              <p className="rule-label mb-6">
                 {brfEyebrow(place)}
               </p>
               <h1
@@ -294,13 +294,13 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#forfragan"
-                  className="inline-flex items-center justify-center gap-2 bg-cta px-8 py-4 text-[16px] font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                  className="btn-cta"
                 >
                   Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="tel:0701543639"
-                  className="inline-flex items-center justify-center gap-2 border-2 border-primary/20 px-7 py-4 text-[16px] font-semibold text-foreground transition-colors hover:bg-background"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-foreground px-6 text-[1rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
                 >
                   <Phone className="h-4 w-4 text-accent" aria-hidden="true" /> 070-154 36 39
                 </a>
@@ -314,7 +314,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
                 height={940}
                 fetchPriority="high"
                 decoding="async"
-                className="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[4/5]"
+                className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
               />
               <figcaption className="mt-3 text-[13px] text-muted-foreground">
                 {BRF_HERO_CAPTION}
@@ -383,7 +383,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
                   {ortAvindexerad(place.slug) ? (
                     <span className="font-semibold text-foreground">Takläggare{inPlace}</span>
                   ) : (
-                    <Link to={`/taklaggare-${place.slug}`} className="font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4">
+                    <Link to={`/taklaggare-${place.slug}`} className="font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                       Takläggare{inPlace}
                     </Link>
                   )}
@@ -410,7 +410,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         <section className="border-y border-border bg-secondary py-24 md:py-32" aria-labelledby="brf-process-heading">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-              <p className="mb-6 text-[13px] font-bold uppercase tracking-[0.16em] text-primary">{BRF_PROCESS.eyebrow}</p>
+              <p className="rule-label mb-6">{BRF_PROCESS.eyebrow}</p>
               <h2
                 id="brf-process-heading"
                 className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -438,51 +438,51 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         </section>
 
         {/* Två sätt att arbeta */}
-        <section className="bg-primary py-24 text-primary-foreground md:py-32" aria-labelledby="brf-offer-heading">
+        <section className="border-b border-border bg-background py-24 md:py-32" aria-labelledby="brf-offer-heading">
           <div className="mx-auto max-w-7xl px-6">
-            <p className="mb-6 text-[13px] font-bold uppercase tracking-[0.16em] text-primary-foreground/60">
+            <p className="rule-label mb-6">
               {BRF_OFFER.eyebrow}
             </p>
             <h2
               id="brf-offer-heading"
-              className="max-w-[22ch] font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance"
+              className="max-w-[22ch] font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
             >
               {BRF_OFFER.heading}
             </h2>
 
-            <div className="mt-14 grid gap-14 border-t border-primary-foreground/20 pt-14 md:grid-cols-2 md:gap-0 md:divide-x md:divide-primary-foreground/20">
+            <div className="mt-14 grid gap-14 border-t-2 border-foreground pt-14 md:grid-cols-2 md:gap-0 md:divide-x md:divide-border">
               <div className="md:pr-14">
-                <h3 className="font-display text-[1.9rem] leading-tight">{BRF_OFFER.replace.title}</h3>
-                <p className="mt-4 max-w-[46ch] leading-relaxed text-primary-foreground/75">
+                <h3 className="font-display text-[1.9rem] leading-tight text-foreground">{BRF_OFFER.replace.title}</h3>
+                <p className="mt-4 max-w-[46ch] leading-relaxed text-muted-foreground">
                   {BRF_OFFER.replace.text}
                 </p>
-                <ul className="mt-8 border-t border-primary-foreground/20 text-primary-foreground/90">
+                <ul className="mt-8 border-t border-border text-foreground">
                   {BRF_OFFER.replace.items
                   .map((item) => (
-                    <li key={item} className="border-b border-primary-foreground/20 py-3.5">{item}</li>
+                    <li key={item} className="border-b border-border py-3.5">{item}</li>
                   ))}
                 </ul>
                 <Link
                   to="/tjanster/takomlaggning"
-                  className="mt-8 inline-flex items-center gap-2 font-semibold text-accent underline decoration-2 underline-offset-[6px] hover:text-primary-foreground"
+                  className="mt-8 inline-flex items-center gap-1.5 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
                 >
                   {BRF_OFFER.replace.link} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
 
               <div className="md:pl-14">
-                <h3 className="font-display text-[1.9rem] leading-tight">{BRF_OFFER.check.title}</h3>
-                <p className="mt-4 max-w-[46ch] leading-relaxed text-primary-foreground/75">
+                <h3 className="font-display text-[1.9rem] leading-tight text-foreground">{BRF_OFFER.check.title}</h3>
+                <p className="mt-4 max-w-[46ch] leading-relaxed text-muted-foreground">
                   {BRF_OFFER.check.text}
                 </p>
-                <ul className="mt-8 border-t border-primary-foreground/20 text-primary-foreground/90">
+                <ul className="mt-8 border-t border-border text-foreground">
                   {BRF_OFFER.check.items.map((item) => (
-                    <li key={item} className="border-b border-primary-foreground/20 py-3.5">{item}</li>
+                    <li key={item} className="border-b border-border py-3.5">{item}</li>
                   ))}
                 </ul>
                 <a
                   href="#forfragan"
-                  className="mt-6 inline-flex items-center gap-2 font-semibold text-accent underline decoration-2 underline-offset-[6px] hover:text-primary-foreground"
+                  className="mt-6 inline-flex items-center gap-1.5 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
                 >
                   {BRF_OFFER.check.link} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -495,7 +495,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         <section className="bg-background py-24 md:py-32" aria-labelledby="brf-economy-heading">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="mb-6 text-[13px] font-bold uppercase tracking-[0.16em] text-primary">{BRF_ECONOMY.eyebrow}</p>
+              <p className="rule-label mb-6">{BRF_ECONOMY.eyebrow}</p>
               <h2
                 id="brf-economy-heading"
                 className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -514,7 +514,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         {/* Boende */}
         <section className="border-y border-border bg-secondary py-24 md:py-32" aria-labelledby="brf-residents-heading">
           <div className="mx-auto max-w-7xl px-6">
-            <p className="mb-6 text-[13px] font-bold uppercase tracking-[0.16em] text-primary">{BRF_RESIDENTS.eyebrow}</p>
+            <p className="rule-label mb-6">{BRF_RESIDENTS.eyebrow}</p>
             <h2
               id="brf-residents-heading"
               className="max-w-[24ch] font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -539,7 +539,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         <section id="forfragan" className="scroll-mt-24 bg-background py-24 md:py-32" aria-labelledby="brf-form-heading">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="mb-6 text-[13px] font-bold uppercase tracking-[0.16em] text-primary">{BRF_FORM.eyebrow}</p>
+              <p className="rule-label mb-6">{BRF_FORM.eyebrow}</p>
               <h2
                 id="brf-form-heading"
                 className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -551,19 +551,19 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
               </p>
               <ul className="mt-10 space-y-4 border-t border-border pt-8 text-[17px]">
                 <li>
-                  <a href="tel:0701543639" className="inline-flex items-center gap-3 font-semibold text-foreground hover:text-primary">
+                  <a href="tel:0701543639" className="inline-flex items-center gap-3 font-semibold text-foreground hover:text-accent">
                     <Phone className="h-5 w-5 text-accent" aria-hidden="true" /> 070-154 36 39
                   </a>
                 </li>
                 <li>
-                  <a href="mailto:info@roslagstak.se" className="inline-flex items-center gap-3 text-foreground hover:text-primary">
+                  <a href="mailto:info@roslagstak.se" className="inline-flex items-center gap-3 text-foreground hover:text-accent">
                     <Mail className="h-5 w-5 text-accent" aria-hidden="true" /> info@roslagstak.se
                   </a>
                 </li>
               </ul>
               <p className="mt-8 text-[15px] leading-relaxed text-muted-foreground">
                 {BRF_FORM.areaText}{" "}
-                <Link to="/omraden" className="font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4">
+                <Link to="/omraden" className="font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                   {BRF_FORM.areaLink}
                 </Link>
               </p>
@@ -583,7 +583,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
               <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
                 {brfPlaces.map((l) => (
                   <li key={l.slug}>
-                    <Link to={`/brf/${l.slug}`} className="text-[16px] text-foreground underline decoration-accent/50 decoration-2 underline-offset-4 hover:text-primary hover:decoration-accent">
+                    <Link to={`/brf/${l.slug}`} className="text-[16px] text-foreground underline decoration-accent/50 decoration-2 underline-offset-4 hover:text-accent hover:decoration-accent">
                       BRF {ortPrep(l)} {l.name}
                     </Link>
                   </li>
