@@ -73,54 +73,59 @@ const ProblemPage = () => {
           />
         </div>
 
-        <div className="mx-auto max-w-3xl px-6 pt-6 pb-16">
-          <h1 className="font-display text-3xl text-foreground md:text-4xl">{problem.title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{problem.intro}</p>
+        <section className="border-b border-border bg-secondary">
+          <div className="mx-auto max-w-7xl px-6 pb-14 pt-14 md:pb-20 md:pt-20">
+          <h1 className="max-w-[20ch] text-balance text-[clamp(2.25rem,1.5rem+3vw,4rem)] text-foreground">{problem.title}</h1>
+          <p className="mt-6 max-w-2xl text-[1.125rem] leading-relaxed text-muted-foreground md:text-[1.25rem]">{problem.intro}</p>
+          </div>
+        </section>
 
-          <div className="mt-10 space-y-8">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+          <div className="max-w-4xl">
+          <div className="border-t-2 border-foreground">
             {sections.map((s) => (
-              <div key={s.heading}>
-                <h2 className="font-display text-xl text-foreground">{s.heading}</h2>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{s.key === "atgarder" ? `${problem.atgarder} ${ATGARDER_RAD}` : (problem[s.key] as string)}</p>
+              <div key={s.heading} className="grid gap-2 border-b border-border py-7 md:grid-cols-[13rem_1fr] md:gap-10">
+                <h2 className="text-[1.25rem] leading-snug text-foreground">{s.heading}</h2>
+                <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">{s.key === "atgarder" ? `${problem.atgarder} ${ATGARDER_RAD}` : (problem[s.key] as string)}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 rounded-2xl border border-border bg-secondary/40 p-6">
-            <p className="text-[15px] leading-relaxed text-foreground">{SAKERHETSRUTA}</p>
+          <div className="mt-10 border-l-2 border-accent bg-secondary px-6 py-5">
+            <p className="text-[0.9375rem] leading-[1.65] text-foreground">{SAKERHETSRUTA}</p>
           </div>
 
           {project && (
-            <div className="mt-8 rounded-2xl border border-border bg-card p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+            <div className="mt-10 border-t-2 border-foreground pt-6">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 {PROBLEM_PAGE_TEXT.exampleHeading}
               </p>
-              <p className="mt-2 leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-[1.0625rem] leading-[1.7] text-muted-foreground">
                 {PROBLEM_PAGE_TEXT.exampleText(project.material)}
               </p>
               <Link
                 to={`/projekt/${project.slug}`}
-                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                className="mt-3 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
               >
                 {project.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           )}
 
-          <div className="mt-8 rounded-2xl bg-primary p-8 text-center text-primary-foreground">
-            <p className="leading-relaxed">
+          <div className="mt-10 border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+            <p className="max-w-[60ch] text-[1.125rem] leading-relaxed text-foreground">
               {PROBLEM_PAGE_TEXT.ctaText}
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/takkontroll"
-                className="inline-flex items-center gap-2 bg-cta px-6 py-3 text-sm font-semibold text-cta-foreground transition-colors hover:bg-cta/90"
+                className="btn-cta"
               >
                 Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="tel:0701543639"
-                className="inline-flex items-center gap-2 border-2 border-primary-foreground/40 px-6 py-3 text-sm font-semibold transition-colors hover:bg-primary-foreground/10"
+                className="inline-flex min-h-12 items-center gap-2 border-2 border-foreground px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> 070-154 36 39
               </a>
@@ -138,22 +143,23 @@ const ProblemPage = () => {
               <Link
                 key={r.to}
                 to={r.to}
-                className="inline-flex items-center gap-2 border border-primary/25 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+                className="inline-flex min-h-12 items-center border border-border px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-foreground hover:text-accent"
               >
                 {r.label}
               </Link>
             ))}
           </div>
+          </div>
         </div>
 
-        <div className="mx-auto max-w-7xl px-6 pb-12">
-          <p className="mb-3 text-sm font-semibold text-foreground">{PROBLEM_PAGE_TEXT.areasHeading}</p>
+        <div className="mx-auto max-w-7xl px-6 pb-16 md:pb-20">
+          <p className="mb-4 border-t border-border pt-10 text-[0.9375rem] font-semibold text-foreground">{PROBLEM_PAGE_TEXT.areasHeading}</p>
           <div className="flex flex-wrap gap-2">
             {regionLinksForProblems().map((r) => (
               <Link
                 key={r.to}
                 to={r.to}
-                className="inline-flex items-center border border-primary/25 px-4 py-2 text-sm text-foreground transition-colors hover:bg-primary/10"
+                className="inline-flex min-h-10 items-center border border-border px-4 text-[0.9375rem] text-foreground transition-colors hover:border-foreground hover:text-accent"
               >
                 {r.label}
               </Link>
