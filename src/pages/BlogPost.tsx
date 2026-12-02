@@ -45,6 +45,12 @@ const locationForSlug = (slug: string): { to: string; label: string } | null => 
   return rules.find(([re]) => re.test(slug))?.[1] ?? null;
 };
 
+/** Linjerad länkrad i "Läs vidare"-rutan. Ämneslänkarna är halvfeta, de fasta lite lättare. */
+const linkRow =
+  "flex min-h-12 items-center gap-2 border-b border-border py-3 text-[0.9375rem] font-semibold text-foreground transition-colors hover:text-accent";
+const linkRowLight =
+  "flex min-h-12 items-center gap-2 border-b border-border py-3 text-[0.9375rem] text-foreground transition-colors hover:text-accent";
+
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getBlogPostBySlug(slug) : undefined;
@@ -84,7 +90,7 @@ const BlogPost = () => {
         noindex={guideAvindexerad(post.slug) ? "follow" : undefined}
       />
       <Header />
-      <main className="pt-24 pb-20">
+      <main className="pt-24">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -93,60 +99,67 @@ const BlogPost = () => {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsLd) }}
         />
-        <div className="container mx-auto px-4">
-          <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8" aria-label="Brödsmulor">
-            <Link to="/" className="hover:text-primary transition-colors">Startsidan</Link>
-            <span>/</span>
-            <Link to="/blogg" className="hover:text-primary transition-colors">Blogg</Link>
-            <span>/</span>
-            <span className="text-foreground font-medium line-clamp-1">{post.title}</span>
+        <div className="border-b border-border bg-background">
+          <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-6 py-4 text-sm text-muted-foreground" aria-label="Brödsmulor">
+            <Link to="/" className="transition-colors hover:text-accent">Startsidan</Link>
+            <span className="text-border" aria-hidden="true">/</span>
+            <Link to="/blogg" className="transition-colors hover:text-accent">Blogg</Link>
+            <span className="text-border" aria-hidden="true">/</span>
+            <span className="line-clamp-1 font-medium text-foreground">{post.title}</span>
           </nav>
+        </div>
 
-          <article className="max-w-3xl mx-auto">
-            <header className="mb-10">
-              <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
-                <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  {new Date(post.date).toLocaleDateString("sv-SE")}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3 h-3" />
-                  {post.readTime}
-                </span>
+        <article>
+          <header className="border-b border-border bg-secondary">
+            <div className="mx-auto max-w-7xl px-6 pb-12 pt-10 md:pb-16 md:pt-14">
+              <div className="max-w-3xl">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    {new Date(post.date).toLocaleDateString("sv-SE")}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    {post.readTime}
+                  </span>
+                </div>
+                <h1 className="mt-5 text-balance text-[clamp(2rem,1.4rem+2.6vw,3.25rem)] text-foreground">
+                  {post.title}
+                </h1>
+                <p className="mt-6 text-[1.125rem] leading-relaxed text-muted-foreground md:text-[1.25rem]">
+                  {post.excerpt}
+                </p>
+                <QuickContactFacts />
               </div>
-              <h1 className="font-display text-3xl md:text-4xl text-foreground mb-4">
-                {post.title}
-              </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {post.excerpt}
-              </p>
-              <QuickContactFacts />
-            </header>
+            </div>
+          </header>
 
-            <div className="space-y-5">
+          <div className="mx-auto max-w-7xl px-6 pb-20 pt-12 md:pb-28 md:pt-16">
+          <div className="max-w-3xl">
+            <div className="space-y-6">
               {guideContent(post).map((paragraph, i, all) => {
                 const lead = paragraph.match(/^(Steg \d+ — [^:]{2,70}|Vanliga misstag|Så kan RoslagsTak hjälpa): /);
                 return (
                   <Fragment key={i}>
                   {i === 3 + (all.length - post.content.length) && blogHasAside(post.content.length) && (
-                    <aside className="rounded-2xl border border-border bg-card p-5" aria-label="Kostnadsfri takkontroll">
-                      <p className="text-sm text-card-foreground">
+                    <aside className="border-l-2 border-accent bg-secondary px-6 pb-2 pt-5" aria-label="Kostnadsfri takkontroll">
+                      <p className="text-[1rem] leading-[1.65] text-foreground">
                         <strong className="font-semibold">{BLOG_TEMPLATE.asideLead}</strong> {BLOG_TEMPLATE.asideRest}
                       </p>
-                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                        <Link to="/takkontroll" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
-                          Boka takkontroll <ArrowRight className="w-3 h-3" />
+                      <div className="flex flex-wrap items-center gap-x-6 text-[0.9375rem]">
+                        <Link to="/takkontroll" className="inline-flex items-center gap-1.5 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
+                          Boka takkontroll <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
-                        <a href="tel:0701543639" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
-                          <Phone className="w-3 h-3" /> 070-154 36 39
+                        <a href="tel:0701543639" className="inline-flex items-center gap-1.5 font-semibold text-foreground transition-colors hover:text-accent">
+                          <Phone className="h-3.5 w-3.5 text-accent" aria-hidden="true" /> 070-154 36 39
                         </a>
                       </div>
                     </aside>
                   )}
                   {isHeading(paragraph) ? (
-                    <h2 className="font-display text-xl text-foreground pt-2">{paragraph.slice(3)}</h2>
+                    <h2 className="text-balance pt-6 text-[clamp(1.5rem,1.25rem+0.9vw,1.875rem)] text-foreground">{paragraph.slice(3)}</h2>
                   ) : (
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="text-[1.0625rem] leading-[1.75] text-muted-foreground">
                       {lead ? (
                         <>
                           <strong className="font-semibold text-foreground">{lead[1]}.</strong>{" "}
@@ -163,99 +176,101 @@ const BlogPost = () => {
             </div>
 
             {/* Internal links */}
-            <div className="bg-card border border-border rounded-2xl p-6 mt-10">
-              <h2 className="font-display text-lg text-card-foreground mb-3">{BLOG_TEMPLATE.linksHeading}</h2>
-              <div className="grid sm:grid-cols-2 gap-2">
+            <div className="mt-16 md:mt-20">
+              <h2 className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">{BLOG_TEMPLATE.linksHeading}</h2>
+              <div className="mt-6 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8">
                 {serviceForSlug(post.slug) && (
-                  <Link to={serviceForSlug(post.slug)!.to} className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline sm:col-span-2">
-                    <ArrowRight className="w-3 h-3" /> Om vår tjänst: {serviceForSlug(post.slug)!.label}
+                  <Link to={serviceForSlug(post.slug)!.to} className={`${linkRow} sm:col-span-2`}>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Om vår tjänst: {serviceForSlug(post.slug)!.label}
                   </Link>
                 )}
                 {relatedForPost(post).map((r) => (
-                  <Link key={r.to} to={r.to} className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline sm:col-span-2">
-                    <ArrowRight className="w-3 h-3" /> {r.label}
+                  <Link key={r.to} to={r.to} className={`${linkRow} sm:col-span-2`}>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> {r.label}
                   </Link>
                 ))}
                 {locationForSlug(post.slug) && (
-                  <Link to={locationForSlug(post.slug)!.to} className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline sm:col-span-2">
-                    <ArrowRight className="w-3 h-3" /> {locationForSlug(post.slug)!.label}
+                  <Link to={locationForSlug(post.slug)!.to} className={`${linkRow} sm:col-span-2`}>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> {locationForSlug(post.slug)!.label}
                   </Link>
                 )}
-                <Link to="/tjanster/takomlaggning" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Takomläggning
+                <Link to="/tjanster/takomlaggning" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Takomläggning
                 </Link>
-                <Link to="/tjanster/takrenovering" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Takrenovering
+                <Link to="/tjanster/takrenovering" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Takrenovering
                 </Link>
-                <Link to="/brf" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Takbyte för BRF
+                <Link to="/brf" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Takbyte för BRF
                 </Link>
-                <Link to="/priser" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Se prislista
+                <Link to="/priser" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Se prislista
                 </Link>
-                <Link to="/takkontroll" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Kostnadsfri takkontroll
+                <Link to="/takkontroll" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Kostnadsfri takkontroll
                 </Link>
-                <Link to="/takreparation" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Takreparation
+                <Link to="/takreparation" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Takreparation
                 </Link>
-                <Link to="/rot-avdrag" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> ROT-avdrag på tak
+                <Link to="/rot-avdrag" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> ROT-avdrag på tak
                 </Link>
-                <Link to="/taklaggare-blido" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Takläggare på Blidö
+                <Link to="/taklaggare-blido" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Takläggare på Blidö
                 </Link>
-                <Link to="/taklaggare-ljustero" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Takläggare på Ljusterö
+                <Link to="/taklaggare-ljustero" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Takläggare på Ljusterö
                 </Link>
-                <Link to="/recensioner" className="flex items-center gap-1 text-sm text-primary hover:underline">
-                  <ArrowRight className="w-3 h-3" /> Omdömen på Google
+                <Link to="/recensioner" className={linkRowLight}>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Omdömen på Google
                 </Link>
               </div>
             </div>
 
             {/* CTA */}
-            <div className="bg-primary/10 rounded-2xl p-8 mt-8 text-center">
-              <h2 className="font-display text-xl text-foreground mb-2">{BLOG_TEMPLATE.ctaHeading}</h2>
-              <p className="text-muted-foreground text-sm mb-4">{BLOG_TEMPLATE.ctaText}</p>
-              <Link
-                to="/takkontroll"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 text-sm font-semibold hover:bg-primary/90 transition-colors"
-              >
-                Boka kostnadsfri takkontroll <ArrowRight className="w-4 h-4" />
-              </Link>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-                <a href="tel:0701543639" className="inline-flex items-center gap-2 font-semibold text-foreground hover:text-primary">
-                  <Phone className="w-4 h-4" /> Ring 070-154 36 39
-                </a>
-                <Link to="/takkontroll" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
-                  Boka kostnadsfri takkontroll <ArrowRight className="w-3 h-3" />
+            <div className="mt-16 border border-border border-t-2 border-t-accent bg-background p-6 md:mt-20 md:p-8">
+              <h2 className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">{BLOG_TEMPLATE.ctaHeading}</h2>
+              <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">{BLOG_TEMPLATE.ctaText}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link to="/takkontroll" className="btn-cta">
+                  Boka kostnadsfri takkontroll <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+                <a href="tel:0701543639" className="inline-flex min-h-12 items-center gap-2 border-2 border-foreground px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
+                  <Phone className="h-4 w-4" aria-hidden="true" /> Ring 070-154 36 39
+                </a>
               </div>
+              <p className="mt-5 text-[0.9375rem]">
+                <Link to="/takkontroll" className="inline-flex items-center gap-1.5 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
+                  Boka kostnadsfri takkontroll <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </p>
             </div>
-          </article>
+          </div>
+          </div>
+        </article>
 
-          {/* Related posts */}
-          {otherPosts.length > 0 && (
-            <div className="max-w-3xl mx-auto mt-16 pt-12 border-t border-border">
-              <h2 className="font-display text-xl text-foreground mb-6">{BLOG_TEMPLATE.relatedHeading}</h2>
-              <div className="grid sm:grid-cols-2 gap-6">
+        {/* Related posts */}
+        {otherPosts.length > 0 && (
+          <section className="border-t border-border">
+            <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+              <h2 className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">{BLOG_TEMPLATE.relatedHeading}</h2>
+              <div className="mt-8 grid border-t-2 border-foreground md:grid-cols-2 md:gap-x-10">
                 {otherPosts.map((p) => (
                   <Link
                     key={p.slug}
                     to={`/blogg/${p.slug}`}
-                    className="group bg-card border border-border rounded-2xl p-5 hover:shadow-md transition-shadow"
+                    className="group flex flex-col gap-2 border-b border-border py-6"
                   >
-                    <h3 className="font-display text-sm text-card-foreground group-hover:text-primary transition-colors mb-2">
+                    <h3 className="text-[1.25rem] leading-snug text-foreground transition-colors group-hover:text-accent">
                       {p.title}
                     </h3>
-                    <p className="text-xs text-muted-foreground line-clamp-2">{p.excerpt}</p>
+                    <p className="line-clamp-2 text-[0.9375rem] leading-[1.65] text-muted-foreground">{p.excerpt}</p>
                   </Link>
                 ))}
               </div>
             </div>
-          )}
-        </div>
+          </section>
+        )}
       </main>
       <Footer />
     </>

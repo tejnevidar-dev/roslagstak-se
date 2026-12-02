@@ -27,33 +27,33 @@ const Blog = () => {
           text="Tips, guider och nyheter om takbyte, takrenovering och takläggning i Roslagens skärgård."
         />
 
-        <div className="container mx-auto px-4 pt-16 pb-20">
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+          <div className="grid border-t-2 border-foreground md:grid-cols-2 md:gap-x-10">
             {synligaGuider(blogPosts).map((post) => (
               <Link
                 key={post.slug}
                 to={`/blogg/${post.slug}`}
-                className="group bg-card border border-border rounded-2xl overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all"
+                className="group flex flex-col border-b border-border py-8"
               >
-                <div className="p-6">
-                  <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
+                <div className="flex flex-1 flex-col">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       {new Date(post.date).toLocaleDateString("sv-SE")}
                     </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       {post.readTime}
                     </span>
                   </div>
-                  <h2 className="font-display text-lg text-card-foreground mb-2 group-hover:text-primary transition-colors">
+                  <h2 className="mt-4 text-balance text-[1.5rem] leading-snug text-foreground transition-colors group-hover:text-accent">
                     {post.title}
                   </h2>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                  <p className="mt-3 text-[1rem] leading-[1.65] text-muted-foreground">
                     {post.excerpt}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-primary text-sm font-semibold group-hover:gap-2 transition-all">
-                    Läs mer <ArrowRight className="w-4 h-4" />
+                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-[0.9375rem] font-semibold text-accent">
+                    Läs mer <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </div>
               </Link>
