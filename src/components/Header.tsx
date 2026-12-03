@@ -79,7 +79,7 @@ export interface Crumb {
 const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
@@ -97,10 +97,12 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
     const las = () => {
       raf = 0;
       const y = window.scrollY;
+      /* React ritar bara om sidhuvudet när gränsen 40 px passeras (samma värde = ingen omritning). */
       setScrolled(y > 40);
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      /* Avrundat till hela promille: React ritar bara om sidhuvudet när stapeln faktiskt flyttar sig. */
-      setProgress(max > 0 ? Math.round(Math.min(1, y / max) * 1000) / 1000 : 0);
+      /* Stapeln flyttas direkt i DOM:en, inte via state: förut ritades hela sidhuvudet om i nästan varje bildruta. */
+      const bar = progressRef.current;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     };
     /* Högst en avläsning per bildruta (rAF): scrollhändelser kommer tätare än skärmen ritas, och varje avläsning av scrollHeight
        kan tvinga fram en layout (hack vid scroll, Vidar 2026-12-03). Första avläsningen sker också efter målning. */
@@ -173,7 +175,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
 
 
       <div
-        className={`relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 transition-all duration-500 ${
+        className={`relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 transition-[height] duration-300 ${
           scrolled ? "h-14 md:h-16" : "h-16 md:h-20"
         }`}
       >
@@ -191,7 +193,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
             alt="RoslagsTak logotyp"
             width={1437}
             height={535}
-            className={`w-auto transition-all duration-500 ${scrolled ? "h-8 md:h-9" : "h-9 md:h-11"}`}
+            className={`w-auto transition-[height] duration-300 ${scrolled ? "h-8 md:h-9" : "h-9 md:h-11"}`}
           />
         </a>
 
@@ -389,11 +391,12 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
 
       {/* Läsprogress */}
       <div
+        ref={progressRef}
         aria-hidden="true"
         className={`relative h-[2px] w-full origin-left bg-accent transition-opacity duration-300 ${
           scrolled ? "opacity-100" : "opacity-0"
         }`}
-        style={{ transform: `scaleX(${progress})` }}
+        style={{ transform: "scaleX(0)" }}
       />
 
       <AnimatePresence>

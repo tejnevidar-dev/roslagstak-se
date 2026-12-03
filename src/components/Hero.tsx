@@ -56,10 +56,11 @@ const Hero = () => {
   }, [reduce]);
 
   return (
-    <section className="relative isolate overflow-hidden bg-primary text-white" aria-label="Huvudsektion">
-      {/* Bakgrunden (bild, film, toning) i ett eget lager som flyttas i ett stycke vid scroll, så att inget lager tappas och heron
-          blinkar navy igenom. */}
-      <figure className="absolute inset-0 -z-10 m-0 [backface-visibility:hidden] [transform:translateZ(0)]">
+    <section className="hero-bg relative isolate overflow-hidden bg-primary text-white" aria-label="Huvudsektion">
+      {/* Bakgrunden: bild, film och toning. Under dem ligger fotot och toningen också som sektionens egen bakgrund (.hero-bg i
+          index.css), så att en tappad bildruta i filmlagret aldrig visar blank navy. Inget tvingat eget lager (translateZ): det
+          gav en stor extra yta att rastrera vid varje scroll. */}
+      <figure className="absolute inset-0 -z-10 m-0">
         <picture>
           <source type="image/avif" srcSet={heroPosterSrcSet.avif} sizes={heroPosterSrcSet.sizes} />
           <source type="image/webp" srcSet={heroPosterSrcSet.webp} sizes={heroPosterSrcSet.sizes} />

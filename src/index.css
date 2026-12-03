@@ -277,6 +277,27 @@
   }
 }
 
+/* Heron (md+, där filmen spelas): fotot och samma toning som ovanpå filmen ligger också som sektionens egen bakgrund.
+   Tappar webbläsaren film- eller bildlagret en bildruta vid scroll syns då fotot, inte en blank navy yta (Vidar 2026-12-03:
+   "videon blir blå när jag bläddrar"). Samma 1080-fil som bildens srcset, så ingen extra hämtning på dator. Mobil har ingen film. */
+@media (min-width: 768px) {
+  .hero-bg {
+    background-color: hsl(var(--primary));
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.7), hsl(var(--primary) / 0.7)),
+      image-set(url("./assets/hero-drone-poster-1080.avif") type("image/avif"), url("./assets/hero-drone-poster-1080.webp") type("image/webp"));
+    background-size: cover;
+    background-position: center;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-bg {
+    background-image:
+      linear-gradient(90deg, hsl(var(--primary) / 0.94) 0%, hsl(var(--primary) / 0.86) 45%, hsl(var(--primary) / 0.45) 72%, hsl(var(--primary) / 0.15) 100%),
+      image-set(url("./assets/hero-drone-poster-1080.avif") type("image/avif"), url("./assets/hero-drone-poster-1080.webp") type("image/webp"));
+  }
+}
+
 /* Hoppa över layout och målning av sektioner utanför skärmen tills de närmar sig (content-visibility). Höjden reserveras. */
 .cv-auto {
   content-visibility: auto;
