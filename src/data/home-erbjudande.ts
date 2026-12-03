@@ -132,8 +132,8 @@ export const HOME_GARANTI = {
   items: [
     { title: "Vår garanti på arbetet", text: GARANTI_UTFORANDE },
     {
-      title: "Tillverkarens garanti på underlagstaket",
-      text: "Vid takbyte och takomläggning lägger vi som standard Haloten PRO eller Haloten STEEL från MATAKI som underlagstak. Tillverkaren lämnar 30 års produktgaranti på underlagstaket, på MATAKI:s villkor.",
+      title: "Garanti på underlagstaket",
+      text: "Vid takbyte och takomläggning lägger vi som standard Haloten PRO eller Haloten STEEL från MATAKI som underlagstak. Underlagstaket har 30 års produktgaranti, enligt produktens garantivillkor.",
     },
     {
       title: "Din rätt enligt lag",
