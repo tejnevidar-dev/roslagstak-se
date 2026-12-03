@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { homeGuideCards } from "@/data/home-guide-cards";
-import { HOME_GUIDES, homeGuideLeadCaption, homeGuideReadTime } from "@/data/home-guides";
-import roofMacro from "@/assets/roof-build-01-raspont.jpg";
+import { HOME_GUIDES, homeGuideReadTime } from "@/data/home-guides";
 
-/* Redesign "Trappan" (2026-12): en utvald guide med bild till vänster (följer med på stora skärmar), övriga som lista med hårlinjer.
-   Guiderna är ingen följd, så ingen numrering. Bilden är en 3D-visualisering och beskrivs så i alt-texten. */
+/* Redesign "Trappan" (2026-12), förädlad 2026-12-03: den första guiden står större till vänster, övriga som lista med hårlinjer.
+   Ingen etikett, ingen bild (3D-bilden hörde inte till guiden), lästid i vanlig skiftläge. Guiderna är ingen följd, så ingen numrering.
+   Rubriknivåerna i React är som förut (listtitlarna är inga h3 i DOM). */
 const GuidesTeaser = () => {
   // Korten hämtas ur en liten genererad lista (scripts/generate-home-guide-cards.ts), inte ur hela guidetexten i blog-posts.ts (paket 74a).
   const featured = homeGuideCards;
@@ -24,67 +24,51 @@ const GuidesTeaser = () => {
   };
 
   return (
-    <section id="guider" className="border-t border-border bg-secondary py-20 lg:py-28" aria-labelledby="guides-heading">
+    <section id="guider" className="border-t border-border bg-secondary py-20 lg:py-24" aria-labelledby="guides-heading">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="rule-label">{HOME_GUIDES.eyebrow}</p>
-            <h2 id="guides-heading" className="mt-5 text-balance text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground">
-              {HOME_GUIDES.headingA} <span className="text-accent">{HOME_GUIDES.headingB}</span>
-            </h2>
-          </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 id="guides-heading" className="text-balance text-[clamp(1.875rem,1.4rem+1.6vw,2.5rem)] text-foreground">
+            {HOME_GUIDES.heading}
+          </h2>
           <Link
             to="/blogg"
-            className="inline-flex items-center gap-2 self-start text-[1.0625rem] font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent lg:self-auto"
+            className="inline-flex items-center gap-2 self-start text-[1rem] font-semibold text-foreground underline decoration-1 underline-offset-[6px] hover:text-accent sm:self-auto"
           >
-            {HOME_GUIDES.allLink} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            {HOME_GUIDES.allLink} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-12 items-start gap-y-12 lg:mt-16 lg:gap-x-16">
+        <div className="mt-10 grid grid-cols-12 items-start gap-y-10 border-t border-foreground pt-10 lg:gap-x-16">
           {lead && (
             <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-5">
               <Link to={`/blogg/${lead.slug}`} className="group block">
-                <figure className="m-0">
-                  <img
-                    src={roofMacro}
-                    alt="3D-visualisering av ett tak med råspont"
-                    width={900}
-                    height={675}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full bg-background object-cover"
-                  />
-                  <figcaption className="mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                    {homeGuideLeadCaption(lead)}
-                  </figcaption>
-                </figure>
-                <h3 className="mt-3 text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground transition-colors group-hover:text-accent">
+                <h3 className="text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground transition-colors group-hover:text-accent">
                   {lead.title}
                 </h3>
                 <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted-foreground">{lead.excerpt}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-[1rem] font-semibold text-accent">
-                  {HOME_GUIDES.leadReadMore}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <p className="mt-5 flex items-center gap-4 text-[0.9375rem]">
+                  <span className="font-semibold text-foreground underline decoration-1 underline-offset-4 group-hover:text-accent">
+                    {HOME_GUIDES.leadReadMore}
+                  </span>
+                  <span className="text-muted-foreground">{homeGuideReadTime(lead)}</span>
+                </p>
               </Link>
             </div>
           )}
 
           <ul className="col-span-12 lg:col-span-7">
             {rest.map((post) => (
-              <li key={post.slug} className="border-t border-border last:border-b">
-                <Link to={`/blogg/${post.slug}`} className="group flex items-start gap-6 py-7">
+              <li key={post.slug} className="border-b border-border first:pt-0 lg:first:border-t-0">
+                <Link to={`/blogg/${post.slug}`} className="group flex items-start gap-6 py-6">
                   <span className="flex-1">
-                    <span className="display block text-[1.375rem] leading-snug text-foreground transition-colors [font-variation-settings:'wdth'_90] group-hover:text-accent">
+                    <span className="block text-[1.25rem] font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
                       {post.title}
                     </span>
                     <span className="mt-2 block text-[1rem] leading-relaxed text-muted-foreground">{post.excerpt}</span>
-                    <span className="mt-3 block text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                      {homeGuideReadTime(post)}
-                    </span>
+                    <span className="mt-2 block text-[0.875rem] text-muted-foreground">{homeGuideReadTime(post)}</span>
                   </span>
-                  <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                  <ArrowRight className="mt-1.5 h-5 w-5 shrink-0 text-foreground/50 transition-colors group-hover:text-accent" aria-hidden="true" />
                 </Link>
               </li>
             ))}

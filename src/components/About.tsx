@@ -1,5 +1,4 @@
 import {
-  HOME_ABOUT_BENEFITS,
   HOME_ABOUT_CAPTION,
   HOME_ABOUT_INTRO,
   HOME_ABOUT_P1,
@@ -13,7 +12,7 @@ import aboutImg from "@/assets/project-blido-hero.jpg";
 import aboutImgAvif from "@/assets/project-blido-hero-1080.avif";
 import aboutImgWebp from "@/assets/project-blido-hero-1080.webp";
 
-/* Redesign "Trappan" (2026-12). Texterna ligger i src/data/home-about.ts (delas med den statiska HTML:en) och är oförändrade.
+/* Redesign "Trappan" (2026-12), förädlad 2026-12-03. Texterna ligger i src/data/home-about.ts (delas med den statiska HTML:en).
    Fotot står still (ingen parallax) och följer med texten på stora skärmar (sticky), så vänsterspalten aldrig blir tom.
    "Så jobbar vi" är en ljus lista med hårlinjer: mörka band sparas till verksamhetsområdet och sidfoten. */
 const About = () => (
@@ -37,22 +36,13 @@ const About = () => (
                 />
               </picture>
             </div>
-            <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-3 border-t border-border pt-4">
-              <span className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-accent">
-                {HOME_ABOUT_CAPTION.eyebrow}
-              </span>
-              <span className="text-[1rem] text-foreground">{HOME_ABOUT_CAPTION.text}</span>
-            </figcaption>
+            <figcaption className="mt-3 text-[0.875rem] leading-snug text-muted-foreground">{HOME_ABOUT_CAPTION.text}</figcaption>
           </figure>
         </div>
 
         <div className="col-span-12 lg:col-span-7">
-          <p className="rule-label">{HOME_ABOUT_INTRO.eyebrow}</p>
-          <h2
-            id="about-heading"
-            className="mt-5 max-w-[20ch] text-balance text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground"
-          >
-            {HOME_ABOUT_INTRO.headingA} <span className="text-accent">{HOME_ABOUT_INTRO.headingB}</span>
+          <h2 id="about-heading" className="text-[clamp(1.875rem,1.4rem+1.6vw,2.5rem)] text-foreground">
+            {HOME_ABOUT_INTRO.heading}
           </h2>
           <div className="mt-8 max-w-[62ch] space-y-6 text-[1.125rem] leading-[1.7] text-foreground/85">
             <p>{HOME_ABOUT_P1}</p>
@@ -70,28 +60,17 @@ const About = () => (
             </p>
           </div>
 
-          <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
-            {HOME_ABOUT_BENEFITS.map((benefit) => (
-              <li key={benefit} className="flex items-start gap-3 border-t border-border py-4 text-[1rem] text-foreground">
-                <span className="mt-[0.5em] h-2 w-2 shrink-0 bg-accent" aria-hidden="true" />
-                {benefit}
-              </li>
-            ))}
-          </ul>
+          {/* Ledorden: tre egenskaper, inte en följd, så ingen numrering och inga ikoner. */}
+          <div className="mt-14 lg:mt-16">
+            <h3 className="text-[1.5rem] text-foreground">{HOME_WORKFLOW.heading}</h3>
 
-          {/* Ledorden: fyra egenskaper, inte en följd, så ingen numrering och inga ikoner. */}
-          <div className="mt-16 border-t-2 border-foreground pt-10 lg:mt-20">
-            <p className="rule-label">{HOME_WORKFLOW.eyebrow}</p>
-            <h3 className="mt-5 text-[clamp(1.6rem,1.3rem+1.1vw,2.2rem)] text-foreground">{HOME_WORKFLOW.heading}</h3>
-            <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted-foreground">{HOME_WORKFLOW.intro}</p>
-
-            <dl className="mt-8">
+            <dl className="mt-5">
               {HOME_CORE_VALUES.map((value) => (
                 <div
                   key={value.title}
                   className="grid gap-2 border-t border-border py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8"
                 >
-                  <dt className="text-[1.25rem] font-semibold text-foreground">{value.title}</dt>
+                  <dt className="text-[1.125rem] font-semibold text-foreground">{value.title}</dt>
                   <dd className="text-[1.0625rem] leading-relaxed text-muted-foreground">{value.description}</dd>
                 </div>
               ))}

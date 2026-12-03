@@ -5,8 +5,6 @@ import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
 import Hero, { heroPosterSrcSet } from "@/components/Hero";
 import Services from "@/components/Services";
-import QuickAccess from "@/components/QuickAccess";
-import TrustBar from "@/components/TrustBar";
 import ReferenceCases from "@/components/ReferenceCases";
 import Partners from "@/components/Partners";
 import DeferMount from "@/components/DeferMount";
@@ -82,15 +80,9 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-        <TrustBar />
         {/* Sektionerna under första skärmen får content-visibility:auto: webbläsaren hoppar över layout och målning av dem tills de
             närmar sig skärmen (blockeringstid på mobil). Utseendet är oförändrat, höjden reserveras med contain-intrinsic-size. */}
         {/* Varje sektion monteras i en egen ledig stund (DeferMount), så att startsidan inte renderas i en enda lång uppgift. */}
-        <div className="cv-auto">
-          <DeferMount minHeight={700}>
-            <QuickAccess />
-          </DeferMount>
-        </div>
         <div className="cv-auto">
           <DeferMount minHeight={900}>
             <ReferenceCases />

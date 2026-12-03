@@ -1,45 +1,26 @@
 /**
- * Texten i startsidans förtroende- och tjänstesektioner (Hero, TrustBar, QuickAccess, Services-rubriken).
+ * Texten i startsidans hero och tjänsteavsnitt (Hero, Services-rubriken).
  * Egen modul så att React-komponenterna och den statiska HTML:en (scripts/prerender-content.ts) använder exakt samma
  * strängar. Orden får bara ändras här. Paritetstestet src/test/home-static-parity.test.ts kontrollerar båda sidorna.
+ *
+ * Förädling 2026-12-03: etiketten över H1, förtroenderaden (TrustBar) och snabbvalen (QuickAccess) är borttagna. De
+ * upprepade det heron redan säger. Fast pris, garantin och den kostnadsfria takkontrollen står i heron.
  */
 import { GARANTI_RENOVERING_CHIP } from "./guarantee";
 
 export const HOME_HERO = {
-  eyebrow: "Takläggare i Roslagen & Stockholm",
-  text: "Vi tar hand om hela processen — från första takkontrollen till sista plåtdetaljen. Takbyte, takrenovering och takreparation för villor och bostadsrättsföreningar i Roslagen och Storstockholm.",
-  chips: ["10 års utförandegaranti", GARANTI_RENOVERING_CHIP, "Fast pris", "Arbete enligt AMA", "Svar inom 24 timmar"],
+  text: "Vi byter, renoverar och reparerar tak på villor, fritidshus och i bostadsrättsföreningar i Roslagen och Storstockholm, från vår bas i Norrtälje. Först gör vi en kostnadsfri takkontroll, sedan får du ett fast pris i offerten.",
+  chips: ["10 års utförandegaranti", GARANTI_RENOVERING_CHIP, "Fast pris, tillägg bara efter ditt godkännande", "Arbete enligt AMA", "Svar inom 24 timmar"],
+  /** Orter som nämns i heron, med länk till alla områden. */
+  areas: ["Norrtälje", "Vaxholm", "Ljusterö", "Blidö", "Väddö"],
+  areasLink: "Alla områden vi arbetar i",
 };
 
-export const HOME_TRUST_ITEMS: { value: string; label: string; accent?: boolean }[] = [
-  { value: "10 år", label: "Utförandegaranti." },
-  { value: "Fast pris", label: "Tillägg bara efter ditt godkännande" },
-  { value: "0 kr", label: "Takkontroll utan förpliktelser", accent: true },
-];
-
-export const HOME_QUICK = {
-  eyebrow: "Snabbval",
-  heading: "Vad behöver du hjälp med?",
-  phone: "Hellre prata? 070-154 36 39",
-  cards: [
-    {
-      label: "01 — Nytt tak",
-      title: "Byta eller renovera taket",
-      text: "Komplett takbyte från råspont till färdig plåt — eller en riktad åtgärd där taket läcker. Vi bedömer skicket på plats och lämnar ett fast pris innan vi börjar.",
-      cta: "Se tjänster för villa & fritidshus",
-    },
-    {
-      label: "02 — Underhåll & pris",
-      title: "Takvård & vad det kostar",
-      text: "Taktvätt och takmålning.",
-      cta: "Räkna på ditt tak",
-    },
-  ],
-};
+/** Meningen före områdeslänken i heron. */
+export const homeHeroAreasText = () =>
+  `Vi tar uppdrag i bland annat ${HOME_HERO.areas.slice(0, -1).join(", ")} och ${HOME_HERO.areas[HOME_HERO.areas.length - 1]}.`;
 
 export const HOME_SERVICES_INTRO = {
-  eyebrow: "Våra tjänster",
-  headingA: "Allt inom tak och plåt —",
-  headingB: "under ett och samma tak.",
-  text: "Villa, radhus, fritidshus eller bostadsrättsförening — du har en kontaktperson genom hela processen, från takkontroll till färdigt tak.",
+  heading: "Våra tjänster",
+  text: "Villa, radhus, fritidshus eller bostadsrättsförening. Du har samma kontaktperson från takkontrollen till färdigt tak.",
 };

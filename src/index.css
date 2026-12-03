@@ -131,13 +131,19 @@
     letter-spacing: -0.015em;
   }
 
+  /* Förädling 2026-12-03: bara H1 bär den kondenserade logotypbredden fullt ut. H2 är lugnare och H3 har normal bredd,
+     så att rubrikerna läser som rubriker och inte som affischer. */
   h2 {
-    line-height: 1.08;
+    line-height: 1.12;
+    font-weight: 600;
+    font-variation-settings: "wdth" 88;
   }
 
   h3 {
-    line-height: 1.2;
-    font-variation-settings: "wdth" 90;
+    line-height: 1.25;
+    font-weight: 600;
+    font-variation-settings: "wdth" 100;
+    letter-spacing: -0.005em;
   }
 
   /* Kursiva accentord i rubriker hör till den gamla riktningen. */
@@ -209,22 +215,10 @@
     background-size: 72px 72px;
   }
 
-  /* Avsnittsmarkör: logotypens trappa (fyra stigande staplar i de fyra blå) före en versal etikett. */
+  /* Förädling 2026-12-03: avsnittsetiketten är en lugn rad i vanlig skrift, utan trappikon och utan versaler. Den används
+     bara där den säger något som rubriken inte säger (ort, kategori, datum). Trappan finns i logotypen, inte vid varje rubrik. */
   .rule-label {
-    @apply inline-flex items-center gap-3 text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground;
-  }
-
-  .rule-label::before {
-    content: "";
-    display: inline-block;
-    width: 1.75rem;
-    height: 1.75rem;
-    flex: none;
-    background:
-      linear-gradient(hsl(202 100% 80%), hsl(202 100% 80%)) 0 100% / 22% 25% no-repeat,
-      linear-gradient(hsl(214 100% 68%), hsl(214 100% 68%)) 26% 100% / 22% 50% no-repeat,
-      linear-gradient(hsl(229 100% 56%), hsl(229 100% 56%)) 52% 100% / 22% 75% no-repeat,
-      linear-gradient(hsl(248 100% 34%), hsl(248 100% 34%)) 78% 100% / 22% 100% no-repeat;
+    @apply inline-flex items-center gap-2 text-[0.9375rem] font-medium text-muted-foreground;
   }
 
   .trappa {

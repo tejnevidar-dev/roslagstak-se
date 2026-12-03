@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import { locationIndex as locations } from "@/data/location-index";
 import { synligaOrter } from "@/data/avindexerade-orter";
-import { regionIntros, regionOrder } from "@/data/regions";
+import { regionOrder } from "@/data/regions";
 import {
   HOME_AREA_INTRO,
   HOME_AREA_PANEL,
@@ -32,49 +32,40 @@ const areas = regionOrder
   .map((region) => ({
     region,
     locations: synligaOrter(locations.filter((l) => l.region === region)),
-    description: regionIntros[region] ?? "",
   }));
 
-/* Redesign "Trappan" (2026-12): ett av sidans två mörka band. Rubrikspalten följer med (sticky) medan regionerna rullar förbi.
-   Regionerna är ingen följd, så ingen numrering och inga ankarikoner. SEO-texten står på ljus botten under bandet,
-   ordagrant som förut (home-area.ts). */
+/* Redesign "Trappan" (2026-12), förädlad 2026-12-03: sidans enda mörka band. Rubrikspalten följer med (sticky) medan
+   regionerna rullar förbi. Ingen etikett, ingen tvåfärgsrubrik, ingen stor siffra. Regionerna visas som namn + ortslänkar i
+   två spalter (beskrivningarna står på /omraden), så blocket blir ungefär hälften så högt. SEO-texten står på ljus botten under bandet. */
 const ServiceArea = () => {
   return (
     <section id="omraden" aria-labelledby="area-heading">
-      <div className="bg-marine py-20 text-marine-foreground lg:py-28">
-        <div className="mx-auto grid max-w-7xl grid-cols-12 gap-y-12 px-6 lg:gap-x-16">
+      <div className="bg-marine py-20 text-marine-foreground lg:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-12 gap-y-10 px-6 lg:gap-x-16">
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <p className="rule-label !text-marine-foreground/75">{HOME_AREA_INTRO.eyebrow}</p>
-              <h2 id="area-heading" className="mt-5 text-balance text-[clamp(2rem,1.4rem+2.2vw,3rem)]">
-                {HOME_AREA_INTRO.headingA} <span className="text-accent">{HOME_AREA_INTRO.headingB}</span>
+              <h2 id="area-heading" className="text-balance text-[clamp(1.875rem,1.4rem+1.6vw,2.5rem)]">
+                {HOME_AREA_INTRO.heading}
               </h2>
-              <p className="mt-6 text-[1.0625rem] leading-relaxed text-marine-foreground/80">
+              <p className="mt-5 text-[1.0625rem] leading-relaxed text-marine-foreground/80">
                 {homeAreaIntroText(areas.length)}
               </p>
-
-              <div className="mt-10 border-t border-marine-foreground/25 pt-8">
-                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-marine-foreground/70">
-                  {HOME_AREA_PANEL.label}
-                </p>
-                <p className="mt-4 flex items-baseline gap-3">
-                  <span className="display text-[3.5rem] tabular-nums leading-none">{areas.length}</span>
-                  <span className="text-[1.25rem] font-semibold">{HOME_AREA_PANEL.unit}</span>
-                </p>
-                <p className="mt-5 text-[0.9375rem] leading-relaxed text-marine-foreground/80">{HOME_AREA_PANEL.workflow}</p>
-                <p className="mt-6 border-t border-marine-foreground/25 pt-5 text-[0.9375rem] leading-relaxed text-marine-foreground/80">
-                  <span className="font-semibold text-marine-foreground">{HOME_AREA_PANEL.islandLead}</span> {HOME_AREA_PANEL.islandText}
-                </p>
-              </div>
+              <p className="mt-4 text-[0.9375rem] leading-relaxed text-marine-foreground/75">{HOME_AREA_PANEL.islandText}</p>
+              <Link
+                to="/omraden"
+                className="mt-7 inline-flex items-center gap-2 text-[1rem] font-semibold text-marine-foreground underline decoration-marine-foreground/40 underline-offset-[6px] hover:decoration-marine-foreground"
+              >
+                {HOME_AREA_PANEL.allLink}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
-          <div className="col-span-12 lg:col-span-8">
+          <div className="col-span-12 grid gap-x-12 sm:grid-cols-2 lg:col-span-8">
             {areas.map((area) => (
-              <div key={area.region} className="border-t border-marine-foreground/20 py-8 last:border-b">
-                <h3 className="text-[clamp(1.35rem,1.15rem+0.8vw,1.75rem)]">{area.region}</h3>
-                <p className="mt-3 max-w-2xl text-[1rem] leading-relaxed text-marine-foreground/80">{area.description}</p>
-                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[0.875rem] text-marine-foreground/80">
+              <div key={area.region} className="border-t border-marine-foreground/20 py-6">
+                <h3 className="text-[1.125rem] font-semibold">{area.region}</h3>
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.875rem] text-marine-foreground/80">
                   {area.locations.map((place) => (
                     <li key={place.slug}>
                       <Link
@@ -88,13 +79,6 @@ const ServiceArea = () => {
                 </ul>
               </div>
             ))}
-            <Link
-              to="/omraden"
-              className="mt-9 inline-flex items-center gap-2 text-[1rem] font-semibold text-marine-foreground underline decoration-marine-foreground/40 underline-offset-[6px] hover:decoration-marine-foreground"
-            >
-              {HOME_AREA_PANEL.allLink}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </div>

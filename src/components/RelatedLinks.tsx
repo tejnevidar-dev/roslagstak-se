@@ -34,7 +34,7 @@ const RelatedLinks = ({
       aria-labelledby="related-links-heading"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading meta="Relaterat" id="related-links-heading" title={title} intro={intro} />
+        <SectionHeading id="related-links-heading" title={title} intro={intro} />
         <ul className="mt-12 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
           {links.map((link) => (
             <li key={link.to} className="border-b border-border">

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
-import { HOME_HERO } from "@/data/home-sections";
+import { HOME_HERO, homeHeroAreasText } from "@/data/home-sections";
 import { ArrowRight, Phone } from "lucide-react";
+import GoogleReviews from "@/components/GoogleReviews";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import heroDroneVideo from "@/assets/hero-drone.mp4";
@@ -19,11 +20,9 @@ export const heroPosterSrcSet = {
   sizes: "(min-width: 1024px) 55vw, 100vw",
 };
 
-const areaTeaser = ["Norrtälje", "Vaxholm", "Ljusterö", "Blidö", "Väddö"];
-
-/* Redesign "Trappan" (2026-12): texten står på ljus yta, drönarbilden från ett riktigt jobb (Singö) visas utan slöja,
-   med loggans trappa uthuggen i nedre vänstra hörnet och en bildtext. Filmen (tyst, loopad) spelas i samma ram på md+;
-   mobil och "minska rörelse" visar stillbilden. Inga intoningar: allt syns direkt. */
+/* Redesign "Trappan" (2026-12), förädlad 2026-12-03: texten står på ljus yta och drönarbilden från ett riktigt jobb (Singö)
+   visas hel, utan uthuggen trappa och utan slöja, med en bildtext. Ingen etikett över H1, inga punkter i faktalistan.
+   Filmen (tyst, loopad) spelas i samma ram på md+; mobil och "minska rörelse" visar stillbilden. Allt syns direkt. */
 const Hero = () => {
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -49,8 +48,7 @@ const Hero = () => {
     <section className="overflow-hidden border-b border-border bg-secondary" aria-label="Huvudsektion">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 pt-24 md:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-stretch lg:gap-14 lg:pt-20">
         <div className="lg:pb-14 lg:pt-14 xl:pt-16">
-          <p className="rule-label">{HOME_HERO.eyebrow}</p>
-          <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.25rem,1.2rem+3.6vw,4rem)] text-foreground">
+          <h1 className="max-w-[16ch] font-display text-[clamp(2.25rem,1.2rem+3.6vw,4rem)] text-foreground">
             Takläggare i Roslagen — takbyte & takrenovering
           </h1>
           <p className="mt-5 max-w-[48ch] text-[1.125rem] leading-[1.6] text-muted-foreground lg:text-[1.1875rem]">
@@ -60,7 +58,7 @@ const Hero = () => {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="/takkontroll"
-              className="hero-offer-pulse btn-cta group inline-flex min-h-[56px] items-center justify-center gap-3 px-7 text-[1.0625rem] font-semibold"
+              className="btn-cta group inline-flex min-h-[56px] items-center justify-center gap-3 px-7 text-[1.0625rem] font-semibold"
             >
               Boka kostnadsfri takkontroll
               <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -74,39 +72,34 @@ const Hero = () => {
             </a>
           </div>
 
-          <p className="mt-5 text-[0.9375rem] text-muted-foreground">
-            <Link to="/takkontroll" className="whitespace-nowrap font-semibold text-accent underline underline-offset-4 hover:text-cta-hover">
-              Boka kostnadsfri takkontroll
-            </Link>
-            <span aria-hidden="true"> · </span>
-            <Link to="/rot-avdrag" className="whitespace-nowrap underline underline-offset-4 hover:text-foreground">
+          <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] text-foreground">
+            <Link to="/rot-avdrag" className="underline decoration-1 underline-offset-4 hover:text-accent">
               ROT-avdrag på tak
             </Link>
+            <GoogleReviews variant="inline" className="font-normal underline decoration-1 underline-offset-4" />
           </p>
 
           <ul
-            className="mt-8 grid border-t border-line-2 text-[0.9375rem] text-foreground sm:grid-cols-2 sm:gap-x-8"
+            className="mt-9 grid border-t border-line-2 text-[0.9375rem] leading-snug text-foreground sm:grid-cols-2 sm:gap-x-8"
             aria-label="Fakta om RoslagsTak"
           >
             {HOME_HERO.chips.map((t) => (
-              <li key={t} className="flex items-baseline gap-3 border-b border-border py-3">
-                <span aria-hidden="true" className="h-2 w-2 flex-none -translate-y-px bg-accent" />
+              <li key={t} className="border-b border-border py-3">
                 {t}
               </li>
             ))}
           </ul>
 
-          <p className="mt-6 text-[0.875rem] leading-relaxed text-muted-foreground">
-            <span className="font-semibold text-foreground">Vi finns här</span>{" "}
-            {areaTeaser.join(" · ")} · och Storstockholm —{" "}
-            <Link to="/omraden" className="font-semibold text-accent underline underline-offset-4 hover:text-cta-hover">
-              se alla områden
+          <p className="mt-6 text-[0.9375rem] leading-relaxed text-muted-foreground">
+            {homeHeroAreasText()}{" "}
+            <Link to="/omraden" className="text-foreground underline decoration-1 underline-offset-4 hover:text-accent">
+              {HOME_HERO.areasLink}
             </Link>
           </p>
         </div>
 
         <figure className="hero-bleed flex flex-col max-lg:-mx-6">
-          <div className="clip-trappa relative aspect-[4/3] bg-primary lg:aspect-auto lg:min-h-[600px] lg:flex-1">
+          <div className="relative aspect-[4/3] bg-primary lg:aspect-auto lg:min-h-[600px] lg:flex-1">
             <picture>
               <source type="image/avif" srcSet={heroPosterSrcSet.avif} sizes={heroPosterSrcSet.sizes} />
               <source type="image/webp" srcSet={heroPosterSrcSet.webp} sizes={heroPosterSrcSet.sizes} />

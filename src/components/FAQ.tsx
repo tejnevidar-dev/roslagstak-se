@@ -19,7 +19,6 @@ const FAQ = () => {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <SectionHeading
-              meta="Vanliga frågor"
               id="faq-heading"
               title="Frågor om takbyte i Roslagen"
               intro="Svar på de vanligaste frågorna om takbyte, takrenovering och takläggning i skärgården."

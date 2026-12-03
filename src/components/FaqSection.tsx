@@ -24,7 +24,7 @@ const FaqSection = ({ title, intro, faqs, path }: FaqSectionProps) => (
     <div className="mx-auto max-w-7xl px-6">
       <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5 lg:sticky lg:top-28">
-          <SectionHeading meta="Vanliga frågor" id="faq-section-heading" title={title} intro={intro} />
+          <SectionHeading id="faq-section-heading" title={title} intro={intro} />
         </div>
         <div className="lg:col-span-7">
           <Accordion type="single" collapsible className="border-t border-border">

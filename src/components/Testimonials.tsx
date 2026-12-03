@@ -9,9 +9,8 @@ const Testimonials = () => {
     <section className="border-b border-border bg-secondary py-20 lg:py-28" aria-labelledby="testimonials-heading">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
-          meta="Omdömen"
           id="testimonials-heading"
-          title="Läs vad kunderna skriver — direkt på Google"
+          title="Kundernas omdömen på Google"
           className="mb-12"
         />
 

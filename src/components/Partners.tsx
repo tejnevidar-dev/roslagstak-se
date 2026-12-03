@@ -10,13 +10,7 @@ const Partners = () => (
     <div className="mx-auto max-w-7xl px-6">
       <div className="grid grid-cols-12 items-end gap-y-5 lg:gap-8">
         <div className="col-span-12 lg:col-span-7">
-          <p className="rule-label">
-            {HOME_PARTNERS_TEXT.eyebrow}
-          </p>
-          <h2
-            id="leverantorer"
-            className="mt-5 max-w-[26ch] font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-[1.18] tracking-[-0.02em] text-foreground text-balance"
-          >
+          <h2 id="leverantorer" className="max-w-[26ch] text-balance text-[clamp(1.5rem,1.2rem+1vw,1.875rem)] text-foreground">
             {HOME_PARTNERS_TEXT.heading}
           </h2>
         </div>
@@ -43,7 +37,7 @@ const Partners = () => (
                 className="max-h-full w-auto max-w-[80%] object-contain opacity-75 grayscale transition-[filter,opacity] duration-500 group-hover:opacity-100 group-hover:grayscale-0"
               />
             </div>
-            <span className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="text-center text-[0.875rem] text-muted-foreground">
               {l.roll}
             </span>
           </li>
@@ -51,7 +45,7 @@ const Partners = () => (
       </ul>
 
       <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-baseline sm:gap-10">
-        <h3 className="shrink-0 text-xs font-semibold uppercase tracking-[0.24em] text-accent">
+        <h3 className="shrink-0 text-[1rem] text-foreground">
           {HOME_PARTNERS_TEXT.partnersRubrik}
         </h3>
         <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">

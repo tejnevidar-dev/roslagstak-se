@@ -108,8 +108,8 @@ describe("sats efter stoppet: MATAKI högst en lång och en kort form per sida",
     expect(t).toContain("Steg 7 — slutgenomgång: vi går igenom hela arbetet tillsammans med dig. Vi lämnar 10 års garanti på utförandet.");
     expect(processFaqs.map((x) => x.answer).join(" ")).toContain(LANG);
   });
-  it("startsidans siffror: etiketten är 'Utförandegaranti.' och chipet i 'Därför RoslagsTak' är borta", () => {
-    expect(readFileSync("src/data/home-sections.ts", "utf8")).toContain('label: "Utförandegaranti."');
+  it("startsidans siffror (förädling 2026-12-03: hela siffraraden är borta) och chipet i 'Därför RoslagsTak' är borta", () => {
+    expect(readFileSync("src/data/home-sections.ts", "utf8")).not.toMatch(/HOME_TRUST_ITEMS|label: "Utförandegaranti/);
     expect(readFileSync("src/data/home-about.ts", "utf8")).not.toContain("GARANTI_RENOVERING_CHIP");
   });
   it("det som behålls finns i React-datan (inte bara i serverns HTML)", () => {

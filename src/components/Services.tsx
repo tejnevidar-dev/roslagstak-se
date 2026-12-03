@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { canonicalPath } from "@/lib/canonical";
 import { HOME_SERVICES_INTRO } from "@/data/home-sections";
 import {
@@ -18,7 +18,10 @@ type Service = {
   slug: string;
   title: string;
   short: string;
+  /** Ingressen på tjänstesidan (ServiceDetail, service-page.ts). Ändras inte här: T1 och tegeltakets ingress väntar på Vidars beslut. */
   description: string;
+  /** Förädling 2026-12-03: startsidans rad om tjänsten, när den skiljer sig från ingressen. */
+  homeText?: string;
   /** Visas inte som kort på startsidan (finns som tjänstesida, i menyn och i sitemap). */
   hideOnHome?: boolean;
 };
@@ -31,6 +34,8 @@ export const services: Service[] = [
     short: "Komplett takbyte",
     description:
       "Komplett takbyte där vi byter takmaterial, ser över råspont och underlagstäckning och utför allt enligt AMA.",
+    homeText:
+      "Vi river det gamla taket, går igenom råsponten och lägger nytt underlag, ny läkt, nytt takmaterial och nya plåtdetaljer. Arbetet görs enligt AMA.",
   },
   {
     icon: IconRoofRepair,
@@ -55,6 +60,8 @@ export const services: Service[] = [
     short: "Ljus på vinden",
     description:
       "Takkupor och takfönster: vi börjar med en kostnadsfri takkontroll utan förpliktelser. Du får en rapport om takets skick och fast pris i offerten.",
+    homeText:
+      "Vad som går att göra med kupor och takfönster på ditt hus ser vi på plats, vid en kostnadsfri takkontroll. Du får ett fast pris i offerten.",
   },
   {
     icon: IconInspection,
@@ -63,6 +70,8 @@ export const services: Service[] = [
     short: "Kostnadsfri takkontroll",
     description:
       "Vi tittar på taket på plats och du får en rapport om takets skick, utan förpliktelser.",
+    homeText:
+      "Vi går igenom taket på plats, det tar ungefär 1–2 timmar, och du får en rapport om skicket. Kostnadsfritt och utan förpliktelser.",
   },
   {
     icon: IconSheetMetal,
@@ -79,6 +88,8 @@ export const services: Service[] = [
     short: "Tvätt & målning",
     description:
       "Taktvätt: vi börjar med en kostnadsfri takkontroll utan förpliktelser. Du får en rapport om takets skick och fast pris i offerten. Svar inom 24 timmar.",
+    homeText:
+      "Tvätt och målning av tak. Om ditt tak går att måla, och vad som behöver göras först, ser vi vid en kostnadsfri takkontroll.",
   },
   {
     icon: IconAsbestos,
@@ -95,6 +106,8 @@ export const services: Service[] = [
     short: "Klassiskt tegel",
     description:
       "Vi lägger tegeltak i lertegel — det klassiska materialvalet som passar både äldre och nyare hus, med fast pris efter kostnadsfri takkontroll.",
+    homeText:
+      "Vi lägger tegeltak i lertegel, på äldre och nyare hus. Fast pris efter en kostnadsfri takkontroll.",
   },
   {
     icon: IconSheetMetal,
@@ -108,58 +121,45 @@ export const services: Service[] = [
 ];
 
 
-/* Redesign "Trappan" (2026-12): nio tjänster i ett 3 × 3-rutnät med hårlinjer, så ingen ruta blir ensam på sista raden.
-   Tjänsterna är ingen följd, så ingen numrering. Hover: rubriken blir blå och en blå linje markerar överkanten, utan lyft. */
+/* Förädling 2026-12-03: tjänsterna är en lista med hårlinjer, inte ett rutnät av kort med ikoner. Varje rad är tjänstens namn
+   och en mening om vad den innebär. Rubriken säger vad avsnittet är. Tjänsterna är ingen följd, så ingen numrering. */
 const Services = () => {
   return (
     <section id="tjanster" className="bg-background py-20 lg:py-28" aria-labelledby="services-heading">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 grid grid-cols-12 items-end gap-y-8 lg:mb-16 lg:gap-x-8">
-          <div className="col-span-12 lg:col-span-7">
-            <p className="rule-label">{HOME_SERVICES_INTRO.eyebrow}</p>
-            <h2
-              id="services-heading"
-              className="mt-5 max-w-[22ch] text-balance text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground"
+      <div className="mx-auto grid max-w-7xl grid-cols-12 gap-y-10 px-6 lg:gap-x-16">
+        <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+          <h2 id="services-heading" className="text-[clamp(1.875rem,1.4rem+1.6vw,2.5rem)] text-foreground">
+            {HOME_SERVICES_INTRO.heading}
+          </h2>
+          <p className="mt-5 max-w-[40ch] text-[1.0625rem] leading-[1.65] text-muted-foreground">{HOME_SERVICES_INTRO.text}</p>
+          <div className="mt-7 flex flex-col items-start gap-4">
+            <a href="/offert" className="btn-cta whitespace-nowrap">
+              Räkna på ditt tak
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </a>
+            <a
+              href="tel:0701543639"
+              className="inline-flex min-h-[44px] items-center gap-2.5 text-[1rem] font-semibold text-foreground underline decoration-1 underline-offset-4 hover:text-accent"
             >
-              {HOME_SERVICES_INTRO.headingA} <span className="text-accent">{HOME_SERVICES_INTRO.headingB}</span>
-            </h2>
-          </div>
-          <div className="col-span-12 lg:col-span-5">
-            <p className="max-w-[46ch] text-[1.0625rem] leading-[1.65] text-muted-foreground">{HOME_SERVICES_INTRO.text}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="/offert" className="btn-cta whitespace-nowrap">
-                Räkna på ditt tak
-                <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-              </a>
-              <a
-                href="tel:0701543639"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap border border-foreground/25 px-6 py-3 text-[1rem] font-semibold text-foreground transition-colors hover:border-foreground"
-              >
-                <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
-                070-154 36 39
-              </a>
-            </div>
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              070-154 36 39
+            </a>
           </div>
         </div>
 
-        <ul className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="col-span-12 border-t border-foreground lg:col-span-8">
           {services.filter((s) => !s.hideOnHome).map((service) => (
-            <li key={service.slug} className="border-b border-r border-border">
+            <li key={service.slug} className="border-b border-border">
               <Link
                 to={canonicalPath(`/tjanster/${service.slug}`)}
-                className="group relative flex h-full flex-col p-7 transition-colors hover:bg-secondary lg:p-9"
+                className="group grid gap-x-8 gap-y-2 py-6 md:grid-cols-[15rem_minmax(0,1fr)_auto] md:items-baseline"
               >
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
-                <service.icon className="h-9 w-9 text-accent" aria-hidden="true" />
-                <span className="mt-7 block text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                  {service.short}
-                </span>
-                <h3 className="mt-3 text-[1.375rem] text-foreground transition-colors group-hover:text-accent">{service.title}</h3>
-                <p className="mt-4 flex-1 text-[1rem] leading-[1.62] text-muted-foreground">{service.description}</p>
-                <span className="mt-7 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-accent">
-                  Läs mer
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <h3 className="text-[1.25rem] text-foreground transition-colors group-hover:text-accent">{service.title}</h3>
+                <p className="max-w-[56ch] text-[1rem] leading-[1.6] text-muted-foreground">{service.homeText ?? service.description}</p>
+                <ArrowRight
+                  className="hidden h-4 w-4 text-muted-foreground transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-accent md:block"
+                  aria-hidden="true"
+                />
               </Link>
             </li>
           ))}

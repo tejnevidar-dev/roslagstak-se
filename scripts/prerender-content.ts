@@ -55,11 +55,11 @@ import { buildFaqSchema, SITE_URL as SCHEMA_SITE_URL } from "../src/lib/schema";
 import { roofTypeFaqs } from "../src/data/roof-type-faqs";
 import { eternitFaqs } from "../src/data/eternit-content";
 import { homeFaqs } from "../src/data/home-faqs";
-import { HOME_HERO, HOME_TRUST_ITEMS, HOME_QUICK, HOME_SERVICES_INTRO } from "../src/data/home-sections";
+import { HOME_HERO, HOME_SERVICES_INTRO, homeHeroAreasText } from "../src/data/home-sections";
 import { HOME_REFERENS, HOME_REFERENS_ORDER } from "../src/data/home-referens";
-import { HOME_ABOUT_BENEFITS, HOME_ABOUT_CAPTION, HOME_ABOUT_INTRO, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text, HOME_CORE_VALUES, HOME_WORKFLOW } from "../src/data/home-about";
+import { HOME_ABOUT_CAPTION, HOME_ABOUT_INTRO, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text, HOME_CORE_VALUES, HOME_WORKFLOW } from "../src/data/home-about";
 import { HOME_AREA_INTRO, HOME_AREA_PANEL, HOME_AREA_SEO_HEADING, HOME_AREA_SEO_PARAGRAPHS, homeAreaIntroText, homeAreaLinks, stripBold } from "../src/data/home-area";
-import { HOME_GUIDES, HOME_GUIDES_COUNT, homeGuideLeadCaption, homeGuideReadTime } from "../src/data/home-guides";
+import { HOME_GUIDES, HOME_GUIDES_COUNT, homeGuideReadTime } from "../src/data/home-guides";
 import { locationIndex as homeLocationIndex } from "../src/data/location-index";
 import { processFaqs } from "../src/data/process-faqs";
 import { brfFaqs, brfFaqsFor } from "../src/data/brf-faqs";
@@ -337,17 +337,17 @@ const home: PrerenderPage = {
 /** Interna länkar som står som [text](/länk) i FAQ-svar: i den statiska HTML:en blir de riktiga länkar i länklistan, texten och schemat är rena. */
 const faqLinks = (faqs: { answer: string }[]) => faqs.flatMap((f) => inlineMdLinks(f.answer));
 /**
- * Startsidans förtroende- och tjänstesektioner i den statiska HTML:en (R4): hero-texten och faktarutan, förtroenderaden
- * (TrustBar), snabbvalen (QuickAccess) och tjänstekorten (Services). Texterna kommer ur src/data/home-sections.ts och
- * services-arrayen i Services.tsx, samma strängar som React visar; src/test/home-static-parity.test.ts kontrollerar det.
- * Ordning som på sidan: hero, förtroende, snabbval, referensjobb, tjänster, resten.
+ * Startsidans sektioner i den statiska HTML:en (R4): hero-texten och faktalistan, referensjobben och tjänstelistan (Services).
+ * Texterna kommer ur src/data/home-*.ts och services-arrayen i Services.tsx, samma strängar som React visar;
+ * src/test/home-static-parity.test.ts och home-static-rest.test.ts kontrollerar det.
+ * Ordning som på sidan: hero, referensjobb, tjänster, resten. (Förädling 2026-12-03: förtroenderaden och snabbvalen är borttagna.)
  */
 const homeServiceCards = [
   ...servicesSource.matchAll(
-    /slug:\s*"([^"]+)",\s*\n\s*title:\s*"([^"]+)",\s*\n\s*short:\s*"([^"]+)",\s*\n\s*description:\s*\n?\s*"([^"]+)",(\s*\n\s*hideOnHome:\s*true,)?/g,
+    /slug:\s*"([^"]+)",\s*\n\s*title:\s*"([^"]+)",\s*\n\s*short:\s*"([^"]+)",\s*\n\s*description:\s*\n?\s*"([^"]+)",(?:\s*\n\s*homeText:\s*\n?\s*"([^"]+)",)?(\s*\n\s*hideOnHome:\s*true,)?/g,
   ),
 ]
-  .map((m) => ({ slug: m[1], title: m[2], short: m[3], description: m[4], hide: !!m[5] }))
+  .map((m) => ({ slug: m[1], title: m[2], short: m[3], description: m[4], homeText: m[5] ?? m[4], hide: !!m[6] }))
   .filter((c) => !c.hide);
 {
   type Delar = { paragraphs: string[]; headingAt: Record<number, 2 | 3> };
@@ -356,17 +356,13 @@ const homeServiceCards = [
   const extras = old.slice(1, -1); // text som bara finns i den statiska HTML:en (ingen motsvarighet i React)
   const slut = old[old.length - 1];
   const pre = buildBody([
-    HOME_HERO.eyebrow,
     HOME_HERO.text,
+    "ROT-avdrag på tak",
     ...HOME_HERO.chips,
-    ...HOME_TRUST_ITEMS.flatMap((i) => [i.value, i.label]),
-    HOME_QUICK.eyebrow,
-    { h: HOME_QUICK.heading },
-    HOME_QUICK.phone,
-    ...HOME_QUICK.cards.flatMap((c) => [c.label, { h: c.title, level: 3 as const }, c.text, c.cta]),
+    `${homeHeroAreasText()} ${HOME_HERO.areasLink}`,
   ]);
   // Referensjobb (ReferenceCases.tsx): blocken i samma ordning som sidan; bilden hör till platsetiketten överst i varje kort
-  const refItems: BodyItem[] = [HOME_REFERENS.eyebrow, { h: HOME_REFERENS.heading }, HOME_REFERENS.intro];
+  const refItems: BodyItem[] = [{ h: HOME_REFERENS.heading }, HOME_REFERENS.intro];
   const refImagePos: number[] = [];
   for (const c of referensCases) {
     refImagePos.push(refItems.length);
@@ -386,53 +382,39 @@ const homeServiceCards = [
   refItems.push(HOME_REFERENS.allLink, HOME_REFERENS.nearLink);
   const ref = buildBody(refItems);
   const svc = buildBody([
-    HOME_SERVICES_INTRO.eyebrow,
-    { h: `${HOME_SERVICES_INTRO.headingA} ${HOME_SERVICES_INTRO.headingB}` },
+    { h: HOME_SERVICES_INTRO.heading },
     HOME_SERVICES_INTRO.text,
-    ...homeServiceCards.flatMap((c) => [c.short, { h: c.title, level: 3 as const }, c.description, "Läs mer"]),
+    ...homeServiceCards.flatMap((c) => [{ h: c.title, level: 3 as const }, c.homeText]),
   ]);
   // Om RoslagsTak och Så jobbar vi (About.tsx)
   const about = buildBody([
-    HOME_ABOUT_CAPTION.eyebrow,
     HOME_ABOUT_CAPTION.text,
-    HOME_ABOUT_INTRO.eyebrow,
-    { h: `${HOME_ABOUT_INTRO.headingA} ${HOME_ABOUT_INTRO.headingB}` },
+    { h: HOME_ABOUT_INTRO.heading },
     HOME_ABOUT_P1,
     HOME_ABOUT_P2,
     homeAboutP3Text(),
-    ...HOME_ABOUT_BENEFITS,
-    HOME_WORKFLOW.eyebrow,
     { h: HOME_WORKFLOW.heading, level: 3 as const },
-    HOME_WORKFLOW.intro,
     ...HOME_CORE_VALUES.flatMap((v) => [v.title, v.description]),
   ]);
-  // Vart finns vi (ServiceArea.tsx): regionerna med orter, samma ordning och samma beskrivningar som React
-  const areas = regionOrder
-    .filter((region) => homeLocationIndex.some((l) => l.region === region))
-    .map((region) => ({ region, description: regionIntros[region] ?? "" }));
+  // Områden vi arbetar i (ServiceArea.tsx): regionerna med orter, samma ordning som React (ortslänkarna står i länklistan)
+  const areas = regionOrder.filter((region) => homeLocationIndex.some((l) => l.region === region));
   const area = buildBody([
-    HOME_AREA_INTRO.eyebrow,
-    { h: `${HOME_AREA_INTRO.headingA} ${HOME_AREA_INTRO.headingB}` },
+    { h: HOME_AREA_INTRO.heading },
     homeAreaIntroText(areas.length),
-    HOME_AREA_PANEL.label,
-    String(areas.length),
-    HOME_AREA_PANEL.unit,
-    HOME_AREA_PANEL.workflow,
-    `${HOME_AREA_PANEL.islandLead} ${HOME_AREA_PANEL.islandText}`,
-    ...areas.flatMap((a) => [{ h: a.region, level: 3 as const }, a.description]),
+    HOME_AREA_PANEL.islandText,
     HOME_AREA_PANEL.allLink,
+    ...areas.map((region) => ({ h: region, level: 3 as const })),
     { h: HOME_AREA_SEO_HEADING, level: 3 as const },
     ...HOME_AREA_SEO_PARAGRAPHS.map(stripBold),
   ]);
-  // Guider & råd (GuidesTeaser.tsx): de första sex inläggen i blog-posts.ts
+  // Guider om tak (GuidesTeaser.tsx): de första sex inläggen i blog-posts.ts
   const featured = synligaGuider(blogPosts).slice(0, HOME_GUIDES_COUNT);
   const guides = buildBody([
-    HOME_GUIDES.eyebrow,
-    { h: `${HOME_GUIDES.headingA} ${HOME_GUIDES.headingB}` },
+    { h: HOME_GUIDES.heading },
     HOME_GUIDES.allLink,
     ...featured.flatMap((post, i) =>
       i === 0
-        ? [homeGuideLeadCaption(post), { h: post.title, level: 3 as const }, post.excerpt, HOME_GUIDES.leadReadMore]
+        ? [{ h: post.title, level: 3 as const }, post.excerpt, HOME_GUIDES.leadReadMore, homeGuideReadTime(post)]
         : [{ h: post.title, level: 3 as const }, post.excerpt, homeGuideReadTime(post)],
     ),
   ]);

@@ -1,12 +1,14 @@
 /**
- * Startsidans avsnitt "Var finns vi" (ServiceArea.tsx): texterna delas av komponenten (React) och av
+ * Startsidans områdesavsnitt (ServiceArea.tsx): texterna delas av komponenten (React) och av
  * scripts/prerender-content.ts (statisk HTML), så att besökaren och sökmotorn får samma ord (AC4). Ändra texten här, inte i komponenten.
  * Fetstil i SEO-texten är markerad med ** (renderas som <strong className="font-semibold"> i komponenten, tas bort i den statiska texten).
+ *
+ * Förädling 2026-12-03: etiketten, tvåfärgsrubriken, den stora siffran och löftesmeningarna är borttagna. Regionerna visas
+ * med namn och ortslänkar (alla länkar finns kvar); regionbeskrivningarna står på /omraden. SEO-texten är omskriven med
+ * samma orter, samma länkar och samma fetstilta sökord, men utan att "tar vi uppdrag" upprepas i varje mening.
  */
 export const HOME_AREA_INTRO = {
-  eyebrow: "Var finns vi",
-  headingA: "Från Roslagen till",
-  headingB: "Storstockholm.",
+  heading: "Områden vi arbetar i",
 };
 
 /** Antalet områden sätts av komponenten (regionerna med orter). */
@@ -14,22 +16,18 @@ export const homeAreaIntroText = (antal: number) =>
   `Vi utför takbyte, takomläggning och takrenovering och tar uppdrag i ${antal} områden i Roslagen och Storstockholm.`;
 
 export const HOME_AREA_PANEL = {
-  label: "Verksamhetsområde",
-  unit: "områden",
-  workflow: "Samma arbetssätt: kostnadsfri takkontroll och fast pris i offerten.",
-  islandLead: "Hus på en ö?",
-  islandText: "Vi tar uppdrag i skärgården. Förutsättningarna går vi igenom vid den kostnadsfria takkontrollen.",
+  islandText: "Vi tar också uppdrag på öarna i skärgården. Förutsättningarna där går vi igenom vid takkontrollen.",
   allLink: "Se alla orter vi arbetar i",
 };
 
 export const HOME_AREA_SEO_HEADING = "Takläggare i Roslagen";
 
 export const HOME_AREA_SEO_PARAGRAPHS: string[] = [
-  "Behöver du en **takläggare i Roslagen** eller [takläggare i Stockholm](/taklaggare-stockholm)? Vi är en takfirma med bas i Norrtälje och tar uppdrag i Roslagen och Storstockholm. Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.",
-  "Vi tar uppdrag för **takbyte på öar i skärgården**, till exempel på Husarö och Ingmarsö, liksom Svartlöga, Söderöra, Norröra, Humlö och Gräskö. Högmarsö och Arholma tillhör också vårt verksamhetsområde, liksom Furusund, Rådmansö och Vätö.",
-  "Längs kusten tar vi uppdrag i Spillersboda, Bergshamra och Svartnö. På Väddö och upp mot Singö, Grisslehamn och Arholma tar vi också uppdrag. I Vaxholm och Norrtälje tar vi uppdrag på villor, fritidshus och radhus.",
-  "I Storstockholm tar vi uppdrag från [Solna](/takbyte-solna) och Danderyd i norr till Nacka och Södertälje i söder. Vi tar uppdrag i Stockholm stad och Södermalm, Östermalm, Kungsholmen och Vasastan; norrort i Solna, Sundbyberg, Danderyd, Sollentuna och Upplands Väsby; nordväst i Järfälla, Upplands-Bro och Sigtuna; västerort i Bromma, Hässelby, Vällingby och Spånga; österut på Lidingö, i Nacka och Värmdö; sydöst i Tyresö, Haninge, Vendelsö, Vega och Nynäshamn; söderut i Huddinge, Älvsjö, Enskede, Farsta, Skarpnäck och Skärholmen; samt sydväst på Ekerö och i Botkyrka, Salem och Södertälje.",
-  "Oavsett om du söker [takbyte i Stockholm](/takbyte-stockholm), [takomläggning i Norrtälje](/takomlaggning-norrtalje), **takbyte i Roslagen** eller **takrenovering på Väddö**, kontakta oss för en kostnadsfri takkontroll. Har ditt hus ingen bilväg: berätta var det ligger när du hör av dig, så går vi igenom hur en takkontroll kan ordnas. Vi svarar inom 24 timmar."
+  "Vi är **takläggare i Roslagen** med bas i Norrtälje och tar också uppdrag som [takläggare i Stockholm](/taklaggare-stockholm). Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.",
+  "Vi tar uppdrag för **takbyte på öar i skärgården**, till exempel på Husarö, Ingmarsö, Svartlöga, Söderöra, Norröra, Humlö och Gräskö. Högmarsö, Arholma, Furusund, Rådmansö och Vätö hör också till vårt område.",
+  "Längs kusten tar vi uppdrag i Spillersboda, Bergshamra och Svartnö, och på Väddö upp mot Singö, Grisslehamn och Arholma. I Vaxholm och Norrtälje är det villor, fritidshus och radhus.",
+  "I Storstockholm sträcker sig området från [Solna](/takbyte-solna) och Danderyd i norr till Nacka och Södertälje i söder: Stockholm stad med Södermalm, Östermalm, Kungsholmen och Vasastan; norrort med Solna, Sundbyberg, Danderyd, Sollentuna och Upplands Väsby; nordväst med Järfälla, Upplands-Bro och Sigtuna; västerort med Bromma, Hässelby, Vällingby och Spånga; österut Lidingö, Nacka och Värmdö; sydöst Tyresö, Haninge, Vendelsö, Vega och Nynäshamn; söderut Huddinge, Älvsjö, Enskede, Farsta, Skarpnäck och Skärholmen; och sydväst Ekerö, Botkyrka, Salem och Södertälje.",
+  "Söker du [takbyte i Stockholm](/takbyte-stockholm), [takomläggning i Norrtälje](/takomlaggning-norrtalje), **takbyte i Roslagen** eller **takrenovering på Väddö** börjar vi med en takkontroll på plats. Saknar huset bilväg, berätta var det ligger när du hör av dig, så går vi igenom hur kontrollen kan ordnas. Vi svarar inom 24 timmar."
 ];
 
 /** Samma text utan fetstilsmarkeringen och länksyntaxen ([text](/länk) blir text), för den statiska HTML:en. */

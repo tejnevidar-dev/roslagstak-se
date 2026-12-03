@@ -52,7 +52,7 @@ export const ExtraFaq = ({ extras, path }: { extras: PageExtras; path: string })
     <div className="mx-auto max-w-7xl px-6">
       <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <SectionHeading meta="Vanliga frågor" id="extra-faq-heading" title={extras.faqHeading} />
+          <SectionHeading id="extra-faq-heading" title={extras.faqHeading} />
         </div>
         <div className="lg:col-span-7">
           <Accordion type="single" collapsible className="border-t border-border">

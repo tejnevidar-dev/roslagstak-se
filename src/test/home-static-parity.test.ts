@@ -4,18 +4,15 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
 /**
- * Paritet för startsidans förtroende- och tjänstesektioner (R4): samma text i React-komponenterna (Hero, TrustBar,
- * QuickAccess, Services) och i den förrenderade, statiska HTML:en (scripts/prerender-content.ts). Texten kommer ur
+ * Paritet för startsidans hero och tjänstelista (R4): samma text i React-komponenterna (Hero, Services) och i den förrenderade, statiska HTML:en (scripts/prerender-content.ts). Texten kommer ur
  * src/data/home-sections.ts och services-arrayen i Services.tsx. Testet kontrollerar att varje sträng finns i bådadera,
- * och att rubrikerna har samma nivå och ordning som på sidan.
+ * och att rubrikerna har samma nivå och ordning som på sidan. (Förädling 2026-12-03: TrustBar och QuickAccess är borttagna.)
  */
 vi.mock("@/components/GoogleReviews", () => ({ default: () => null }));
 
 import Hero from "@/components/Hero";
-import TrustBar from "@/components/TrustBar";
-import QuickAccess from "@/components/QuickAccess";
 import Services, { services } from "@/components/Services";
-import { HOME_HERO, HOME_TRUST_ITEMS, HOME_QUICK, HOME_SERVICES_INTRO } from "@/data/home-sections";
+import { HOME_HERO, HOME_SERVICES_INTRO, homeHeroAreasText } from "@/data/home-sections";
 import { prerenderContent } from "../../scripts/prerender-content";
 
 const norm = (t: string) => t.replace(/\s+/g, " ").trim();
@@ -42,26 +39,15 @@ describe("startsidans sektioner: statisk HTML = React", () => {
     {
       namn: "Hero",
       react: () => renderText(createElement(Hero)),
-      strangar: [HOME_HERO.eyebrow, HOME_HERO.text, ...HOME_HERO.chips],
-    },
-    {
-      namn: "TrustBar",
-      react: () => renderText(createElement(TrustBar)),
-      strangar: HOME_TRUST_ITEMS.flatMap((i) => [i.value, i.label]),
-    },
-    {
-      namn: "QuickAccess",
-      react: () => renderText(createElement(QuickAccess)),
-      strangar: [HOME_QUICK.eyebrow, HOME_QUICK.heading, HOME_QUICK.phone, ...HOME_QUICK.cards.flatMap((c) => [c.label, c.title, c.text, c.cta])],
+      strangar: [HOME_HERO.text, "ROT-avdrag på tak", ...HOME_HERO.chips, `${homeHeroAreasText()} ${HOME_HERO.areasLink}`],
     },
     {
       namn: "Services",
       react: () => renderText(createElement(Services)),
       strangar: [
-        HOME_SERVICES_INTRO.eyebrow,
-        `${HOME_SERVICES_INTRO.headingA} ${HOME_SERVICES_INTRO.headingB}`,
+        HOME_SERVICES_INTRO.heading,
         HOME_SERVICES_INTRO.text,
-        ...services.filter((s) => !s.hideOnHome).flatMap((s) => [s.short, s.title, s.description]),
+        ...services.filter((s) => !s.hideOnHome).flatMap((s) => [s.title, s.homeText ?? s.description]),
       ],
     },
   ];
@@ -82,15 +68,13 @@ describe("startsidans sektioner: statisk HTML = React", () => {
       const i = staticParas.indexOf(norm(text));
       return i >= 0 ? page.headingAt?.[i] : undefined;
     };
-    expect(h(HOME_QUICK.heading)).toBe(2);
-    for (const c of HOME_QUICK.cards) expect(h(c.title)).toBe(3);
-    expect(h(`${HOME_SERVICES_INTRO.headingA} ${HOME_SERVICES_INTRO.headingB}`)).toBe(2);
+    expect(h(HOME_SERVICES_INTRO.heading)).toBe(2);
     for (const s of services.filter((x) => !x.hideOnHome)) expect(h(s.title), s.title).toBe(3);
   });
 
-  it("sektionerna ligger i samma ordning som på sidan: hero, förtroende, snabbval, referensjobb, tjänster", () => {
+  it("sektionerna ligger i samma ordning som på sidan: hero, referensjobb, tjänster", () => {
     const pos = (t: string) => staticParas.indexOf(norm(t));
-    const ordning = [HOME_HERO.eyebrow, HOME_TRUST_ITEMS[0].value, HOME_QUICK.heading, "Referensjobb", HOME_SERVICES_INTRO.eyebrow].map(pos);
+    const ordning = [HOME_HERO.text, HOME_HERO.chips[0], "Referensjobb", HOME_SERVICES_INTRO.heading].map(pos);
     expect(ordning.every((p) => p >= 0)).toBe(true);
     expect([...ordning].sort((a, b) => a - b)).toEqual(ordning);
   });

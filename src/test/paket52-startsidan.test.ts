@@ -32,35 +32,33 @@ describe("paket 52: startsidan", () => {
   it("2.1: områdestexterna utan utförda jobb på orter där vi inte har gjort några, utan Finnhamn och utan 'hela'", () => {
     const t = HOME_AREA_SEO_PARAGRAPHS.join("\n") + homeAreaIntroText(7);
     for (const borta of ["takbyte på Blidö", "takrenovering på Ljusterö", "plåttak på Yxlan", "bandtäckning i Danderyd", "plåttak i Bromma", "alla typer av takarbeten", "Finnhamn", "hela Storstockholm", "plåtarbeten", "ö utan bro", "återkopplar"]) expect(t, borta).not.toContain(borta);
-    expect(HOME_AREA_SEO_PARAGRAPHS[0]).toBe("Behöver du en **takläggare i Roslagen** eller [takläggare i Stockholm](/taklaggare-stockholm)? Vi är en takfirma med bas i Norrtälje och tar uppdrag i Roslagen och Storstockholm. Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.");
-    expect(HOME_AREA_SEO_PARAGRAPHS[HOME_AREA_SEO_PARAGRAPHS.length - 1]).toContain("Oavsett om du söker [takbyte i Stockholm](/takbyte-stockholm), [takomläggning i Norrtälje](/takomlaggning-norrtalje), **takbyte i Roslagen** eller **takrenovering på Väddö**, kontakta oss för en kostnadsfri takkontroll.");
+    // Förädling 2026-12-03: stycket omskrivet utan retorisk fråga; samma sökord (fetstil), samma länkar och samma tre utförda orter
+    expect(HOME_AREA_SEO_PARAGRAPHS[0]).toBe("Vi är **takläggare i Roslagen** med bas i Norrtälje och tar också uppdrag som [takläggare i Stockholm](/taklaggare-stockholm). Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.");
+    expect(HOME_AREA_SEO_PARAGRAPHS[HOME_AREA_SEO_PARAGRAPHS.length - 1]).toContain("Söker du [takbyte i Stockholm](/takbyte-stockholm), [takomläggning i Norrtälje](/takomlaggning-norrtalje), **takbyte i Roslagen** eller **takrenovering på Väddö** börjar vi med en takkontroll på plats.");
     // sats efter stoppet (grind 397): J1 högst en gång per sida, så andra meningen i ingressen är struken (långformen står i första områdesstycket)
     expect(homeAreaIntroText(7)).toBe("Vi utför takbyte, takomläggning och takrenovering och tar uppdrag i 7 områden i Roslagen och Storstockholm.");
   });
   it("2.3: hero-texten, om-oss-texten och sektionstexten", () => {
-    expect(HOME_HERO.text).toContain("för villor och bostadsrättsföreningar i Roslagen och Storstockholm.");
+    expect(HOME_HERO.text).toContain("i bostadsrättsföreningar i Roslagen och Storstockholm");
     expect(HOME_HERO.text).not.toMatch(/företag|hela Roslagen/);
     expect(HOME_ABOUT_P1).toContain("Vi arbetar enligt AMA, och du får ett fast pris i offerten.");
     expect(HOME_ABOUT_P1).not.toMatch(/alltid|plåtarbeten/);
     expect(kalla("src/data/home-sections.ts")).not.toContain("svenskt klimat");
-    expect(kalla("src/components/Hero.tsx")).toContain("och Storstockholm —");
     expect(HOME_HERO.chips).toContain("Svar inom 24 timmar");
     expect(HOME_HERO.chips.join("|")).not.toMatch(/24 ?h\b/);
   });
-  it("St1, St3, St5: alt-texten i guideblocket, \"tar uppdrag i\" och \"Taktvätt och takmålning.\"", () => {
-    expect(kalla("src/components/GuidesTeaser.tsx")).toContain('alt="3D-visualisering av ett tak med råspont"');
+  it("St1, St3, St5: guideblocket utan dekorbild och etikett, \"tar uppdrag i\", snabbvalen borta", () => {
+    // Förädling 2026-12-03: 3D-bilden (dekor, inget riktigt jobb) och "Mest läst" är borttagna ur guideblocket
+    expect(kalla("src/components/GuidesTeaser.tsx")).not.toMatch(/3D-visualisering|Mest läst/);
     const t = HOME_AREA_SEO_PARAGRAPHS.join("\n");
-    expect(t).toContain("Längs kusten tar vi uppdrag i Spillersboda, Bergshamra och Svartnö.");
-    expect(t).toContain("Vi tar uppdrag i Stockholm stad och");
+    expect(t).toContain("Längs kusten tar vi uppdrag i Spillersboda, Bergshamra och Svartnö");
+    expect(t).toContain("Stockholm stad med Södermalm");
     expect(t).not.toMatch(/arbetar vi i/);
-    expect(kalla("src/data/home-sections.ts")).toContain('text: "Taktvätt och takmålning.",');
     expect(kalla("src/data/home-sections.ts")).not.toContain("Taktvätt, behandling");
   });
-  it("Li3, Li4, Bi5: 'Var finns vi', 'Kunskap om tak' och bildtexten 'Takbyte på Blidö'", () => {
-    expect(HOME_AREA_INTRO.eyebrow).toBe("Var finns vi");
-    expect(HOME_GUIDES.headingA).toBe("Kunskap om tak");
-    expect(HOME_GUIDES.headingB).toBe("");
-    expect(HOME_ABOUT_CAPTION.text).toBe("Takbyte på Blidö");
-    expect(`${HOME_AREA_INTRO.headingA} ${HOME_AREA_INTRO.headingB}`).toBe("Från Roslagen till Storstockholm.");
+  it("Li3, Li4, Bi5 (förädling 2026-12-03): rubrikerna beskriver innehållet och bildtexten anger plats, tid och material", () => {
+    expect(HOME_AREA_INTRO.heading).toBe("Områden vi arbetar i");
+    expect(HOME_GUIDES.heading).toBe("Guider om tak");
+    expect(HOME_ABOUT_CAPTION.text).toBe("Blidö, sommaren 2026. Svarta betongpannor från Benders.");
   });
 });
