@@ -74,6 +74,9 @@ const Hero = () => {
             className="absolute inset-0 h-full w-full object-cover"
           />
         </picture>
+        {/* opacity 0.99 (osynligt) hindrar Chrome på Windows från att lägga filmen i ett eget hårdvaruplan under sidan
+            ("underlay"): där stansas ett hål i sidan, filmplanet hinner inte med vid scroll och toningen syns mot svart = blå
+            blink (Vidar 2026-12-03, kvar efter två försök). Nu ritas filmen ihop med resten av sidan. */}
         {!reduce && (
           <video
             ref={videoRef}
@@ -83,7 +86,7 @@ const Hero = () => {
             poster={heroDronePoster}
             preload="none"
             aria-hidden="true"
-            className="absolute inset-0 hidden h-full w-full object-cover md:block"
+            className="absolute inset-0 hidden h-full w-full object-cover opacity-[0.99] md:block"
           />
         )}
         {/* Toningen: tät bakom texten (vänster på desktop, hela ytan på mobil), glesare där bilden ska synas. */}
