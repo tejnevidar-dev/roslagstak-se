@@ -126,14 +126,14 @@ const Services = () => {
           </div>
           <div className="col-span-12 lg:col-span-5">
             <p className="max-w-[46ch] text-[1.0625rem] leading-[1.65] text-muted-foreground">{HOME_SERVICES_INTRO.text}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <a href="/offert" className="btn-cta">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="/offert" className="btn-cta whitespace-nowrap">
                 Räkna på ditt tak
                 <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
               </a>
               <a
                 href="tel:0701543639"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 border border-foreground/25 px-6 py-3 text-[1rem] font-semibold text-foreground transition-colors hover:border-foreground"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap border border-foreground/25 px-6 py-3 text-[1rem] font-semibold text-foreground transition-colors hover:border-foreground"
               >
                 <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
                 070-154 36 39
