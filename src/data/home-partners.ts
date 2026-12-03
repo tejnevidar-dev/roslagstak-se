@@ -87,6 +87,6 @@ export const HOME_PARTNERS: HomePartner[] = [
 
 export const HOME_PARTNERS_TEXT = {
   eyebrow: "Leverantörer",
-  heading: "Material vi använder",
+  heading: "Leverantörer vi använder",
   partnersRubrik: "Samarbetspartners",
 };

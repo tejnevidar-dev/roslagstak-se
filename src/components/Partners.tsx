@@ -4,7 +4,7 @@ import { HOME_LEVERANTORER, HOME_PARTNERS, HOME_PARTNERS_TEXT } from "@/data/hom
 /**
  * Leverantörsloggor och samarbetspartners på startsidan (Vidar 2026-12-02). Text och källor i src/data/home-partners.ts.
  * Loggorna är olänkade och dämpade (gråskala) så att raden stöder förtroendet utan att ta fokus från referensjobben.
- * Vidar 2026-12-03: loggorna tillbaka under rubriken "Material vi använder" (ersätter textrutnätet). Inga ord om
+ * Vidar 2026-12-03: loggorna tillbaka (ersätter textrutnätet), rubriken "Leverantörer vi använder". Inga ord om
  * partnerskap, auktorisation eller certifiering i raden.
  */
 const Partners = () => (
