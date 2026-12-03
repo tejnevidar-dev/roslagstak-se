@@ -52,16 +52,10 @@ const ReferenceCases = () => {
   return (
     <section aria-labelledby="referensjobb" className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-12 items-end gap-y-6 lg:gap-8">
-          <div className="col-span-12 lg:col-span-7">
-            <h2 id="referensjobb" className="text-[clamp(1.875rem,1.4rem+1.6vw,2.5rem)] text-foreground">
-              {HOME_REFERENS.heading}
-            </h2>
-          </div>
-          <p className="col-span-12 max-w-[46ch] text-[17px] leading-relaxed text-muted-foreground lg:col-span-5 lg:justify-self-end">
-            {HOME_REFERENS.intro}
-          </p>
-        </div>
+        {/* Ingressen struken på Vidars ord 2026-12-03 ("orelevanta"): rubriken står ensam. */}
+        <h2 id="referensjobb" className="text-[clamp(1.875rem,1.4rem+1.6vw,2.5rem)] text-foreground">
+          {HOME_REFERENS.heading}
+        </h2>
 
         <ul className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
           {cases.map((p) => {

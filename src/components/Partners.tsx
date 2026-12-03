@@ -8,16 +8,10 @@ import { HOME_LEVERANTORER, HOME_PARTNERS, HOME_PARTNERS_TEXT } from "@/data/hom
 const Partners = () => (
   <section aria-labelledby="leverantorer" className="border-y border-border py-16 lg:py-20">
     <div className="mx-auto max-w-7xl px-6">
-      <div className="grid grid-cols-12 items-end gap-y-5 lg:gap-8">
-        <div className="col-span-12 lg:col-span-7">
-          <h2 id="leverantorer" className="max-w-[26ch] text-balance text-[clamp(1.5rem,1.2rem+1vw,1.875rem)] text-foreground">
-            {HOME_PARTNERS_TEXT.heading}
-          </h2>
-        </div>
-        <p className="col-span-12 max-w-[46ch] text-[16px] leading-relaxed text-muted-foreground lg:col-span-5 lg:justify-self-end">
-          {HOME_PARTNERS_TEXT.intro}
-        </p>
-      </div>
+      {/* Ingressen struken på Vidars ord 2026-12-03 ("orelevanta"): rubriken står ensam. */}
+      <h2 id="leverantorer" className="max-w-[26ch] text-balance text-[clamp(1.5rem,1.2rem+1vw,1.875rem)] text-foreground">
+        {HOME_PARTNERS_TEXT.heading}
+      </h2>
 
       {/* Förädling 2026-12-03: loggorna står fritt på bandet, utan rutor runt. Två per rad på mobil, alla fem på en rad på lg. */}
       <ul className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">

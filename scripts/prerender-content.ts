@@ -357,7 +357,7 @@ const homeServiceCards = [
     `${homeHeroAreasText()} ${HOME_HERO.areasLink}`,
   ]);
   // Referensjobb (ReferenceCases.tsx): blocken i samma ordning som sidan; bilden hör till platsetiketten överst i varje kort
-  const refItems: BodyItem[] = [{ h: HOME_REFERENS.heading }, HOME_REFERENS.intro];
+  const refItems: BodyItem[] = [{ h: HOME_REFERENS.heading }];
   const refImagePos: number[] = [];
   for (const c of referensCases) {
     refImagePos.push(refItems.length);

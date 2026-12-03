@@ -24,7 +24,7 @@ const index = (text: string, från = 0) => lista.findIndex((p, i) => i >= från 
 
 describe("startsidans statiska text: övriga sektioner", () => {
   it("referensjobben har rubrik, kort med etiketter och länkar", () => {
-    for (const t of [HOME_REFERENS.heading, HOME_REFERENS.intro, HOME_REFERENS.readMore, HOME_REFERENS.allLink, HOME_REFERENS.nearLink]) expect(lista, t).toContain(t);
+    for (const t of [HOME_REFERENS.heading, HOME_REFERENS.readMore, HOME_REFERENS.allLink, HOME_REFERENS.nearLink]) expect(lista, t).toContain(t);
     for (const slug of HOME_REFERENS_ORDER) {
       const c = projectTexts.find((p) => p.slug === slug)!;
       for (const t of [c.locationName, c.title, c.serviceName, c.material, c.metaDescription ?? c.summary, ...(c.area ? [c.area] : []), ...(c.period ? [c.period] : [])]) expect(lista, `${slug}: ${t}`).toContain(t);

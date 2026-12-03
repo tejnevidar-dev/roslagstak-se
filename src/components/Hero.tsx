@@ -41,12 +41,25 @@ const Hero = () => {
     };
     start();
     mq.addEventListener("change", start);
-    return () => mq.removeEventListener("change", start);
+    /* Filmen pausas när heron är ur bild (Vidar 2026-12-03: hack och blå blink vid scroll). Avkodningen tar då inga resurser
+       medan resten av sidan scrollas, och spelningen fortsätter när heron syns igen. */
+    const io = new IntersectionObserver(([e]) => {
+      if (!v.src) return;
+      if (e.isIntersecting) v.play().catch(() => undefined);
+      else v.pause();
+    });
+    io.observe(v);
+    return () => {
+      mq.removeEventListener("change", start);
+      io.disconnect();
+    };
   }, [reduce]);
 
   return (
     <section className="relative isolate overflow-hidden bg-primary text-white" aria-label="Huvudsektion">
-      <figure className="absolute inset-0 -z-10 m-0">
+      {/* Bakgrunden (bild, film, toning) i ett eget lager som flyttas i ett stycke vid scroll, så att inget lager tappas och heron
+          blinkar navy igenom. */}
+      <figure className="absolute inset-0 -z-10 m-0 [backface-visibility:hidden] [transform:translateZ(0)]">
         <picture>
           <source type="image/avif" srcSet={heroPosterSrcSet.avif} sizes={heroPosterSrcSet.sizes} />
           <source type="image/webp" srcSet={heroPosterSrcSet.webp} sizes={heroPosterSrcSet.sizes} />

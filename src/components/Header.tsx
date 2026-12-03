@@ -94,15 +94,20 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
   const light = false;
 
   useEffect(() => {
-    const onScroll = () => {
+    const las = () => {
+      raf = 0;
       const y = window.scrollY;
       setScrolled(y > 40);
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, y / max) : 0);
+      /* Avrundat till hela promille: React ritar bara om sidhuvudet när stapeln faktiskt flyttar sig. */
+      setProgress(max > 0 ? Math.round(Math.min(1, y / max) * 1000) / 1000 : 0);
     };
-    /* Första avläsningen efter målning (rAF), inte direkt i effekten: scrollHeight tvingar annars fram en fullständig layout av en
-       sida som React just har byggt (ca 160 ms på mobil i Lighthouse). Resultatet är detsamma. */
-    const raf = requestAnimationFrame(onScroll);
+    /* Högst en avläsning per bildruta (rAF): scrollhändelser kommer tätare än skärmen ritas, och varje avläsning av scrollHeight
+       kan tvinga fram en layout (hack vid scroll, Vidar 2026-12-03). Första avläsningen sker också efter målning. */
+    let raf = requestAnimationFrame(las);
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(las);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);

@@ -65,8 +65,10 @@ describe("paket 51a: /projekt och 'med kundens samtycke'", () => {
     expect(readFileSync("src/pages/ProjectsPage.tsx", "utf8")).toContain('text="Här visar vi jobb vi har utfört, med kundens samtycke. Riktiga bilder, riktiga material."');
   });
 
-  it("samtycket står kvar ordagrant på de fem ställena (belagt i jobbens faktafiler, Vidar som källa)", () => {
-    expect(JSON.stringify(HOME_REFERENS)).toContain("Alla tre är utförda av RoslagsTak och visas med kundens samtycke.");
+  // Startsidans ingress ("Alla tre är utförda av RoslagsTak och visas med kundens samtycke.") struken på Vidars ord 2026-12-03.
+  // Samtycket står kvar på /projekt och på de tre jobbsidorna.
+  it("samtycket står kvar ordagrant på de fyra ställena (belagt i jobbens faktafiler, Vidar som källa)", () => {
+    expect(JSON.stringify(HOME_REFERENS)).not.toContain("kundens samtycke");
     expect(JSON.stringify(projectTexts).split("och bilderna publiceras med kundens samtycke").length - 1).toBe(3);
     expect(JSON.stringify(projectTexts)).toContain("publiceras med kundens samtycke, även på startsidan.");
   });
