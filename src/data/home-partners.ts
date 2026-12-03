@@ -68,23 +68,6 @@ export const HOME_LEVERANTORER: HomeLeverantor[] = [
   },
 ];
 
-/**
- * Juristen 2026-12-03 (fortroende-granskning-2026-12-03.md punkt 4) och Vidars beslut 22: inga loggor utan skriftligt
- * tillstånd från varumärket (webb, färg eller gråskala, placering). Tills tillstånd finns nämns materialen som ord i en
- * saklig lista. Bygghandel och avfall nämns inte här. HOME_LEVERANTORER ovan visas inte längre; filerna i public/loggor
- * ligger kvar (live-URL:er, radering kräver Vidars OK).
- */
-export interface HomeMaterial {
-  namn: string;
-  vad: string;
-}
-
-export const HOME_MATERIAL: HomeMaterial[] = [
-  { namn: "Benders", vad: "Takpannor" },
-  { namn: "MATAKI", vad: "Underlagstak, som standard Haloten PRO eller Haloten STEEL" },
-  { namn: "Lindab", vad: "Plåt och takavvattning" },
-];
-
 export const HOME_PARTNERS: HomePartner[] = [
   {
     namn: "Kompentra",
