@@ -38,7 +38,6 @@ const LayerIntro = () => (
   <section className="relative border-b border-border bg-secondary py-20 md:py-28" aria-labelledby="layers-heading">
     <div className="mx-auto max-w-5xl px-6">
       <SectionHeading
-        meta="Konstruktion"
         title="Ett tak byggs upp i sju lager"
         intro="Ett tak är inte ett skikt utan flera. Ordningen är underlag, läkt, takmaterial och plåtdetaljer."
         id="layers-heading"

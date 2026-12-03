@@ -68,7 +68,6 @@ const out = `/**
  * Visas som extra avsnitt under tjänstesidans nuvarande innehåll. Titel, meta och H1 rörs inte.
  */
 export type ServiceExtra = {
-  eyebrow: string;
   heading: string;
   intro: string;
   sections: { heading: string; text: string }[];
@@ -78,7 +77,6 @@ export const serviceExtra: Record<string, ServiceExtra> = {
 ${entries
   .map(
     (e) => `  ${js(e.slug === "platarbeten" ? "platarbeten" : e.slug)}: {
-    eyebrow: "Fördjupning",
     heading: ${js(e.heading)},
     intro: ${js(e.intro)},
     sections: [

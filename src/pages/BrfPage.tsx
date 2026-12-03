@@ -410,7 +410,6 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         <section className="border-y border-border bg-secondary py-24 md:py-32" aria-labelledby="brf-process-heading">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-              <p className="rule-label mb-6">{BRF_PROCESS.eyebrow}</p>
               <h2
                 id="brf-process-heading"
                 className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -440,9 +439,6 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         {/* Två sätt att arbeta */}
         <section className="border-b border-border bg-background py-24 md:py-32" aria-labelledby="brf-offer-heading">
           <div className="mx-auto max-w-7xl px-6">
-            <p className="rule-label mb-6">
-              {BRF_OFFER.eyebrow}
-            </p>
             <h2
               id="brf-offer-heading"
               className="max-w-[22ch] font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -495,7 +491,6 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         <section className="bg-background py-24 md:py-32" aria-labelledby="brf-economy-heading">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="rule-label mb-6">{BRF_ECONOMY.eyebrow}</p>
               <h2
                 id="brf-economy-heading"
                 className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -514,7 +509,6 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         {/* Boende */}
         <section className="border-y border-border bg-secondary py-24 md:py-32" aria-labelledby="brf-residents-heading">
           <div className="mx-auto max-w-7xl px-6">
-            <p className="rule-label mb-6">{BRF_RESIDENTS.eyebrow}</p>
             <h2
               id="brf-residents-heading"
               className="max-w-[24ch] font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -539,7 +533,6 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
         <section id="forfragan" className="scroll-mt-24 bg-background py-24 md:py-32" aria-labelledby="brf-form-heading">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="rule-label mb-6">{BRF_FORM.eyebrow}</p>
               <h2
                 id="brf-form-heading"
                 className="font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"

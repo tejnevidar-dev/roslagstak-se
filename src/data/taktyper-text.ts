@@ -3,7 +3,7 @@
  * scripts/prerender-content.ts (statisk HTML), så att besökaren och sökmotorn får samma ord (AD4). Ändra texten här.
  * Sidans H1 och hero-text (PageHero) rörs inte.
  */
-export const ROOF_TYPES_HEADING = { meta: "Materialbibliotek", titleA: "Taktyper —", titleB: "material och pris" };
+export const ROOF_TYPES_HEADING = { titleA: "Taktyper —", titleB: "material och pris" };
 export const ROOF_TYPES_INTRO = {
   before: "Öppna en taktyp för att läsa mer om materialet. ",
   link: "Boka kostnadsfri takkontroll",
@@ -32,7 +32,6 @@ export const roofPriceText = (stallning: string, rotForbehall: string) =>
   `Riktpriserna är efter ROT-avdrag och inkl. moms och gäller material och arbete. ${stallning} Exakt pris beror på takets storlek, lutning och underlagets skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll. ${rotForbehall}`;
 
 export const ISLAND_TEXT = {
-  eyebrow: "Skärgården",
   heading: "Tak i skärgården",
   highlights: [
     { title: "Uppdrag i skärgården", description: "Vi tar uppdrag i Roslagen och Storstockholm." },

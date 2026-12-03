@@ -17,7 +17,6 @@ const IslandSpecialist = () => {
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-14 max-w-3xl lg:mb-20">
-          <p className="rule-label mb-6">{ISLAND_TEXT.eyebrow}</p>
           <h2 id="island-heading" className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
             {ISLAND_TEXT.heading}
           </h2>

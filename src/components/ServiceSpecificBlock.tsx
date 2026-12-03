@@ -11,10 +11,9 @@ const sectionCls = "border-t border-border bg-background py-20 lg:py-24";
 const colHeadCls = "text-[0.875rem] font-semibold text-muted-foreground";
 
 /** Rubrikhuvud som delas av alla blocktyper. */
-const BlockHead = ({ eyebrow, heading, intro }: { eyebrow: string; heading: string; intro: string }) => (
+const BlockHead = ({ heading, intro }: { heading: string; intro: string }) => (
   <div className="max-w-3xl">
-    <p className="rule-label">{eyebrow}</p>
-    <h2 className="mt-5 text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
+    <h2 className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
       {heading}
     </h2>
     <p className="mt-5 max-w-[68ch] text-[1.0625rem] leading-[1.7] text-muted-foreground">{intro}</p>
@@ -31,7 +30,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
     return (
       <section className={sectionCls}>
         <div className="mx-auto max-w-7xl px-6">
-          <BlockHead eyebrow={block.eyebrow} heading={block.heading} intro={block.intro} />
+          <BlockHead heading={block.heading} intro={block.intro} />
 
           <div className="mt-12 overflow-x-auto">
             <table className="w-full min-w-[42rem] border-collapse border-t-2 border-foreground text-left">
@@ -79,7 +78,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
     return (
       <section className={sectionCls}>
         <div className="mx-auto max-w-7xl px-6">
-          <BlockHead eyebrow={block.eyebrow} heading={block.heading} intro={block.intro} />
+          <BlockHead heading={block.heading} intro={block.intro} />
 
           <ul className="mt-12 border-t-2 border-foreground">
             <li className={`hidden border-b border-foreground py-3 lg:grid lg:grid-cols-[1fr_1fr_1fr] lg:gap-8 ${colHeadCls}`}>
@@ -110,7 +109,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
     return (
       <section className={sectionCls}>
         <div className="mx-auto max-w-7xl px-6">
-          <BlockHead eyebrow={block.eyebrow} heading={block.heading} intro={block.intro} />
+          <BlockHead heading={block.heading} intro={block.intro} />
 
           <ul className="mt-12 border-t-2 border-foreground">
             <li className={`hidden border-b border-foreground py-3 lg:grid lg:grid-cols-[1fr_1fr] lg:gap-8 ${colHeadCls}`}>
@@ -146,7 +145,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
     return (
       <section className={sectionCls}>
         <div className="mx-auto max-w-7xl px-6">
-          <BlockHead eyebrow={block.eyebrow} heading={block.heading} intro={block.intro} />
+          <BlockHead heading={block.heading} intro={block.intro} />
 
           <ol className="mt-12 grid border-t-2 border-foreground md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
             {block.steps.map((s) => (
@@ -166,7 +165,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
     return (
       <section className={sectionCls}>
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <BlockHead eyebrow={block.eyebrow} heading={block.heading} intro={block.intro} />
+          <BlockHead heading={block.heading} intro={block.intro} />
 
           <div className={`grid gap-x-12 gap-y-10 ${block.groups.length > 1 ? "sm:grid-cols-2" : "max-w-2xl"}`}>
             {block.groups.map((g) => (
@@ -193,7 +192,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
   return (
     <section className={sectionCls}>
       <div className="mx-auto max-w-7xl px-6">
-        <BlockHead eyebrow={block.eyebrow} heading={block.heading} intro={block.intro} />
+        <BlockHead heading={block.heading} intro={block.intro} />
 
         <ol className="mt-12 grid border-t-2 border-foreground md:grid-cols-2 lg:grid-cols-4">
           {block.periods.map((p) => (

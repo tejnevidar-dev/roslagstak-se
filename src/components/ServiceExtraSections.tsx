@@ -9,7 +9,7 @@ const ServiceExtraSections = ({ extra }: { extra: ServiceExtra }) => (
   <section className="border-t border-border bg-background py-20 lg:py-24" aria-labelledby="service-extra-heading">
     <div className="mx-auto max-w-7xl px-6">
       <div className="max-w-3xl">
-      <SectionHeading meta={extra.eyebrow} id="service-extra-heading" title={extra.heading} intro={extra.intro} />
+      <SectionHeading id="service-extra-heading" title={extra.heading} intro={extra.intro} />
       <div className="mt-10 space-y-8">
         {extra.sections.map((s) => (
           <div key={s.heading}>

@@ -11,7 +11,6 @@ export const QUOTE_PAGE = {
 
 /** Konfiguratorns rubrikdel och förvalda läge ("Konfigurera själv"); rådgivningsflikens texter visas först efter ett klick. */
 export const QUOTE_CONFIG = {
-  eyebrow: "Offert",
   heading: "Hur vill du ha hjälp?",
   intro: "Välj mellan att beskriva ditt tak själv eller bli kontaktad av en av våra säljare. Vi svarar inom 24 timmar.",
   bannerTitle: "Beskriv ditt tak",
@@ -23,7 +22,6 @@ export const QUOTE_CONFIG = {
 };
 
 export const FREE_CONSULT = {
-  eyebrow: "Kostnadsfri takkontroll",
   heading: "Osäker på taktyp? Vi hjälper dig att välja rätt.",
   text: "Du behöver inte vara expert på tak. Ring oss eller skicka en förfrågan — vi går igenom vilken taktyp som passar just ditt hus, oavsett om det ligger på en ö eller längs kusten.",
   items: [

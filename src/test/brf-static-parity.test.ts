@@ -19,11 +19,9 @@ const gemensamma = [
   BRF_INTRO.heading,
   BRF_INTRO.text,
   ...BRF_INTRO.items.flat(),
-  BRF_PROCESS.eyebrow,
   BRF_PROCESS.heading,
   BRF_PROCESS.intro,
   ...BRF_STEPS.flatMap((s) => [s.title, s.text]),
-  BRF_OFFER.eyebrow,
   BRF_OFFER.heading,
   BRF_OFFER.replace.title,
   BRF_OFFER.replace.text,
@@ -33,13 +31,10 @@ const gemensamma = [
   BRF_OFFER.check.text,
   ...BRF_OFFER.check.items,
   BRF_OFFER.check.link,
-  BRF_ECONOMY.eyebrow,
   BRF_ECONOMY.heading,
   ...BRF_ECONOMY.paragraphs,
-  BRF_RESIDENTS.eyebrow,
   BRF_RESIDENTS.heading,
   ...BRF_BOENDE.flatMap((b) => [b.title, b.text]),
-  BRF_FORM.eyebrow,
   BRF_FORM.heading,
   BRF_FORM.text,
   `${BRF_FORM.areaText} ${BRF_FORM.areaLink}`,
@@ -54,9 +49,15 @@ describe("BRF-sidornas statiska text", () => {
     expect(page.intro).toContain("Vi arbetar i Storstockholm och Roslagen.");
     const lista = page.paragraphs;
     for (const t of [brfEyebrow(), BRF_PLACES_HEADING, ...gemensamma]) expect(lista, t.slice(0, 50)).toContain(t);
-    const ordning = [BRF_HERO_CAPTION, BRF_INTRO.heading, BRF_PROCESS.eyebrow, BRF_OFFER.eyebrow, BRF_ECONOMY.eyebrow, BRF_RESIDENTS.eyebrow, BRF_FORM.eyebrow, BRF_PLACES_HEADING].map((t) => lista.indexOf(t));
+    const ordning = [BRF_HERO_CAPTION, BRF_INTRO.heading, BRF_PROCESS.heading, BRF_OFFER.heading, BRF_ECONOMY.heading, BRF_RESIDENTS.heading, BRF_FORM.text, BRF_PLACES_HEADING].map((t) => lista.indexOf(t)); // BRF_FORM.heading är också länktext i BRF_OFFER, därför löptexten
     expect(ordning.every((i) => i >= 0)).toBe(true);
     expect([...ordning].sort((a, b) => a - b)).toEqual(ordning);
+  });
+
+  it("avsnittsetiketterna är borta, bara heroetiketten med orten står kvar (Vidar: högst en etikett per sida)", () => {
+    for (const k of [BRF_PROCESS, BRF_OFFER, BRF_ECONOMY, BRF_RESIDENTS, BRF_FORM]) expect("eyebrow" in k).toBe(false);
+    const lista = prerenderContent("/brf")!.paragraphs;
+    for (const t of ["Processen", "Tjänster för föreningen", "Planering och ekonomi", "För de boende", "Kom igång"]) expect(lista).not.toContain(t);
   });
 
   it("varje /brf/<ort> har alla block och ortens avsnitt", () => {

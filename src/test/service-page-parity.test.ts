@@ -63,7 +63,7 @@ const renderedHeadingList = (slug: string): string[] => {
 };
 
 // Omdömesbandet (GoogleReviews) är mockat till null här men står i den statiska HTML:en (AG1, paket 21): tas bort ur jämförelsen, och testet tjanstesidor-static-parity kontrollerar det.
-const OMDOMESBAND = new Set([GOOGLE_REVIEWS_TEXT.bandEyebrow, GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress].map(norm));
+const OMDOMESBAND = new Set([GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress].map(norm));
 
 describe("tjänstesidornas spegling mot synlig text", () => {
   for (const { slug } of services) {

@@ -4,7 +4,6 @@
  * Visas som extra avsnitt under tjänstesidans nuvarande innehåll. Titel, meta och H1 rörs inte.
  */
 export type ServiceExtra = {
-  eyebrow: string;
   heading: string;
   intro: string;
   sections: { heading: string; text: string }[];
@@ -12,7 +11,6 @@ export type ServiceExtra = {
 
 export const serviceExtra: Record<string, ServiceExtra> = {
   "platarbeten": {
-    eyebrow: "Fördjupning",
     heading: "Dubbelfalsat plåttak",
     intro: "Dubbelfalsat plåttak, även kallat bandtäckning, är den klassiska formen av plåttak: långa plåtbanor som fogas ihop genom att kanterna viks samman, utan en enda synlig skruv genom taket. Resultatet är ett stramt och rent tak, som kräver mer hantverk än skruvad profilplåt.",
     sections: [
@@ -30,7 +28,6 @@ export const serviceExtra: Record<string, ServiceExtra> = {
     ],
   },
   "tegeltak": {
-    eyebrow: "Fördjupning",
     heading: "Lertegel",
     intro: "Lertegel är det klassiska tegeltaket: pannor av bränd lera som har använts på svenska hus i generationer. Materialet åldras med patina och ger taket ett levande, traditionellt uttryck, men det är tungt och ställer krav på både takstolar och underlag.",
     sections: [

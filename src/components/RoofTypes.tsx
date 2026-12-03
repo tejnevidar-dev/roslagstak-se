@@ -88,7 +88,6 @@ const RoofTypes = () => {
     <section id="taktyper" className="border-b border-border bg-warm py-24 md:py-36" aria-labelledby="rooftypes-heading">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
-          meta={ROOF_TYPES_HEADING.meta}
           id="rooftypes-heading"
           title={<>{ROOF_TYPES_HEADING.titleA} <span className="text-accent">{ROOF_TYPES_HEADING.titleB}</span></>}
           intro={

@@ -16,12 +16,21 @@ describe("/offert: statisk text", () => {
   it("har sidans, konfiguratorns och rådgivningens block samt omdömesbandet", () => {
     const lista = prerenderContent("/offert")!.paragraphs;
     const förväntat = [
-      QUOTE_PAGE.eyebrow, QUOTE_PAGE.text, QUOTE_CONFIG.eyebrow, QUOTE_CONFIG.heading, QUOTE_CONFIG.intro, QUOTE_CONFIG.bannerTitle, QUOTE_CONFIG.bannerText,
-      QUOTE_CONFIG.finePrintConfigure, `${QUOTE_CONFIG.privacy} ${QUOTE_CONFIG.privacyLink}.`, FREE_CONSULT.eyebrow, FREE_CONSULT.heading, FREE_CONSULT.text,
-      ...FREE_CONSULT.items.flatMap((i) => [i.title, ...(i.text ? [i.text] : [])]), // C1 (S3): punkt 01 har ingen löptext GOOGLE_REVIEWS_TEXT.bandEyebrow, GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress,
+      QUOTE_PAGE.eyebrow, QUOTE_PAGE.text, QUOTE_CONFIG.heading, QUOTE_CONFIG.intro, QUOTE_CONFIG.bannerTitle, QUOTE_CONFIG.bannerText,
+      QUOTE_CONFIG.finePrintConfigure, `${QUOTE_CONFIG.privacy} ${QUOTE_CONFIG.privacyLink}.`, FREE_CONSULT.heading, FREE_CONSULT.text,
+      ...FREE_CONSULT.items.flatMap((i) => [i.title, ...(i.text ? [i.text] : [])]), // C1 (S3): punkt 01 har ingen löptext GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress,
       QUOTE_PAGE.relatedTitle, RELATED_LINKS_INTRO,
     ];
     for (const t of förväntat) expect(lista, t.slice(0, 50)).toContain(t);
+  });
+
+  it("har bara heroetiketten: konfiguratorns, rådgivningens och omdömesbandets etiketter är borta", () => {
+    const lista = prerenderContent("/offert")!.paragraphs;
+    expect(lista.filter((p) => p === QUOTE_PAGE.eyebrow)).toHaveLength(1);
+    expect(lista).not.toContain("Kostnadsfri takkontroll");
+    expect(lista).not.toContain("Omdömen");
+    expect("eyebrow" in QUOTE_CONFIG).toBe(false);
+    expect("eyebrow" in FREE_CONSULT).toBe(false);
   });
 });
 

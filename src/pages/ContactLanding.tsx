@@ -91,9 +91,6 @@ const ContactLanding = () => {
         {/* Hero */}
         <section className="border-b border-border bg-secondary">
           <div className="mx-auto max-w-7xl px-6 pb-14 pt-14 md:pb-20 md:pt-20">
-            <p className="rule-label mb-6">
-              Kostnadsfri takkontroll
-            </p>
             <h1 className="max-w-[20ch] text-balance text-[clamp(2.25rem,1.5rem+3vw,4rem)] text-foreground">
               Boka kostnadsfri takkontroll
             </h1>

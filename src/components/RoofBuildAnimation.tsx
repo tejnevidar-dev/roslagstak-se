@@ -161,7 +161,6 @@ const RoofBuildAnimation = () => {
         <div className="mb-12 grid items-end gap-8 lg:mb-16 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <SectionHeading
-              meta="Metodik"
               title="Så byggs taket upp, lager för lager"
               intro="Följ ett komplett takbyte lager för lager."
             />

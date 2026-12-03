@@ -157,10 +157,6 @@ const ServiceDetail = () => {
         <section className="bg-background pb-16 pt-12 lg:pb-20 lg:pt-16">
           <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
             <div className="flex flex-col gap-4 lg:gap-8">
-              <p className="rule-label">
-                {SERVICE_COPY.heroEyebrow}
-              </p>
-
               <h1 className="max-w-[18ch] text-balance text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)] text-foreground">
                 {meta.h1Namn ?? service.title}{meta.h1Sep}
                 {meta.accentLine && (
@@ -288,10 +284,7 @@ const ServiceDetail = () => {
           <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1.9fr_1fr] lg:gap-20">
             <div className="space-y-16">
               <Reveal>
-                <p className="rule-label">
-                  {SERVICE_COPY.specEyebrow}
-                </p>
-                <h2 className="mt-6 max-w-[24ch] text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
+                <h2 className="max-w-[24ch] text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
                   {meta.specHeading}
                 </h2>
                 <p className="mt-8 max-w-[56ch] text-[1.25rem] font-medium leading-[1.55] text-foreground">
@@ -382,10 +375,7 @@ const ServiceDetail = () => {
         {slug === "platarbeten" && (
           <section id="falsat" className="scroll-mt-24 border-b border-border bg-background py-20 lg:py-28">
             <div className="mx-auto max-w-3xl px-6">
-              <p className="rule-label">
-                {SERVICE_COPY.falsat.eyebrow}
-              </p>
-              <h2 className="mt-5 text-balance text-[clamp(1.6rem,1.3rem+1.2vw,2.25rem)] text-foreground">
+              <h2 className="text-balance text-[clamp(1.6rem,1.3rem+1.2vw,2.25rem)] text-foreground">
                 {SERVICE_COPY.falsat.heading}
               </h2>
               <p className="mt-4 text-[1.0625rem] leading-[1.7] text-muted-foreground">
@@ -400,10 +390,7 @@ const ServiceDetail = () => {
           <div className="mx-auto max-w-7xl px-6">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div className="max-w-xl">
-                <p className="rule-label">
-                  {SERVICE_COPY.scopeEyebrow}
-                </p>
-                <h2 className="mt-5 text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
+                <h2 className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
                   {SERVICE_COPY.scopeHeading}
                 </h2>
               </div>
@@ -442,11 +429,8 @@ const ServiceDetail = () => {
           </div>
           <div className="border-b border-border">
             <div className="mx-auto w-full max-w-7xl px-6 py-10 lg:py-14">
-              <p className="rule-label">
-                {SERVICE_COPY.craftEyebrow}
-              </p>
               {meta.craftLine && (
-                <p className="mt-5 max-w-2xl display text-balance text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] leading-[1.2] text-foreground">
+                <p className="max-w-2xl display text-balance text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] leading-[1.2] text-foreground">
                   {meta.craftLine}
                 </p>
               )}
@@ -461,16 +445,13 @@ const ServiceDetail = () => {
         {/* Bra att veta — faktarutor */}
         <section className="bg-background py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-6">
-            <p className="rule-label">
-              {SERVICE_COPY.goodToKnowEyebrow}
-            </p>
             {PRIS_SOM_AVSNITT.includes(service.slug) && (
-              <div id="pris" className="mt-12 max-w-3xl scroll-mt-28">
+              <div id="pris" className="max-w-3xl scroll-mt-28">
                 <h2 className="text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">{goodToKnowBoxes(service.slug)[0].t}</h2>
                 <p className="mt-3 text-[1.0625rem] leading-[1.7] text-muted-foreground">{goodToKnowBoxes(service.slug)[0].d}</p>
               </div>
             )}
-            <div className={`mt-12 grid border-t-2 border-foreground md:gap-x-10 ${PRIS_SOM_AVSNITT.includes(service.slug) ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+            <div className={`grid border-t-2 border-foreground md:gap-x-10 ${PRIS_SOM_AVSNITT.includes(service.slug) ? "mt-12 md:grid-cols-2" : "md:grid-cols-3"}`}>
               {goodToKnowBoxes(service.slug).slice(PRIS_SOM_AVSNITT.includes(service.slug) ? 1 : 0).map((f, i) => (
                 <div key={f.t} id={i === 0 && !PRIS_SOM_AVSNITT.includes(service.slug) ? "pris" : undefined} className="scroll-mt-28 border-b border-border py-6">
                   <h3 className="text-[1.125rem] text-foreground">{f.t}</h3>
@@ -538,10 +519,7 @@ const ServiceDetail = () => {
         {/* Relaterat innehåll */}
         <section className="bg-background py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-6">
-            <p className="rule-label">
-              {SERVICE_COPY.relatedEyebrow}
-            </p>
-            <h2 className="mt-5 max-w-xl text-balance text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">
+            <h2 className="max-w-xl text-balance text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">
               {SERVICE_COPY.relatedHeading}
             </h2>
             <ul className="mt-10 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">

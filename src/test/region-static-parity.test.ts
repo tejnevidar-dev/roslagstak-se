@@ -12,7 +12,7 @@ describe("regionsidor: statisk text", () => {
     const saknas: string[] = [];
     for (const slug of Object.values(regionSlugs)) {
       const lista = prerenderContent(`/omraden/${slug}`)?.paragraphs ?? [];
-      for (const t of [GOOGLE_REVIEWS_TEXT.bandEyebrow, GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress, REGION_PAGE_TEXT.nextTitle, REGION_PAGE_TEXT.nextIntro, REGION_PAGE_TEXT.allRegionsLink]) {
+      for (const t of [GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress, REGION_PAGE_TEXT.nextTitle, REGION_PAGE_TEXT.nextIntro, REGION_PAGE_TEXT.allRegionsLink]) {
         if (!lista.includes(t)) saknas.push(`${slug}: ${t.slice(0, 40)}`);
       }
     }

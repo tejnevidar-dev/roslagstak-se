@@ -15,8 +15,8 @@ import { prerenderContent } from "../../scripts/prerender-content";
 const kalla = (f: string) => readFileSync(f, "utf8");
 
 describe("paket 57: Innehålls efterläsning E1-E5", () => {
-  it("E1: konfiguratorns etikett är 'Offert' i React och i serverns HTML på /offert", () => {
-    expect(QUOTE_CONFIG.eyebrow).toBe("Offert");
+  it("E1: konfiguratorn har ingen etikett längre (högst en per sida) och 'Offert & Rådgivning' är borta från /offert", () => {
+    expect("eyebrow" in QUOTE_CONFIG).toBe(false);
     const t = prerenderContent("/offert")!.paragraphs.join("\n");
     expect(t).not.toContain("Offert & Rådgivning");
   });

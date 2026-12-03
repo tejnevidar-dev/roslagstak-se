@@ -26,7 +26,7 @@ describe("takproblem och priser: statisk text", () => {
     const lista = prerenderContent("/priser")?.paragraphs ?? [];
     const förväntat = [
       PRICES_PAGE_TEXT.eyebrow, PRICES_PAGE_TEXT.faqHeading, PRICES_PAGE_TEXT.ctaHeading, PRICES_PAGE_TEXT.ctaText, PRICES_PAGE_TEXT.relatedTitle, RELATED_LINKS_INTRO,
-      GOOGLE_REVIEWS_TEXT.bandEyebrow, GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress,
+      GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress,
       ...priceData.flatMap((c) => [c.category, ...c.items.flatMap((i) => [i.name, i.description.trim(), i.priceRange])]),
       ...priceFaqs.map((f) => f.question),
     ];

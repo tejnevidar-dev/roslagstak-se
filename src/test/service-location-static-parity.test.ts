@@ -19,7 +19,7 @@ describe("tjänst × ort och material × ort: statisk text", () => {
       const förväntat = [
         T.relatedHeading(c.prep, c.locationName), T.asideHeading, T.asideText(c.serviceName, c.prep, c.locationName), T.uspHeading, ...T.usps(c.serviceSlug),
         ...(harGrannar ? [T.nearbyHeading(c.serviceName)] : []), T.allLocationsHeading(c.serviceName),
-        GOOGLE_REVIEWS_TEXT.bandEyebrow, GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress,
+        GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress,
       ];
       for (const t of förväntat) if (!lista.includes(t)) saknas.push(`${c.url}: ${t.slice(0, 40)}`);
     }

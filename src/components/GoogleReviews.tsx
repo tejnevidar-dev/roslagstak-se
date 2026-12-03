@@ -76,10 +76,7 @@ const GoogleReviews = ({
       >
         <div className="mx-auto grid max-w-7xl grid-cols-12 items-end gap-y-8 px-6 lg:gap-10">
           <div className="col-span-12 lg:col-span-7">
-            <p className="rule-label">
-              {GOOGLE_REVIEWS_TEXT.bandEyebrow}
-            </p>
-            <h2 className="mt-5 max-w-[28ch] text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
+            <h2 className="max-w-[28ch] text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
               {title}
             </h2>
             <p className="mt-5 max-w-[58ch] text-[1.0625rem] leading-[1.7] text-muted-foreground">
@@ -104,10 +101,7 @@ const GoogleReviews = ({
 
   return (
     <div className={`border-t-2 border-accent bg-secondary p-6 md:p-10 ${className}`}>
-      <span className="rule-label">
-        Läs våra omdömen på Google
-      </span>
-      <h2 className="mt-5 text-balance text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">{title}</h2>
+      <h2 className="text-balance text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">{title}</h2>
       <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">{text}</p>
       <ReviewCards />
       <a

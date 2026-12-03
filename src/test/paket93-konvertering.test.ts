@@ -78,7 +78,7 @@ describe("paket 93: /tjanster/takomlaggning (T2, T3, T4, T5), T1 orörd", () => 
     expect(serviceMeta.takrenovering.craftLine.length).toBeGreaterThan(10);
   });
   it("T5 i React och serverns HTML: raden ritas bara när den har text (inget tomt stycke), och den finns i banderollen", () => {
-    expect(kalla("src/pages/ServiceDetail.tsx")).toMatch(/\{meta\.craftLine && \(\s*<p className="mt-5 max-w-2xl/);
+    expect(kalla("src/pages/ServiceDetail.tsx")).toMatch(/\{meta\.craftLine && \(\s*<p className="max-w-2xl/); // etiketten ovanför är borta (högst en per sida), så ingen toppmarginal
     expect(kalla("src/data/service-page.ts")).toContain("...(meta.craftLine ? [meta.craftLine] : []),");
     expect(prerenderContent("/tjanster/takomlaggning")!.paragraphs.every((p) => typeof p !== "string" || p.trim() !== "")).toBe(true);
   });

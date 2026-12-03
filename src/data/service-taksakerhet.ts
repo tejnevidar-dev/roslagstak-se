@@ -63,7 +63,6 @@ export const taksakerhetBlocks = {
   ],
   block: {
     kind: "checklist" as const,
-    eyebrow: "Bra att veta",
     heading: "Regler och vanliga frågor",
     intro: "Vilka krav som gäller för ditt hus beror på huset, på när det byggdes och på vad som ska göras.",
     groups: [

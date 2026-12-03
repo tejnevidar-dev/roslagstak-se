@@ -11,7 +11,6 @@ const FreeConsultation = () => {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
-              meta={FREE_CONSULT.eyebrow}
               id="consultation-heading"
               title={FREE_CONSULT.heading}
               intro={FREE_CONSULT.text}

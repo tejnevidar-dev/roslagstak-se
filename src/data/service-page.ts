@@ -307,7 +307,6 @@ export const serviceDetails: Record<string, { longDesc: string; benefits: string
 const CAPTION_OWN_JOB_SLUGS: readonly string[] = ["takomlaggning"];
 
 export const SERVICE_COPY = {
-  heroEyebrow: "Tjänstebeskrivning / Roslagen",
   takkontrollLink: "Boka kostnadsfri takkontroll",
   chipUtforande: "10 års utförandegaranti",
   chipTatskikt: "30 års produktgaranti från MATAKI på underlagstaket, som standard",
@@ -316,7 +315,6 @@ export const SERVICE_COPY = {
   offertButton: "Boka kostnadsfri takkontroll",
   phone: "070-154 36 39",
   howLink: "Se hur ett takbyte går till",
-  specEyebrow: "Teknisk specifikation",
   processHeading: (n: number) => `Arbetsgång i ${n} steg`,
   asideTitle: "Boka takkontroll",
   asideText: "Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris.",
@@ -325,18 +323,14 @@ export const SERVICE_COPY = {
   asideNote:
     "Vi tar uppdrag i Roslagen och Storstockholm och har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.",
   falsat: {
-    eyebrow: "Bandtäckning",
     heading: "Dubbelfalsat plåttak – bandtäckning med fast pris",
     text:
       "Vi lägger dubbelfalsade plåttak (bandtäckning) vid takbyte, med fast pris efter kostnadsfri takkontroll. Bandtäckning är plåtbanor som fogas ihop med ett dubbelt fals i stället för synliga skruvhål — en tät skarv, men mer hantverk och arbetstid än skruvad profilplåt som TP20. Banorna hålls på plats av dolda klammer som fästs i underlaget, så att plåten kan röra sig med temperaturen utan att skarvarna tar skada. Tekniken kan formas efter kupor, ränndalar och andra detaljer på taket.",
   },
-  scopeEyebrow: "Omfattning",
   scopeHeading: "Det här omfattar arbetet normalt",
   scopeNote: "Tillägg bara efter ditt godkännande.",
-  craftEyebrow: "Hantverket",
   // "utfört i Roslagen" bara där vi har belagda egna jobb (takbyte på Blidö och Singö). Övriga tjänster: bara tjänstens namn (juristen A1, regel 5).
   craftCaption: (title: string, slug?: string) => (slug && CAPTION_OWN_JOB_SLUGS.includes(slug) ? "Takbyte på Singö" : title),
-  goodToKnowEyebrow: "Bra att veta",
   priceTitle: "Pris och ROT",
   priceFallback: "Fast pris efter kostnadsfri takkontroll.",
   addonsNote: " Tillägg bara efter ditt godkännande.",
@@ -350,7 +344,6 @@ export const SERVICE_COPY = {
       : "Kontakta oss för en kostnadsfri takkontroll.",
   ctaOffert: "Boka takkontroll",
   ctaAdvice: "Boka kostnadsfri takkontroll",
-  relatedEyebrow: "Läs vidare",
   relatedHeading: "Relaterat innehåll",
   backToServices: "Tillbaka till alla tjänster",
 };
@@ -412,7 +405,7 @@ serviceDetails[TAKSAKERHET_SLUG] = taksakerhetDetails;
 
 /** All synlig text i ett specialblock, i den ordning den visas. */
 export const blockTexts = (block: SpecificBlock): string[] => {
-  const head = [block.eyebrow, block.heading, block.intro];
+  const head = [block.heading, block.intro];
   switch (block.kind) {
     case "matrix":
     case "dimension":
@@ -438,7 +431,7 @@ export const SIGNALS_COLUMNS = ["Signal på taket", "Vad det betyder", "Vår åt
 
 /** Specialblockets text som stycken och rubriker (h2 = blockrubriken, h3 = stegets/gruppens/periodens titel). */
 export const blockItems = (block: SpecificBlock): BodyItem[] => {
-  const head: BodyItem[] = [block.eyebrow, { h: block.heading }, block.intro];
+  const head: BodyItem[] = [{ h: block.heading }, block.intro];
   switch (block.kind) {
     case "matrix":
     case "dimension":
@@ -493,7 +486,6 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
   const specific = (placement: "before-spec" | "after-spec" | "after-scope") =>
     blocks.blockPlacement === placement ? block : [];
   const items: BodyItem[] = [
-    SERVICE_COPY.heroEyebrow,
     ...meta.specs.map((sp) => `${sp.k}: ${sp.v}`),
     SERVICE_COPY.takkontrollLink,
     ...(showsUtforandeChip(slug) ? [SERVICE_COPY.chipUtforande] : []),
@@ -505,7 +497,6 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
     ...(NO_HOW_LINK_SERVICE_SLUGS.includes(slug) ? [] : [SERVICE_COPY.howLink]),
     ...blocks.factCards.flatMap((c) => [c.label, c.value, c.text]),
     ...specific("before-spec"),
-    SERVICE_COPY.specEyebrow,
     { h: meta.specHeading },
     meta.lead,
     details.longDesc,
@@ -517,16 +508,13 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
     ...(SERVICE_DETAIL_PHOTO_SLUGS.includes(slug) && meta.photoNote ? [SERVICE_COPY.photoLabel, meta.photoNote] : []),
     SERVICE_COPY.asideNote,
     ...specific("after-spec"),
-    ...(slug === "platarbeten" ? [SERVICE_COPY.falsat.eyebrow, { h: SERVICE_COPY.falsat.heading }, SERVICE_COPY.falsat.text] : []),
-    SERVICE_COPY.scopeEyebrow,
+    ...(slug === "platarbeten" ? [{ h: SERVICE_COPY.falsat.heading }, SERVICE_COPY.falsat.text] : []),
     { h: SERVICE_COPY.scopeHeading },
     SERVICE_COPY.scopeNote,
     ...details.benefits,
     ...specific("after-scope"),
-    SERVICE_COPY.craftEyebrow,
     ...(meta.craftLine ? [meta.craftLine] : []),
     SERVICE_COPY.craftCaption(service.title, slug),
-    SERVICE_COPY.goodToKnowEyebrow,
     ...goodToKnowBoxes(slug).flatMap((b, i) => [{ h: b.t, level: (i === 0 && PRIS_SOM_AVSNITT.includes(slug) ? 2 : 3) as 2 | 3 }, b.d]),
     ...(SERVICE_EXTRAS[slug]
       ? SERVICE_EXTRAS[slug].blocks.flatMap((b) => [
@@ -536,7 +524,6 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
       : []),
     ...(serviceExtra[slug]
       ? [
-          serviceExtra[slug].eyebrow,
           { h: serviceExtra[slug].heading },
           serviceExtra[slug].intro,
           ...serviceExtra[slug].sections.flatMap((s) => [{ h: s.heading, level: 3 as const }, s.text]),
@@ -554,7 +541,6 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
       : []),
     ...(SERVICE_EXTRAS[slug]
       ? [
-          "Vanliga frågor",
           { h: SERVICE_EXTRAS[slug].faqHeading },
           ...SERVICE_EXTRAS[slug].faqs.flatMap((f) => [{ h: f.question, level: 3 as const }, stripInlineMd(f.answer)]),
         ]
@@ -563,7 +549,6 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
     SERVICE_COPY.ctaText(slug),
     ...(slug === "eternit-asbest" ? [] : [SERVICE_COPY.ctaOffert]),
     SERVICE_COPY.ctaAdvice,
-    SERVICE_COPY.relatedEyebrow,
     { h: SERVICE_COPY.relatedHeading },
     SERVICE_COPY.backToServices,
   ];

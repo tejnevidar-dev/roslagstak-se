@@ -134,7 +134,6 @@ const QuoteConfigurator = () => {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-          <p className="rule-label mb-5">{QUOTE_CONFIG.eyebrow}</p>
           <h2 id="quote-heading" className="text-balance font-display text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground">
             {QUOTE_CONFIG.heading}
           </h2>

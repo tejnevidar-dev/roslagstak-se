@@ -20,7 +20,6 @@ export type SpecificBlock =
   /** Jämförelsetabell (material, plåttyper) */
   | {
       kind: "matrix";
-      eyebrow: string;
       heading: string;
       intro: string;
       columns: string[];
@@ -30,7 +29,6 @@ export type SpecificBlock =
   /** Symptom → orsak → åtgärd */
   | {
       kind: "signals";
-      eyebrow: string;
       heading: string;
       intro: string;
       items: { sign: string; meaning: string; action: string }[];
@@ -38,7 +36,6 @@ export type SpecificBlock =
   /** Vad du ser → länk till den problemsida som förklarar det (utan diagnos och åtgärd) */
   | {
       kind: "lookup";
-      eyebrow: string;
       heading: string;
       intro: string;
       columns: [string, string];
@@ -47,7 +44,6 @@ export type SpecificBlock =
   /** Dimensioneringsguide med talvärden */
   | {
       kind: "dimension";
-      eyebrow: string;
       heading: string;
       intro: string;
       columns: string[];
@@ -57,7 +53,6 @@ export type SpecificBlock =
   /** Regelverk / myndighetsprocess i numrerade kort */
   | {
       kind: "regulatory";
-      eyebrow: string;
       heading: string;
       intro: string;
       steps: { code: string; title: string; text: string }[];
@@ -65,7 +60,6 @@ export type SpecificBlock =
   /** Protokoll — grupperad checklista */
   | {
       kind: "checklist";
-      eyebrow: string;
       heading: string;
       intro: string;
       groups: { title: string; items: string[] }[];
@@ -73,7 +67,6 @@ export type SpecificBlock =
   /** Årsschema / säsongsband */
   | {
       kind: "season";
-      eyebrow: string;
       heading: string;
       intro: string;
       periods: { label: string; title: string; text: string }[];
@@ -103,7 +96,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "matrix",
-      eyebrow: "Materialval",
       heading: "Fyra vanliga ytskikt — och vad som skiljer dem",
       intro:
         "Valet av ytskikt styr både pris och utseende. Vi går igenom alternativen på plats innan offerten skrivs.",
@@ -130,7 +122,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "lookup",
-      eyebrow: "Skadebild",
       heading: "Så kan skador se ut",
       intro: "En del takskador syns innan det läcker in. Det här kan du titta efter.",
       columns: ["Det du ser", "Läs mer"],
@@ -156,7 +147,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "lookup",
-      eyebrow: "Läs mer",
       heading: "Problem med hängrännor och stuprör",
       intro: "Det här kan du titta efter. Vill du ha hjälp med ditt hus börjar vi med en kostnadsfri takkontroll.",
       columns: ["Det du ser", "Läs mer"],
@@ -179,7 +169,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "checklist",
-      eyebrow: "Takkontroll",
       heading: "En kostnadsfri takkontroll först",
       intro:
         "Takkontrollen är kostnadsfri och utan förpliktelser. Efteråt får du en rapport om takets skick, och behöver taket åtgärdas får du också en offert med fast pris.",
@@ -205,7 +194,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "checklist",
-      eyebrow: "Takkontroll",
       heading: "Så går takkontrollen till",
       intro: "En av våra säljare tittar på taket på plats.",
       groups: [
@@ -233,7 +221,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "lookup",
-      eyebrow: "Plåtdetaljer",
       heading: "Det du kan titta efter",
       intro: "Bandtäckning, skorstensinklädnad, fotplåt och beslag. Det här kan du titta efter.",
       columns: ["Det du ser", "Läs mer"],
@@ -257,7 +244,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "checklist",
-      eyebrow: "Bra att veta",
       heading: "Så går det till",
       intro: "Taktvätt är en av de tjänster vi erbjuder.",
       groups: [
@@ -284,7 +270,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "regulatory",
-      eyebrow: "Vem gör vad",
       heading: "Saneringen görs av en annan firma, det nya taket gör vi",
       intro: "Vi river inte asbest och har inget tillstånd för det. Vi samordnar med en behörig saneringsfirma.",
       steps: [
@@ -312,7 +297,6 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     ],
     block: {
       kind: "matrix",
-      eyebrow: "Materialval",
       heading: "Lertegel jämfört med betong och pannplåt",
       intro:
         "Tegel eller betong? Eller pannplåt, som ser ut som pannor men är plåt? Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen.",

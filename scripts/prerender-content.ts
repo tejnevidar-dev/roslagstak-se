@@ -83,11 +83,9 @@ const brfBody = (opts: { place?: { prep: string; name: string }; nearby?: string
     BRF_INTRO.text,
     ...BRF_INTRO.items.flatMap(([title, text]) => [title, text]),
     ...(place ? [{ h: brfPlaceHeading(place) }, ...brfPlaceParagraphs(place), brfPlaceLine(place, nearby)] : []),
-    BRF_PROCESS.eyebrow,
     { h: BRF_PROCESS.heading },
     BRF_PROCESS.intro,
     ...BRF_STEPS.flatMap((s) => [{ h: s.title, level: 3 as const }, s.text]),
-    BRF_OFFER.eyebrow,
     { h: BRF_OFFER.heading },
     { h: BRF_OFFER.replace.title, level: 3 as const },
     BRF_OFFER.replace.text,
@@ -97,13 +95,10 @@ const brfBody = (opts: { place?: { prep: string; name: string }; nearby?: string
     BRF_OFFER.check.text,
     ...BRF_OFFER.check.items,
     BRF_OFFER.check.link,
-    BRF_ECONOMY.eyebrow,
     { h: BRF_ECONOMY.heading },
     ...BRF_ECONOMY.paragraphs,
-    BRF_RESIDENTS.eyebrow,
     { h: BRF_RESIDENTS.heading },
     ...BRF_BOENDE.flatMap((b) => [{ h: b.title, level: 3 as const }, b.text]),
-    BRF_FORM.eyebrow,
     { h: BRF_FORM.heading },
     BRF_FORM.text,
     `${BRF_FORM.areaText} ${BRF_FORM.areaLink}`,
@@ -493,18 +488,15 @@ const staticPages: Record<string, PrerenderPage> = {
       // Sidans block i samma ordning och med samma ord som QuotePage, QuoteConfigurator och FreeConsultation (AD3; H1 orörd)
       QUOTE_PAGE.eyebrow,
       QUOTE_PAGE.text,
-      QUOTE_CONFIG.eyebrow,
       { h: QUOTE_CONFIG.heading },
       QUOTE_CONFIG.intro,
       QUOTE_CONFIG.bannerTitle,
       QUOTE_CONFIG.bannerText,
       QUOTE_CONFIG.finePrintConfigure,
       `${QUOTE_CONFIG.privacy} ${QUOTE_CONFIG.privacyLink}.`,
-      FREE_CONSULT.eyebrow,
       { h: FREE_CONSULT.heading },
       FREE_CONSULT.text,
       ...FREE_CONSULT.items.flatMap((i) => [{ h: i.title, level: 3 as const }, ...(i.text ? [i.text] : [])]),
-      GOOGLE_REVIEWS_TEXT.bandEyebrow,
       { h: GOOGLE_REVIEWS_TEXT.title },
       GOOGLE_REVIEWS_TEXT.ingress,
       { h: QUOTE_PAGE.relatedTitle },
@@ -533,13 +525,11 @@ const staticPages: Record<string, PrerenderPage> = {
     ...buildBody([
       // Sidans block i samma ordning och med samma ord som RoofTypes, IslandSpecialist och RoofTypesPage (AD4; H1 och hero-text orörda)
       ROOF_TYPES_PAGE.eyebrow,
-      ROOF_TYPES_HEADING.meta,
       { h: `${ROOF_TYPES_HEADING.titleA} ${ROOF_TYPES_HEADING.titleB}` },
       roofTypesIntroText(),
       ...ROOF_TYPE_ORDER.flatMap((id) => [{ h: ROOF_TYPE_TEXTS[id].name, level: 3 as const }, ROOF_TYPE_TEXTS[id].sentence]),
       { h: ROOF_PRICE_HEADING, level: 3 as const },
       roofPriceText(TAKTYP_STALLNING, TAKTYP_ROT_FORBEHALL),
-      ISLAND_TEXT.eyebrow,
       { h: ISLAND_TEXT.heading },
       ...ISLAND_TEXT.highlights.flatMap((h) => [{ h: h.title, level: 3 as const }, h.description]),
       ISLAND_TEXT.note,
@@ -630,7 +620,6 @@ const staticPages: Record<string, PrerenderPage> = {
       ...priceFaqs.flatMap((faq) => [{ h: faq.question, level: 3 as const }, stripInlineMd(faq.answer)]),
       { h: PRICES_PAGE_TEXT.ctaHeading },
       PRICES_PAGE_TEXT.ctaText,
-      GOOGLE_REVIEWS_TEXT.bandEyebrow,
       { h: GOOGLE_REVIEWS_TEXT.title },
       GOOGLE_REVIEWS_TEXT.ingress,
       { h: PRICES_PAGE_TEXT.relatedTitle },
@@ -880,7 +869,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
       inlineLinks: SERVICE_EXTRAS[slug] ? SERVICE_EXTRAS[slug].faqs.flatMap((f) => inlineMdLinks(f.answer)) : undefined,
       // Omdömesbandet sist (GoogleReviews i ServiceDetail.tsx), utanför serviceStaticPage eftersom paritetstestet renderar sidan utan omdömesbandet (AG1, paket 21)
       ...(() => {
-        const rev = buildBody([GOOGLE_REVIEWS_TEXT.bandEyebrow, { h: GOOGLE_REVIEWS_TEXT.title }, GOOGLE_REVIEWS_TEXT.ingress]);
+        const rev = buildBody([{ h: GOOGLE_REVIEWS_TEXT.title }, GOOGLE_REVIEWS_TEXT.ingress]);
         const n = sp.paragraphs.length;
         return {
           paragraphs: [...sp.paragraphs, ...rev.paragraphs],
@@ -1211,7 +1200,6 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         { h: `Orter i ${region}` }, // samma rubrik som RegionPage.tsx har över ortslistan (länkarna kommer i links)
         `Vi tar uppdrag i ${places.length} orter i området. Ring ${PHONE} för kostnadsfri takkontroll och fast pris.`,
         // Omdömesbandet, "Nästa steg" och länktexten sist, som i RegionPage.tsx (AG1, paket 23)
-        GOOGLE_REVIEWS_TEXT.bandEyebrow,
         { h: GOOGLE_REVIEWS_TEXT.title },
         GOOGLE_REVIEWS_TEXT.ingress,
         { h: REGION_PAGE_TEXT.nextTitle },
@@ -1347,7 +1335,6 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         ...(prioriteradeOrterFor(loc.slug, synligaOrter(locations), [...synligaOrter(locations.filter((l) => loc.nearbyLocations.includes(l.name))).map((n) => n.slug), ...(loc.parentLocation ? [loc.parentLocation.slug] : [])]).length ? [{ h: LOCATION_PAGE_TEXT.moreLocationsHeading, level: 3 as const }] : []), // gren 221b
         { h: LOCATION_PAGE_TEXT.problemsHeading, level: 3 as const },
         { h: LOCATION_PAGE_TEXT.sidebarServicesHeading, level: 3 as const },
-        GOOGLE_REVIEWS_TEXT.bandEyebrow,
         { h: GOOGLE_REVIEWS_TEXT.title },
         GOOGLE_REVIEWS_TEXT.ingress,
       ]),
@@ -1436,7 +1423,6 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
           ? [{ h: SERVICE_LOCATION_TEXT.nearbyHeading(combo.serviceName), level: 3 as const }]
           : []),
         { h: SERVICE_LOCATION_TEXT.allLocationsHeading(combo.serviceName) },
-        GOOGLE_REVIEWS_TEXT.bandEyebrow,
         { h: GOOGLE_REVIEWS_TEXT.title },
         GOOGLE_REVIEWS_TEXT.ingress,
       ]),

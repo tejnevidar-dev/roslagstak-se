@@ -79,13 +79,11 @@ export const brfPlaceLine = (place: { prep: string; name: string }, nearby: stri
   `Takläggare ${place.prep} ${place.name}${nearby.length ? ` · Närliggande: ${nearby.join(", ")}` : ""}`;
 
 export const BRF_PROCESS = {
-  eyebrow: "Processen",
   heading: "Så går ett takbyte till i en förening",
   intro: "Sex steg från första takkontrollen till slutgenomgång. Beslutet ligger hos föreningen, och vi ser till att underlaget finns när det behövs.",
 };
 
 export const BRF_OFFER = {
-  eyebrow: "Tjänster för föreningen",
   heading: "Två sätt att arbeta med föreningens tak",
   replace: {
     title: "Takbyte och takrenovering",
@@ -102,7 +100,6 @@ export const BRF_OFFER = {
 };
 
 export const BRF_ECONOMY = {
-  eyebrow: "Planering och ekonomi",
   heading: "Planera taket i underhållsplanen, inte först när det läcker",
   paragraphs: [
     "Ett tak som byts i tid går att planera in i budget och underhållsplan. Ett akut takbyte blir en oplanerad kostnad som styrelsen måste lösa snabbt. Med en takkontroll i god tid vet ni vad taket kräver och när.",
@@ -111,10 +108,9 @@ export const BRF_ECONOMY = {
   ],
 };
 
-export const BRF_RESIDENTS = { eyebrow: "För de boende", heading: "Så begränsar vi störningen under arbetet" };
+export const BRF_RESIDENTS = { heading: "Så begränsar vi störningen under arbetet" };
 
 export const BRF_FORM = {
-  eyebrow: "Kom igång",
   heading: "Boka kostnadsfri takkontroll",
   text: "Berätta kort om föreningen och taket. Vi svarar inom 24 timmar och bokar en tid som passar styrelsen.",
   areaText: "Vi arbetar i Storstockholm och Roslagen.",

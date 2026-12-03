@@ -12,10 +12,18 @@ import { prerenderContent } from "../../scripts/prerender-content";
 describe("/taktyper: statisk text", () => {
   it("har eyebrow, rubrik, ingress, sex taktyper, prisrubrik och öavsnittet", () => {
     const lista = prerenderContent("/taktyper")!.paragraphs;
-    const förväntat = [ROOF_TYPES_PAGE.eyebrow, ROOF_TYPES_HEADING.meta, roofTypesIntroText(), ROOF_PRICE_HEADING, ...ROOF_TYPE_ORDER.flatMap((id) => [ROOF_TYPE_TEXTS[id].name, ROOF_TYPE_TEXTS[id].sentence])];
+    const förväntat = [ROOF_TYPES_PAGE.eyebrow, roofTypesIntroText(), ROOF_PRICE_HEADING, ...ROOF_TYPE_ORDER.flatMap((id) => [ROOF_TYPE_TEXTS[id].name, ROOF_TYPE_TEXTS[id].sentence])];
     const saknas = förväntat.filter((t) => !lista.some((p) => p.replace(/[.:]$/, "") === t.replace(/[.:]$/, "") || p.includes(t)));
     expect(saknas.map((t) => t.slice(0, 40))).toEqual([]);
     expect(JSON.stringify(ISLAND_TEXT).length).toBeGreaterThan(10);
+  });
+
+  it("har bara heroetiketten: 'Materialbibliotek' och 'Skärgården' är borta", () => {
+    const lista = prerenderContent("/taktyper")!.paragraphs;
+    expect(lista).not.toContain("Materialbibliotek");
+    expect(lista).not.toContain("Skärgården");
+    expect("meta" in ROOF_TYPES_HEADING).toBe(false);
+    expect("eyebrow" in ISLAND_TEXT).toBe(false);
   });
 });
 
