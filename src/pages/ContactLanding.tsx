@@ -95,7 +95,7 @@ const ContactLanding = () => {
               Boka kostnadsfri takkontroll
             </h1>
             <p className="mt-6 max-w-2xl text-[1.125rem] leading-relaxed text-muted-foreground md:text-[1.25rem]">
-              Ring oss direkt eller fyll i formuläret nedan. Vi svarar inom 24 timmar — kostnadsfritt och utan förpliktelser.
+              Ring oss eller fyll i formuläret nedan. Vi svarar inom 24 timmar.
             </p>
             <a
               href="tel:+46701543639"
@@ -117,7 +117,7 @@ const ContactLanding = () => {
                 </h2>
                 <ul className="mb-8 border-t-2 border-foreground">
                   {[
-                    { title: "1. Du hör av dig", text: "Ring eller fyll i formuläret — beskriv kort ditt projekt." },
+                    { title: "1. Du hör av dig", text: "Ring eller fyll i formuläret och beskriv kort vad det gäller." },
                     { title: "2. Vi svarar inom 24 timmar", text: "Vi svarar inom 24 timmar och bokar en tid för takkontroll som passar dig." },
                     { title: "3. Kostnadsfri takkontroll", text: "En av våra säljare tittar på taket på plats. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris." },
                   ].map((step) => (
@@ -210,7 +210,7 @@ const ContactLanding = () => {
                   )}
                 </button>
                 <p className="text-[0.8125rem] leading-[1.6] text-muted-foreground">
-                  Vi svarar inom 24 timmar. Kostnadsfritt och utan förpliktelser.
+                  Takkontrollen är kostnadsfri och förpliktar inte till något.
                 </p>
                 <p className="text-[0.8125rem] leading-[1.6] text-muted-foreground">
                   Vi sparar dina uppgifter för att kunna kontakta dig om din förfrågan. Läs mer i vår{" "}

@@ -72,7 +72,7 @@ export const applyMall = (loc: LocationData): LocationData => {
     [
       `${ort} hör till ${region} i vår områdesindelning. Vi tar uppdrag här med takbyte, takomläggning och takrenovering på villor och fritidshus.`,
       `Vi tar uppdrag ${prep} ${ort}. Det gäller takbyte, takomläggning och takrenovering på villor och fritidshus. Mer om området finns på sidan ${region}.`,
-      `Har du hus ${prep} ${ort} och funderar på taket? Vi tar uppdrag ${prep} ${ort} med takbyte, takomläggning och takrenovering på villor och fritidshus. Orten hör till ${region}.`,
+      `Vi tar uppdrag ${prep} ${ort} med takbyte, takomläggning och takrenovering på villor och fritidshus. Orten hör till ${region}.`,
     ],
     n,
     0,
@@ -116,7 +116,7 @@ export const applyMall = (loc: LocationData): LocationData => {
         [
           `Ett referensjobb i närområdet: ${ref.title}, ungefär ${ref.km} km härifrån. Det jobbet gjordes inte ${prep} ${ort}, men det visar hur ett komplett takbyte kan se ut.`,
           `Vi har inget referensjobb ${prep} ${ort} att visa. Närmast ligger ${ref.title}, ungefär ${ref.km} km bort, med bilder och uppgifter om vad som gjordes.`,
-          `Vill du se ett tak vi har bytt? Närmast ${ort} ligger ${ref.title}, ungefär ${ref.km} km bort. Jobbet gjordes inte här, men bilderna visar ett komplett takbyte.`,
+          `Närmast ${ort} ligger ${ref.title}, ungefär ${ref.km} km bort. Jobbet gjordes inte här, men bilderna visar ett komplett takbyte.`,
         ],
         n,
         4,
@@ -161,7 +161,7 @@ export const applyMall = (loc: LocationData): LocationData => {
     longDescription: p1,
     extraContent: "",
     extraSections: [
-      { heading: "Därför börjar vi med att titta på taket", text: p2 },
+      { heading: "Takets skick bedöms på plats", text: p2 },
       { heading: "Takkontrollen", text: p3 },
       { heading: "Var vi finns", text: p5 ? `${p4} ${p5}` : p4 },
       { heading: "Pris, ROT och villkor", text: p6 },

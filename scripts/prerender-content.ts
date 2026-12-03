@@ -661,7 +661,7 @@ const staticPages: Record<string, PrerenderPage> = {
       "Fördjupande guider om taktyper, kostnader, ROT-avdrag, taksäkerhet, eternittak och underhåll av tak.",
     h1: "Allt om tak i Roslagen",
     intro:
-      "Tips, guider och nyheter om takbyte, takrenovering och takläggning i Roslagens skärgård.",
+      "Guider om takbyte, takrenovering och takläggning i Roslagens skärgård.",
     paragraphs: [
       "Här hittar du fördjupande guider om taktyper, kostnader, ROT-avdrag, taksäkerhet, eternittak, taktvätt och underhåll av tak.",
     ],
@@ -675,7 +675,7 @@ const staticPages: Record<string, PrerenderPage> = {
     description:
       "Ring 070-154 36 39 eller fyll i formuläret — kostnadsfri takkontroll i Roslagen och Storstockholm. Svar inom 24 timmar.",
     h1: "Boka kostnadsfri takkontroll",
-    intro: `Ring ${PHONE} eller fyll i formuläret. Vi svarar inom 24 timmar — kostnadsfritt och utan förpliktelser.`,
+    intro: `Ring ${PHONE} eller fyll i formuläret. Vi svarar inom 24 timmar.`,
     paragraphs: [
       "Vi erbjuder kostnadsfri takkontroll i Roslagen och Storstockholm. Du når oss enklast på telefon eller via formuläret — beskriv gärna takets storlek, material och vad du vill ha hjälp med.",
       "När du hör av dig får du svar inom 24 timmar. Vi bokar en tid för takkontroll som passar dig, och en av våra säljare tittar på taket på plats. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris.",
@@ -737,7 +737,7 @@ const staticPages: Record<string, PrerenderPage> = {
       "Jämför takmaterial: betongpannor, lertegel, TP20-plåt och dubbelfalsat plåttak. Vikt, synliga skruvar och vad som passar ditt hus.",
     h1: "Takmaterial – vad passar ditt hus?",
     intro:
-      "Betongpannor, lertegel, plåt eller falsat — materialet avgör utseende, vikt och underhåll. Här går vi igenom vad som skiljer dem åt.",
+      "Betongpannor, lertegel, plåt och falsat har olika utseende, vikt och underhållsbehov. Här går vi igenom vad som skiljer dem åt.",
     paragraphs: [
       ...materials.map((m) => `${m.title}: ${m.hubDescription}`),
       "Vilket material som passar ditt hus beror på taket, lutningen, huset och uttrycket du vill ha. Boka en kostnadsfri takkontroll utan förpliktelser. En av våra säljare tittar på taket på plats, och behöver taket åtgärdas får du en offert med fast pris.",

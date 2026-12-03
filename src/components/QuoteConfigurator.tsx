@@ -98,7 +98,7 @@ const QuoteConfigurator = () => {
     setSubmitted(true);
     setSubmitting(false);
     toast({
-      title: "Tack för din förfrågan!",
+      title: "Tack, vi har fått din förfrågan.",
       description:
         mode === "configure"
           ? "Vi svarar inom 24 timmar."
@@ -112,14 +112,14 @@ const QuoteConfigurator = () => {
         <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-2xl space-y-4 border-t-2 border-accent pt-8">
             <CheckCircle className="h-10 w-10 text-accent" aria-hidden="true" />
-            <h2 className="text-balance font-display text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground">Tack för din förfrågan!</h2>
+            <h2 className="text-balance font-display text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground">Tack, vi har fått din förfrågan.</h2>
             {mode === "configure" ? (
               <p className="text-[1.125rem] leading-relaxed text-muted-foreground">
                 Vi svarar inom <strong>24 timmar</strong>.
               </p>
             ) : (
               <p className="text-[1.125rem] leading-relaxed text-muted-foreground">
-                Vi svarar <strong>inom 24 timmar</strong> från och med nu.
+                Vi svarar <strong>inom 24 timmar</strong>.
               </p>
             )}
           </div>
@@ -161,7 +161,7 @@ const QuoteConfigurator = () => {
               <div className="text-left">
                 <div>Konfigurera själv</div>
                 <div className="mt-0.5 text-[0.875rem] font-normal text-muted-foreground">
-                  Vi svarar inom 24 timmar
+                  Fyll i dina takval
                 </div>
               </div>
             </button>
@@ -179,7 +179,7 @@ const QuoteConfigurator = () => {
               <div className="text-left">
                 <div>Kostnadsfri takkontroll</div>
                 <div className="mt-0.5 text-[0.875rem] font-normal text-muted-foreground">
-                  Vi svarar inom 24 timmar
+                  En av våra säljare tittar på taket
                 </div>
               </div>
             </button>

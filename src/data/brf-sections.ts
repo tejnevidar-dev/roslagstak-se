@@ -60,11 +60,11 @@ export const brfHeroIntro = (place?: { name: string }) =>
   `Från kostnadsfri takkontroll och fast offert till slutgenomgång. Vi arbetar ${place ? `${ortPrepNamn(place.name)} ${place.name} och närområdet` : "i Storstockholm och Roslagen"}.`;
 
 export const BRF_INTRO = {
-  heading: "Ett takbyte är ett föreningsbeslut, inte bara ett hantverk.",
-  text: "Taket är en stor post i underhållsplanen och ett beslut som ska hålla inför både medlemmar och nästa styrelse. Därför bygger vi vårt arbete på tre underlag som går att spara och jämföra.",
+  heading: "Ett takbyte är ett beslut för hela föreningen",
+  text: "Taket är en stor post i underhållsplanen och ett beslut som ska hålla inför både medlemmar och nästa styrelse. Styrelsen får tre underlag att spara och jämföra.",
   items: [
     ["Takkontroll", "Takets skick bedömt på plats, som grund för underhållsplan och beslut."],
-    ["Fast offert", "Offert med fast pris."],
+    ["Fast offert", "Fast pris. Tillägg bara efter föreningens godkännande."],
     ["Garantivillkor", "Vilka garantier som gäller för ert tak står i offerten."],
   ] as [string, string][],
 };
@@ -80,7 +80,7 @@ export const brfPlaceLine = (place: { prep: string; name: string }, nearby: stri
 
 export const BRF_PROCESS = {
   heading: "Så går ett takbyte till i en förening",
-  intro: "Sex steg från första takkontrollen till slutgenomgång. Beslutet ligger hos föreningen, och vi ser till att underlaget finns när det behövs.",
+  intro: "Sex steg, från första takkontrollen till slutgenomgång. Föreningen fattar besluten, vi tar fram underlaget.",
 };
 
 export const BRF_OFFER = {
@@ -93,29 +93,29 @@ export const BRF_OFFER = {
   },
   check: {
     title: "Takkontroll",
-    text: "Allt börjar med en kostnadsfri takkontroll, utan förpliktelser. Därefter får föreningen en offert med fast pris att ta ställning till.",
+    text: "En av våra säljare tittar på taket på plats. Behöver taket åtgärdas får föreningen en offert med fast pris.",
     items: ["Kostnadsfri takkontroll utan förpliktelser", "Fast pris efter takkontrollen", "En kontaktperson hela vägen", "Svar inom 24 timmar"],
     link: "Boka kostnadsfri takkontroll",
   },
 };
 
 export const BRF_ECONOMY = {
-  heading: "Planera taket i underhållsplanen, inte först när det läcker",
+  heading: "Taket i underhållsplanen",
   paragraphs: [
     "Ett tak som byts i tid går att planera in i budget och underhållsplan. Ett akut takbyte blir en oplanerad kostnad som styrelsen måste lösa snabbt. Med en takkontroll i god tid vet ni vad taket kräver och när.",
     "Ett takbyte kan finansieras via föreningens underhållsfond, lån eller en justering av avgiften. Vi lämnar ett fast prisunderlag som styrelsen kan ta med i ekonomin och till förvaltare eller bank.",
-    "Osäker på när det är dags? Boka en kostnadsfri takkontroll så får ni ett besked om takets skick, utan förpliktelser.",
+    "Efter en kostnadsfri takkontroll får ni en rapport om takets skick, som styrelsen kan planera efter.",
   ],
 };
 
-export const BRF_RESIDENTS = { heading: "Så begränsar vi störningen under arbetet" };
+export const BRF_RESIDENTS = { heading: "Arbetet och de boende" };
 
 export const BRF_FORM = {
   heading: "Boka kostnadsfri takkontroll",
   text: "Berätta kort om föreningen och taket. Vi svarar inom 24 timmar och bokar en tid som passar styrelsen.",
   areaText: "Vi arbetar i Storstockholm och Roslagen.",
   areaLink: "Se alla områden",
-  finePrint1: "Vi svarar inom 24 timmar. Takkontroll och offert är kostnadsfria och förpliktar inte till något.",
+  finePrint1: "Takkontroll och offert är kostnadsfria och förpliktar inte till något.",
   finePrint2: "Vi sparar dina uppgifter för att kunna kontakta dig om din förfrågan. Läs mer i vår",
   finePrint2Link: "integritetsinformation",
 };

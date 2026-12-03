@@ -51,7 +51,7 @@ export const taksakerhetBlocks = {
       tone: "primary" as const,
       label: "Takkontroll",
       value: "Kostnadsfri",
-      text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
+      text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du binder dig inte till något.",
     },
     {
       tone: "outline" as const,

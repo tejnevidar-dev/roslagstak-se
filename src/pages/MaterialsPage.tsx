@@ -50,7 +50,7 @@ const MaterialsPage = () => {
           compact
           eyebrow="Material"
           title="Takmaterial – vad passar ditt hus?"
-          text="Betongpannor, lertegel, plåt eller falsat — materialet avgör utseende, vikt och underhåll. Här går vi igenom vad som skiljer dem åt."
+          text="Betongpannor, lertegel, plåt och falsat har olika utseende, vikt och underhållsbehov. Här går vi igenom vad som skiljer dem åt."
         />
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
           <div className="grid border-t-2 border-foreground md:grid-cols-2 md:gap-x-10 lg:grid-cols-4">

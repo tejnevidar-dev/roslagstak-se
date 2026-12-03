@@ -118,7 +118,7 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     factCards: [
       { tone: "outline", label: "Prisbild", value: "Fast pris efter takkontroll", text: "Du får det fasta priset i offerten." },
       { tone: "plain", label: "Tidsåtgång", value: "Efter skadans omfattning", text: "Beror på skadans omfattning och åtkomst till taket." },
-      { tone: "primary", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte." },
+      { tone: "primary", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du binder dig inte till något." },
     ],
     block: {
       kind: "lookup",
@@ -164,14 +164,14 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
       "Takkupor och takfönster: vi börjar med en kostnadsfri takkontroll utan förpliktelser. Du får en rapport om takets skick och fast pris i offerten.",
     blockPlacement: "after-scope",
     factCards: [
-      { tone: "outline", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte." },
+      { tone: "outline", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du binder dig inte till något." },
       { tone: "accent", label: "Garanti", value: "10 år på utförandet", text: GARANTI_UTFORANDE },
     ],
     block: {
       kind: "checklist",
-      heading: "En kostnadsfri takkontroll först",
+      heading: "Så går takkontrollen till",
       intro:
-        "Takkontrollen är kostnadsfri och utan förpliktelser. Efteråt får du en rapport om takets skick, och behöver taket åtgärdas får du också en offert med fast pris.",
+        "Efteråt får du en rapport om takets skick, och behöver taket åtgärdas får du också en offert med fast pris.",
       groups: [
         {
           title: "Vid takkontrollen",
@@ -216,7 +216,7 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     blockPlacement: "after-spec",
     factCards: [
       { tone: "primary", label: "Teknik", value: "Falsat & profilerat", text: "Dubbelfalsad bandtäckning eller profilerad plåt. Vilken lutning plåten kräver anger tillverkaren." },
-      { tone: "outline", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte." },
+      { tone: "outline", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du binder dig inte till något." },
       { tone: "accent", label: "Garanti", value: "10 år på utförandet", text: GARANTI_RENOVERING },
     ],
     block: {
@@ -239,13 +239,13 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
       "Taktvätt: vi börjar med en kostnadsfri takkontroll utan förpliktelser. Du får en rapport om takets skick och fast pris i offerten. Svar inom 24 timmar.",
     blockPlacement: "after-scope",
     factCards: [
-      { tone: "primary", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte." },
+      { tone: "primary", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du binder dig inte till något." },
       { tone: "outline", label: "Pris", value: "Fast i offerten", text: "Behöver taket åtgärdas får du en offert med fast pris. Tillägg görs bara efter ditt godkännande." },
     ],
     block: {
       kind: "checklist",
       heading: "Så går det till",
-      intro: "Taktvätt är en av de tjänster vi erbjuder.",
+      intro: "Först tittar vi på taket. Sedan bestämmer du om och hur det ska tvättas eller målas.",
       groups: [
         {
           title: "Takkontrollen",
@@ -266,7 +266,7 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     blockPlacement: "before-spec",
     factCards: [
       { tone: "primary", label: "Sanering", value: "Görs av en firma med tillstånd", text: "Sanering: görs av en firma med tillstånd från Arbetsmiljöverket." },
-      { tone: "outline", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte." },
+      { tone: "outline", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du binder dig inte till något." },
     ],
     block: {
       kind: "regulatory",
@@ -299,7 +299,7 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
       kind: "matrix",
       heading: "Lertegel jämfört med betong och pannplåt",
       intro:
-        "Tegel eller betong? Eller pannplåt, som ser ut som pannor men är plåt? Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen.",
+        "Tegel, betong eller pannplåt, som ser ut som pannor men är plåt. Vilka alternativ som passar ditt tak går vi igenom vid takkontrollen.",
       columns: ["Material", "Pris", "Kännetecken"],
       rows: [
         ["Lertegel", belopp("Lertegeltak"), "Bränd lera, åldras med patina"],

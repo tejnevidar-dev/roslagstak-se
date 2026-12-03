@@ -50,7 +50,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
       { k: "Åtgärd", v: "Punktinsats" },
       { k: "Pris", v: "Fast efter takkontroll" },
     ],
-    specHeading: "Vad vi åtgärdar — och vad vi låter vara",
+    specHeading: "Vad vi åtgärdar och vad vi låter vara",
     lead: "Renovering handlar om att åtgärda det som är skadat, till exempel trasiga pannor, plåtdetaljer eller en läcka.",
     craftLine: "Vi byter det som behöver bytas.",
     photoNote: "Tak med underlagspapp.",
@@ -73,7 +73,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
     accentLine: "kostnadsfri takkontroll",
     specs: [{ k: "Takkontroll", v: "Kostnadsfri" }],
     specHeading: "Takkupor och takfönster",
-    lead: "Takkupor och takfönster hör till de tjänster vi erbjuder.",
+    lead: "Vad som går att göra med kupor och takfönster beror på taket. Det ser vi vid takkontrollen.",
     craftLine: "Runt kupor och genomföringar avgörs om taket håller tätt.",
     photoNote: "",
   },
@@ -307,7 +307,7 @@ export const serviceDetails: Record<string, { longDesc: string; benefits: string
 const CAPTION_OWN_JOB_SLUGS: readonly string[] = ["takomlaggning"];
 
 export const SERVICE_COPY = {
-  takkontrollLink: "Boka kostnadsfri takkontroll",
+  takkontrollLink: "Läs om takkontrollen",
   chipUtforande: "10 års utförandegaranti",
   chipTatskikt: "30 års produktgaranti från MATAKI på underlagstaket, som standard",
   chipFastPris: "Fast pris",
@@ -316,7 +316,7 @@ export const SERVICE_COPY = {
   phone: "070-154 36 39",
   howLink: "Se hur ett takbyte går till",
   processHeading: (n: number) => `Arbetsgång i ${n} steg`,
-  asideTitle: "Boka takkontroll",
+  asideTitle: "Takkontroll",
   asideText: "Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris.",
   asideCta: "Boka takkontroll",
   photoLabel: "Bild",
@@ -337,13 +337,13 @@ export const SERVICE_COPY = {
   guaranteeTitle: "Garanti",
   guaranteeStandard: "Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
   ctaHeading: (slug: string, title: string) =>
-    slug === "eternit-asbest" ? "Har du eternittak med asbest?" : `Intresserad av ${title.toLowerCase()}?`,
+    slug === "eternit-asbest" ? "Har du eternittak med asbest?" : `Takkontroll inför ${title.toLowerCase()}`,
   ctaText: (slug: string) =>
     slug === "eternit-asbest"
       ? "Boka en kostnadsfri takkontroll så går vi igenom ditt eternittak."
-      : "Kontakta oss för en kostnadsfri takkontroll.",
+      : "Takkontrollen är kostnadsfri och tar ungefär 1–2 timmar.",
   ctaOffert: "Boka takkontroll",
-  ctaAdvice: "Boka kostnadsfri takkontroll",
+  ctaAdvice: "Läs om takkontrollen",
   relatedHeading: "Relaterat innehåll",
   backToServices: "Tillbaka till alla tjänster",
 };

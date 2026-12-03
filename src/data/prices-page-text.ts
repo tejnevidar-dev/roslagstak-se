@@ -5,7 +5,7 @@
 export const PRICES_PAGE_TEXT = {
   eyebrow: "Priser 2026",
   faqHeading: "Vanliga frågor om priser",
-  ctaHeading: "Vill du veta exakt vad ditt tak kostar?",
+  ctaHeading: "Fast pris för ditt tak",
   ctaText: "Boka en kostnadsfri takkontroll, så får du ett fast pris i offerten.",
   relatedTitle: "Relaterat till pris",
 };

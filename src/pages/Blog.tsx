@@ -24,7 +24,7 @@ const Blog = () => {
         <PageHero
           eyebrow="Blogg & tips"
           title="Allt om tak i Roslagen"
-          text="Tips, guider och nyheter om takbyte, takrenovering och takläggning i Roslagens skärgård."
+          text="Guider om takbyte, takrenovering och takläggning i Roslagens skärgård."
         />
 
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
