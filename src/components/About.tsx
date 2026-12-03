@@ -4,8 +4,6 @@ import {
   HOME_ABOUT_P1,
   HOME_ABOUT_P2,
   HOME_ABOUT_P3,
-  HOME_CORE_VALUES,
-  HOME_WORKFLOW,
 } from "@/data/home-about";
 import { Link } from "react-router-dom";
 import { getProject } from "@/data/projects";
@@ -15,7 +13,8 @@ const aboutFoto = getProject("takbyte-grisslehamn")!.gallery[0];
 
 /* Redesign "Trappan" (2026-12), förädlad 2026-12-03. Texterna ligger i src/data/home-about.ts (delas med den statiska HTML:en).
    Fotot står still (ingen parallax) och följer med texten på stora skärmar (sticky), så vänsterspalten aldrig blir tom.
-   "Så jobbar vi" är en ljus lista med hårlinjer: mörka band sparas till verksamhetsområdet och sidfoten. */
+   "Så jobbar vi" med tre kärnvärden är borttaget (förtroendeuppdraget 2026-12-03): innehållet står konkret i HomeIngar,
+   HomeProcess och HomeGaranti, och briefen säger nej till generiska kärnvärden. */
 const About = () => (
   <section id="om-oss" className="bg-background py-20 lg:py-28" aria-labelledby="about-heading">
     <div className="mx-auto max-w-7xl px-6">
@@ -60,22 +59,6 @@ const About = () => (
             </p>
           </div>
 
-          {/* Ledorden: tre egenskaper, inte en följd, så ingen numrering och inga ikoner. */}
-          <div className="mt-14 lg:mt-16">
-            <h3 className="text-[1.5rem] text-foreground">{HOME_WORKFLOW.heading}</h3>
-
-            <dl className="mt-5">
-              {HOME_CORE_VALUES.map((value) => (
-                <div
-                  key={value.title}
-                  className="grid gap-2 border-t border-border py-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8"
-                >
-                  <dt className="text-[1.125rem] font-semibold text-foreground">{value.title}</dt>
-                  <dd className="text-[1.0625rem] leading-relaxed text-muted-foreground">{value.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
         </div>
       </div>
     </div>

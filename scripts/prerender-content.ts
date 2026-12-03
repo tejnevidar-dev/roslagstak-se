@@ -57,7 +57,8 @@ import { eternitFaqs } from "../src/data/eternit-content";
 import { homeFaqs } from "../src/data/home-faqs";
 import { HOME_HERO, HOME_SERVICES_INTRO, homeHeroAreasText } from "../src/data/home-sections";
 import { HOME_REFERENS, HOME_REFERENS_ORDER } from "../src/data/home-referens";
-import { HOME_ABOUT_CAPTION, HOME_ABOUT_INTRO, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text, HOME_CORE_VALUES, HOME_WORKFLOW } from "../src/data/home-about";
+import { HOME_ABOUT_CAPTION, HOME_ABOUT_INTRO, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text } from "../src/data/home-about";
+import { HOME_INGAR, HOME_PRIS, HOME_PROCESS, HOME_GARANTI } from "../src/data/home-erbjudande";
 import { HOME_AREA_INTRO, HOME_AREA_PANEL, HOME_AREA_SEO_HEADING, HOME_AREA_SEO_PARAGRAPHS, homeAreaIntroText, homeAreaLinks, stripBold } from "../src/data/home-area";
 import { HOME_GUIDES, HOME_GUIDES_COUNT, homeGuideReadTime } from "../src/data/home-guides";
 import { locationIndex as homeLocationIndex } from "../src/data/location-index";
@@ -376,20 +377,41 @@ const homeServiceCards = [
   }
   refItems.push(HOME_REFERENS.allLink, HOME_REFERENS.nearLink);
   const ref = buildBody(refItems);
+  // Förtroendeuppdraget 2026-12-03 (HomeIngar, HomeProcess, HomeGaranti): direkt efter referensjobben, samma ordning som sidan
+  const ingar = buildBody([
+    { h: HOME_INGAR.heading },
+    HOME_INGAR.intro,
+    ...HOME_INGAR.columns.flatMap((c) => [{ h: c.title, level: 3 as const }, ...c.items, ...("note" in c && c.note ? [c.note] : [])]),
+    { h: HOME_PRIS.heading, level: 3 as const },
+    HOME_PRIS.intro,
+    ...HOME_PRIS.rows.flatMap((r) => [r.name, r.description, r.price]),
+    HOME_PRIS.note,
+    HOME_PRIS.link,
+  ]);
+  const process = buildBody([
+    { h: HOME_PROCESS.heading },
+    HOME_PROCESS.intro,
+    ...HOME_PROCESS.steps.flatMap((st) => [{ h: st.title, level: 3 as const }, st.text]),
+  ]);
+  const garanti = buildBody([
+    { h: HOME_GARANTI.heading },
+    HOME_GARANTI.intro,
+    ...HOME_GARANTI.items.flatMap((it) => [it.title, it.text]),
+    { h: HOME_GARANTI.felHeading, level: 3 as const },
+    HOME_GARANTI.felText,
+  ]);
   const svc = buildBody([
     { h: HOME_SERVICES_INTRO.heading },
     HOME_SERVICES_INTRO.text,
     ...homeServiceCards.flatMap((c) => [{ h: c.title, level: 3 as const }, c.homeText]),
   ]);
-  // Om RoslagsTak och Så jobbar vi (About.tsx)
+  // Om RoslagsTak (About.tsx)
   const about = buildBody([
     HOME_ABOUT_CAPTION.text,
     { h: HOME_ABOUT_INTRO.heading },
     HOME_ABOUT_P1,
     HOME_ABOUT_P2,
     homeAboutP3Text(),
-    { h: HOME_WORKFLOW.heading, level: 3 as const },
-    ...HOME_CORE_VALUES.flatMap((v) => [v.title, v.description]),
   ]);
   // Områden vi arbetar i (ServiceArea.tsx): regionerna med orter, samma ordning som React (ortslänkarna står i länklistan)
   const areas = regionOrder.filter((region) => homeLocationIndex.some((l) => l.region === region));
@@ -413,7 +435,7 @@ const homeServiceCards = [
         : [{ h: post.title, level: 3 as const }, post.excerpt, homeGuideReadTime(post)],
     ),
   ]);
-  const delar: Delar[] = [{ paragraphs: [para0], headingAt: {} }, pre, ref, svc, { paragraphs: extras, headingAt: {} }, about, area, guides, { paragraphs: [slut], headingAt: {} }];
+  const delar: Delar[] = [{ paragraphs: [para0], headingAt: {} }, pre, ref, ingar, process, garanti, svc, { paragraphs: extras, headingAt: {} }, about, area, guides, { paragraphs: [slut], headingAt: {} }];
   const paragraphs: string[] = [];
   const headingAt: Record<number, 2 | 3> = {};
   const images: NonNullable<PrerenderPage["images"]> = {};

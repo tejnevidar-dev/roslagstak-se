@@ -9,6 +9,9 @@ import ReferenceCases from "@/components/ReferenceCases";
 import Partners from "@/components/Partners";
 import DeferMount from "@/components/DeferMount";
 
+const HomeIngar = lazy(() => import("@/components/HomeIngar"));
+const HomeProcess = lazy(() => import("@/components/HomeProcess"));
+const HomeGaranti = lazy(() => import("@/components/HomeGaranti"));
 const About = lazy(() => import("@/components/About"));
 const ServiceArea = lazy(() => import("@/components/ServiceArea"));
 const GuidesTeaser = lazy(() => import("@/components/GuidesTeaser"));
@@ -88,6 +91,24 @@ const Index = () => {
             <ReferenceCases />
           </DeferMount>
         </div>
+        {/* Förtroendeuppdraget 2026-12-03: vad ingår och pris, arbetsgången och garantierna direkt efter referensjobben. */}
+        <Suspense fallback={null}>
+          <div className="cv-auto">
+            <DeferMount minHeight={1400}>
+              <HomeIngar />
+            </DeferMount>
+          </div>
+          <div className="cv-auto">
+            <DeferMount minHeight={1000}>
+              <HomeProcess />
+            </DeferMount>
+          </div>
+          <div className="cv-auto">
+            <DeferMount minHeight={900}>
+              <HomeGaranti />
+            </DeferMount>
+          </div>
+        </Suspense>
         <div className="cv-auto">
           <DeferMount minHeight={520}>
             <Partners />

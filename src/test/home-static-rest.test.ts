@@ -7,7 +7,9 @@
  */
 import { describe, expect, it } from "vitest";
 import { blogPosts } from "@/data/blog-posts";
-import { HOME_ABOUT_CAPTION, HOME_ABOUT_INTRO, HOME_ABOUT_P1, HOME_ABOUT_P2, HOME_CORE_VALUES, HOME_WORKFLOW, homeAboutP3Text } from "@/data/home-about";
+import { HOME_ABOUT_CAPTION, HOME_ABOUT_INTRO, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text } from "@/data/home-about";
+import { HOME_GARANTI, HOME_INGAR, HOME_PRIS, HOME_PROCESS } from "@/data/home-erbjudande";
+import { priceData } from "@/data/prices";
 import { HOME_AREA_INTRO, HOME_AREA_PANEL, HOME_AREA_SEO_HEADING, HOME_AREA_SEO_PARAGRAPHS, homeAreaIntroText, stripBold } from "@/data/home-area";
 import { HOME_GUIDES, HOME_GUIDES_COUNT, homeGuideReadTime } from "@/data/home-guides";
 import { synligaGuider } from "@/data/avindexerade-guider";
@@ -31,9 +33,36 @@ describe("startsidans statiska text: övriga sektioner", () => {
     }
   });
 
-  it("Om RoslagsTak och Så jobbar vi", () => {
-    const rad = [HOME_ABOUT_CAPTION.text, HOME_ABOUT_INTRO.heading, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text(), HOME_WORKFLOW.heading, ...HOME_CORE_VALUES.flatMap((v) => [v.title, v.description])];
+  it("Om RoslagsTak (kärnvärdena är borttagna 2026-12-03)", () => {
+    const rad = [HOME_ABOUT_CAPTION.text, HOME_ABOUT_INTRO.heading, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text()];
     for (const t of rad) expect(lista, t.slice(0, 50)).toContain(t);
+    expect(lista).not.toContain("Så jobbar vi");
+  });
+
+  it("förtroendeavsnitten: vad ingår, riktpriser, sex steg och garantierna", () => {
+    const rad = [
+      HOME_INGAR.heading, HOME_INGAR.intro, ...HOME_INGAR.columns.flatMap((c) => [c.title, ...c.items]),
+      HOME_PRIS.heading, HOME_PRIS.intro, HOME_PRIS.note, HOME_PRIS.link, ...HOME_PRIS.rows.flatMap((r) => [r.name, r.price]),
+      HOME_PROCESS.heading, ...HOME_PROCESS.steps.flatMap((st) => [st.title, st.text]),
+      HOME_GARANTI.heading, ...HOME_GARANTI.items.flatMap((it) => [it.title, it.text]), HOME_GARANTI.felHeading, HOME_GARANTI.felText,
+    ];
+    for (const t of rad) expect(lista, t.slice(0, 50)).toContain(t);
+    expect(HOME_PROCESS.steps).toHaveLength(6);
+    expect(HOME_GARANTI.items).toHaveLength(4);
+  });
+
+  it("förtroendeavsnitten lovar inget som inte är belagt (regel 5 och briefens gränser)", () => {
+    const allt = [
+      HOME_INGAR.intro, ...HOME_INGAR.columns.flatMap((c) => [...c.items, ...("note" in c && c.note ? [c.note] : [])]),
+      HOME_PRIS.intro, HOME_PRIS.note, ...HOME_PROCESS.steps.map((st) => st.text), HOME_PROCESS.intro,
+      ...HOME_GARANTI.items.map((it) => it.text), HOME_GARANTI.intro, HOME_GARANTI.felText,
+    ].join(" ");
+    for (const fel of [/tätskiktsgaranti/i, /behörig/i, /kollektivavtal/i, /\bUC\b/, /org\.? ?nr/i, /7 dagar/, /ARN|Allmänna reklamationsnämnden/, /670/, /30 ?%.*70 ?%/, /tätt (när|varje)/i, /garantibevis/i, /utan kostnad/i])
+      expect(allt, String(fel)).not.toMatch(fel);
+    // Riktpriserna är exakt de på /priser
+    const priser = priceData.filter((c) => c.category === "Panntak" || c.category === "Plåttak").flatMap((c) => c.items);
+    expect(HOME_PRIS.rows.map((r) => r.name)).toEqual(priser.map((i) => i.name));
+    for (const r of HOME_PRIS.rows) expect(priser.find((i) => i.name === r.name)!.priceRange.startsWith(r.price)).toBe(true);
   });
 
   it("Områden vi arbetar i: rubrik, panel, varje region och SEO-texten utan fetstilsmarkering", () => {
@@ -51,7 +80,7 @@ describe("startsidans statiska text: övriga sektioner", () => {
   });
 
   it("sektionerna kommer i samma ordning som på sidan", () => {
-    const ordning = [HOME_REFERENS.heading, HOME_SERVICES_INTRO.heading, HOME_ABOUT_CAPTION.text, HOME_AREA_INTRO.heading, HOME_GUIDES.heading].map((t) => index(t));
+    const ordning = [HOME_REFERENS.heading, HOME_INGAR.heading, HOME_PROCESS.heading, HOME_GARANTI.heading, HOME_SERVICES_INTRO.heading, HOME_ABOUT_CAPTION.text, HOME_AREA_INTRO.heading, HOME_GUIDES.heading].map((t) => index(t));
     expect(ordning.every((i) => i >= 0), `hittade ${JSON.stringify(ordning)}`).toBe(true);
     expect([...ordning].sort((a, b) => a - b)).toEqual(ordning);
   });

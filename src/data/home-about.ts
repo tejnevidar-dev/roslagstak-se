@@ -24,22 +24,5 @@ export const HOME_ABOUT_P3 = {
 export const homeAboutP3Text = () =>
   `${HOME_ABOUT_P3.before}${HOME_ABOUT_P3.linkProjects}${HOME_ABOUT_P3.middle}${HOME_ABOUT_P3.linkReviews}${HOME_ABOUT_P3.after}`;
 
-export const HOME_WORKFLOW = { heading: "Så jobbar vi" };
-
-export const HOME_CORE_VALUES = [
-  {
-    title: "En kontaktperson",
-    description:
-      "Samma person tar hand om dig från första kontakten till färdigt tak, så du behöver inte förklara ditt tak för någon ny på vägen. Vi svarar inom 24 timmar, och takkontrollen kan bokas måndag–fredag 07–20 och lördag–söndag 09–19.",
-  },
-  {
-    title: "Fast pris",
-    description:
-      "I offerten står vad som ingår och vad det kostar. Tillägg görs bara efter ditt godkännande. Vi lämnar 10 års garanti på utförandet, och ROT-avdraget på 30 % av arbetskostnaden dras direkt på fakturan.",
-  },
-  {
-    title: "Hantverk enligt AMA",
-    description:
-      "Vi arbetar enligt AMA, branschens gemensamma beskrivning av hur material och utförande ska vara. Det är i underlaget, infästningen och plåtdetaljerna som ett tak avgörs.",
-  },
-];
+/* HOME_WORKFLOW och HOME_CORE_VALUES ("Så jobbar vi", tre kärnvärden) är borttagna 2026-12-03: innehållet står konkret i
+   src/data/home-erbjudande.ts (vad ingår, arbetsgången, garantierna). */

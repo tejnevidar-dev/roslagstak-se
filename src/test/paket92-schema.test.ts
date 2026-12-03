@@ -38,7 +38,7 @@ describe("paket 92: logotypen (O1)", () => {
 describe("paket 92: öppettiderna (L2) stämmer med det sajten säger", () => {
   const SITE = /måndag–fredag (\d\d)–(\d\d)(?:,| och) lördag–söndag (\d\d)–(\d\d)/;
   it("tiderna i schemat är ordagrant de som står i sajtens texter (07–20 vardagar, 09–19 helger)", () => {
-    for (const f of ["src/data/home-about.ts", "src/data/blog-posts.ts", "src/data/landing-services.ts", "src/data/location-faqs.ts"]) {
+    for (const f of ["src/data/home-erbjudande.ts", "src/data/blog-posts.ts", "src/data/landing-services.ts", "src/data/location-faqs.ts"]) {
       const m = kalla(f).match(SITE);
       expect(m, f).not.toBeNull();
       expect([m![1], m![2], m![3], m![4]], f).toEqual(["07", "20", "09", "19"]);
