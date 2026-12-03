@@ -8,7 +8,7 @@ import { SIGNALS_COLUMNS } from "@/data/service-page";
    kolumnrubriker i grått i stället för ett blått tabellhuvud, inga zebrarader, kort, skuggor eller intoningar.
    Löpnummer bara där ordningen betyder något (regelverkets steg, årstiderna). */
 const sectionCls = "border-t border-border bg-background py-20 lg:py-24";
-const colHeadCls = "text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground";
+const colHeadCls = "text-[0.875rem] font-semibold text-muted-foreground";
 
 /** Rubrikhuvud som delas av alla blocktyper. */
 const BlockHead = ({ eyebrow, heading, intro }: { eyebrow: string; heading: string; intro: string }) => (
@@ -201,7 +201,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
               key={p.label}
               className="flex flex-col gap-3 border-b border-border py-6 md:odd:pr-6 md:even:border-l md:even:pl-6 lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0"
             >
-              <span className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-accent">{p.label}</span>
+              <span className="text-[0.875rem] font-semibold text-accent">{p.label}</span>
               <h3 className="text-[1.25rem] leading-snug text-foreground">
                 {p.title}
               </h3>

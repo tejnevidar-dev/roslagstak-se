@@ -36,7 +36,7 @@ const Blog = () => {
                 className="group flex flex-col border-b border-border py-8"
               >
                 <div className="flex flex-1 flex-col">
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.875rem] font-semibold text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       {new Date(post.date).toLocaleDateString("sv-SE")}

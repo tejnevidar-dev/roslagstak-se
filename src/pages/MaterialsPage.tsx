@@ -72,7 +72,7 @@ const MaterialsPage = () => {
 
           <div className="mt-16 max-w-4xl overflow-x-auto md:mt-20">
             <table className="w-full border-collapse text-[0.9375rem] tabular-nums">
-              <caption className="mb-4 text-left text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <caption className="mb-4 text-left text-[0.875rem] font-semibold text-muted-foreground">
                 Jämförelse
               </caption>
               <thead>

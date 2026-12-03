@@ -181,7 +181,7 @@ const ServiceDetail = () => {
               <div className="flex flex-wrap border-y border-border">
                 {meta.specs.map((s) => (
                   <div key={s.k} className="flex min-w-[9rem] flex-1 flex-col gap-1 border-l border-border py-3.5 pl-4 pr-4 first:border-l-0 first:pl-0">
-                    <span className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{s.k}</span>
+                    <span className="text-[0.875rem] font-semibold text-muted-foreground">{s.k}</span>
                     <span className="text-[1rem] font-semibold text-foreground">{s.v}</span>
                   </div>
                 ))}
@@ -263,7 +263,7 @@ const ServiceDetail = () => {
           <dl className="grid border-t-2 border-foreground md:grid-cols-2 lg:grid-cols-4">
             {blocks.factCards.map((f) => (
                 <div key={f.label} className="flex flex-col gap-3 border-b border-border py-6 md:odd:pr-6 md:even:border-l md:even:pl-6 lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0">
-                  <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{f.label}</dt>
+                  <dt className="text-[0.875rem] font-semibold text-muted-foreground">{f.label}</dt>
                   <dd>
                     <span className={`mb-2 block display text-[1.75rem] leading-none ${f.tone === "primary" || f.tone === "accent" ? "text-accent" : "text-foreground"}`}>
                       {f.value}
@@ -363,7 +363,7 @@ const ServiceDetail = () => {
                 </div>
                 {meta.photoNote && (
                   <figcaption className="flex items-start gap-3 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">
-                    <span className="mt-px shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-accent">{SERVICE_COPY.photoLabel}</span>
+                    <span className="mt-px shrink-0 text-[0.875rem] font-semibold text-accent">{SERVICE_COPY.photoLabel}</span>
                     {meta.photoNote}
                   </figcaption>
                 )}
@@ -450,7 +450,7 @@ const ServiceDetail = () => {
                   {meta.craftLine}
                 </p>
               )}
-              <p className="mt-6 text-[0.8125rem] uppercase tracking-[0.12em] text-muted-foreground">
+              <p className="mt-6 text-[0.875rem] text-muted-foreground">
                 <span>{SERVICE_COPY.craftCaption(service.title, service.slug)}</span>
               </p>
             </div>

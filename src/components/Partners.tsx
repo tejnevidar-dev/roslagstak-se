@@ -6,7 +6,7 @@ import { HOME_LEVERANTORER, HOME_PARTNERS, HOME_PARTNERS_TEXT } from "@/data/hom
  * Loggorna är olänkade och dämpade (gråskala) så att raden stöder förtroendet utan att ta fokus från referensjobben.
  */
 const Partners = () => (
-  <section aria-labelledby="leverantorer" className="border-y border-border bg-secondary/40 py-16 lg:py-20">
+  <section aria-labelledby="leverantorer" className="border-y border-border py-16 lg:py-20">
     <div className="mx-auto max-w-7xl px-6">
       <div className="grid grid-cols-12 items-end gap-y-5 lg:gap-8">
         <div className="col-span-12 lg:col-span-7">
@@ -19,14 +19,14 @@ const Partners = () => (
         </p>
       </div>
 
-      {/* Fem loggor: två kolumner på mobil där den sista tar hela raden (ingen tom ruta), alla fem på en rad från sm. */}
-      <ul className="mt-10 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
+      {/* Förädling 2026-12-03: loggorna står fritt på bandet, utan rutor runt. Två per rad på mobil, alla fem på en rad på lg. */}
+      <ul className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
         {HOME_LEVERANTORER.map((l) => (
           <li
             key={l.namn}
-            className="group flex flex-col items-center justify-between gap-4 bg-background px-5 py-7 last:col-span-2 lg:last:col-span-1"
+            className="group flex flex-col items-start gap-3 last:col-span-2 sm:last:col-span-1"
           >
-            <div className="flex h-14 w-full items-center justify-center">
+            <div className="flex h-12 w-full items-center">
               <img
                 src={l.src}
                 alt={`${l.namn} logotyp`}
@@ -34,17 +34,17 @@ const Partners = () => (
                 height={l.hojd}
                 loading="lazy"
                 decoding="async"
-                className="max-h-full w-auto max-w-[80%] object-contain opacity-75 grayscale transition-[filter,opacity] duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+                className="max-h-full w-auto max-w-[70%] object-contain object-left opacity-75 grayscale transition-[filter,opacity] duration-500 group-hover:opacity-100 group-hover:grayscale-0"
               />
             </div>
-            <span className="text-center text-[0.875rem] text-muted-foreground">
+            <span className="text-[0.875rem] text-muted-foreground">
               {l.roll}
             </span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-baseline sm:gap-10">
+      <div className="mt-14 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-baseline sm:gap-10">
         <h3 className="shrink-0 text-[1rem] text-foreground">
           {HOME_PARTNERS_TEXT.partnersRubrik}
         </h3>
@@ -64,7 +64,7 @@ const Partners = () => (
               ) : (
                 <span className="font-semibold text-foreground">{p.namn}</span>
               )}
-              <span> – {p.beskrivning}</span>
+              <span className="block">{p.beskrivning}</span>
             </li>
           ))}
         </ul>

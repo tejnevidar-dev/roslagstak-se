@@ -53,10 +53,10 @@ const RoofBuildVideo = () => {
   return (
     <figure className="relative m-0 mt-6 border-t-2 border-foreground lg:mt-2">
       <figcaption className="flex items-center justify-between gap-4 py-3">
-        <span className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        <span className="text-[0.875rem] font-semibold text-muted-foreground">
           Filmen — takbyte i ett svep
         </span>
-        <span className="tabular-nums text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        <span className="tabular-nums text-[0.875rem] font-semibold text-muted-foreground">
           20 sek
         </span>
       </figcaption>

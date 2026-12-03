@@ -89,7 +89,7 @@ const ProjectPage = () => {
 
         <section className="border-b border-border bg-secondary">
           <div className="mx-auto max-w-7xl px-6 pb-12 pt-12 md:pb-16 md:pt-16">
-          <p className="inline-flex items-center gap-2 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="inline-flex items-center gap-2 text-[0.875rem] font-semibold text-muted-foreground">
             <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" /> {project.locationName}
           </p>
           <h1 className="mt-5 max-w-[22ch] text-balance text-[clamp(2.25rem,1.5rem+3vw,4rem)] text-foreground">{project.title}</h1>
@@ -120,7 +120,7 @@ const ProjectPage = () => {
           {/* Faktaruta: samma rader på alla referensjobb. Yta och period visas bara när de är uppgivna. */}
           <dl className="mt-10 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4">
             <div className="border-b border-border py-4">
-              <dt className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              <dt className="flex items-center gap-2 text-[0.875rem] font-semibold text-muted-foreground">
                 <MapPin className="h-4 w-4" aria-hidden="true" /> Ort
               </dt>
               <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-foreground">
@@ -128,7 +128,7 @@ const ProjectPage = () => {
               </dd>
             </div>
             <div className="border-b border-border py-4">
-              <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Jobb</dt>
+              <dt className="text-[0.875rem] font-semibold text-muted-foreground">Jobb</dt>
               <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-foreground">
                 <Link to={`/tjanster/${project.serviceSlug}`} className="inline-flex min-h-6 items-center gap-1.5 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                   {project.serviceName} <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -137,14 +137,14 @@ const ProjectPage = () => {
             </div>
             {project.area && (
               <div className="border-b border-border py-4">
-                <dt className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                <dt className="flex items-center gap-2 text-[0.875rem] font-semibold text-muted-foreground">
                   <Ruler className="h-4 w-4" aria-hidden="true" /> Yta
                 </dt>
                 <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-foreground">{project.area}</dd>
               </div>
             )}
             <div className="border-b border-border py-4">
-              <dt className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              <dt className="flex items-center gap-2 text-[0.875rem] font-semibold text-muted-foreground">
                 <Layers className="h-4 w-4" aria-hidden="true" /> Material
               </dt>
               <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-foreground">{project.material}</dd>
@@ -162,13 +162,13 @@ const ProjectPage = () => {
             </div>
             {project.facts?.map((fact) => (
               <div key={fact.label} className="border-b border-border py-4">
-                <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{fact.label}</dt>
+                <dt className="text-[0.875rem] font-semibold text-muted-foreground">{fact.label}</dt>
                 <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-foreground">{fact.value}</dd>
               </div>
             ))}
             {project.period && (
               <div className="border-b border-border py-4">
-                <dt className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                <dt className="flex items-center gap-2 text-[0.875rem] font-semibold text-muted-foreground">
                   <CalendarDays className="h-4 w-4" aria-hidden="true" /> Utfört
                 </dt>
                 <dd className="mt-1.5 text-[0.9375rem] leading-[1.55] text-foreground">{project.period}</dd>

@@ -113,7 +113,7 @@ const RegionPage = () => {
                     <dl className="mb-3 grid gap-x-6 gap-y-3 border border-border bg-card p-5 sm:grid-cols-2">
                       {villaAreasByPage[regionSlugs[region]].areas.map((area) => (
                         <div key={area.name}>
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-primary">
+                          <dt className="text-[0.875rem] font-semibold text-primary">
                             {lankbarHref(area.href) ? (
                               <Link to={lankbarHref(area.href)!} className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                                 {area.name}

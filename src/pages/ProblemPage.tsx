@@ -97,7 +97,7 @@ const ProblemPage = () => {
 
           {project && (
             <div className="mt-10 border-t-2 border-foreground pt-6">
-              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              <p className="text-[0.875rem] font-semibold text-muted-foreground">
                 {PROBLEM_PAGE_TEXT.exampleHeading}
               </p>
               <p className="mt-2 text-[1.0625rem] leading-[1.7] text-muted-foreground">

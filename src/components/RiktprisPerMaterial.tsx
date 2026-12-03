@@ -40,7 +40,7 @@ const RiktprisPerMaterial = () => {
       <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">{RIKTPRIS_TEXT.ingress}</p>
 
       <fieldset className="mt-8">
-        <legend className="mb-3 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{RIKTPRIS_TEXT.materialRubrik}</legend>
+        <legend className="mb-3 text-[0.875rem] font-semibold text-muted-foreground">{RIKTPRIS_TEXT.materialRubrik}</legend>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {RIKTPRIS_MATERIAL.map((m) => (
             <label
@@ -66,7 +66,7 @@ const RiktprisPerMaterial = () => {
       </div>
 
       <fieldset className="mt-8">
-        <legend className="mb-3 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{RIKTPRIS_TEXT.tillvalRubrik}</legend>
+        <legend className="mb-3 text-[0.875rem] font-semibold text-muted-foreground">{RIKTPRIS_TEXT.tillvalRubrik}</legend>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {RIKTPRIS_TILLVAL.map((t) => (
             <label key={t.slug} className="flex min-h-12 cursor-pointer items-center gap-3 border border-border px-4 py-3 text-[0.9375rem] text-muted-foreground transition-colors hover:border-foreground hover:text-foreground has-[:checked]:border-foreground has-[:checked]:bg-secondary has-[:checked]:text-foreground">

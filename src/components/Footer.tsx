@@ -58,7 +58,7 @@ const Footer = () => {
           </div>
 
           <nav aria-label="Tjänster">
-            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-accent">Tjänster</h3>
+            <h3 className="mb-5 text-[0.9375rem] font-semibold text-white">Tjänster</h3>
             <ul className="space-y-3 text-[17px] text-primary-foreground/75">
               {tjanster.map((item) => (
                 <li key={item.to}>
@@ -69,7 +69,7 @@ const Footer = () => {
           </nav>
 
           <nav aria-label="Genvägar">
-            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-accent">Genvägar</h3>
+            <h3 className="mb-5 text-[0.9375rem] font-semibold text-white">Genvägar</h3>
             <ul className="space-y-3 text-[17px] text-primary-foreground/75">
               {genvagar.map((item) => (
                 <li key={item.to}>
@@ -80,7 +80,7 @@ const Footer = () => {
           </nav>
 
           <div>
-            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-accent">Kontakt</h3>
+            <h3 className="mb-5 text-[0.9375rem] font-semibold text-white">Kontakt</h3>
             <ul className="space-y-3 text-[17px] text-primary-foreground/75">
               <li>
                 <a href="tel:0701543639" className="flex items-center gap-2 font-semibold text-primary-foreground">

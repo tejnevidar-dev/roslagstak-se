@@ -100,7 +100,7 @@ const AUTOPLAY_MS = 2400;
 
 /* Redesign "Trappan" (2026-12): ljus sektion, kraftig linje över bild och steglista, inga gradienter, skuggor eller rundningar.
    Stegen är en verklig följd, så numreringen står kvar. Bara bildbytet tonar, och inte alls vid reducerad rörelse. */
-const colHeadCls = "text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground";
+const colHeadCls = "text-[0.875rem] font-semibold text-muted-foreground";
 const ctrlCls =
   "inline-flex min-h-12 items-center gap-3 border-2 px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35";
 

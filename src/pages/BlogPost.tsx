@@ -113,7 +113,7 @@ const BlogPost = () => {
           <header className="border-b border-border bg-secondary">
             <div className="mx-auto max-w-7xl px-6 pb-12 pt-10 md:pb-16 md:pt-14">
               <div className="max-w-3xl">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.875rem] font-semibold text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                     {new Date(post.date).toLocaleDateString("sv-SE")}

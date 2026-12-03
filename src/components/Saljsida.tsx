@@ -50,7 +50,7 @@ const Block = ({ block }: { block: SaljBlock }) => {
             <thead className="hidden bg-card md:table-header-group">
               <tr>
                 {block.rubriker.map((r) => (
-                  <th key={r} scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-primary">
+                  <th key={r} scope="col" className="px-4 py-3 text-[0.875rem] font-semibold text-primary">
                     {r}
                   </th>
                 ))}
@@ -63,7 +63,7 @@ const Block = ({ block }: { block: SaljBlock }) => {
                     <td
                       key={i}
                       data-label={block.rubriker[i]}
-                      className="block py-1 leading-relaxed text-muted-foreground before:block before:text-xs before:font-semibold before:uppercase before:tracking-wider before:text-primary before:content-[attr(data-label)] md:table-cell md:px-4 md:py-3 md:before:hidden"
+                      className="block py-1 leading-relaxed text-muted-foreground before:block before:text-[0.875rem] before:font-semibold before:text-primary before:content-[attr(data-label)] md:table-cell md:px-4 md:py-3 md:before:hidden"
                     >
                       {renderInline(cell)}
                     </td>

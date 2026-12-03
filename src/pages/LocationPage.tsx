@@ -365,7 +365,7 @@ const LocationPage = () => {
                       <dl className="mb-8 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8">
                         {location.factBox.map((fact) => (
                           <div key={fact.label} className="border-b border-border py-3">
-                            <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                            <dt className="text-[0.875rem] font-semibold text-muted-foreground">
                               {fact.label}
                             </dt>
                             <dd className="mt-1 text-[0.9375rem] leading-[1.6] text-foreground">{fact.value}</dd>
@@ -400,7 +400,7 @@ const LocationPage = () => {
                     <dl className="mb-3 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8">
                       {villaAreasByPage[location.slug].areas.map((area) => (
                         <div key={area.name} className="border-b border-border py-3">
-                          <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                          <dt className="text-[0.875rem] font-semibold text-muted-foreground">
                             {lankbarHref(area.href) ? (
                               <Link to={lankbarHref(area.href)!} className="inline-flex min-h-6 items-center text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
                                 {area.name}
@@ -435,7 +435,7 @@ const LocationPage = () => {
                 <dl className="mb-8 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-8">
                   {localSections.facts.map((fact) => (
                     <div key={fact.label} className="border-b border-border py-3">
-                      <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                      <dt className="text-[0.875rem] font-semibold text-muted-foreground">
                         {fact.label}
                       </dt>
                       <dd className="mt-1 text-[0.9375rem] leading-[1.6] text-foreground">{fact.value}</dd>
