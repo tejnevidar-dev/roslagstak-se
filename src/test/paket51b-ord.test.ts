@@ -133,7 +133,9 @@ describe("paket 51b: guiderna", () => {
 describe("paket 51b: /hur-det-gar-till, bildtexter och tjänsteingress", () => {
   it("Sm1: frågan om att bo kvar står kvar, svaret utan 'i de allra flesta fall'", () => {
     const f = processFaqs.find((x) => x.question === "Kan jag bo kvar under takbytet?")!;
-    expect(f.answer).toBe("Hur arbetet läggs upp går vi igenom innan start, och du har en kontaktperson genom hela processen.");
+    // Förtroendeuppdraget 2026-12-03: svaret säger vad som gås igenom före start, fortfarande utan "i de allra flesta fall"
+    expect(f.answer).toBe("Hur arbetet läggs upp går vi igenom innan start: arbetstiderna, var ställning och container ska stå och hur området runt huset spärras av. Du har en kontaktperson genom hela processen.");
+    expect(f.answer).not.toContain("i de allra flesta fall");
   });
 
   it("Bi1: Singö-bilden på takomläggning har bildtexten 'Takbyte på Singö'", () => {

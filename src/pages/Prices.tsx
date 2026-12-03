@@ -10,6 +10,8 @@ import RelatedLinks from "@/components/RelatedLinks";
 import GoogleReviews from "@/components/GoogleReviews";
 import QuickContactFacts from "@/components/QuickContactFacts";
 import RiktprisPerMaterial from "@/components/RiktprisPerMaterial";
+import IngarKolumner from "@/components/IngarKolumner";
+import { PRISER_INGAR } from "@/data/home-erbjudande";
 import { PRICES_PAGE_TEXT } from "@/data/prices-page-text";
 import {
   Accordion,
@@ -93,6 +95,15 @@ const Prices = () => {
               </div>
             ))}
           </div>
+
+          {/* Vad ingår i tre lägen, samma data som startsidan (förtroendeuppdraget 2026-12-03) */}
+          <section id="vad-ingar" className="mb-16 max-w-5xl scroll-mt-28 md:mb-20" aria-labelledby="priser-ingar-heading">
+            <h2 id="priser-ingar-heading" className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
+              {PRISER_INGAR.heading}
+            </h2>
+            <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-muted-foreground">{PRISER_INGAR.intro}</p>
+            <IngarKolumner className="mt-8" />
+          </section>
 
           <RiktprisPerMaterial />
 

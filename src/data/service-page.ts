@@ -17,6 +17,12 @@ import { canonicalPath } from "../lib/canonical";
 import { buildBody, type BodyItem } from "../lib/body-items";
 import { projectTexts } from "./project-texts";
 import { LOCAL_BUSINESS_ID, SITE_URL, buildBreadcrumbNode } from "../lib/schema-graph";
+import { HOME_INGAR, PRISER_INGAR } from "./home-erbjudande";
+
+/** Takbytessidorna visar "Vad ingår" i tre lägen (samma data som startsidan och /priser) i stället för omfattningslistan.
+    Vidar 2026-12-03 punkt 6: plåt och genomföringar lovas inte som något som alltid ingår; de beror på taket och står i offerten. */
+export const TAKBYTE_INGAR_SLUGS = ["takomlaggning", "tegeltak"];
+export const takbyteIngar = (slug: string): boolean => TAKBYTE_INGAR_SLUGS.includes(slug);
 
 export type ServiceMeta = {
   /** Tecken direkt efter tjänstens namn i H1, t.ex. ":" (H1 = namn + h1Sep + blanksteg + accentLine). */
@@ -531,9 +537,13 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
     SERVICE_COPY.asideNote,
     ...specific("after-spec"),
     ...(slug === "platarbeten" ? [{ h: SERVICE_COPY.falsat.heading }, SERVICE_COPY.falsat.text] : []),
-    { h: SERVICE_COPY.scopeHeading },
-    SERVICE_COPY.scopeNote,
-    ...details.benefits,
+    ...(takbyteIngar(slug)
+      ? [
+          { h: HOME_INGAR.heading },
+          PRISER_INGAR.intro,
+          ...HOME_INGAR.columns.flatMap((c) => [{ h: c.title, level: 3 as const }, ...c.items, ...("note" in c && c.note ? [c.note] : [])]),
+        ]
+      : [{ h: SERVICE_COPY.scopeHeading }, SERVICE_COPY.scopeNote, ...details.benefits]),
     ...specific("after-scope"),
     ...(meta.craftLine ? [meta.craftLine] : []),
     SERVICE_COPY.craftCaption(service.title, slug),

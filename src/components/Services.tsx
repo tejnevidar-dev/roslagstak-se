@@ -35,7 +35,7 @@ export const services: Service[] = [
     description:
       "Komplett takbyte där vi byter takmaterial, ser över råspont och underlagstäckning och utför allt enligt AMA.",
     homeText:
-      "Vi river det gamla taket, går igenom råsponten och lägger nytt underlag, ny läkt, nytt takmaterial och nya plåtdetaljer. Arbetet görs enligt AMA.",
+      "Vi river det gamla taket, går igenom råsponten och lägger nytt underlag, ny läkt, nytt takmaterial och de plåtdetaljer taket behöver, enligt tillverkarnas monteringsanvisningar.",
   },
   {
     icon: IconRoofRepair,

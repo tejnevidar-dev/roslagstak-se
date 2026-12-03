@@ -17,6 +17,14 @@ import { RIKTPRIS_FRISKRIVNING } from "./riktpris";
    UE-arbetsordern (crm/src/lib/offer-extract/work-moments.ts: rivning och hantering av befintligt takmaterial till deponi),
    beslut.md 2026-09-29 P2 (standardställning ingår), meningen om underlag, infästning och plåtdetaljer (paket 93-låst, flyttad hit från kärnvärdet "Hantverk enligt AMA"), guarantee.ts (MATAKI Haloten PRO/STEEL som standard),
    offer-villkor.ts (dolda skador: foton och skriftligt pris före, Juristens lydelse ordagrant), prices.ts (tillval). */
+/** Samma tre lägen på /priser (Vidar 2026-12-03 punkt 18–20). Säger inget om vad riktpriserna innehåller utöver PRICE_NOTE:
+    om ställning och deponi ingår i ett visst exempel är Vidars fråga (prisexemplet), inte den här texten. */
+export const PRISER_INGAR = {
+  heading: "Vad ingår i ett takbyte",
+  intro:
+    "Offerten listar varje moment för ditt tak och vad det kostar. Så här går gränsen mellan det som normalt ingår, det som beror på taket och det som är tillägg.",
+};
+
 export const HOME_INGAR = {
   heading: "Vad ingår i ett takbyte",
   intro:
@@ -31,7 +39,6 @@ export const HOME_INGAR = {
         "Nytt underlagstak, som standard Haloten PRO eller Haloten STEEL",
         "Ny ströläkt och bärläkt",
         "Ny taktäckning i det material du väljer",
-        "Egenkontroll av varje moment",
       ],
     },
     {
@@ -71,9 +78,14 @@ export const HOME_PRIS = {
    1. home-about.ts (svar inom 24 h, säljare på plats ca 1–2 h, kostnadsfritt, rapport om takets skick, bokningstiderna ur de tidigare kärnvärdena).
    2. offer-villkor.ts (offerten gäller 30 dagar, digital signering), prices.ts (fast pris, ROT dras på fakturan).
    3. crm/src/lib/arbetsmiljoplan.ts (kunden informeras om tider, avspärrning och var container och ställning står).
-   4. offer-villkor.ts (dolda skador). "Tätt tak varje kväll" är en UE-regel, inte ett kundlöfte än (beslutslistan).
-   5. self-check-templates.ts (egenkontroll per moment med instruktion, mallen skickas till kunden när jobbet är klart).
-   6. self-check-templates.ts (egenkontrollen till kunden), home-about.ts (ROT på fakturan, samma kontaktperson). Slutgenomgång och garantibevis står inte här (pausat, beslutslistan). */
+   4. offer-villkor.ts (dolda skador), self-check-templates.ts (råspont, underlag, läkt), "Ingår normalt" ovan.
+   5. UE-ramavtalet 4.1 (tillverkarens monteringsanvisningar) och UE-regeln om väderskydd. Vidar 2026-12-03 punkt 10: sajten får
+      förklara väderplanering och hur öppnade delar skyddas, men inga absoluta täthetslöften.
+   6. home-about.ts (ROT på fakturan, samma kontaktperson). Slutgenomgången: Vidar 2026-12-03 punkt 3 (standard vid alla
+      takbyten) och samma ord som tjänstesidorna och process-FAQ:n redan använder.
+   Vidar 2026-12-03 punkt 4 och 11: egenkontroll till varje kund och uppföljningssamtal är beslutade men
+   inte införda. De får INTE stå här som rutin förrän de finns i CRM och används. Texten som läggs till då står i
+   ledning/marknad/redesign/fortroende/texter-efter-inforande.md. AMA påstås inte här (punkt 13). */
 export const HOME_PROCESS = {
   heading: "Så går ett takbyte till",
   intro: "Samma kontaktperson följer dig genom alla sex stegen.",
@@ -91,16 +103,16 @@ export const HOME_PROCESS = {
       text: "Vi bestämmer startdag tillsammans och går igenom arbetstiderna, var ställning och container ska stå och hur området runt huset spärras av.",
     },
     {
-      title: "Genomförande",
-      text: "Ställningen sätts upp, det gamla taket rivs och det nya läggs. Hittar vi dolda skador får du foton och ett skriftligt pris innan något görs.",
+      title: "Rivning och underlag",
+      text: "Ställningen sätts upp och det gamla taket rivs. Vi går igenom råsponten och lägger nytt underlagstak och ny läkt. Hittar vi dolda skador får du foton och ett skriftligt pris innan något görs.",
     },
     {
-      title: "Kontroll och dokumentation",
-      text: "Varje moment, från råspont och underlagstak till läkt och plåtdetaljer, bockas av i en egenkontroll med instruktioner om vad som ska kontrolleras. Du får egenkontrollen när jobbet är klart.",
+      title: "Nytt tak och plåt",
+      text: "Taktäckningen och plåtdetaljerna läggs enligt tillverkarnas monteringsanvisningar. Vi planerar arbetet efter väderprognosen, och delar av taket som står öppna skyddas med täckning när vi inte arbetar.",
     },
     {
-      title: "Avslut och uppföljning",
-      text: "När taket är klart får du egenkontrollen och slutfakturan, där ROT-avdraget redan är draget. Märker du något efteråt hör du av dig till samma kontaktperson.",
+      title: "Avslut och faktura",
+      text: "När taket är klart går vi igenom det tillsammans med dig, och du får slutfakturan, där ROT-avdraget redan är draget. Märker du något efteråt hör du av dig till samma kontaktperson.",
     },
   ],
 } as const;

@@ -26,7 +26,11 @@ describe("paket 52: startsidan", () => {
     const t = prerenderContent("/")!.paragraphs.map((p) => (typeof p === "string" ? p : "")).join("\n");
     expect(t).toContain("Vi tar uppdrag i Roslagen och Storstockholm, från Täby, Danderyd och Sollentuna i norr till Nacka, Huddinge och Södertälje i söder. Du får ett fast pris i offerten och en kontaktperson genom hela processen.");
     expect(t).toContain("Vad som ingår står i offerten. Ett komplett takbyte omfattar normalt nytt underlag, ny läkt, nytt ytmaterial och nya plåtdetaljer, och byggställning ingår. Du får en kontaktperson hela vägen, från takkontroll till färdigt tak.");
-    for (const borta of ["Sedan 2026", "innehåller allt", "Samma fasta priser", "slutgenomgång", "hela Storstockholm"]) expect(t, borta).not.toContain(borta);
+    for (const borta of ["Sedan 2026", "innehåller allt", "Samma fasta priser", "hela Storstockholm"]) expect(t, borta).not.toContain(borta);
+    // Vidar 2026-12-03 beslut 4: slutgenomgång är standard vid takbyten. Juristens garantisvar (FAQ) räknar garantin "från slutgenomgången";
+    // i övriga stycken på startsidan står ordet fortfarande inte.
+    const utanGarantisvar = t.split("\n").filter((p) => !p.includes("utförandegaranti på det arbete vi utför")).join("\n");
+    expect(utanGarantisvar).not.toContain("slutgenomgång");
     expect(t).toContain("Vi svarar inom 24 timmar. Ring");
   });
   it("2.1: områdestexterna utan utförda jobb på orter där vi inte har gjort några, utan Finnhamn och utan 'hela'", () => {
@@ -41,7 +45,9 @@ describe("paket 52: startsidan", () => {
   it("2.3: hero-texten, om-oss-texten och sektionstexten", () => {
     expect(HOME_HERO.text).toContain("i bostadsrättsföreningar i Roslagen och Storstockholm");
     expect(HOME_HERO.text).not.toMatch(/företag|hela Roslagen/);
-    expect(HOME_ABOUT_P1).toContain("Vi arbetar enligt AMA, och du får ett fast pris i offerten.");
+    // Vidar 2026-12-03 punkt 13/14: AMA påstås inte generellt, verifierbar formulering i stället
+    expect(HOME_ABOUT_P1).toContain("Vi lägger taken fackmässigt enligt tillverkarnas monteringsanvisningar, och du får ett fast pris i offerten.");
+    expect(HOME_ABOUT_P1).not.toContain("AMA");
     expect(HOME_ABOUT_P1).not.toMatch(/alltid|plåtarbeten/);
     expect(kalla("src/data/home-sections.ts")).not.toContain("svenskt klimat");
     expect(HOME_HERO.chips).toContain("Svar inom 24 timmar");

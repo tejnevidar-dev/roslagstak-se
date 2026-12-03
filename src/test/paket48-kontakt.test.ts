@@ -23,7 +23,7 @@ describe("paket 48: /kontakt", () => {
 
   it("b) stycket efter takkontrollen har den nya lydelsen och inte uppräkningen eller 'utan påtryckningar'", () => {
     const { text } = kontakt();
-    expect(text).toContain("Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris. Du bestämmer i din egen takt.");
+    expect(text).toContain("Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris – kostnadsfritt och utan förpliktelser. Du bestämmer i din egen takt.");
     for (const borta of ["tydlig specifikation", "rivning, underlag, tätskikt", "taksäkerhet och städning", "utan påtryckningar"]) expect(text, borta).not.toContain(borta);
   });
 

@@ -58,7 +58,7 @@ import { homeFaqs } from "../src/data/home-faqs";
 import { HOME_HERO, HOME_SERVICES_INTRO, homeHeroAreasText } from "../src/data/home-sections";
 import { HOME_REFERENS, HOME_REFERENS_ORDER } from "../src/data/home-referens";
 import { HOME_ABOUT_CAPTION, HOME_ABOUT_INTRO, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text } from "../src/data/home-about";
-import { HOME_INGAR, HOME_PRIS, HOME_PROCESS, HOME_GARANTI } from "../src/data/home-erbjudande";
+import { HOME_INGAR, HOME_PRIS, HOME_PROCESS, HOME_GARANTI, PRISER_INGAR } from "../src/data/home-erbjudande";
 import { HOME_AREA_INTRO, HOME_AREA_PANEL, HOME_AREA_SEO_HEADING, HOME_AREA_SEO_PARAGRAPHS, homeAreaIntroText, homeAreaLinks, stripBold } from "../src/data/home-area";
 import { HOME_GUIDES, HOME_GUIDES_COUNT, homeGuideReadTime } from "../src/data/home-guides";
 import { locationIndex as homeLocationIndex } from "../src/data/location-index";
@@ -625,6 +625,10 @@ const staticPages: Record<string, PrerenderPage> = {
         { h: cat.category },
         ...cat.items.flatMap((it) => [{ h: it.name, level: 3 as const }, it.description.trim(), it.priceRange]),
       ]),
+      // Vad ingår i tre lägen (förtroendeuppdraget 2026-12-03), samma data som startsidan
+      { h: PRISER_INGAR.heading },
+      PRISER_INGAR.intro,
+      ...HOME_INGAR.columns.flatMap((c) => [{ h: c.title, level: 3 as const }, ...c.items, ...("note" in c && c.note ? [c.note] : [])]),
       // Riktpris per material (P2-2): i den statiska HTML:en skrivs alla material ut, eftersom valet i React kräver JavaScript
       { h: RIKTPRIS_TEXT.rubrik },
       RIKTPRIS_TEXT.ingress,
@@ -700,12 +704,12 @@ const staticPages: Record<string, PrerenderPage> = {
     intro: `Ring ${PHONE} eller fyll i formuläret. Vi svarar inom 24 timmar.`,
     paragraphs: [
       "Vi erbjuder kostnadsfri takkontroll i Roslagen och Storstockholm. Du når oss enklast på telefon eller via formuläret — beskriv gärna takets storlek, material och vad du vill ha hjälp med.",
-      "När du hör av dig får du svar inom 24 timmar. Vi bokar en tid för takkontroll som passar dig, och en av våra säljare tittar på taket på plats. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris.",
+      "När du hör av dig får du svar inom 24 timmar. Vi bokar en tid för takkontroll som passar dig, och en av våra säljare tittar på taket på plats. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris – kostnadsfritt och utan förpliktelser.",
       "Vi tar uppdrag i Roslagen och Storstockholm, från Norrtälje, Österåker och Vaxholm till Täby, Sollentuna, Nacka och Södertälje.",
       "Vanliga frågor vid första kontakten: vad kostar ett takbyte (se vår prissida för riktpriser), hur lång tid tar det (det beror på takets storlek, underlagets skick och väder) och kan man bo kvar under arbetet (hur arbetet läggs upp går vi igenom innan start).",
       `Telefon: ${PHONE}. Du kan också skriva i formuläret på sidan. Ange adressen, så återkommer vi med förslag på tid för takkontroll.`,
       "Inför takkontrollen behöver du inte förbereda något särskilt, men det underlättar om du vet ungefär hur stort taket är, vilket material det har idag och om du märkt några specifika problem som fläckar eller läckage.",
-      "Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris. Du bestämmer i din egen takt.",
+      "Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris – kostnadsfritt och utan förpliktelser. Du bestämmer i din egen takt.",
       "Välkommen att höra av dig oavsett om du planerar ett takbyte i år, funderar på taktvätt eller bara vill ha en bedömning av takets skick.",
       "För dig på en ö: vi tar uppdrag i skärgården. Har ditt hus ingen bilväg: berätta var det ligger när du hör av dig, så går vi igenom hur en takkontroll kan ordnas.",
       "Läcker det: ring 070-154 36 39. Vi svarar inom 24 timmar.",

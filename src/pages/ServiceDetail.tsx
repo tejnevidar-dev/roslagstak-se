@@ -21,7 +21,10 @@ import {
   showsUtforandeChip,
   NO_HOW_LINK_SERVICE_SLUGS,
   type ServiceMeta,
+  takbyteIngar,
 } from "@/data/service-page";
+import { HOME_INGAR, PRISER_INGAR } from "@/data/home-erbjudande";
+import IngarKolumner from "@/components/IngarKolumner";
 import { RENOVERING_SERVICE_SLUGS } from "@/data/guarantee";
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
@@ -414,30 +417,45 @@ const ServiceDetail = () => {
           </section>
         )}
 
-        {/* Vad ingår — faktarutor */}
-        <section className="bg-secondary py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-xl">
-                <h2 className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
-                  {SERVICE_COPY.scopeHeading}
+        {/* Vad ingår. Takbytessidorna visar de tre lägena (samma data som startsidan och /priser, Vidar 2026-12-03 punkt 6 och 18–20);
+            övriga tjänster behåller omfattningslistan. */}
+        {takbyteIngar(slug!) ? (
+          <section id="vad-ingar" className="scroll-mt-24 bg-secondary py-20 lg:py-28" aria-labelledby="ingar-heading">
+            <div className="mx-auto max-w-7xl px-6">
+              <div className="max-w-[62ch]">
+                <h2 id="ingar-heading" className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
+                  {HOME_INGAR.heading}
                 </h2>
+                <p className="mt-5 text-[1.0625rem] leading-[1.7] text-muted-foreground">{PRISER_INGAR.intro}</p>
               </div>
-              <p className="max-w-md text-[1rem] leading-relaxed text-muted-foreground">
-                {SERVICE_COPY.scopeNote}
-              </p>
+              <IngarKolumner className="mt-12" />
             </div>
+          </section>
+        ) : (
+          <section className="bg-secondary py-20 lg:py-28">
+            <div className="mx-auto max-w-7xl px-6">
+              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div className="max-w-xl">
+                  <h2 className="text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
+                    {SERVICE_COPY.scopeHeading}
+                  </h2>
+                </div>
+                <p className="max-w-md text-[1rem] leading-relaxed text-muted-foreground">
+                  {SERVICE_COPY.scopeNote}
+                </p>
+              </div>
 
-            {/* Ingen numrering: det här är en mängd, inte en ordningsföljd. */}
-            <ul className="mt-12 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
-              {details.benefits.map((b) => (
-                <li key={b} className="border-b border-border py-5 text-[1rem] leading-[1.6] text-foreground">
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+              {/* Ingen numrering: det här är en mängd, inte en ordningsföljd. */}
+              <ul className="mt-12 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+                {details.benefits.map((b) => (
+                  <li key={b} className="border-b border-border py-5 text-[1rem] leading-[1.6] text-foreground">
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {blocks.blockPlacement === "after-scope" && specificBlock}
 

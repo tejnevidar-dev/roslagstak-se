@@ -210,7 +210,7 @@ const ContactLanding = () => {
                   )}
                 </button>
                 <p className="text-[0.8125rem] leading-[1.6] text-muted-foreground">
-                  Takkontrollen är kostnadsfri och förpliktar inte till något.
+                  Takkontrollen och offerten är kostnadsfria och förpliktar inte till något.
                 </p>
                 <p className="text-[0.8125rem] leading-[1.6] text-muted-foreground">
                   Vi sparar dina uppgifter för att kunna kontakta dig om din förfrågan. Läs mer i vår{" "}

@@ -9,7 +9,7 @@ export const HOME_ABOUT_CAPTION = { text: "Grisslehamn, september 2026. Svarta b
 export const HOME_ABOUT_INTRO = { heading: "Om RoslagsTak" };
 
 export const HOME_ABOUT_P1 =
-  "RoslagsTak har sin bas i Norrtälje och byter och lägger om tak på villor och fritidshus i Roslagen, Storstockholm och Mälardalen. Vi lägger betongpannor, lertegel, TP20-plåt, dubbelfalsat plåttak och papptak, och gör takomläggningar och takreparationer. Vi arbetar enligt AMA, och du får ett fast pris i offerten.";
+  "RoslagsTak har sin bas i Norrtälje och byter och lägger om tak på villor och fritidshus i Roslagen, Storstockholm och Mälardalen. Vi lägger betongpannor, lertegel, TP20-plåt, dubbelfalsat plåttak och papptak, och gör takomläggningar och takreparationer. Vi lägger taken fackmässigt enligt tillverkarnas monteringsanvisningar, och du får ett fast pris i offerten.";
 export const HOME_ABOUT_P2 =
   "Du har samma kontaktperson från takkontrollen till färdigt tak. Takkontrollen är kostnadsfri. En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Sedan får du en rapport om takets skick och, om taket behöver åtgärdas, en offert med fast pris. Du bestämmer själv om och när.";
 /** Tredje stycket har två länkar i React ("Projekt" och "Recensioner"); delarna ligger var för sig så att länkarna kan ritas. */

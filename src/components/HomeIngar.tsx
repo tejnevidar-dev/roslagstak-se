@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { HOME_INGAR, HOME_PRIS } from "@/data/home-erbjudande";
+import IngarKolumner from "@/components/IngarKolumner";
 
 /* Uppdraget "Trust, credibility & commercial development" (2026-12-03): vad ingår i ett takbyte och vad det kostar.
    Tre kolumner med hårlinjer, inte tre kort: de är tre lägen (ingår, beror på taket, tillägg), inte tre likadana produkter.
@@ -14,21 +15,7 @@ const HomeIngar = () => (
         <p className="mt-5 text-[1.125rem] leading-[1.7] text-foreground/85">{HOME_INGAR.intro}</p>
       </div>
 
-      <div className="mt-12 grid gap-y-10 border-t border-foreground/80 md:grid-cols-3 md:gap-y-0">
-        {HOME_INGAR.columns.map((col, i) => (
-          <div key={col.title} className={`pt-6 md:pr-8 ${i > 0 ? "md:border-l md:border-border md:pl-8" : ""}`}>
-            <h3 className="text-[1.25rem] font-semibold text-foreground">{col.title}</h3>
-            <ul className="mt-4">
-              {col.items.map((item) => (
-                <li key={item} className="border-t border-border py-3 text-[1.0625rem] leading-snug text-foreground/85 first:border-t-0">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            {"note" in col && col.note ? <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">{col.note}</p> : null}
-          </div>
-        ))}
-      </div>
+      <IngarKolumner className="mt-12" />
 
       <div className="mt-20 grid grid-cols-12 gap-y-8 lg:gap-x-16">
         <div className="col-span-12 lg:col-span-4">

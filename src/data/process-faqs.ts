@@ -18,7 +18,7 @@ export const processFaqs = [
   {
     question: "Kan jag bo kvar under takbytet?",
     answer:
-      "Hur arbetet läggs upp går vi igenom innan start, och du har en kontaktperson genom hela processen.",
+      "Hur arbetet läggs upp går vi igenom innan start: arbetstiderna, var ställning och container ska stå och hur området runt huset spärras av. Du har en kontaktperson genom hela processen.",
   },
   {
     question: "Vad händer om ni hittar röta i råsponten?",
@@ -28,6 +28,16 @@ export const processFaqs = [
   {
     question: "Vad ingår i slutgenomgången?",
     answer:
-      "Vi går igenom taket tillsammans med dig. Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+      "När taket är klart går vi igenom det tillsammans med dig, och du kan ställa frågor om arbetet och om skötseln av taket. Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+  },
+  {
+    question: "Vad händer om det regnar under arbetet?",
+    answer:
+      "Vi planerar arbetet efter väderprognosen. Delar av taket som står öppna skyddas med täckning när vi inte arbetar.",
+  },
+  {
+    question: "Vad gör jag om något är fel efter att taket är klart?",
+    answer:
+      "Hör av dig till din kontaktperson och beskriv vad du ser, gärna med foton. Du får svar inom 24 timmar, och vi kommer ut och tittar. Är det ett fel som garantin täcker åtgärdar vi det.",
   },
 ];

@@ -39,7 +39,7 @@ describe("paket 93: /kontakt (K1, K2, K3) i serverns HTML", () => {
     expect(t).not.toContain("Blidö och Singö");
   });
   it("K2: tredje stycket lovar rapport efter takkontrollen och offert bara om taket behöver åtgärdas (K3), utan 'tillsammans med dig om du vill'", () => {
-    expect(t).toContain("När du hör av dig får du svar inom 24 timmar. Vi bokar en tid för takkontroll som passar dig, och en av våra säljare tittar på taket på plats. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris.");
+    expect(t).toContain("När du hör av dig får du svar inom 24 timmar. Vi bokar en tid för takkontroll som passar dig, och en av våra säljare tittar på taket på plats. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris – kostnadsfritt och utan förpliktelser.");
     expect(t).not.toContain("tillsammans med dig");
     expect(t).not.toContain("lämnar därefter en offert");
   });
@@ -49,7 +49,7 @@ describe("paket 93: /kontakt (K1, K2, K3) i serverns HTML", () => {
   });
   it("övriga stycken och formuläret är orörda (LeadForm.tsx rörs inte)", () => {
     expect(t).toContain("Läcker det: ring 070-154 36 39. Vi svarar inom 24 timmar.");
-    expect(t).toContain("Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris. Du bestämmer i din egen takt.");
+    expect(t).toContain("Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris – kostnadsfritt och utan förpliktelser. Du bestämmer i din egen takt.");
     expect(kalla("src/components/LeadForm.tsx")).not.toContain("paket 93");
   });
 });
