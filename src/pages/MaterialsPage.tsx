@@ -96,7 +96,7 @@ const MaterialsPage = () => {
             </table>
           </div>
 
-          <div className="mt-12 max-w-4xl border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+          <div className="mt-12 max-w-4xl border border-border border-t-2 border-t-navy bg-background p-6 md:p-8">
             <p className="max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
               Vilket material som passar ditt hus beror på taket, lutningen, huset och uttrycket du vill ha. Boka en kostnadsfri takkontroll utan förpliktelser. En av våra säljare tittar på taket på plats, och behöver taket åtgärdas får du en offert med fast pris.
             </p>

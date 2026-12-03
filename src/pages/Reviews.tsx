@@ -67,7 +67,7 @@ const Reviews = () => {
           <div className="mt-16 grid max-w-5xl gap-10 md:mt-20 md:grid-cols-3 md:gap-10">
             {points.map((p) => (
               <div key={p.title} className="border-t-2 border-foreground pt-6">
-                <p.icon className="h-5 w-5 text-accent" aria-hidden="true" />
+                <p.icon className="h-5 w-5 text-navy" aria-hidden="true" />
                 <h2 className="mt-4 text-balance text-[1.375rem] leading-snug text-foreground">{p.title}</h2>
                 <p className="mt-3 text-[1rem] leading-[1.65] text-muted-foreground">{p.text}</p>
               </div>
@@ -75,7 +75,7 @@ const Reviews = () => {
           </div>
 
           <div className="mt-16 max-w-5xl md:mt-20">
-            <div className="border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+            <div className="border border-border border-t-2 border-t-navy bg-background p-6 md:p-8">
               <h2 className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">
                 Vill du ha ett pris på ditt tak?
               </h2>

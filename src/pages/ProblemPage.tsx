@@ -91,7 +91,7 @@ const ProblemPage = () => {
             ))}
           </div>
 
-          <div className="mt-10 border-l-2 border-accent bg-secondary px-6 py-5">
+          <div className="mt-10 border-l-2 border-navy bg-secondary px-6 py-5">
             <p className="text-[0.9375rem] leading-[1.65] text-foreground">{SAKERHETSRUTA}</p>
           </div>
 
@@ -112,7 +112,7 @@ const ProblemPage = () => {
             </div>
           )}
 
-          <div className="mt-10 border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+          <div className="mt-10 border border-border border-t-2 border-t-navy bg-background p-6 md:p-8">
             <p className="max-w-[60ch] text-[1.125rem] leading-relaxed text-foreground">
               {PROBLEM_PAGE_TEXT.ctaText}
             </p>

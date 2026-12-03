@@ -278,7 +278,7 @@ export const saljsidaFor = (slug: string): Saljsida | null => {
             typ: "ol",
             rader: [
               "**Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
-              "**Rapport och offert.** Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris – kostnadsfritt och utan förpliktelser.",
+              "**Rapport och offert.** Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris.",
               "**Fast pris i offerten.** Tillägg bara efter ditt godkännande.",
               "**Arbetet.** Arbetet utförs av egen personal och underentreprenörer. Vi har F-skatt och ansvarsförsäkring. Vi har BAS-P och BAS-U, byggarbetsmiljösamordnare för planering och utförande. Vi arbetar enligt AMA. En kontaktperson hela vägen, från takkontroll till färdigt tak.",
             ],

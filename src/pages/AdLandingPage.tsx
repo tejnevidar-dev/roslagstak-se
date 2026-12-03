@@ -55,7 +55,7 @@ const AdLandingPage = () => {
                 Takläggare {inPlace}
               </p>
               <h1 className="max-w-[20ch] font-display text-[clamp(2.1rem,6vw,3.4rem)] font-semibold leading-[1.07] tracking-[-0.025em] text-balance text-foreground">
-                {copy.h1Lead} <span className="text-accent">{copy.h1Accent}</span>
+                {copy.h1Lead} <span className="text-navy">{copy.h1Accent}</span>
               </h1>
               <p className="mt-6 max-w-[50ch] text-[1.125rem] leading-[1.7] text-muted-foreground">
                 {copy.intro}
@@ -96,7 +96,7 @@ const AdLandingPage = () => {
             <ol className="border-t-2 border-foreground lg:col-span-8">
               {steps.map((s, i) => (
                 <li key={s.title} className="grid gap-x-6 border-b border-border py-6 sm:grid-cols-[3rem_1fr]">
-                  <span className="font-display text-3xl leading-none text-accent tabular-nums">{i + 1}</span>
+                  <span className="font-display text-3xl leading-none text-navy tabular-nums">{i + 1}</span>
                   <div>
                     <h3 className="text-[1.25rem] leading-snug text-foreground">{s.title}</h3>
                     <p className="mt-2 max-w-[56ch] text-[1rem] leading-[1.65] text-muted-foreground">{s.text}</p>
@@ -152,7 +152,7 @@ const AdLandingPage = () => {
 
         <section className="bg-background pb-20 md:pb-28">
           <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-col items-start justify-between gap-6 border border-border border-t-2 border-t-accent bg-background p-6 md:p-10 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-6 border border-border border-t-2 border-t-navy bg-background p-6 md:p-10 lg:flex-row lg:items-center">
             <h2 className="max-w-[24ch] text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] leading-tight text-foreground">
               {AD_TEXT.finalHeading}
             </h2>

@@ -49,7 +49,7 @@ const LayerIntro = () => (
             key={layer.name}
             className="grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-x-4 border-t border-border py-6 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:py-7"
           >
-            <span className="display text-[1.5rem] leading-none tabular-nums text-accent sm:text-[1.875rem]">
+            <span className="display text-[1.5rem] leading-none tabular-nums text-navy sm:text-[1.875rem]">
               {String(i + 1).padStart(2, "0")}
             </span>
             <div>

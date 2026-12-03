@@ -19,7 +19,7 @@ export const ExtraBlocks = ({ blocks, wide = false }: { blocks: ExtraBlock[]; wi
             ) : (
               <ul key={i} className="mt-3 space-y-2 text-[1rem] leading-[1.7] text-muted-foreground">
                 {it.list.map((li) => (
-                  <li key={li} className="flex before:mr-3 before:mt-[0.6em] before:inline-block before:h-1.5 before:w-1.5 before:shrink-0 before:bg-accent before:content-['']"><span>{renderInline(li)}</span></li>
+                  <li key={li} className="flex before:mr-3 before:mt-[0.6em] before:inline-block before:h-1.5 before:w-1.5 before:shrink-0 before:bg-navy before:content-['']"><span>{renderInline(li)}</span></li>
                 ))}
               </ul>
             ),

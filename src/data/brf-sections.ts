@@ -84,17 +84,18 @@ export const BRF_PROCESS = {
 };
 
 export const BRF_OFFER = {
-  heading: "Två sätt att arbeta med föreningens tak",
+  heading: "Takbyte eller takkontroll",
   replace: {
     title: "Takbyte och takrenovering",
-    text: "Komplett takbyte eller renovering, från takkontroll till slutgenomgång. Vi lämnar fast pris efter kostnadsfri takkontroll.",
+    // Förädling 2026-12-03: "fast pris efter kostnadsfri takkontroll" står redan i faktaraden högst upp och upprepas inte här.
+    text: "Komplett takbyte eller renovering, från takkontroll till slutgenomgång.",
     items: ["Takomläggning i plåt, betongpannor och tegel", "Takrenovering och reparation", "Takavvattning och plåtarbeten", "Taksäkerhet på det nya taket"],
     link: "Läs om takomläggning",
   },
   check: {
     title: "Takkontroll",
     text: "En av våra säljare tittar på taket på plats. Behöver taket åtgärdas får föreningen en offert med fast pris.",
-    items: ["Kostnadsfri takkontroll utan förpliktelser", "Fast pris efter takkontrollen", "En kontaktperson hela vägen", "Svar inom 24 timmar"],
+    items: ["Kostnadsfri takkontroll utan förpliktelser", "En kontaktperson hela vägen", "Svar inom 24 timmar"],
     link: "Boka kostnadsfri takkontroll",
   },
 };

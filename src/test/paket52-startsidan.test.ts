@@ -59,6 +59,7 @@ describe("paket 52: startsidan", () => {
   it("Li3, Li4, Bi5 (förädling 2026-12-03): rubrikerna beskriver innehållet och bildtexten anger plats, tid och material", () => {
     expect(HOME_AREA_INTRO.heading).toBe("Områden vi arbetar i");
     expect(HOME_GUIDES.heading).toBe("Guider om tak");
-    expect(HOME_ABOUT_CAPTION.text).toBe("Blidö, sommaren 2026. Svarta betongpannor från Benders.");
+    // Om-fotot är bytt till Grisslehamn (Blidö-fotot står redan bland referensjobben på startsidan).
+    expect(HOME_ABOUT_CAPTION.text).toBe("Grisslehamn, september 2026. Svarta betongpannor från Benders.");
   });
 });

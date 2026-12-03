@@ -90,7 +90,7 @@ const Taktvatt = () => {
               <ul className="mt-9 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
                 {["Kostnadsfri takkontroll", "Fast pris i offerten", "Utan förpliktelser", "Svar inom 24 timmar"].map((t) => (
                   <li key={t} className="flex items-start gap-2.5 text-[15px] text-foreground">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
                     {t}
                   </li>
                 ))}

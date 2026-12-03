@@ -42,7 +42,7 @@ const BookingPage = () => (
               id="booking-heading"
               className="max-w-[20ch] font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-semibold leading-[1.07] tracking-[-0.025em] text-balance text-foreground"
             >
-              {bookingCopy.h1Lead} <span className="text-accent">{bookingCopy.h1Accent}</span>
+              {bookingCopy.h1Lead} <span className="text-navy">{bookingCopy.h1Accent}</span>
             </h1>
             <p className="mt-6 max-w-[54ch] text-[18px] leading-relaxed text-muted-foreground">
               {bookingCopy.intro}
@@ -59,9 +59,9 @@ const BookingPage = () => (
               {trust.map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-[15px] text-foreground">
                   {t === "Utan förpliktelser" ? (
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
                   ) : (
-                    <Shield className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <Shield className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
                   )}
                   {t}
                 </li>

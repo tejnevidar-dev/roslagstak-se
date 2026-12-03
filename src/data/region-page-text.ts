@@ -4,6 +4,6 @@
  */
 export const REGION_PAGE_TEXT = {
   nextTitle: "Nästa steg",
-  nextIntro: "Priser, taktyper och hur ett takprojekt går till — oavsett vilken ort du bor i.",
+  nextIntro: "Priser, taktyper och hur ett takprojekt går till.",
   allRegionsLink: "Se alla områden i Roslagen och Storstockholm",
 };

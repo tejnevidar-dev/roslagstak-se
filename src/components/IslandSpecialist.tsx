@@ -28,7 +28,7 @@ const IslandSpecialist = () => {
               key={item.title}
               className="border-t-2 border-foreground pt-6"
             >
-              <item.icon className="h-5 w-5 text-accent" aria-hidden="true" />
+              <item.icon className="h-5 w-5 text-navy" aria-hidden="true" />
               <h3 className="mt-4 text-balance text-[1.375rem] leading-snug text-foreground">{item.title}</h3>
               <p className="mt-3 text-[1rem] leading-[1.65] text-muted-foreground">{item.description}</p>
             </div>
@@ -36,7 +36,7 @@ const IslandSpecialist = () => {
         </div>
 
         <div className="max-w-5xl">
-          <div className="border-l-2 border-accent bg-secondary px-6 py-6 md:px-8">
+          <div className="border-l-2 border-navy bg-secondary px-6 py-6 md:px-8">
             <p className="max-w-3xl text-[1.0625rem] leading-[1.7] text-foreground">
               {ISLAND_TEXT.note}
             </p>

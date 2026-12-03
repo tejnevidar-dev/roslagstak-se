@@ -10,14 +10,14 @@ import { SERVICE_LOCATION_TEXT as T } from "@/data/service-location-text";
 import { prerenderContent } from "../../scripts/prerender-content";
 
 describe("tjänst × ort och material × ort: statisk text", () => {
-  it("varje sida har relaterade tjänster, sidokolumn, fördelar, ortlistans rubrik och omdömesbandet", () => {
+  it("varje sida har relaterade tjänster, sidokolumn, ortlistans rubrik och omdömesbandet", () => {
     const saknas: string[] = [];
     for (const c of generateCombos()) {
       const lista = prerenderContent(c.url)?.paragraphs ?? [];
       const loc = locations.find((l) => l.slug === c.locationSlug);
       const harGrannar = !!loc?.nearbyLocations.some((n) => locations.some((l) => l.name === n));
       const förväntat = [
-        T.relatedHeading(c.prep, c.locationName), T.asideHeading, T.asideText(c.serviceName, c.prep, c.locationName), T.uspHeading, ...T.usps(c.serviceSlug),
+        T.relatedHeading(c.prep, c.locationName), T.asideHeading, T.asideText(c.serviceName, c.prep, c.locationName),
         ...(harGrannar ? [T.nearbyHeading(c.serviceName)] : []), T.allLocationsHeading(c.serviceName),
         GOOGLE_REVIEWS_TEXT.title, GOOGLE_REVIEWS_TEXT.ingress,
       ];

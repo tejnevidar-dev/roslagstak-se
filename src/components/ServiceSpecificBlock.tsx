@@ -53,7 +53,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
                           ci === 0
                             ? "text-[1rem] font-semibold text-foreground"
                             : ci === 1 && isDimension
-                              ? "display text-[1rem] tabular-nums text-accent"
+                              ? "display text-[1rem] tabular-nums text-navy"
                               : "text-[0.9375rem] leading-[1.6] text-muted-foreground"
                         }`}
                       >
@@ -150,7 +150,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
           <ol className="mt-12 grid border-t-2 border-foreground md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
             {block.steps.map((s) => (
               <li key={s.code} className="flex flex-col gap-3 border-b border-border py-6">
-                <span className="display text-[0.9375rem] tabular-nums text-accent">{s.code}</span>
+                <span className="display text-[0.9375rem] tabular-nums text-navy">{s.code}</span>
                 <h3 className="text-[1.125rem] text-foreground">{s.title}</h3>
                 <p className="text-[0.9375rem] leading-[1.7] text-muted-foreground">{s.text}</p>
               </li>
@@ -200,7 +200,7 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
               key={p.label}
               className="flex flex-col gap-3 border-b border-border py-6 md:odd:pr-6 md:even:border-l md:even:pl-6 lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0"
             >
-              <span className="text-[0.875rem] font-semibold text-accent">{p.label}</span>
+              <span className="text-[0.875rem] font-semibold text-navy">{p.label}</span>
               <h3 className="text-[1.25rem] leading-snug text-foreground">
                 {p.title}
               </h3>

@@ -17,7 +17,7 @@ export const hubLinks: InternalLink[] = [
   {
     to: "/offert",
     label: "Räkna ut din offert",
-    description: "Beskriv ditt tak i några steg, så svarar vi inom 24 timmar — eller boka takkontroll.",
+    description: "Beskriv ditt tak i några steg så svarar vi inom 24 timmar. Du kan också boka en takkontroll.",
   },
   {
     to: "/taktyper",
@@ -27,7 +27,7 @@ export const hubLinks: InternalLink[] = [
   {
     to: "/takkontroll",
     label: "Kostnadsfri takkontroll",
-    description: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar, utan kostnad och utan förpliktelser.",
+    description: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Den kostar ingenting.",
   },
   {
     to: "/takreparation",

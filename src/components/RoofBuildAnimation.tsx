@@ -166,7 +166,7 @@ const RoofBuildAnimation = () => {
             />
           </div>
           <div className="lg:col-span-4 lg:text-right">
-            <p className="display text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] leading-none tabular-nums text-accent">
+            <p className="display text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] leading-none tabular-nums text-navy">
               {String(step + 1).padStart(2, "0")}<span className="text-muted-foreground/50">/{String(STEPS.length).padStart(2, "0")}</span>
             </p>
             <p className={`mt-3 ${colHeadCls}`}>{current.label}</p>
@@ -240,7 +240,7 @@ const RoofBuildAnimation = () => {
                   <li key={item.id} className="border-b border-border">
                     <button type="button" onClick={() => goTo(index)} aria-current={selected ? "step" : undefined} className={`group w-full border-l-2 pl-4 pr-2 ${selected ? "pb-3 pt-4" : "py-4"} text-left transition-colors ${selected ? "border-accent" : "border-transparent hover:border-border"}`}>
                       <span className="flex items-baseline gap-4">
-                        <span className={`display w-6 shrink-0 text-[0.9375rem] tabular-nums ${selected ? "text-accent" : "text-muted-foreground"}`}>{String(index + 1).padStart(2, "0")}</span>
+                        <span className={`display w-6 shrink-0 text-[0.9375rem] tabular-nums ${selected ? "text-navy" : "text-muted-foreground"}`}>{String(index + 1).padStart(2, "0")}</span>
                         <span className={`text-[1.0625rem] font-semibold ${selected ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"}`}>{item.title}</span>
                       </span>
                     </button>

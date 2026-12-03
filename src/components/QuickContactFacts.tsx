@@ -26,16 +26,16 @@ const QuickContactFacts = () => (
     </div>
     <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
       <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
-        <Shield className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> 10 års utförandegaranti
+        <Shield className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> 10 års utförandegaranti
       </div>
       <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
-        <Shield className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> {GARANTI_RENOVERING_CHIP}
+        <Shield className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> {GARANTI_RENOVERING_CHIP}
       </div>
       <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
-        <Award className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Fast pris, arbete enligt AMA
+        <Award className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> Fast pris, arbete enligt AMA
       </div>
       <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
-        <Clock className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Svar inom 24 timmar
+        <Clock className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> Svar inom 24 timmar
       </div>
     </div>
   </div>

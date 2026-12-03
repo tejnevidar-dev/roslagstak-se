@@ -138,7 +138,7 @@ const RegionPage = () => {
               id="orter"
               className="flex items-center gap-3 font-display text-2xl font-bold text-foreground"
             >
-              <Anchor className="h-5 w-5 text-accent" aria-hidden="true" />
+              <Anchor className="h-5 w-5 text-navy" aria-hidden="true" />
               Orter i {region}
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -171,7 +171,7 @@ const RegionPage = () => {
               ...(regionNeighbors[region] ?? []).map((n) => ({
                 to: `/omraden/${regionSlugs[n]}`,
                 label: regionLinkLabel(n),
-                description: "Närliggande område.",
+                description: `Orterna i ${n} där vi tar uppdrag.`,
               })),
               ...(REGION_EXTRA_LINKS[region] ?? []).map((l) => ({ to: l.href, label: l.label, description: l.description ?? "Mer om takomläggning." })),
             ]}

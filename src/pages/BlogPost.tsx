@@ -115,11 +115,11 @@ const BlogPost = () => {
               <div className="max-w-3xl">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.875rem] font-semibold text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <Calendar className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
                     {new Date(post.date).toLocaleDateString("sv-SE")}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <Clock className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
                     {post.readTime}
                   </span>
                 </div>
@@ -142,7 +142,7 @@ const BlogPost = () => {
                 return (
                   <Fragment key={i}>
                   {i === 3 + (all.length - post.content.length) && blogHasAside(post.content.length) && (
-                    <aside className="border-l-2 border-accent bg-secondary px-6 pb-2 pt-5" aria-label="Kostnadsfri takkontroll">
+                    <aside className="border-l-2 border-navy bg-secondary px-6 pb-2 pt-5" aria-label="Kostnadsfri takkontroll">
                       <p className="text-[1rem] leading-[1.65] text-foreground">
                         <strong className="font-semibold">{BLOG_TEMPLATE.asideLead}</strong> {BLOG_TEMPLATE.asideRest}
                       </p>
@@ -228,7 +228,7 @@ const BlogPost = () => {
             </div>
 
             {/* CTA */}
-            <div className="mt-16 border border-border border-t-2 border-t-accent bg-background p-6 md:mt-20 md:p-8">
+            <div className="mt-16 border border-border border-t-2 border-t-navy bg-background p-6 md:mt-20 md:p-8">
               <h2 className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">{BLOG_TEMPLATE.ctaHeading}</h2>
               <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">{BLOG_TEMPLATE.ctaText}</p>
               <div className="mt-6 flex flex-wrap gap-3">

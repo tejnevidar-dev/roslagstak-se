@@ -147,7 +147,7 @@ export const landingServices: LandingService[] = [
     h1Accent: "Utan förpliktelser.",
     intro:
       "En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar. Kostnadsfritt och utan förpliktelser — du betalar inget och binder dig inte till något.",
-    listHeading: "Vad vi tittar på",
+    listHeading: "Vem som kommer ut",
     listIntro: "En av våra säljare tittar på taket på plats.",
     list: [],
     stepsHeading: "Så går takkontrollen till",
@@ -158,11 +158,11 @@ export const landingServices: LandingService[] = [
       },
       {
         title: "Vi tittar på taket på plats",
-        text: "Det tar ungefär 1–2 timmar. Kostnadsfritt och utan förpliktelser.",
+        text: "Det tar ungefär 1–2 timmar.",
       },
       {
         title: "Rapport och fast pris i offerten",
-        text: "Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris – kostnadsfritt och utan förpliktelser.",
+        text: "Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris.",
       },
       {
         title: "Du bestämmer själv",

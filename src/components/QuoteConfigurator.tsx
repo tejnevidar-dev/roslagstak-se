@@ -110,8 +110,8 @@ const QuoteConfigurator = () => {
     return (
       <section ref={sectionRef} id="offert" className="border-b border-border bg-background py-20 md:py-28" aria-labelledby="quote-heading">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-2xl space-y-4 border-t-2 border-accent pt-8">
-            <CheckCircle className="h-10 w-10 text-accent" aria-hidden="true" />
+          <div className="max-w-2xl space-y-4 border-t-2 border-navy pt-8">
+            <CheckCircle className="h-10 w-10 text-navy" aria-hidden="true" />
             <h2 className="text-balance font-display text-[clamp(2rem,1.4rem+2.2vw,3rem)] text-foreground">Tack, vi har fått din förfrågan.</h2>
             {mode === "configure" ? (
               <p className="text-[1.125rem] leading-relaxed text-muted-foreground">
@@ -190,8 +190,8 @@ const QuoteConfigurator = () => {
           
           {/* Info banner */}
           {mode === "configure" ? (
-            <div className="flex items-start gap-3 border-l-2 border-accent bg-secondary px-5 py-4">
-              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+            <div className="flex items-start gap-3 border-l-2 border-navy bg-secondary px-5 py-4">
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-navy" aria-hidden="true" />
               <div>
                 <p className="text-[0.9375rem] font-semibold text-foreground">{QUOTE_CONFIG.bannerTitle}</p>
                 <p className="mt-1 text-[0.875rem] leading-[1.6] text-muted-foreground">
@@ -200,8 +200,8 @@ const QuoteConfigurator = () => {
               </div>
             </div>
           ) : (
-            <div className="flex items-start gap-3 border-l-2 border-accent bg-secondary px-5 py-4">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+            <div className="flex items-start gap-3 border-l-2 border-navy bg-secondary px-5 py-4">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-navy" aria-hidden="true" />
               <div>
                 <p className="text-[0.9375rem] font-semibold text-foreground">Vi svarar inom 24 timmar</p>
                 <p className="mt-1 text-[0.875rem] leading-[1.6] text-muted-foreground">
@@ -216,7 +216,7 @@ const QuoteConfigurator = () => {
               {/* Current roof */}
               <div>
                 <label className="mb-3 block text-[0.9375rem] font-semibold text-foreground">
-                  <Home className="mr-2 inline h-4 w-4 text-accent" aria-hidden="true" />
+                  <Home className="mr-2 inline h-4 w-4 text-navy" aria-hidden="true" />
                   Befintlig taktyp
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -455,9 +455,9 @@ const QuoteConfigurator = () => {
             <div
               role="status"
               aria-live="polite"
-              className="flex items-center gap-2 border-l-2 border-accent bg-secondary px-4 py-3 text-sm font-medium text-foreground"
+              className="flex items-center gap-2 border-l-2 border-navy bg-secondary px-4 py-3 text-sm font-medium text-foreground"
             >
-              <Loader2 className="h-4 w-4 animate-spin text-accent" aria-hidden="true" />
+              <Loader2 className="h-4 w-4 animate-spin text-navy" aria-hidden="true" />
               <span>Vi tar emot din förfrågan – ett ögonblick...</span>
             </div>
           )}

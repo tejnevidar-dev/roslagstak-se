@@ -106,7 +106,7 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
         ["Tegelpanna", belopp("Lertegeltak"), "Tung, åldras med patina", "Kräver konstruktion som bär vikten"],
         ["Dubbelfalsat plåttak", belopp("Dubbelfalsat plåttak"), "Lätt, inga synliga skruvar", "Tak med kupor och ränndalar"],
       ],
-      footnote: `Riktpriser, efter ROT-avdrag och inkl. moms, med standardställning. Priset sätts efter kostnadsfri takkontroll. Komplex ställning kan tillkomma och framgår i så fall i offerten. ${ROT_FORBEHALL}`,
+      footnote: `Riktpriser, efter ROT-avdrag och inkl. moms, med standardställning. Komplex ställning kan tillkomma och framgår i så fall i offerten. ${ROT_FORBEHALL}`,
     },
   },
 

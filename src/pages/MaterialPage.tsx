@@ -117,14 +117,14 @@ const MaterialPage = () => {
           </div>
 
           {detail.hallIsar && (
-            <div className="mt-10 border-l-2 border-accent bg-secondary px-6 py-5">
+            <div className="mt-10 border-l-2 border-navy bg-secondary px-6 py-5">
               <p className="text-[0.875rem] font-semibold text-muted-foreground">Håll isär</p>
               <p className="mt-2 text-[1rem] leading-[1.65] text-foreground">{detail.hallIsar}</p>
             </div>
           )}
 
           {detail.hosOss && !MATERIAL_EXTRAS[material.slug] && (
-            <div className="mt-10 border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+            <div className="mt-10 border border-border border-t-2 border-t-navy bg-background p-6 md:p-8">
               <p className="text-[0.875rem] font-semibold text-muted-foreground">Hos oss</p>
               <p className="mt-3 text-[1.0625rem] leading-[1.7] text-muted-foreground">{detail.hosOss}</p>
               {relatedProjects.length > 0 && (
@@ -184,7 +184,7 @@ const MaterialPage = () => {
             </p>
           )}
 
-          <div className="mt-16 border border-border border-t-2 border-t-accent bg-background p-6 md:mt-20 md:p-8">
+          <div className="mt-16 border border-border border-t-2 border-t-navy bg-background p-6 md:mt-20 md:p-8">
             <p className="max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
               {MATERIAL_PAGE_TEXT.ctaText}
             </p>

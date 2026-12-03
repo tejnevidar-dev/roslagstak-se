@@ -91,8 +91,8 @@ const LeadForm = ({
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-4 border border-border border-t-2 border-t-accent bg-background p-8" role="status">
-        <CheckCircle className="h-9 w-9 text-accent" aria-hidden="true" />
+      <div className="flex flex-col items-start gap-4 border border-border border-t-2 border-t-navy bg-background p-8" role="status">
+        <CheckCircle className="h-9 w-9 text-navy" aria-hidden="true" />
         <h2 className="font-display text-2xl text-foreground">Tack, vi har tagit emot din förfrågan.</h2>
         <p className="leading-relaxed text-muted-foreground">
           Vi återkommer inom 24 timmar för att boka en tid. Vill du prata direkt kan du ringa {PHONE_DISPLAY}.
@@ -105,7 +105,7 @@ const LeadForm = ({
     <form
       onSubmit={handleSubmit}
       aria-label={title}
-      className="space-y-5 border border-border border-t-2 border-t-accent bg-background p-6 md:p-8"
+      className="space-y-5 border border-border border-t-2 border-t-navy bg-background p-6 md:p-8"
     >
       <div>
         <h2 className="font-display text-2xl text-foreground">{title}</h2>

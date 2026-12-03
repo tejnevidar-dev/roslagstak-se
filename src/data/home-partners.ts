@@ -88,6 +88,6 @@ export const HOME_PARTNERS: HomePartner[] = [
 export const HOME_PARTNERS_TEXT = {
   eyebrow: "Leverantörer",
   heading: "Material och leverantörer vi arbetar med",
-  intro: "Takpannor, underlagstak, plåt och avfallshantering köper vi från etablerade leverantörer.",
+  intro: "Takpannor, underlagstak, plåt och avfallshantering köper vi från de här leverantörerna.",
   partnersRubrik: "Samarbetspartners",
 };

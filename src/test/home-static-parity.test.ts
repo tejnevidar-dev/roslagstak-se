@@ -13,6 +13,7 @@ vi.mock("@/components/GoogleReviews", () => ({ default: () => null }));
 import Hero from "@/components/Hero";
 import Services, { services } from "@/components/Services";
 import { HOME_HERO, HOME_SERVICES_INTRO, homeHeroAreasText } from "@/data/home-sections";
+import { HOME_REFERENS } from "@/data/home-referens";
 import { prerenderContent } from "../../scripts/prerender-content";
 
 const norm = (t: string) => t.replace(/\s+/g, " ").trim();
@@ -74,7 +75,7 @@ describe("startsidans sektioner: statisk HTML = React", () => {
 
   it("sektionerna ligger i samma ordning som på sidan: hero, referensjobb, tjänster", () => {
     const pos = (t: string) => staticParas.indexOf(norm(t));
-    const ordning = [HOME_HERO.text, HOME_HERO.chips[0], "Referensjobb", HOME_SERVICES_INTRO.heading].map(pos);
+    const ordning = [HOME_HERO.text, HOME_HERO.chips[0], HOME_REFERENS.heading, HOME_SERVICES_INTRO.heading].map(pos);
     expect(ordning.every((p) => p >= 0)).toBe(true);
     expect([...ordning].sort((a, b) => a - b)).toEqual(ordning);
   });

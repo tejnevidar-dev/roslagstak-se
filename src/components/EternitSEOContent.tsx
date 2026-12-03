@@ -69,7 +69,7 @@ const EternitSEOContent = () => {
       </div>
 
       {/* Extra internal links specific to eternit */}
-      <div className="border-t-2 border-accent bg-background p-6 lg:p-8">
+      <div className="border-t-2 border-navy bg-background p-6 lg:p-8">
         <h2 className="mb-3 text-[1.375rem] leading-snug text-foreground">{eternitLocal.heading}</h2>
         <p className="mb-6 max-w-[68ch] text-[1rem] leading-[1.7] text-muted-foreground">{eternitLocal.text}</p>
         <div className="grid border-t border-border sm:grid-cols-3 sm:gap-x-8">

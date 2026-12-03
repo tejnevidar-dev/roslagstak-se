@@ -66,7 +66,7 @@ const ServiceLandingPage = ({ slug }: { slug: string }) => {
                 id="svc-heading"
                 className="max-w-[20ch] font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-semibold leading-[1.07] tracking-[-0.025em] text-balance text-foreground"
               >
-                {service.h1} <span className="text-accent">{service.h1Accent}</span>
+                {service.h1} <span className="text-navy">{service.h1Accent}</span>
               </h1>
               <p className="mt-6 max-w-[54ch] text-[18px] leading-relaxed text-muted-foreground">{linkPhone(service.intro)}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -86,7 +86,7 @@ const ServiceLandingPage = ({ slug }: { slug: string }) => {
               <ul className="mt-9 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
                 {trustFor(slug).map((t) => (
                   <li key={t} className="flex items-start gap-2.5 text-[15px] text-foreground">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
                     {t}
                   </li>
                 ))}
@@ -144,7 +144,7 @@ const ServiceLandingPage = ({ slug }: { slug: string }) => {
               {service.steps.map((step, i) => (
                 <li key={step.title} className="border-t border-foreground/15 last:border-b">
                   <div className="grid gap-x-8 gap-y-2 py-7 sm:grid-cols-[3.5rem_1fr]">
-                    <span className="font-display text-3xl leading-none text-accent tabular-nums">{i + 1}</span>
+                    <span className="font-display text-3xl leading-none text-navy tabular-nums">{i + 1}</span>
                     <div>
                       <h3 className="font-display text-[1.3rem] leading-snug text-foreground">{step.title}</h3>
                       <p className="mt-2 max-w-[56ch] leading-relaxed text-muted-foreground">{linkPhone(step.text)}</p>
@@ -168,7 +168,7 @@ const ServiceLandingPage = ({ slug }: { slug: string }) => {
               {service.extraParagraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <p className="border-l-2 border-accent bg-secondary px-6 py-5 text-[16px] text-foreground">{service.priceNote}</p>
+              <p className="border-l-2 border-navy bg-secondary px-6 py-5 text-[16px] text-foreground">{service.priceNote}</p>
             </div>
           </div>
         </section>

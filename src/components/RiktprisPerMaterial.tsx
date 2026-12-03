@@ -33,7 +33,7 @@ const RiktprisPerMaterial = () => {
   const valdaTillval = RIKTPRIS_TILLVAL.filter((t) => tillval.includes(t.slug));
 
   return (
-    <section id={RIKTPRIS_ANKARE} aria-labelledby="riktpris-rubrik" className="mb-16 max-w-5xl scroll-mt-28 border border-border border-t-2 border-t-accent bg-background p-6 md:mb-20 md:p-8">
+    <section id={RIKTPRIS_ANKARE} aria-labelledby="riktpris-rubrik" className="mb-16 max-w-5xl scroll-mt-28 border border-border border-t-2 border-t-navy bg-background p-6 md:mb-20 md:p-8">
       <h2 id="riktpris-rubrik" className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">
         {RIKTPRIS_TEXT.rubrik}
       </h2>
@@ -56,7 +56,7 @@ const RiktprisPerMaterial = () => {
         </div>
       </fieldset>
 
-      <div role="status" aria-live="polite" className="mt-6 border-l-2 border-accent bg-secondary px-6 py-5">
+      <div role="status" aria-live="polite" className="mt-6 border-l-2 border-navy bg-secondary px-6 py-5">
         <p className="text-[1rem] leading-[1.65] text-foreground">
           {riktprisRad(material)} {RIKTPRIS_FRISKRIVNING}
         </p>

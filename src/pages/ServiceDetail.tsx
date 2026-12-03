@@ -5,6 +5,10 @@ import { withRotForbehall } from "@/data/prices";
 import { renderInline } from "@/lib/inline-md";
 import {
   SERVICE_COPY,
+  visarFastPrisChip,
+  offertButtonFor,
+  SERVICE_HERO_PROJECT,
+  serviceHeroCaption,
   SERVICE_DETAIL_PHOTO_SLUGS,
   serviceRelatedLinks,
   serviceSchemaNodes,
@@ -35,6 +39,7 @@ import ServiceExtraSections from "@/components/ServiceExtraSections";
 import { serviceExtra } from "@/data/service-extra-sections";
 import { serviceBlocks } from "@/data/service-blocks";
 import { projectTexts } from "@/data/project-texts";
+import { getProject } from "@/data/projects";
 import imgRaspont from "@/assets/roof-build-01-raspont.jpg";
 import imgPapp from "@/assets/roof-build-02-papp.jpg";
 import imgRannor from "@/assets/roof-build-03-rannor.jpg";
@@ -52,7 +57,6 @@ import imgLertegel from "@/assets/roof-type-lertegel.jpg";
  * bilderna får inte kallas eget arbete i text, alt-text eller JSON-LD. Alt-texterna beskriver bara vad bilden visar.
  */
 const serviceImages: Record<string, string> = {
-  takomlaggning: imgPannor,
   takrenovering: imgPapp,
   takavvattning: imgRannor,
   takkupor: imgVindskivor,
@@ -65,7 +69,6 @@ const serviceImages: Record<string, string> = {
 
 /** Alt-text per tjänst: bara vad bilden visar. */
 const HERO_ALT: Record<string, string> = {
-  takomlaggning: "Tak med mörka pannor.",
   takrenovering: "Tak med underlagspapp.",
   // Bilderna (fotplåt och hängrännor, vindskivor) visar inte underlagspapp: ingen bildtext tills en riktig finns (S3).
   takavvattning: "",
@@ -101,6 +104,7 @@ const ServiceDetail = () => {
   const service = services.find((s) => s.slug === slug);
   const details = slug ? serviceDetails[slug] : null;
   const serviceImage = (slug && serviceImages[slug]) || imgDronePoster;
+  const heroProject = slug && SERVICE_HERO_PROJECT[slug] ? getProject(SERVICE_HERO_PROJECT[slug]!) : undefined;
   const detailImage = slug && SERVICE_DETAIL_PHOTO_SLUGS.includes(slug) ? detailImages[slug] : undefined;
   const bandImage = imgSingoLakeview;
   /* Bandbilden har samma källfil som Singö-sidans hero (bildkartan, project-singo-lakeview): samma bildtext. */
@@ -162,7 +166,7 @@ const ServiceDetail = () => {
                 {meta.accentLine && (
                   <>
                     <br />
-                    <span className="text-accent">{meta.accentLine}</span>
+                    <span className="text-navy">{meta.accentLine}</span>
                   </>
                 )}
               </h1>
@@ -192,19 +196,21 @@ const ServiceDetail = () => {
                 </Link>
                 <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-[0.875rem] text-muted-foreground" aria-label="Fakta om RoslagsTak">
                   {showsUtforandeChip(service.slug) && (
-                    <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-accent before:align-middle before:content-['']">
+                    <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-navy before:align-middle before:content-['']">
                       {SERVICE_COPY.chipUtforande}
                     </li>
                   )}
                   {tatskiktChip(service.slug) && (
-                    <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-accent before:align-middle before:content-['']">
+                    <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-navy before:align-middle before:content-['']">
                       {tatskiktChip(service.slug)}
                     </li>
                   )}
-                  <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-accent before:align-middle before:content-['']">
-                    {SERVICE_COPY.chipFastPris}
-                  </li>
-                  <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-accent before:align-middle before:content-['']">
+                  {visarFastPrisChip(service.slug) && (
+                    <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-navy before:align-middle before:content-['']">
+                      {SERVICE_COPY.chipFastPris}
+                    </li>
+                  )}
+                  <li className="before:mr-2 before:inline-block before:h-1.5 before:w-1.5 before:bg-navy before:align-middle before:content-['']">
                     {SERVICE_COPY.chipSvar}
                   </li>
                 </ul>
@@ -212,7 +218,7 @@ const ServiceDetail = () => {
 
               <div className="mt-2 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
                 <Link to="/takkontroll" className="btn-cta text-[1.0625rem]">
-                  {SERVICE_COPY.offertButton}
+                  {offertButtonFor(service.slug)}
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
                 <a
@@ -238,16 +244,37 @@ const ServiceDetail = () => {
             {/* Foto utan ram, skugga eller rundning */}
             <figure className="relative m-0">
               <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
-                <img
-                  src={serviceImage}
-                  alt={(slug && HERO_ALT[slug]) ?? "Drönarfoto av ett hus med rött tak."}
-                  width={1200}
-                  height={1500}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
+                {heroProject ? (
+                  <picture>
+                    <source type="image/avif" srcSet={heroProject.heroResponsive.avifSrcSet} sizes="(min-width: 1024px) 40vw, 100vw" />
+                    <source type="image/webp" srcSet={heroProject.heroResponsive.webpSrcSet} sizes="(min-width: 1024px) 40vw, 100vw" />
+                    <img
+                      src={heroProject.heroImage}
+                      alt={heroProject.heroAlt}
+                      width={heroProject.heroResponsive.width}
+                      height={heroProject.heroResponsive.height}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  </picture>
+                ) : (
+                  <img
+                    src={serviceImage}
+                    alt={(slug && HERO_ALT[slug]) ?? "Drönarfoto av ett hus med rött tak."}
+                    width={1200}
+                    height={1500}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
               </div>
+              {heroProject && (
+                <figcaption className="pt-2.5 text-[0.8125rem] leading-snug text-muted-foreground">
+                  {serviceHeroCaption(service.slug)}
+                </figcaption>
+              )}
             </figure>
           </div>
         </section>
@@ -261,7 +288,7 @@ const ServiceDetail = () => {
                 <div key={f.label} className="flex flex-col gap-3 border-b border-border py-6 md:odd:pr-6 md:even:border-l md:even:pl-6 lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0">
                   <dt className="text-[0.875rem] font-semibold text-muted-foreground">{f.label}</dt>
                   <dd>
-                    <span className={`mb-2 block display text-[1.75rem] leading-none ${f.tone === "primary" || f.tone === "accent" ? "text-accent" : "text-foreground"}`}>
+                    <span className={`mb-2 block display text-[1.75rem] leading-none ${f.tone === "primary" || f.tone === "accent" ? "text-navy" : "text-foreground"}`}>
                       {f.value}
                     </span>
                     <p className="text-[0.9375rem] leading-relaxed text-muted-foreground">{f.text}</p>
@@ -287,10 +314,12 @@ const ServiceDetail = () => {
                 <h2 className="max-w-[24ch] text-balance text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-foreground">
                   {meta.specHeading}
                 </h2>
-                <p className="mt-8 max-w-[56ch] text-[1.25rem] font-medium leading-[1.55] text-foreground">
-                  {meta.lead}
-                </p>
-                <div className="mt-6 max-w-[68ch] text-[1.0625rem] leading-[1.75] text-muted-foreground [&>p]:mb-6">
+                {meta.lead && (
+                  <p className="mt-8 max-w-[56ch] text-[1.25rem] font-medium leading-[1.55] text-foreground">
+                    {meta.lead}
+                  </p>
+                )}
+                <div className={meta.lead ? "mt-6 max-w-[68ch] text-[1.0625rem] leading-[1.75] text-muted-foreground [&>p]:mb-6" : "mt-8 max-w-[68ch] text-[1.0625rem] leading-[1.75] text-muted-foreground [&>p]:mb-6"}>
                   <p>{details.longDesc}</p>
                 </div>
               </Reveal>
@@ -307,7 +336,7 @@ const ServiceDetail = () => {
                         id={`steg-${i + 1}`}
                         className="flex items-start gap-4 border-b border-border py-3.5"
                       >
-                        <span className="display mt-0.5 min-w-[2ch] text-[0.9375rem] tabular-nums text-accent">
+                        <span className="display mt-0.5 min-w-[2ch] text-[0.9375rem] tabular-nums text-navy">
                           {String(i + 1).padStart(2, "0")}.
                         </span>
                         <span className="text-[1rem] leading-[1.6] text-foreground">{step}</span>
@@ -320,7 +349,7 @@ const ServiceDetail = () => {
 
             {/* Offertkolumn */}
             <aside className="flex flex-col gap-10 lg:sticky lg:top-28 lg:self-start">
-              <div className="flex flex-col gap-5 border-t-2 border-accent bg-secondary p-6 lg:p-7">
+              <div className="flex flex-col gap-5 border-t-2 border-navy bg-secondary p-6 lg:p-7">
                 <h3 className="text-[1.375rem] text-foreground">{SERVICE_COPY.asideTitle}</h3>
                 <p className="text-[0.9375rem] leading-relaxed text-muted-foreground">
                   {SERVICE_COPY.asideText}
@@ -356,7 +385,7 @@ const ServiceDetail = () => {
                 </div>
                 {meta.photoNote && (
                   <figcaption className="flex items-start gap-3 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">
-                    <span className="mt-px shrink-0 text-[0.875rem] font-semibold text-accent">{SERVICE_COPY.photoLabel}</span>
+                    <span className="mt-px shrink-0 text-[0.875rem] font-semibold text-navy">{SERVICE_COPY.photoLabel}</span>
                     {meta.photoNote}
                   </figcaption>
                 )}
@@ -479,7 +508,7 @@ const ServiceDetail = () => {
         {/* CTA — ljus ruta med blå överkant (Trappan), inte ett tredje blått band */}
         <section className="bg-background py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-6">
-          <div className="border-t-2 border-accent bg-secondary p-6 md:p-10">
+          <div className="border-t-2 border-navy bg-secondary p-6 md:p-10">
             <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
               <div className="max-w-2xl">
                 <h2 className="text-balance text-[clamp(1.6rem,1.3rem+1.2vw,2.25rem)] text-foreground">

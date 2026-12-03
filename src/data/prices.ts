@@ -62,7 +62,7 @@ export const priceFaqs = [
 ];
 
 export const PRICE_HERO_TEXT =
-  "Riktpriserna nedan gäller efter ROT-avdrag och inkl. moms, med standardställning. Fast pris i offerten efter en kostnadsfri takkontroll. Som privatperson kan du få ROT-avdrag (30 % på arbetskostnaden), som dras av direkt på fakturan.";
+  "Fast pris i offerten efter en kostnadsfri takkontroll. Som privatperson kan du få ROT-avdrag (30 % på arbetskostnaden), som dras av direkt på fakturan.";
 
 /** Ställningsmeningen, ordagrant som på /priser. Används också på material- och tjänstesidornas prisavsnitt. */
 export const STALLNING_MENING = "Byggställning ingår. Tillägg kan tillkomma vid komplex ställning, och det framgår i offerten.";

@@ -121,8 +121,8 @@ const BrfForm = ({ place }: { place?: BrfPlace }) => {
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-4 border border-border border-t-2 border-t-accent bg-background p-8 md:p-10" role="status">
-        <CheckCircle className="h-8 w-8 text-accent" aria-hidden="true" />
+      <div className="flex flex-col items-start gap-4 border border-border border-t-2 border-t-navy bg-background p-8 md:p-10" role="status">
+        <CheckCircle className="h-8 w-8 text-navy" aria-hidden="true" />
         <h3 className="font-display text-2xl text-foreground">Tack, vi har tagit emot förfrågan.</h3>
         <p className="max-w-md leading-relaxed text-muted-foreground">
           Vi svarar inom 24 timmar för att stämma av tid för takkontroll. Vill ni prata direkt går det bra att
@@ -143,7 +143,7 @@ const BrfForm = ({ place }: { place?: BrfPlace }) => {
     <form
       onSubmit={handleSubmit}
       aria-label="Förfrågan från bostadsrättsförening"
-      className="space-y-5 border border-border border-t-2 border-t-accent bg-background p-6 md:p-10"
+      className="space-y-5 border border-border border-t-2 border-t-navy bg-background p-6 md:p-10"
     >
       <div>
         <label htmlFor="brf-forening" className={labelClass}>Bostadsrättsförening</label>
@@ -286,7 +286,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
                 className="max-w-[21ch] font-display text-[clamp(2.2rem,4.4vw,3.5rem)] max-[359px]:text-[1.875rem] font-semibold leading-[1.06] tracking-[-0.025em] text-balance text-foreground"
               >
                 Takbyte för bostadsrättsföreningar{inPlace},{" "}
-                <span className="text-accent">med underlag styrelsen kan besluta på</span>
+                <span>med underlag styrelsen kan besluta på</span>
               </h1>
               <p className="mt-7 max-w-[52ch] text-[18px] leading-relaxed text-muted-foreground md:text-[19px]">
                 {brfHeroIntro(place)}
@@ -340,8 +340,9 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
 
         {/* Intro */}
         <section className="bg-background py-24 md:py-32" aria-labelledby="brf-intro-heading">
-          <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-6">
+          {/* Förädling 2026-12-03: en spalt, så att rubrikspalten inte står tom bredvid texten. */}
+          <div className="mx-auto max-w-7xl px-6">
+            <Reveal className="max-w-3xl">
               <h2
                 id="brf-intro-heading"
                 className="font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-balance text-foreground"
@@ -349,7 +350,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
                 {BRF_INTRO.heading}
               </h2>
             </Reveal>
-            <Reveal className="lg:col-span-6" delay={0.1}>
+            <Reveal className="mt-8 max-w-3xl" delay={0.1}>
               <p className="text-[18px] leading-relaxed text-muted-foreground">
                 {BRF_INTRO.text}
               </p>
@@ -424,7 +425,7 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
               {BRF_STEPS.map((step, i) => (
                 <li key={step.title} className="border-t border-foreground/15 last:border-b">
                   <Reveal className="grid gap-x-8 gap-y-2 py-8 sm:grid-cols-[3.5rem_1fr]" delay={Math.min(i, 3) * 0.05}>
-                    <span className="font-display text-3xl leading-none text-accent tabular-nums">{i + 1}</span>
+                    <span className="font-display text-3xl leading-none text-navy tabular-nums">{i + 1}</span>
                     <div>
                       <h3 className="font-display text-[1.4rem] leading-snug text-foreground">{step.title}</h3>
                       <p className="mt-2 max-w-[56ch] leading-relaxed text-muted-foreground">{step.text}</p>
@@ -515,11 +516,11 @@ const BrfPage = ({ place }: { place?: BrfPlace }) => {
             >
               {BRF_RESIDENTS.heading}
             </h2>
-            <div className="mt-14 grid border-t border-foreground/15 md:grid-cols-2">
+            <div className="mt-14 grid border-t border-foreground/15 md:grid-cols-3">
               {BRF_BOENDE.map((item, i) => (
                 <div
                   key={item.title}
-                  className={`border-b border-foreground/15 py-8 ${i % 2 === 0 ? "md:pr-12" : "md:border-l md:pl-12"}`}
+                  className={`border-b border-foreground/15 py-8 ${i === 0 ? "md:pr-10" : "md:border-l md:px-10"}`}
                 >
                   <h3 className="font-display text-[1.3rem] text-foreground">{item.title}</h3>
                   <p className="mt-2 max-w-[48ch] leading-relaxed text-muted-foreground">{item.text}</p>

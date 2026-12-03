@@ -3,10 +3,10 @@
  * så att besökaren och sökmotorn får samma ord (AD4). Ändra texten här.
  */
 export const BLOG_TEMPLATE = {
-  asideLead: "Osäker på hur ditt tak mår?",
-  asideRest: "Vi gör en kostnadsfri takkontroll på plats, utan förpliktelser.",
+  asideLead: "Vi tittar gärna på ditt tak.",
+  asideRest: "Takkontrollen görs på plats och är kostnadsfri.",
   linksHeading: "Läs mer om tak i Roslagen",
-  ctaHeading: "Behöver du hjälp med ditt tak?",
+  ctaHeading: "Boka en takkontroll",
   ctaText: "Kostnadsfri takkontroll utan förpliktelser. Vi svarar inom 24 timmar.",
   relatedHeading: "Relaterade artiklar om tak",
 };

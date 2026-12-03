@@ -5,9 +5,9 @@
  */
 export const ROOF_TYPES_HEADING = { titleA: "Taktyper —", titleB: "material och pris" };
 export const ROOF_TYPES_INTRO = {
-  before: "Öppna en taktyp för att läsa mer om materialet. ",
-  link: "Boka kostnadsfri takkontroll",
-  after: ". Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen.",
+  before: "Öppna en taktyp för att läsa mer om materialet. Vilka alternativ som finns för ditt tak går vi igenom vid ",
+  link: "takkontrollen",
+  after: ".",
 };
 export const roofTypesIntroText = () => `${ROOF_TYPES_INTRO.before}${ROOF_TYPES_INTRO.link}${ROOF_TYPES_INTRO.after}`;
 

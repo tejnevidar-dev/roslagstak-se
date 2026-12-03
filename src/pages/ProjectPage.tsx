@@ -90,7 +90,7 @@ const ProjectPage = () => {
         <section className="border-b border-border bg-secondary">
           <div className="mx-auto max-w-7xl px-6 pb-12 pt-12 md:pb-16 md:pt-16">
           <p className="inline-flex items-center gap-2 text-[0.875rem] font-semibold text-muted-foreground">
-            <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" /> {project.locationName}
+            <MapPin className="h-3.5 w-3.5 text-navy" aria-hidden="true" /> {project.locationName}
           </p>
           <h1 className="mt-5 max-w-[22ch] text-balance text-[clamp(2.25rem,1.5rem+3vw,4rem)] text-foreground">{project.title}</h1>
           <p className="mt-6 max-w-2xl text-[1.125rem] leading-relaxed text-muted-foreground md:text-[1.25rem]">{project.summary}</p>
@@ -275,7 +275,7 @@ const ProjectPage = () => {
           )}
 
           {/* Bokning */}
-          <section className="mt-16 border border-border border-t-2 border-t-accent bg-background p-6 md:mt-20 md:p-8" aria-labelledby="boka">
+          <section className="mt-16 border border-border border-t-2 border-t-navy bg-background p-6 md:mt-20 md:p-8" aria-labelledby="boka">
             <h2 id="boka" className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">Boka en kostnadsfri takkontroll utan förpliktelser</h2>
             <p className="mt-3 max-w-xl text-[1.0625rem] text-muted-foreground">Svar inom 24 timmar.</p>
             <div className="mt-8 flex flex-wrap gap-3">

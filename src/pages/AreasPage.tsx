@@ -73,7 +73,7 @@ const AreasPage = () => {
                   id={`omrade-${group.region}`}
                   className="flex items-center gap-3 font-display text-2xl font-bold text-foreground"
                 >
-                  <Anchor className="h-5 w-5 text-accent" aria-hidden="true" />
+                  <Anchor className="h-5 w-5 text-navy" aria-hidden="true" />
                   <Link to={`/omraden/${regionSlugs[group.region]}`} className="hover:text-accent">
                     {group.region}
                   </Link>

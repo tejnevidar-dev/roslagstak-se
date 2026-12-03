@@ -151,7 +151,7 @@ const Prices = () => {
 
           {/* CTA */}
           <div className="max-w-5xl">
-            <div className="border border-border border-t-2 border-t-accent bg-background p-6 md:p-8">
+            <div className="border border-border border-t-2 border-t-navy bg-background p-6 md:p-8">
               <h2 className="text-balance text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] text-foreground">
                 {PRICES_PAGE_TEXT.ctaHeading}
               </h2>

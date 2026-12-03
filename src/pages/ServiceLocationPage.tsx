@@ -28,6 +28,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ortPrep } from "@/data/ort-prep";
+import { unikaPaHref } from "@/lib/unika-lankar";
 
 /* Trappan 2026-12: länklistorna är linjerade rader med pilen sist, inga kort. */
 const relCls =
@@ -74,6 +75,24 @@ const ServiceLocationPage = () => {
   /* H2: syskonlänkarna. Varje rad behåller sin etikett; noindex-kombinationer länkas via tjänstens egen indexerbara sida, ompekade visas inte och takmålning behåller sitt mål (combo-links.ts). */
   const otherLinks = otherServices.flatMap(
     (os) => comboLink({ serviceSlug: os.slug, serviceName: os.name, locationSlug: combo.locationSlug, prep: combo.prep, locationName: combo.locationName }) ?? [],
+  );
+
+  /* Relaterade tjänster: en rad per mål (unikaPaHref). Briefens egen länklista kan peka på samma sida som en fast rad,
+     t.ex. ortssidan; då visas bara den första. */
+  const relatedRows = unikaPaHref(
+    [
+      { to: `/taklaggare-${combo.locationSlug}`, label: `Takläggare ${combo.prep} ${combo.locationName}` },
+      ...mapOverrideLinks(override?.links ?? []).map((l) => ({ to: l.to, label: l.label })),
+      ...(COMBO_SERVICE_PAGE[combo.serviceSlug] ? [{ to: COMBO_SERVICE_PAGE[combo.serviceSlug].to, label: COMBO_SERVICE_PAGE[combo.serviceSlug].label }] : []),
+      ...otherLinks.map((l) => ({ to: l.href, label: l.label })),
+      { to: "/tjanster/takavvattning", label: "Takavvattning" },
+      { to: "/tjanster/takinspektion", label: "Kostnadsfri takkontroll" },
+      { to: "/tjanster/eternit-asbest", label: "Byta eternittak" },
+      { to: "/blogg/rot-avdrag-takbyte", label: "ROT-avdrag vid takbyte" },
+      { to: "/blogg/kostnad-takbyte-2026", label: "Vad kostar takbyte 2026?" },
+      { to: "/priser", label: "Se vår prislista" },
+    ],
+    (l) => l.to,
   );
 
   // Har briefen en egen frågedel visas inte sidans genererade FAQ-sektion, och FAQPage-schemat bygger på briefens frågor (AG2)
@@ -205,48 +224,11 @@ const ServiceLocationPage = () => {
                   {SERVICE_LOCATION_TEXT.relatedHeading(combo.prep, combo.locationName)}
                 </h2>
                 <div className="grid border-b border-border sm:grid-cols-2 sm:gap-x-10">
-                  <Link
-                    to={`/taklaggare-${combo.locationSlug}`}
-                    className={relCls}
-                  >
-                    <span>Takläggare {combo.prep} {combo.locationName}</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                  </Link>
-                  {mapOverrideLinks(override?.links ?? []).map((l) => (
+                  {relatedRows.map((l) => (
                     <Link key={l.to} to={l.to} className={relCls}>
                       <span>{l.label}</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                     </Link>
                   ))}
-                  {COMBO_SERVICE_PAGE[combo.serviceSlug] && (
-                    <Link
-                      to={COMBO_SERVICE_PAGE[combo.serviceSlug].to}
-                      className={relCls}
-                    >
-                      <span>{COMBO_SERVICE_PAGE[combo.serviceSlug].label}</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                    </Link>
-                  )}
-                  {otherLinks.map((l) => (
-                    <Link key={`${l.href}|${l.label}`} to={l.href} className={relCls}>
-                      <span>{l.label}</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                    </Link>
-                  ))}
-                  <Link to="/tjanster/takavvattning" className={relCls}>
-                    <span>Takavvattning</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                  </Link>
-                  <Link to="/tjanster/takinspektion" className={relCls}>
-                    <span>Kostnadsfri takkontroll</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                  </Link>
-                  <Link to="/tjanster/eternit-asbest" className={relCls}>
-                    <span>Byta eternittak</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                  </Link>
-                  <Link to="/blogg/rot-avdrag-takbyte" className={relCls}>
-                    <span>ROT-avdrag vid takbyte</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                  </Link>
-                  <Link to="/blogg/kostnad-takbyte-2026" className={relCls}>
-                    <span>Vad kostar takbyte 2026?</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                  </Link>
-                  <Link to="/priser" className={relCls}>
-                    <span>Se vår prislista</span><ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
-                  </Link>
                 </div>
               </div>
 
@@ -274,7 +256,7 @@ const ServiceLocationPage = () => {
 
             {/* Sidebar */}
             <aside className="space-y-10">
-              <div className="border-t-2 border-accent bg-secondary p-6">
+              <div className="border-t-2 border-navy bg-secondary p-6">
                 <h3 className="mb-2 text-[1.375rem] text-foreground">{SERVICE_LOCATION_TEXT.asideHeading}</h3>
                 <p className="mb-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
                   {SERVICE_LOCATION_TEXT.asideText(combo.serviceName, combo.prep, combo.locationName)}
@@ -293,17 +275,7 @@ const ServiceLocationPage = () => {
                 </a>
               </div>
 
-              {/* USPs */}
-              <div className="border-t-2 border-foreground pt-5">
-                <h3 className="mb-2 text-[1.25rem] text-foreground">{SERVICE_LOCATION_TEXT.uspHeading}</h3>
-                <ul className="divide-y divide-border">
-                  {SERVICE_LOCATION_TEXT.usps(combo.serviceSlug).map((usp) => (
-                    <li key={usp} className="py-2.5 text-[0.9375rem] leading-snug text-foreground">
-                      {usp}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {/* Panelen "Varför RoslagsTak?" är borttagen (CD-granskning 2026-12-03): den upprepade löftena som redan står i faktaraden överst. */}
 
               {/* Nearby combos */}
               {nearbyInService.length > 0 && (

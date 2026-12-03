@@ -89,7 +89,7 @@ const RoofTypes = () => {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           id="rooftypes-heading"
-          title={<>{ROOF_TYPES_HEADING.titleA} <span className="text-accent">{ROOF_TYPES_HEADING.titleB}</span></>}
+          title={<>{ROOF_TYPES_HEADING.titleA} <span className="text-navy">{ROOF_TYPES_HEADING.titleB}</span></>}
           intro={
             <>
               {ROOF_TYPES_INTRO.before}

@@ -86,11 +86,14 @@ const ReferenceCases = () => {
                         className="h-full w-full object-cover"
                       />
                     </picture>
+                    {/* Platsetiketten från v1: liten navy ruta med ortnamnet */}
+                    <span className="absolute bottom-0 left-0 bg-navy px-3 py-1.5 text-[0.8125rem] font-semibold text-white">
+                      {p.locationName}
+                    </span>
                   </div>
 
                   <div className="flex flex-1 flex-col pt-5">
-                    <p className="text-[0.9375rem] text-muted-foreground">{p.locationName}</p>
-                    <h3 className="mt-1 text-[1.375rem] text-foreground transition-colors group-hover:text-accent">{p.title}</h3>
+                    <h3 className="text-[1.375rem] text-foreground transition-colors group-hover:text-accent">{p.title}</h3>
                     <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 border-y border-border py-4 text-[0.9375rem]">
                       <dt className="text-muted-foreground">{HOME_REFERENS.labels.job}</dt>
                       <dd className="text-foreground">{p.serviceName}</dd>

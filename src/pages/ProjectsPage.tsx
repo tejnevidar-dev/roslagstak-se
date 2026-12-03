@@ -52,7 +52,7 @@ const ProjectsPage = () => {
                 />
                 <div className="flex flex-1 flex-col gap-2 border-b border-border pb-7 pt-6">
                   <p className="inline-flex items-center gap-2 text-[0.875rem] font-semibold text-muted-foreground">
-                    <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" /> {p.locationName}
+                    <MapPin className="h-3.5 w-3.5 text-navy" aria-hidden="true" /> {p.locationName}
                   </p>
                   <h2 className="mt-1 text-balance text-[1.5rem] leading-snug text-foreground transition-colors group-hover:text-accent">{p.title}</h2>
                   <p className="text-[1rem] leading-[1.65] text-muted-foreground">{p.summary}</p>

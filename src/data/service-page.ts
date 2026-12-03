@@ -15,6 +15,7 @@ import { SERVICE_EXTRAS, type ExtraItem } from "./page-extras";
 import { stripInlineMd } from "../lib/inline-md";
 import { canonicalPath } from "../lib/canonical";
 import { buildBody, type BodyItem } from "../lib/body-items";
+import { projectTexts } from "./project-texts";
 import { LOCAL_BUSINESS_ID, SITE_URL, buildBreadcrumbNode } from "../lib/schema-graph";
 
 export type ServiceMeta = {
@@ -39,9 +40,10 @@ export const serviceMeta: Record<string, ServiceMeta> = {
       { k: "Utförande", v: "enligt AMA" },
     ],
     specHeading: "Teknisk specifikation och utförande",
-    lead: "Varje omläggning börjar med en kostnadsfri takkontroll.",
+    // Åtgärd 9 (2026-12-03): strukit, "kostnadsfri takkontroll" stod sex gånger på sidan. Tom lead ritas inte.
+    lead: "",
     craftLine: "Underlaget, beslagen och ventilationen går vi igenom vid takkontrollen.",
-    photoNote: "Ny läkt.",
+    photoNote: "Ny läkt på plats.",
   },
   takrenovering: {
     h1Sep: " –",
@@ -306,6 +308,23 @@ export const serviceDetails: Record<string, { longDesc: string; benefits: string
  * ------------------------------------------------------------------------------------------- */
 const CAPTION_OWN_JOB_SLUGS: readonly string[] = ["takomlaggning"];
 
+/** Åtgärd 9 (2026-12-03): takomläggningssidan har högst två förekomster per löfte och samma CTA-text överallt,
+ *  bara genom borttagning. "Fast pris" står där redan i rutan (paket 94) och i FAQ, så chippet stryks; heroknappen
+ *  tappar "kostnadsfri" och heter som rutan och avslutningen ("Boka takkontroll"). Övriga tjänstesidor är orörda. */
+/**
+ * Åtgärd 1 (2026-12-03): tjänster vars hero är ett riktigt jobbfoto. Bildtexten byggs ur projektdatan (ort, månad,
+ * material) och används både på sidan och i speglingen, så att inget påstås utöver det som är belagt.
+ */
+export const SERVICE_HERO_PROJECT: Partial<Record<string, string>> = { takomlaggning: "takbyte-grisslehamn" };
+export const serviceHeroCaption = (slug: string): string | null => {
+  const p = SERVICE_HERO_PROJECT[slug] ? projectTexts.find((t) => t.slug === SERVICE_HERO_PROJECT[slug]) : undefined;
+  return p ? `${p.locationName}, ${p.period}. ${p.material}.` : null;
+};
+
+const SLIMMAD_SLUGS: readonly string[] = ["takomlaggning"];
+export const visarFastPrisChip = (slug: string) => !SLIMMAD_SLUGS.includes(slug);
+export const offertButtonFor = (slug: string) => (SLIMMAD_SLUGS.includes(slug) ? SERVICE_COPY.ctaOffert : SERVICE_COPY.offertButton);
+
 export const SERVICE_COPY = {
   takkontrollLink: "Läs om takkontrollen",
   chipUtforande: "10 års utförandegaranti",
@@ -341,7 +360,9 @@ export const SERVICE_COPY = {
   ctaText: (slug: string) =>
     slug === "eternit-asbest"
       ? "Boka en kostnadsfri takkontroll så går vi igenom ditt eternittak."
-      : "Takkontrollen är kostnadsfri och tar ungefär 1–2 timmar.",
+      : slug === "takomlaggning"
+        ? "Takkontrollen tar ungefär 1–2 timmar." // åtgärd 9: "kostnadsfri" struket, står redan i steg 01 och FAQ
+        : "Takkontrollen är kostnadsfri och tar ungefär 1–2 timmar.",
   ctaOffert: "Boka takkontroll",
   ctaAdvice: "Läs om takkontrollen",
   relatedHeading: "Relaterat innehåll",
@@ -490,15 +511,16 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
     SERVICE_COPY.takkontrollLink,
     ...(showsUtforandeChip(slug) ? [SERVICE_COPY.chipUtforande] : []),
     ...(tatskiktChip(slug) ? [tatskiktChip(slug)!] : []),
-    SERVICE_COPY.chipFastPris,
+    ...(visarFastPrisChip(slug) ? [SERVICE_COPY.chipFastPris] : []),
     SERVICE_COPY.chipSvar,
-    SERVICE_COPY.offertButton,
+    offertButtonFor(slug),
     SERVICE_COPY.phone,
     ...(NO_HOW_LINK_SERVICE_SLUGS.includes(slug) ? [] : [SERVICE_COPY.howLink]),
+    ...(serviceHeroCaption(slug) ? [serviceHeroCaption(slug)!] : []),
     ...blocks.factCards.flatMap((c) => [c.label, c.value, c.text]),
     ...specific("before-spec"),
     { h: meta.specHeading },
-    meta.lead,
+    ...(meta.lead ? [meta.lead] : []),
     details.longDesc,
     { h: SERVICE_COPY.processHeading(details.process.length), level: 3 },
     ...details.process,

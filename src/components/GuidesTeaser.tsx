@@ -2,10 +2,13 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { homeGuideCards } from "@/data/home-guide-cards";
 import { HOME_GUIDES, homeGuideReadTime } from "@/data/home-guides";
+import { getProject } from "@/data/projects";
 
 /* Redesign "Trappan" (2026-12), förädlad 2026-12-03: den första guiden står större till vänster, övriga som lista med hårlinjer.
-   Ingen etikett, ingen bild (3D-bilden hörde inte till guiden), lästid i vanlig skiftläge. Guiderna är ingen följd, så ingen numrering.
+   Ingen etikett, lästid i vanlig skiftläge. Bilden är ett riktigt foto från Singö-jobbet (inte 3D-bilden från v1), med alt-texten ur projektdatan. Guiderna är ingen följd, så ingen numrering.
    Rubriknivåerna i React är som förut (listtitlarna är inga h3 i DOM). */
+const guideFoto = getProject("takbyte-singo")?.gallery[0];
+
 const GuidesTeaser = () => {
   // Korten hämtas ur en liten genererad lista (scripts/generate-home-guide-cards.ts), inte ur hela guidetexten i blog-posts.ts (paket 74a).
   const featured = homeGuideCards;
@@ -41,8 +44,23 @@ const GuidesTeaser = () => {
 
         <div className="mt-10 grid grid-cols-12 items-start gap-y-10 border-t border-foreground pt-10 lg:gap-x-16">
           {lead && (
-            <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-5">
+            <div className="col-span-12 lg:sticky lg:top-24 lg:col-span-5">
               <Link to={`/blogg/${lead.slug}`} className="group block">
+                {guideFoto && (
+                  <div className="mb-6 overflow-hidden bg-background">
+                    <picture className="contents">
+                      <source type="image/webp" srcSet={guideFoto.webp} />
+                      <img
+                        src={guideFoto.src}
+                        alt={guideFoto.alt}
+                        width={guideFoto.width}
+                        height={guideFoto.height}
+                        loading="lazy"
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                    </picture>
+                  </div>
+                )}
                 <h3 className="text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground transition-colors group-hover:text-accent">
                   {lead.title}
                 </h3>

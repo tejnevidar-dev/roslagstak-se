@@ -100,7 +100,7 @@ const GoogleReviews = ({
   }
 
   return (
-    <div className={`border-t-2 border-accent bg-secondary p-6 md:p-10 ${className}`}>
+    <div className={`border-t-2 border-navy bg-secondary p-6 md:p-10 ${className}`}>
       <h2 className="text-balance text-[clamp(1.5rem,1.25rem+1vw,2rem)] text-foreground">{title}</h2>
       <p className="mt-3 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted-foreground">{text}</p>
       <ReviewCards />

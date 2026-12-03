@@ -1417,8 +1417,6 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
         // Sidokolumnen, ortlistans rubrik och omdömesbandet i samma ordning som på sidan
         { h: SERVICE_LOCATION_TEXT.asideHeading, level: 3 as const },
         SERVICE_LOCATION_TEXT.asideText(combo.serviceName, combo.prep, combo.locationName),
-        { h: SERVICE_LOCATION_TEXT.uspHeading, level: 3 as const },
-        ...SERVICE_LOCATION_TEXT.usps(combo.serviceSlug),
         ...(locations.find((l) => l.slug === combo.locationSlug)?.nearbyLocations.some((n) => locations.some((l) => l.name === n && !ortAvindexerad(l.slug)))
           ? [{ h: SERVICE_LOCATION_TEXT.nearbyHeading(combo.serviceName), level: 3 as const }]
           : []),

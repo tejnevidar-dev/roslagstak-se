@@ -33,6 +33,7 @@ import { LOCATION_PAGE_TEXT } from "@/data/location-page-text";
 import { regionLinkLabel, regionSlugs } from "@/data/regions";
 import { projects } from "@/data/projects";
 import { getNearbyProject } from "@/data/project-nearby";
+import type { Project } from "@/data/projects";
 import NotFound from "./NotFound";
 import { villaAreasByPage, VILLA_AREAS_SOURCE } from "@/data/villa-areas";
 import { ortServiceNode } from "@/lib/schema-service";
@@ -46,6 +47,30 @@ import {
 import { ortPrep, ortPrepNamn } from "@/data/ort-prep";
 import { saljsidaFor, SALJSIDA_UTAN_TAKOMLAGGNINGSLANK } from "@/data/saljsidor";
 import { SaljsidaSektioner, SaljsidaTopp } from "@/components/Saljsida";
+
+/** Litet foto från referensjobbet som texten nämner (närmaste jobb inom 30 km). Bildtexten är projektdatan: ort, period och material. */
+const ReferensFoto = ({ p }: { p: Project }) => (
+  <figure className="mb-6 max-w-sm">
+    <div className="overflow-hidden bg-secondary">
+      <picture>
+        <source type="image/avif" srcSet={p.heroResponsive.avifSrcSet} sizes="384px" />
+        <source type="image/webp" srcSet={p.heroResponsive.webpSrcSet} sizes="384px" />
+        <img
+          src={p.heroImage}
+          alt={p.heroAlt}
+          width={p.heroResponsive.width}
+          height={p.heroResponsive.height}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover"
+        />
+      </picture>
+    </div>
+    <figcaption className="pt-2 text-[0.8125rem] leading-snug text-muted-foreground">
+      {p.locationName}, {p.period}. {p.material}.
+    </figcaption>
+  </figure>
+);
 
 const LocationPage = () => {
   const pathname = useLocation().pathname;
@@ -282,7 +307,10 @@ const LocationPage = () => {
                     </p>
 
                     {!usesMall(locations.find((l) => l.slug === location.slug) ?? location) && referens && (
-                      <p className="text-muted-foreground leading-relaxed mb-6">{renderInline(referens)}</p>
+                      <>
+                        <p className="text-muted-foreground leading-relaxed mb-6">{renderInline(referens)}</p>
+                        {nearbyProject && referens.includes(`/projekt/${nearbyProject.slug}`) && <ReferensFoto p={nearbyProject} />}
+                      </>
                     )}
 
                     {/* Gren 200: länkmening till kommunens ägarsida (kommun-inlankar.ts), samma text som serverns HTML */}
@@ -316,6 +344,10 @@ const LocationPage = () => {
                               ))}
                             </ul>
                           ),
+                        )}
+                        {/* Mallens avsnitt om närmaste referensjobb (location-mall.ts, "Närmast <ort> …"): fotot från just det jobbet */}
+                        {nearbyProject && usesMall(locations.find((l) => l.slug === location.slug) ?? location) && section.text.includes(nearbyProject.title) && (
+                          <ReferensFoto p={nearbyProject} />
                         )}
                       </div>
                     ))}
@@ -600,7 +632,7 @@ const LocationPage = () => {
 
             {/* Sidebar */}
             <aside className="space-y-6">
-              <div className="border-t-2 border-accent bg-secondary p-6">
+              <div className="border-t-2 border-navy bg-secondary p-6">
                 <h3 className="mb-2 text-[1.375rem] text-foreground">{LOCATION_PAGE_TEXT.asideHeading}</h3>
                 <p className="mb-5 text-[0.9375rem] leading-relaxed text-muted-foreground">{LOCATION_PAGE_TEXT.asideText(prep, location.name)}</p>
                 <Link

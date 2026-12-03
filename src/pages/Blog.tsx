@@ -38,11 +38,11 @@ const Blog = () => {
                 <div className="flex flex-1 flex-col">
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.875rem] font-semibold text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                      <Calendar className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
                       {new Date(post.date).toLocaleDateString("sv-SE")}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                      <Clock className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
                       {post.readTime}
                     </span>
                   </div>

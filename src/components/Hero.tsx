@@ -22,7 +22,9 @@ export const heroPosterSrcSet = {
 
 /* Redesign "Trappan" (2026-12), förädlad 2026-12-03: texten står på ljus yta och drönarbilden från ett riktigt jobb (Singö)
    visas hel, utan uthuggen trappa och utan slöja, med en bildtext. Ingen etikett över H1, inga punkter i faktalistan.
-   Filmen (tyst, loopad) spelas i samma ram på md+; mobil och "minska rörelse" visar stillbilden. Allt syns direkt. */
+   Filmen (tyst, loopad) spelas i samma ram på md+; mobil och "minska rörelse" visar stillbilden. Allt syns direkt.
+   Under lg står bilden direkt efter H1 och ingressen (textspalten blir "contents" och delarna sorteras med order), så att
+   bilden syns på första skärmen utan att H1 flyttas. Desktop är oförändrad. */
 const Hero = () => {
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -47,15 +49,18 @@ const Hero = () => {
   return (
     <section className="overflow-hidden border-b border-border bg-secondary" aria-label="Huvudsektion">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 pt-24 md:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-stretch lg:gap-14 lg:pt-20">
-        <div className="lg:pb-14 lg:pt-14 xl:pt-16">
+        <div className="max-lg:contents lg:pb-14 lg:pt-14 xl:pt-16">
+          <div className="max-lg:order-1">
           <h1 className="max-w-[16ch] font-display text-[clamp(2.25rem,1.2rem+3.6vw,4rem)] text-foreground">
             Takläggare i Roslagen — takbyte & takrenovering
           </h1>
           <p className="mt-5 max-w-[48ch] text-[1.125rem] leading-[1.6] text-muted-foreground lg:text-[1.1875rem]">
             {HOME_HERO.text}
           </p>
+          </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="max-lg:order-3 max-lg:pb-10">
+          <div className="lg:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="/takkontroll"
               className="btn-cta group inline-flex min-h-[56px] items-center justify-center gap-3 px-7 text-[1.0625rem] font-semibold"
@@ -84,7 +89,7 @@ const Hero = () => {
             aria-label="Fakta om RoslagsTak"
           >
             {HOME_HERO.chips.map((t) => (
-              <li key={t} className="border-b border-border py-3">
+              <li key={t} className="border-b border-border py-3 sm:last:odd:col-span-2">
                 {t}
               </li>
             ))}
@@ -96,9 +101,10 @@ const Hero = () => {
               {HOME_HERO.areasLink}
             </Link>
           </p>
+          </div>
         </div>
 
-        <figure className="hero-bleed flex flex-col max-lg:-mx-6">
+        <figure className="hero-bleed flex flex-col max-lg:order-2 max-lg:-mx-6">
           <div className="relative aspect-[4/3] bg-primary lg:aspect-auto lg:min-h-[600px] lg:flex-1">
             <picture>
               <source type="image/avif" srcSet={heroPosterSrcSet.avif} sizes={heroPosterSrcSet.sizes} />

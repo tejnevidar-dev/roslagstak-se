@@ -141,7 +141,7 @@ const ContactLanding = () => {
                     { icon: Clock, label: "Mån–Fre 07:00–20:00 | Lör–Sön 09:00–19:00" },
                   ].map((item) => (
                     <div key={item.label} className="flex min-h-14 items-center gap-3 border-b border-border py-1 text-foreground">
-                      <item.icon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                      <item.icon className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
                       {item.href ? (
                         <a href={item.href} className="inline-flex items-center text-[0.9375rem] font-semibold transition-colors hover:text-accent">
                           {item.label}
@@ -155,15 +155,15 @@ const ContactLanding = () => {
               </div>
 
               <form
-                className="h-fit space-y-5 border-t-2 border-accent bg-secondary p-6 md:p-8 lg:col-span-7"
+                className="h-fit space-y-5 border-t-2 border-navy bg-secondary p-6 md:p-8 lg:col-span-7"
                 onSubmit={handleSubmit}
                 aria-label="Boka kostnadsfri takkontroll"
               >
                 <h2 className="text-[1.5rem] text-foreground">Boka kostnadsfri takkontroll</h2>
 
                 {submitted && (
-                  <div className="flex items-start gap-3 border-l-2 border-accent bg-background p-4">
-                    <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                  <div className="flex items-start gap-3 border-l-2 border-navy bg-background p-4">
+                    <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-navy" aria-hidden="true" />
                     <div>
                       <p className="text-[0.9375rem] font-semibold text-foreground">Tack för din förfrågan!</p>
                       <p className="mt-1 text-[0.875rem] text-muted-foreground">Vi svarar inom 24 timmar.</p>
