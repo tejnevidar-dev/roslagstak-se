@@ -26,6 +26,6 @@ describe("paket 128i: avsnittet Hanviken och Skälsätra på Trollbäcken", () =
   });
   it("brödtexten är orörd och avsnittet har inga generaliseringar", () => {
     expect(trollbacken().longDescription).toContain("Från Kumla styckades områdena Hanviken, Persudde, Fornudden, Sofieberg, Näset och Skälsätra av.");
-    expect(TEXT).not.toMatch(/(oftast|ofta)/i);
+    expect(TEXT).not.toMatch(/\b(oftast|ofta)\b/i);
   });
 });

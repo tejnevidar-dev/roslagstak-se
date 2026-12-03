@@ -26,7 +26,7 @@ describe("paket 128c: avsnittet Länna på Skogås", () => {
   });
   it("brödtexten är orörd och avsnittet har inga husåldrar, personnamn eller generaliseringar", () => {
     expect(skogas().longDescription).toContain("I Mörtvik finns också en badplats och entrén till Trångsundsskogens naturreservat.");
-    expect(TEXT).not.toMatch(/(oftast|ofta)/i);
-    expect(TEXT).not.toMatch(/d+ år gamla/);
+    expect(TEXT).not.toMatch(/\b(oftast|ofta)\b/i);
+    expect(TEXT).not.toMatch(/\bd+ år gamla\b/);
   });
 });

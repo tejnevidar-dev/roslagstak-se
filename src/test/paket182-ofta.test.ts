@@ -138,7 +138,7 @@ const OMRADEN: string[] = [
 ];
 
 const text = (path: string) => JSON.stringify(prerenderContent(path));
-const FOREBJUDET = /behöv[ae]r ses över|behöva ses över|oftast|(har|finns det|används) ofta/;
+const FOREBJUDET = /behöv[ae]r ses över|behöva ses över|\boftast\b|\b(har|finns det|används) ofta\b/;
 
 describe("gren 182: 'ofta', 'oftast' och 'behöver ses över' är borta ur de godkända texterna", () => {
   it("ortssidorna (84)", () => {

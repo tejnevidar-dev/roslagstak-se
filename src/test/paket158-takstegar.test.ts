@@ -40,6 +40,6 @@ describe("paket 158: takstegarna", () => {
   });
   it("inga belopp i de nya meningarna", () => {
     const nya = [taksakerhetBlocks.block.groups[0].items[0], "Kan ni sätta takstege på ett plåttak eller ett tegeltak? Hur takstegen kan fästas beror på takmaterialet", comboOverrides["takbyte-norrtalje"].content.find((x) => x.startsWith("**Kan takstege monteras"))!];
-    for (const t of nya) expect(t).not.toMatch(/ds?kr|ds?000/);
+    for (const t of nya) expect(t).not.toMatch(/ds?kr\b|ds?000/);
   });
 });

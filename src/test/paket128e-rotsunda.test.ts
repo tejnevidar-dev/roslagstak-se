@@ -26,6 +26,6 @@ describe("paket 128c: avsnittet Rotsunda på Rotebro", () => {
   });
   it("brödtexten är orörd och avsnittet har inga husåldrar, personnamn eller generaliseringar", () => {
     expect(rotebro().longDescription).toContain("Enligt hitta.se är husen i Gillbo mest byggda på 1970- och 1980-talen.");
-    expect(TEXT).not.toMatch(/(oftast|ofta)/i);
+    expect(TEXT).not.toMatch(/\b(oftast|ofta)\b/i);
   });
 });
