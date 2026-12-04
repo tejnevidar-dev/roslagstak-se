@@ -114,3 +114,34 @@ const SHOWS_PRICE = /kr\/m²|kr\/löpmeter/;
 /** Lägger ROT-förbehållet efter en pristext som visar kr/m² eller kr/löpmeter (en gång, inte på text som redan har det). */
 export const withRotForbehall = (text: string): string =>
   SHOWS_PRICE.test(text) && !text.includes("Utan ROT") ? `${text.trimEnd()} ${ROT_FORBEHALL}` : text;
+
+/** Räkneexempel för ett standardtak, i stil med Swedala (Vidar 2026-12-04: "ett räkne exempel för betong pannor för ett
+ * standard tak på 150"). Siffrorna är exempel 1 i ledning/marknad/redesign/fortroende/prisexempel-forslag.md och
+ * prisverifiering-150m2.md: CRM:s Snabbpris (kalkyl 2026-09-27) och Vidars prislista 2026-10-01. 204 000 kr exkl. moms
+ * = 255 000 kr inkl. moms. ROT 30 % av arbetet (135 000 × 1,25 × 0,30 = 50 625 kr) når taket 50 000 kr för en ägare.
+ * Inte publicerat: Vidar godkänner siffrorna först ("Publicera inte nya prisexempel utan mitt godkännande"), och
+ * byts när hans nya prislista kommer. Inga interna uppgifter (TB, arbete/material, UE) visas. */
+export const PRISEXEMPEL_150 = {
+  id: "rakneexempel",
+  etikett: "Räkneexempel",
+  rubrik: "Vad kostar ett takbyte med betongpannor på 150 m²?",
+  ingress:
+    "Ett räknat exempel på ett vanligt villatak, så att du ser storleksordningen innan takkontrollen. Det är en kalkyl på vår prislista, inte ett genomfört jobb.",
+  forutsattningar: [
+    { etikett: "Tak", text: "Sadeltak på 150 m², villa i ett plan, normal lutning" },
+    { etikett: "Material", text: "Betongpannor, nytt underlagstak och ny ströläkt och bärläkt" },
+    { etikett: "Omfattning", text: "Komplett takbyte med byggställning, rivning och bortforsling till deponi" },
+    { etikett: "Förutsätter", text: "Hel råspont, ingen skorsten och inga takfönster" },
+    {
+      etikett: "Ingår inte",
+      text: "Plåtdetaljer, hängrännor och stuprör, taksäkerhet och byte av råspont",
+    },
+  ],
+  rader: [
+    { text: "Pris inkl. moms", belopp: "255 000 kr" },
+    { text: "ROT-avdrag, 30 % av arbetskostnaden", belopp: "−50 000 kr" },
+  ],
+  summa: { text: "Att betala efter ROT", belopp: "ca 205 000 kr", perM2: "ca 1 370 kr/m²" },
+  forbehall:
+    "Räknat på vår prislista från oktober 2026. ROT-avdraget är högst 50 000 kr per person och år och förutsätter att du äger bostaden, har utrymme kvar och har betalat tillräckligt med skatt. I exemplet når en ägare taket. Utan ROT, eller med mindre ROT kvar, blir priset högre. Brantare tak, hus i flera plan, skorsten och svår åtkomst höjer priset. Ditt fasta pris står i offerten efter takkontrollen.",
+} as const;

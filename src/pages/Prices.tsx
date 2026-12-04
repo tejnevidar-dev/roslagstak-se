@@ -11,6 +11,7 @@ import GoogleReviews from "@/components/GoogleReviews";
 import QuickContactFacts from "@/components/QuickContactFacts";
 import RiktprisPerMaterial from "@/components/RiktprisPerMaterial";
 import IngarKolumner from "@/components/IngarKolumner";
+import PrisExempel from "@/components/PrisExempel";
 import { PRISER_INGAR } from "@/data/home-erbjudande";
 import { PRICES_PAGE_TEXT } from "@/data/prices-page-text";
 import {
@@ -95,6 +96,9 @@ const Prices = () => {
               </div>
             ))}
           </div>
+
+          {/* Räkneexempel 150 m² betongpannor, direkt under tabellen (Vidar 2026-12-04) */}
+          <PrisExempel className="mb-16 md:mb-20" />
 
           {/* Vad ingår i tre lägen, samma data som startsidan (förtroendeuppdraget 2026-12-03) */}
           <section id="vad-ingar" className="mb-16 max-w-5xl scroll-mt-28 md:mb-20" aria-labelledby="priser-ingar-heading">

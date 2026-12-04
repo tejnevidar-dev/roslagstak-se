@@ -6,7 +6,7 @@
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, sep } from "node:path";
-import { prisPost, priceData, PAPPTAK_RIKTPRIS } from "../src/data/prices";
+import { prisPost, priceData, PAPPTAK_RIKTPRIS, PRISEXEMPEL_150 } from "../src/data/prices";
 
 const fel: string[] = [];
 
@@ -74,6 +74,8 @@ let sidor = 0;
 const tillatnaBelopp = new Set<string>();
 for (const c of priceData) for (const i of c.items) for (const x of i.priceRange.match(/\d[\d ]*\s*kr\/m²/g) ?? []) tillatnaBelopp.add(x.replace(/\D/g, ""));
 for (const x of PAPPTAK_RIKTPRIS.priceRange.match(/\d[\d ]*\s*kr\/m²/g) ?? []) tillatnaBelopp.add(x.replace(/\D/g, ""));
+// Räkneexemplets kr/m² på /priser (Vidar 2026-12-04) är summan delad med 150 m², inte ett riktpris. Det står i prices.ts.
+for (const x of PRISEXEMPEL_150.summa.perM2.match(/\d[\d ]*\s*kr\/m²/g) ?? []) tillatnaBelopp.add(x.replace(/\D/g, ""));
 for (const f of walk("dist")) {
   // Textnoder (en cell, ett stycke) var för sig, så att intilliggande tabellceller inte blandas ihop
   const noder = readFileSync(f, "utf8")

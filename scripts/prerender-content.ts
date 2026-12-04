@@ -26,7 +26,7 @@ import { MATERIAL_EXTRAS, SERVICE_EXTRAS } from "../src/data/page-extras";
 import { projectTexts } from "../src/data/project-texts";
 import { projektOrtLank } from "../src/data/project-lank";
 import { regionTexts } from "../src/data/region-texts";
-import { withRotForbehall, priceData, priceFaqs, PRICE_HERO_TEXT, PRICE_NOTE, PRICE_ROT_TITLE, PRICE_ROT_TEXT, PRICE_FACTORS_TITLE, PRICE_FACTORS_TEXT } from "../src/data/prices";
+import { withRotForbehall, priceData, priceFaqs, PRICE_HERO_TEXT, PRICE_NOTE, PRICE_ROT_TITLE, PRICE_ROT_TEXT, PRICE_FACTORS_TITLE, PRICE_FACTORS_TEXT, PRISEXEMPEL_150 } from "../src/data/prices";
 import { allServiceSlugs, generateCombos, COMBO_SERVICE_PAGE, comboDefaultTitle, comboDefaultH1 } from "../src/data/service-location-combos";
 import { comboLink, mapOverrideLinks } from "../src/data/combo-links";
 import { ortServiceNode, comboServiceNode } from "../src/lib/schema-service";
@@ -642,6 +642,14 @@ const staticPages: Record<string, PrerenderPage> = {
         { h: cat.category },
         ...cat.items.flatMap((it) => [{ h: it.name, level: 3 as const }, it.description.trim(), it.priceRange]),
       ]),
+      // Räkneexempel 150 m² betongpannor (Vidar 2026-12-04), samma data och ordning som PrisExempel.tsx
+      PRISEXEMPEL_150.etikett,
+      { h: PRISEXEMPEL_150.rubrik },
+      PRISEXEMPEL_150.ingress,
+      ...PRISEXEMPEL_150.forutsattningar.map((f) => `${f.etikett}: ${f.text}`),
+      ...PRISEXEMPEL_150.rader.map((x) => `${x.text}: ${x.belopp}`),
+      `${PRISEXEMPEL_150.summa.text}*: ${PRISEXEMPEL_150.summa.belopp} (${PRISEXEMPEL_150.summa.perM2})`,
+      `* ${PRISEXEMPEL_150.forbehall}`,
       // Vad ingår i tre lägen (förtroendeuppdraget 2026-12-03), samma data som startsidan
       { h: PRISER_INGAR.heading },
       PRISER_INGAR.intro,
