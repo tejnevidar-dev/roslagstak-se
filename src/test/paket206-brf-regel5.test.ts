@@ -10,7 +10,7 @@ import { brfFaqs } from "../data/brf-faqs";
 import { prerenderContent } from "../../scripts/prerender-content";
 
 // Vidar 2026-12-04: MATAKI-produktgarantin borttagen. Garantisvaret nämner bara vår utförandegaranti.
-const G2 = "Vi lämnar 10 års garanti på utförandet. Vilka garantier som gäller för ert tak står i offerten.";
+const G2 = "Vi lämnar 20 års garanti på utförandet. Vilka garantier som gäller för ert tak står i offerten.";
 const text = (u: string) => JSON.stringify(prerenderContent(u) ?? {});
 
 describe("gren 206: BRF-sidornas regel 5", () => {

@@ -19,7 +19,7 @@ const ort: LocationHeavy = {
       "**Utförande enligt AMA.**"
     ],
     "paragraphs": [
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",
       "Bor du i Edsberg och funderar på taket? Boka en kostnadsfri takkontroll på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
     ]
   },

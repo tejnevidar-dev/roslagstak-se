@@ -86,12 +86,12 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
   takomlaggning: {
     seoTitle: "Takbyte och takomläggning – fast pris efter takkontroll",
     seoDescription:
-      "Takbyte och takomläggning i Roslagen och Storstockholm. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Svar inom 24 timmar.",
+      "Takbyte och takomläggning i Roslagen och Storstockholm. Kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Svar inom 24 timmar.",
     blockPlacement: "after-spec",
     factCards: [
       { tone: "primary", label: "Prisbild", value: belopp("TP20 plåttak"), text: `TP20-plåt ${beloppLopande("TP20 plåttak")}, dubbelfalsat ${beloppLopande("Dubbelfalsat plåttak")} — efter ROT-avdrag, inkl. moms.` },
       { tone: "outline", label: "Tidsåtgång", value: "Efter takets storlek", text: "Beror på takets storlek, underlagets skick och väder." },
-      { tone: "accent", label: "Garanti", value: "10 år på utförandet", text: "Vi lämnar 10 års utförandegaranti på det arbete vi utför." },
+      { tone: "accent", label: "Garanti", value: "20 år på utförandet", text: "Vi lämnar 20 års utförandegaranti på det arbete vi utför." },
       { tone: "plain", label: "Ingrepp", value: "Ner till råspont", text: "Papp, läkt och plåtdetaljer byts normalt." },
     ],
     block: {
@@ -143,7 +143,7 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     factCards: [
       { tone: "outline", label: "Prisbild", value: belopp("Takavvattning (hängrännor)").replace("Från ca ", "Från ca "), text: "Komplett system med stuprör, efter ROT-avdrag och inkl. moms. Priset gäller när arbetet görs i samband med ett takbyte. Som eget arbete sätts priset efter takkontrollen. " + ROT_FORBEHALL },
       { tone: "plain", label: "Takkontroll", value: "Kostnadsfri", text: "Vi tittar på rännor, stuprör och avvattning på plats, utan förpliktelser." },
-      { tone: "accent", label: "Garanti", value: "10 år på utförandet", text: GARANTI_UTFORANDE },
+      { tone: "accent", label: "Garanti", value: "20 år på utförandet", text: GARANTI_UTFORANDE },
     ],
     block: {
       kind: "lookup",
@@ -165,7 +165,7 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     blockPlacement: "after-scope",
     factCards: [
       { tone: "outline", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du binder dig inte till något." },
-      { tone: "accent", label: "Garanti", value: "10 år på utförandet", text: GARANTI_UTFORANDE },
+      { tone: "accent", label: "Garanti", value: "20 år på utförandet", text: GARANTI_UTFORANDE },
     ],
     block: {
       kind: "checklist",
@@ -217,7 +217,7 @@ export const serviceBlocks: Record<string, ServiceBlocks> = {
     factCards: [
       { tone: "primary", label: "Teknik", value: "Falsat & profilerat", text: "Dubbelfalsad bandtäckning eller profilerad plåt. Vilken lutning plåten kräver anger tillverkaren." },
       { tone: "outline", label: "Takkontroll", value: "Kostnadsfri", text: "En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du binder dig inte till något." },
-      { tone: "accent", label: "Garanti", value: "10 år på utförandet", text: GARANTI_RENOVERING },
+      { tone: "accent", label: "Garanti", value: "20 år på utförandet", text: GARANTI_RENOVERING },
     ],
     block: {
       kind: "lookup",

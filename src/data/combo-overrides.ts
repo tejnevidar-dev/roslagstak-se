@@ -15,7 +15,7 @@ export interface ComboOverride {
 }
 
 const PROCESS =
-  "Processen är densamma oavsett kommun: en kostnadsfri takkontroll, en offert med fast pris och utförande enligt AMA. Vi lämnar 10 års garanti på utförandet. Du har en kontaktperson genom hela processen.";
+  "Processen är densamma oavsett kommun: en kostnadsfri takkontroll, en offert med fast pris och utförande enligt AMA. Vi lämnar 20 års garanti på utförandet. Du har en kontaktperson genom hela processen.";
 
 const ROT =
   "Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.";
@@ -68,7 +68,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Åkersberga på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -104,7 +104,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Danderyd på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -144,7 +144,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll på Ekerö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -180,7 +180,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Hallstavik på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -219,7 +219,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Haninge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -259,7 +259,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Huddinge. Mer om orten finns på sidan om [takläggare i Huddinge](/taklaggare-huddinge). Boka en kostnadsfri takkontroll i Huddinge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -296,7 +296,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Järfälla. Mer om orten finns på sidan om [takläggare i Järfälla](/taklaggare-jarfalla). Boka en kostnadsfri takkontroll i Järfälla på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -332,7 +332,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Lidingö. Mer om orten finns på sidan om [takläggare på Lidingö](/taklaggare-lidingo). Boka en kostnadsfri takkontroll på Lidingö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -368,7 +368,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Nacka. Mer om orten finns på sidan om [takläggare i Nacka](/taklaggare-nacka). Boka en kostnadsfri takkontroll i Nacka på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -406,7 +406,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Norrtälje på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -445,7 +445,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Rimbo på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -483,7 +483,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Salem eller Rönninge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -522,7 +522,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Södertälje på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -561,7 +561,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Sollentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -601,7 +601,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Solna. Mer om orten finns på sidan om [takläggare i Solna](/taklaggare-solna). Boka en kostnadsfri takkontroll i Solna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -641,7 +641,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Stockholm. Mer om orten finns på sidan om [takläggare i Stockholm](/taklaggare-stockholm). Boka en kostnadsfri takkontroll i Stockholm på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -680,7 +680,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Sundbyberg på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -719,7 +719,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Täby på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -760,7 +760,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Tyresö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -796,7 +796,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Upplands Väsby. Mer om orten finns på sidan om [takläggare i Upplands Väsby](/taklaggare-upplands-vasby). Boka en kostnadsfri takkontroll i Upplands Väsby på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -832,7 +832,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Vallentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -870,7 +870,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Åkersberga på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -907,7 +907,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Danderyd på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -945,7 +945,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll på Ekerö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -982,7 +982,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Hallstavik på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1020,7 +1020,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Haninge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1032,9 +1032,9 @@ export const comboOverrides: Record<string, ComboOverride> = {
     ],
   },
   "takomlaggning-norrtalje": {
-    title: "Takomläggning i Norrtälje – 10 års utförandegaranti",
+    title: "Takomläggning i Norrtälje – 20 års utförandegaranti",
     description:
-      "Takomläggning i Norrtälje: kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.",
+      "Takomläggning i Norrtälje: kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.",
     content: [
       "Vi är en takfirma med bas i Norrtälje och lägger om tak i staden och kommunen. Mer om orten finns på sidan om [takläggare i Norrtälje](/taklaggare-norrtalje). Ett tak som läcker vid skorstenen, har pannor som har börjat spricka eller ett underlag som har blivit mjukt kan vara svårt att laga bit för bit. Då kan en takomläggning vara rätt åtgärd. Det börjar med en kostnadsfri takkontroll: boka på roslagstak.se/takkontroll eller ring 070-154 36 39.",
       "## Omläggning steg för steg",
@@ -1060,7 +1060,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Norrtälje på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1100,7 +1100,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Rimbo på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1138,7 +1138,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Salem på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1176,7 +1176,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Södertälje på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1212,7 +1212,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Sollentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1250,7 +1250,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Sundbyberg på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1293,7 +1293,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Täby på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1334,7 +1334,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Tyresö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1371,7 +1371,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Vallentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1407,7 +1407,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Åkersberga på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1446,7 +1446,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Danderyd på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1484,7 +1484,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll på Ekerö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1520,7 +1520,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Hallstavik på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1555,7 +1555,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Haninge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1591,7 +1591,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Norrtälje på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1632,7 +1632,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Rimbo på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1670,7 +1670,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Salem på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1708,7 +1708,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Södertälje på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1746,7 +1746,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Sollentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1785,7 +1785,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Sundbyberg på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1827,7 +1827,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Täby på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1869,7 +1869,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Boka en kostnadsfri takkontroll i Tyresö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1905,7 +1905,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
       "Boka en kostnadsfri takkontroll i Vallentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1942,7 +1942,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Enskede. Mer om orten finns på sidan om [takläggare i Enskede](/taklaggare-enskede). Boka en kostnadsfri takkontroll i Enskede på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -1982,7 +1982,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Älvsjö. Mer om orten finns på sidan om [takläggare i Älvsjö](/taklaggare-alvsjo). Boka en kostnadsfri takkontroll i Älvsjö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2022,7 +2022,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Bro. Mer om orten finns på sidan om [takläggare i Bro](/taklaggare-bro). Boka en kostnadsfri takkontroll i Bro på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2062,7 +2062,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Kungsängen. Mer om orten finns på sidan om [takläggare i Kungsängen](/taklaggare-kungsangen). Boka en kostnadsfri takkontroll i Kungsängen på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2100,7 +2100,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Huddinge. Mer om orten finns på sidan om [takläggare i Huddinge](/taklaggare-huddinge). Boka en kostnadsfri takkontroll i Huddinge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2137,7 +2137,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Huddinge. Mer om orten finns på sidan om [takläggare i Huddinge](/taklaggare-huddinge). Boka en kostnadsfri takkontroll i Huddinge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2179,7 +2179,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Stockholm. Mer om orten finns på sidan om [takläggare i Stockholm](/taklaggare-stockholm). Boka en kostnadsfri takkontroll i Stockholm på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2223,7 +2223,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Botkyrka. Mer om orten finns på sidan om [takläggare i Botkyrka](/taklaggare-botkyrka). Boka en kostnadsfri takkontroll i Botkyrka på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2267,7 +2267,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Bromma. Mer om orten finns på sidan om [takläggare i Bromma](/taklaggare-bromma). Boka en kostnadsfri takkontroll i Bromma på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2309,7 +2309,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Enskede. Mer om orten finns på sidan om [takläggare i Enskede](/taklaggare-enskede). Boka en kostnadsfri takkontroll i Enskede på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2350,7 +2350,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Nacka. Mer om orten finns på sidan om [takläggare i Nacka](/taklaggare-nacka). Boka en kostnadsfri takkontroll i Nacka på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2393,7 +2393,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Nynäshamn. Mer om orten finns på sidan om [takläggare i Nynäshamn](/taklaggare-nynashamn). Boka en kostnadsfri takkontroll i Nynäshamn på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2433,7 +2433,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Sigtuna. Mer om orten finns på sidan om [takläggare i Sigtuna](/taklaggare-sigtuna). Boka en kostnadsfri takkontroll i Sigtuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2474,7 +2474,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Stockholm. Mer om orten finns på sidan om [takläggare i Stockholm](/taklaggare-stockholm). Boka en kostnadsfri takkontroll i Stockholm på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2518,7 +2518,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Bromma. Mer om orten finns på sidan om [takläggare i Bromma](/taklaggare-bromma). Boka en kostnadsfri takkontroll i Bromma på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2561,7 +2561,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Värmdö. Mer om orten finns på sidan om [takläggare på Värmdö](/taklaggare-varmdo). Boka en kostnadsfri takkontroll på Värmdö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2601,7 +2601,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Tullinge. Mer om orten finns på sidan om [takläggare i Tullinge](/taklaggare-tullinge). Boka en kostnadsfri takkontroll i Tullinge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2639,7 +2639,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Lidingö. Mer om orten finns på sidan om [takläggare på Lidingö](/taklaggare-lidingo). Boka en kostnadsfri takkontroll på Lidingö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2843,7 +2843,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Värmdö. Mer om kommunen finns på sidan om [takläggare på Värmdö](/taklaggare-varmdo), och mer om renovering på sidan om [takrenovering på Värmdö](/takrenovering-varmdo). Boka en kostnadsfri takkontroll på Värmdö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2883,7 +2883,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Järfälla. Mer om kommunen finns på sidan om [takläggare i Järfälla](/taklaggare-jarfalla), och mer om takbyte på sidan om [takbyte i Järfälla](/takbyte-jarfalla). Boka en kostnadsfri takkontroll i Järfälla på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -2923,7 +2923,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Vaxholm. Mer om kommunen finns på sidan om [takläggare i Vaxholm](/taklaggare-vaxholm). Boka en kostnadsfri takkontroll i Vaxholm på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
     links: [
@@ -3196,7 +3196,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Stuvsta och resten av Huddinge. Mer om orten finns på sidan om [takläggare i Stuvsta](/taklaggare-stuvsta), och mer om takbyte i kommunen på sidan om [takbyte i Huddinge](/takbyte-huddinge). Boka en kostnadsfri takkontroll i Stuvsta på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3225,7 +3225,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Vega och resten av Haninge. Mer om orten finns på sidan om [takläggare i Vega](/taklaggare-vega), och mer om takbyte i kommunen på sidan om [takbyte i Haninge](/takbyte-haninge). Boka en kostnadsfri takkontroll i Vega på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3258,7 +3258,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Botkyrka. Mer om kommunen finns på sidan om [takläggare i Botkyrka](/taklaggare-botkyrka), och mer om att byta hela taket på sidan om [takbyte i Botkyrka](/takbyte-botkyrka). Boka en kostnadsfri takkontroll i Botkyrka på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3289,7 +3289,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Järfälla. Mer om kommunen finns på sidan om [takläggare i Järfälla](/taklaggare-jarfalla), och mer om att byta hela taket på sidan om [takbyte i Järfälla](/takbyte-jarfalla). Boka en kostnadsfri takkontroll i Järfälla på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3319,7 +3319,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Järna och resten av Södertälje. Mer om orten finns på sidan om [takläggare i Järna](/taklaggare-jarna), och mer om att byta hela taket på sidan om [takbyte i Södertälje](/takbyte-sodertalje). Boka en kostnadsfri takkontroll i Järna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3352,7 +3352,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Lidingö. Mer om ön finns på sidan om [takläggare på Lidingö](/taklaggare-lidingo), och mer om att byta hela taket på sidan om [takbyte på Lidingö](/takbyte-lidingo). Boka en kostnadsfri takkontroll på Lidingö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3383,7 +3383,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Nynäshamn. Mer om kommunen finns på sidan om [takläggare i Nynäshamn](/taklaggare-nynashamn), och mer om att byta hela taket på sidan om [takbyte i Nynäshamn](/takbyte-nynashamn). Boka en kostnadsfri takkontroll i Nynäshamn på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3414,7 +3414,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Tumba. Mer om orten finns på sidan om [takläggare i Tumba](/taklaggare-tumba), och mer om resten av kommunen på sidan om [takrenovering i Botkyrka](/takrenovering-botkyrka). Boka en kostnadsfri takkontroll i Tumba på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3443,7 +3443,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Dalarö och resten av Haninge. Mer om orten finns på sidan om [takläggare i Dalarö](/taklaggare-dalaro), och mer om takbyte i kommunen på sidan om [takbyte i Haninge](/takbyte-haninge). Boka en kostnadsfri takkontroll i Dalarö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3472,7 +3472,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Västerhaninge och resten av Haninge. Mer om orten finns på sidan om [takläggare i Västerhaninge](/taklaggare-vasterhaninge), och mer om takbyte i kommunen på sidan om [takbyte i Haninge](/takbyte-haninge). Boka en kostnadsfri takkontroll i Västerhaninge på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3502,7 +3502,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Solna. Mer om kommunen finns på sidan om [takläggare i Solna](/taklaggare-solna), och om villaområdena i Råsunda på sidan om [takbyte i Solna](/takbyte-solna). Boka en kostnadsfri takkontroll i Solna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3533,7 +3533,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Värmdö. Mer om kommunen finns på sidan om [takläggare på Värmdö](/taklaggare-varmdo), och mer om att byta taket på sidan om [takbyte på Värmdö](/takbyte-varmdo). Boka en kostnadsfri takkontroll på Värmdö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },
@@ -3564,7 +3564,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
       "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
       "2. **Fast pris** i offerten.",
       "3. **Utförande enligt AMA.**",
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
       "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Nacka. Mer om kommunen finns på sidan om [takläggare i Nacka](/taklaggare-nacka), och mer om att byta hela taket på sidan om [takbyte i Nacka](/takbyte-nacka). Boka en kostnadsfri takkontroll i Nacka på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     ],
   },

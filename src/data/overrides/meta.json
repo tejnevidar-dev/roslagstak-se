@@ -87,10 +87,10 @@
         "orsak": "Manuell ändring (Marknadschefens beslut 2026-10-04, backlog 1bz), ej mätförsök. Läspunkt 28 dagar efter live"
       },
       "description": {
-        "id": "manuell-2026-10-18-0001",
-        "text": "Byta tak i Norrtälje? Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.",
-        "andrad": "2026-10-18",
-        "orsak": "Manuell ändring (Marknadschefens grind 2026-10-18, SEO-genomgången), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-12-04-0001",
+        "text": "Byta tak i Norrtälje? Kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.",
+        "andrad": "2026-12-04",
+        "orsak": "Manuell ändring (Vidar 2026-12-04: utförandegarantin är 20 år), ej mätförsök. Bara garantisiffran ändrad"
       }
     },
     "/takbyte-taby": {
@@ -199,10 +199,10 @@
         "orsak": "Manuell ändring (Marknadschefens beslut 2026-10-04, backlog 1bu), ej mätförsök. Läspunkt 28 dagar efter live"
       },
       "description": {
-        "id": "manuell-2026-10-04-0012",
-        "text": "Takbyte och takomläggning i Upplands Väsby. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Svar inom 24 timmar.",
-        "andrad": "2026-10-04",
-        "orsak": "Manuell ändring (Marknadschefens beslut 2026-10-04, backlog 1bu), ej mätförsök. Läspunkt 28 dagar efter live"
+        "id": "manuell-2026-12-04-0002",
+        "text": "Takbyte och takomläggning i Upplands Väsby. Kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Svar inom 24 timmar.",
+        "andrad": "2026-12-04",
+        "orsak": "Manuell ändring (Vidar 2026-12-04: utförandegarantin är 20 år), ej mätförsök. Bara garantisiffran ändrad"
       }
     },
     "/taklaggare-vallentuna": {

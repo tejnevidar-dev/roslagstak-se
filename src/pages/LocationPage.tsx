@@ -169,11 +169,11 @@ const LocationPage = () => {
     ? location.description
     : location.isIsland
     ? OAR_UTAN_BILVAG.includes(location.slug)
-      ? `Takläggare ${prep} ${location.name}. Takfirma med bas i Norrtälje. Fast pris i offerten och 10 års utförandegaranti. Berätta var huset ligger när du hör av dig.`
-      : `Takläggare ${prep} ${location.name}. Takfirma med bas i Norrtälje. Kostnadsfri takkontroll utan förpliktelser, fast pris i offerten och 10 års utförandegaranti.`
+      ? `Takläggare ${prep} ${location.name}. Takfirma med bas i Norrtälje. Fast pris i offerten och 20 års utförandegaranti. Berätta var huset ligger när du hör av dig.`
+      : `Takläggare ${prep} ${location.name}. Takfirma med bas i Norrtälje. Kostnadsfri takkontroll utan förpliktelser, fast pris i offerten och 20 års utförandegaranti.`
     : far
-      ? `${location.primaryKeyword} — takbyte & takrenovering ${prep} ${location.name}. Fast pris efter kostnadsfri takkontroll, 10 års utförandegaranti.`
-      : `${location.primaryKeyword} — takbyte & takrenovering ${prep} ${location.name}. Fast pris efter kostnadsfri takkontroll, 10 års utförandegaranti.`;
+      ? `${location.primaryKeyword} — takbyte & takrenovering ${prep} ${location.name}. Fast pris efter kostnadsfri takkontroll, 20 års utförandegaranti.`
+      : `${location.primaryKeyword} — takbyte & takrenovering ${prep} ${location.name}. Fast pris efter kostnadsfri takkontroll, 20 års utförandegaranti.`;
 
   // Title: keep under 60 chars for Google SERP
   const override = ortSeoOverrides[location.slug];
@@ -267,7 +267,7 @@ const LocationPage = () => {
                   </a>
                 </div>
                 <ul className="mt-8 grid border-y border-border sm:grid-cols-3">
-                  <li className="py-4 text-[0.9375rem] font-medium text-foreground sm:pr-6">10 års utförandegaranti</li>
+                  <li className="py-4 text-[0.9375rem] font-medium text-foreground sm:pr-6">20 års utförandegaranti</li>
                   <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:border-l sm:border-t-0 sm:px-6">Svar inom 24 timmar</li>
                   <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:border-l sm:border-t-0 sm:pl-6">En kontaktperson hela vägen · utan förpliktelser</li>
                 </ul>

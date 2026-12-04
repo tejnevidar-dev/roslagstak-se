@@ -59,7 +59,7 @@ const NORRTALJE_JOBB: SaljBlock = {
 
 /** Garantimeningen på säljsidorna: bara vår utförandegaranti (MATAKI-produktgarantin borttagen på Vidars ord 2026-12-04). */
 export const SALJSIDA_GARANTI =
-  "Vi lämnar 10 års utförandegaranti på det arbete vi utför.";
+  "Vi lämnar 20 års utförandegaranti på det arbete vi utför.";
 
 interface OrtUppgifter {
   namn: string;

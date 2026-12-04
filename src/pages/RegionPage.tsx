@@ -54,7 +54,7 @@ const RegionPage = () => {
     <>
       <SEOHead
         title={text?.title ?? `Takläggare i ${region} — takbyte & takrenovering`}
-        description={text?.description ?? `Takläggare i ${region}: takbyte, takomläggning och takrenovering i ${places.length} orter. Kostnadsfri takkontroll, fast pris och 10 års utförandegaranti.`}
+        description={text?.description ?? `Takläggare i ${region}: takbyte, takomläggning och takrenovering i ${places.length} orter. Kostnadsfri takkontroll, fast pris och 20 års utförandegaranti.`}
         canonical={`https://roslagstak.se${path}`}
       />
       <JsonLd data={itemListSchema} />

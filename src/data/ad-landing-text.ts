@@ -4,7 +4,7 @@
  */
 
 export const AD_TRUST = [
-  "10 års utförandegaranti",
+  "20 års utförandegaranti",
   "Fast pris efter kostnadsfri takkontroll",
   "Arbete enligt AMA",
 ];
@@ -41,7 +41,7 @@ export const AD_FAQS = [
   },
   {
     q: "Vilken garanti får jag?",
-    a: "Vi lämnar 10 års garanti på utförandet.",
+    a: "Vi lämnar 20 års garanti på utförandet.",
   },
   {
     q: "Behöver jag bygglov?",

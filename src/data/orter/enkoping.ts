@@ -3,7 +3,7 @@
 import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
-  "description": "Takläggare i Enköping — takbyte och takrenovering. Fast pris efter kostnadsfri takkontroll och 10 års utförandegaranti.",
+  "description": "Takläggare i Enköping — takbyte och takrenovering. Fast pris efter kostnadsfri takkontroll och 20 års utförandegaranti.",
   "longDescription": "Enköping är en mälarstad med en välbevarad stadskärna och villaområden som ligger utspridda över slättlandskapet runt staden. Äldre trähus och tegelbyggnader i centrum har ofta tak med många detaljer, medan nyare områden har enklare tak i betongpannor eller plåt. Vi tar uppdrag i Enköping med takbyte, takrenovering, bandtäckning och plåtarbeten.",
   "extraContent": "Äldre tak i tegel eller falsad plåt kräver ofta en försiktig hantering och rätt beslagsdetaljer, medan nyare tak främst behöver kontroll av underlag och avvattning. Vi bedömer vad som gäller vid en kostnadsfri takkontroll och lämnar ett fast pris. Bostadsrättsföreningar i Enköping får ett skriftligt underlag som styrelsen kan ta med till beslut.",
   "uniqueFAQ": {

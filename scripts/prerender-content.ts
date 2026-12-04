@@ -320,12 +320,12 @@ const referensCases = HOME_REFERENS_ORDER.map((slug) => projectTexts.find((p) =>
 const home: PrerenderPage = {
   h1: "Takläggare i Storstockholm och Roslagen — takbyte & takrenovering",
   intro:
-    "RoslagsTak är en takfirma och takläggare i Storstockholm och Roslagen. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 10 års utförandegaranti på det arbete vi utför.",
+    "RoslagsTak är en takfirma och takläggare i Storstockholm och Roslagen. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 20 års utförandegaranti på det arbete vi utför.",
     paragraphs: [
       "Vi arbetar med TP20 plåttak, dubbelfalsat plåttak (bandtäckning), pannplåt, betongpannor, lertegel och papptak. Allt arbete utförs enligt AMA.",
       "Vi tar uppdrag i Storstockholm och Roslagen, från Täby, Danderyd och Sollentuna i norr till Nacka, Huddinge och Södertälje i söder. Du får ett fast pris i offerten och en kontaktperson genom hela processen.",
       "Vad som ingår står i offerten. Ett komplett takbyte omfattar normalt nytt underlag, ny läkt, nytt ytmaterial och nya plåtdetaljer, och byggställning ingår. Du får en kontaktperson hela vägen, från takkontroll till färdigt tak.",
-      "Vi lämnar 10 års garanti på utförandet.",
+      "Vi lämnar 20 års garanti på utförandet.",
       `Boka en kostnadsfri takkontroll. Vi svarar inom 24 timmar. Ring ${PHONE} eller boka på /kontakt.`,
     ],
   links: [...primaryLinks, { href: "/projekt", label: "Projekt" }, { href: "/takbyte-norrtalje", label: "Byta tak i Norrtälje" }, ...referensCases.map((c) => ({ href: `/projekt/${c.slug}`, label: c.title })), { href: "/recensioner", label: "Recensioner" }, { href: "/takomlaggning-norrtalje", label: "Takomläggning i Norrtälje" }, ...serviceLinks, ...locationLinks, ...homeAreaLinks().filter((l) => l.href !== "/takomlaggning-norrtalje"), ...HEM_PRIORITERADE],
@@ -519,7 +519,7 @@ const staticPages: Record<string, PrerenderPage> = {
   "/offert": {
     title: "Offert på takbyte – fast pris efter kostnadsfri takkontroll",
     description:
-      "Beskriv ditt tak i några steg, så svarar vi inom 24 timmar, eller boka kostnadsfri takkontroll. Fast pris och 10 års utförandegaranti.",
+      "Beskriv ditt tak i några steg, så svarar vi inom 24 timmar, eller boka kostnadsfri takkontroll. Fast pris och 20 års utförandegaranti.",
     h1: "Få pris på ditt takprojekt",
     intro:
       "Beskriv ditt tak i några steg, så svarar vi inom 24 timmar, eller boka kostnadsfri takkontroll.",
@@ -541,7 +541,7 @@ const staticPages: Record<string, PrerenderPage> = {
       { h: QUOTE_PAGE.relatedTitle },
       RELATED_LINKS_INTRO,
       // Text som bara finns i den statiska HTML:en (ingen motsvarighet som eget block i React)
-      "Du får ett fast pris i offerten efter kostnadsfri takkontroll, och vi lämnar 10 års utförandegaranti på det arbete vi utför.",
+      "Du får ett fast pris i offerten efter kostnadsfri takkontroll, och vi lämnar 20 års utförandegaranti på det arbete vi utför.",
       "Vad som ingår står i offerten. Ett komplett takbyte omfattar normalt nytt underlag, ny läkt, nytt ytmaterial och nya plåtdetaljer, och byggställning ingår.",
       "Så går det till: du skickar in förfrågan, vi svarar inom 24 timmar och bokar en kostnadsfri takkontroll. En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris. Tillägg görs bara efter ditt godkännande.",
       "När du accepterat offerten planerar vi arbetet tillsammans med dig och beställer material. Du har en kontaktperson genom hela processen.",
@@ -586,13 +586,13 @@ const staticPages: Record<string, PrerenderPage> = {
   "/brf": {
     title: "Takbyte för BRF – bostadsrättsföreningar",
     description:
-      "Takbyte och takkontroll för bostadsrättsföreningar i Storstockholm och Roslagen. Fast pris och 10 års utförandegaranti.",
+      "Takbyte och takkontroll för bostadsrättsföreningar i Storstockholm och Roslagen. Fast pris och 20 års utförandegaranti.",
     h1: "Takbyte för bostadsrättsföreningar, med underlag styrelsen kan besluta på",
     intro: brfHeroIntro(),
     ...brfBody({
       extra: [
         // Text som bara finns i den statiska HTML:en: garantiformuleringen och uppmaningen (ingen motsvarighet som eget block i React)
-        "Vi lämnar 10 års garanti på utförandet.",
+        "Vi lämnar 20 års garanti på utförandet.",
         `Boka en kostnadsfri takkontroll på /brf eller ring ${PHONE}. Vi svarar inom 24 timmar.`,
       ],
       faqs: brfFaqs,
@@ -623,7 +623,7 @@ const staticPages: Record<string, PrerenderPage> = {
       "Steg 4 — rivning: gamla taket rivs. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare, och inget extraarbete görs utan ditt godkännande.",
       "Steg 5 — underlag: ny underlagspapp, ströläkt och bärläkt läggs.",
       "Steg 6 — tätskikt och beslag: det nya taket monteras tillsammans med plåtbeslag kring skorsten, ventiler och genomföringar, och taksäkerhet och hängrännor, om de ingår i offerten.",
-      "Steg 7 — slutgenomgång: vi går igenom hela arbetet tillsammans med dig. Vi lämnar 10 års garanti på utförandet.",
+      "Steg 7 — slutgenomgång: vi går igenom hela arbetet tillsammans med dig. Vi lämnar 20 års garanti på utförandet.",
     ],
     links: [...primaryLinks, ...serviceLinks],
     breadcrumbs: [{ name: "Hem", path: "/" }, { name: "Så går det till", path: "/hur-det-gar-till" }],
@@ -832,13 +832,13 @@ const truncateAtWord = (text: string, maxLen: number): string =>
 const serviceIntro = (title: string, description: string): PrerenderPage => ({
   title: `${title} i Roslagen & Storstockholm`,
   description: truncateAtWord(
-    `${description} Fast pris efter kostnadsfri takkontroll, 10 års utförandegaranti. Ring ${PHONE}.`,
+    `${description} Fast pris efter kostnadsfri takkontroll, 20 års utförandegaranti. Ring ${PHONE}.`,
     158,
   ),
   h1: `${title} i Roslagen`,
   intro: description,
   paragraphs: [
-    `RoslagsTak utför ${title.toLowerCase()} och tar uppdrag i Roslagen och Storstockholm. Vi arbetar enligt AMA och lämnar 10 års utförandegaranti på det arbete vi utför.`,
+    `RoslagsTak utför ${title.toLowerCase()} och tar uppdrag i Roslagen och Storstockholm. Vi arbetar enligt AMA och lämnar 20 års utförandegaranti på det arbete vi utför.`,
     "Vi lämnar fast pris efter kostnadsfri takkontroll. ROT-avdraget på 30 % av arbetskostnaden dras direkt på fakturan.",
     `Ring ${PHONE} eller begär kostnadsfri offert — vi svarar inom 24 timmar.`,
   ],
@@ -1232,7 +1232,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
     const rt = regionTexts[region];
     return {
       title: rt?.title ?? `Takläggare i ${region}`,
-      description: rt?.description ?? `Takbyte, takrenovering och plåtarbeten i ${region} — ${places.length} orter. Fast pris efter kostnadsfri takkontroll, 10 års utförandegaranti. Ring ${PHONE}.`,
+      description: rt?.description ?? `Takbyte, takrenovering och plåtarbeten i ${region} — ${places.length} orter. Fast pris efter kostnadsfri takkontroll, 20 års utförandegaranti. Ring ${PHONE}.`,
       h1: rt?.h1 ?? `Takläggare i ${region}`,
       // Länkar i introt (sökordsluckor, grind 418): texten utan markdown, länkarna som inlineLinks och i länklistan
       intro: stripInlineMd(rt?.intro ?? regionIntros[region] ?? `Takbyte, takrenovering och plåtarbeten i ${region}.`),
@@ -1280,7 +1280,7 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
     const brfPlaceFaqs = brfFaqsFor({ name: loc.name, prep });
     return {
       title: `Takbyte BRF ${prep} ${loc.name} – bostadsrättsföreningar`,
-      description: `Takbyte och takkontroll för bostadsrättsföreningar ${prep} ${loc.name}. Fast pris efter kostnadsfri takkontroll och 10 års utförandegaranti.`,
+      description: `Takbyte och takkontroll för bostadsrättsföreningar ${prep} ${loc.name}. Fast pris efter kostnadsfri takkontroll och 20 års utförandegaranti.`,
       h1: `Takbyte för bostadsrättsföreningar ${prep} ${loc.name}, med underlag styrelsen kan besluta på`,
       intro: brfHeroIntro({ name: loc.name }),
       ...brfBody({
@@ -1325,11 +1325,11 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
       title: ortSeoOverrides[loc.slug]?.title ?? `Takläggare ${prep} ${loc.name} — Takbyte & Takrenovering`,
       description: ortSeoOverrides[loc.slug]?.description ?? (mall ? loc.description : loc.isIsland
         ? OAR_UTAN_BILVAG.includes(loc.slug)
-          ? `Takläggare ${prep} ${loc.name}. Takfirma med bas i Norrtälje. Fast pris i offerten och 10 års utförandegaranti. Berätta var huset ligger när du hör av dig.`
-          : `Takläggare ${prep} ${loc.name}. Takfirma med bas i Norrtälje. Kostnadsfri takkontroll utan förpliktelser, fast pris i offerten och 10 års utförandegaranti.`
+          ? `Takläggare ${prep} ${loc.name}. Takfirma med bas i Norrtälje. Fast pris i offerten och 20 års utförandegaranti. Berätta var huset ligger när du hör av dig.`
+          : `Takläggare ${prep} ${loc.name}. Takfirma med bas i Norrtälje. Kostnadsfri takkontroll utan förpliktelser, fast pris i offerten och 20 års utförandegaranti.`
         : isNearBase(loc)
-          ? `${loc.primaryKeyword} — takbyte & takrenovering ${prep} ${loc.name}. Fast pris efter kostnadsfri takkontroll, 10 års utförandegaranti.`
-          : `${loc.primaryKeyword} — takbyte & takrenovering ${prep} ${loc.name}. Fast pris efter kostnadsfri takkontroll, 10 års utförandegaranti.`),
+          ? `${loc.primaryKeyword} — takbyte & takrenovering ${prep} ${loc.name}. Fast pris efter kostnadsfri takkontroll, 20 års utförandegaranti.`
+          : `${loc.primaryKeyword} — takbyte & takrenovering ${prep} ${loc.name}. Fast pris efter kostnadsfri takkontroll, 20 års utförandegaranti.`),
       h1: loc.h1Override ??
         (loc.parentLocation
           ? `Takläggare ${prep} ${loc.name}, ${loc.parentLocation.name}`
@@ -1519,7 +1519,7 @@ export const noindexPageMeta = (path: string): { title: string; description: str
   const inPlace = `${landing.prep} ${landing.name}`;
   return {
     title: `Takbyte ${inPlace} — fast pris efter takkontroll`,
-    description: `Nytt tak ${inPlace}? Kostnadsfri takkontroll och fast pris. 10 års utförandegaranti. Svar inom 24 timmar.`,
+    description: `Nytt tak ${inPlace}? Kostnadsfri takkontroll och fast pris. 20 års utförandegaranti. Svar inom 24 timmar.`,
   };
 };
 

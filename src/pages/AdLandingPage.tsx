@@ -28,7 +28,7 @@ const AdLandingPage = () => {
     <>
       <SEOHead
         title={`Takbyte ${inPlace} — fast pris efter takkontroll`}
-        description={`Nytt tak ${inPlace}? Kostnadsfri takkontroll och fast pris. 10 års utförandegaranti. Svar inom 24 timmar.`}
+        description={`Nytt tak ${inPlace}? Kostnadsfri takkontroll och fast pris. 20 års utförandegaranti. Svar inom 24 timmar.`}
         canonical={`https://roslagstak.se/offert/${landing.slug}`}
         noindex
       />

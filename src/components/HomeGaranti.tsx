@@ -3,7 +3,7 @@ import GarantiMarke from "@/components/GarantiMarke";
 
 /* Uppdraget "Trust, credibility & commercial development" (2026-12-03): garantier och ansvar.
    Tre skydd som inte får blandas ihop (vår garanti, lagen, försäkring; tillverkarens struken av Vidar 2026-12-04) står som en lista med hårlinjer.
-   Garantimärket (Vidar 2026-12-04) säger bara 10 års utförandegaranti, inget om certifiering. "Om något blir fel" säger bara det som är belagt (svar inom 24 h). */
+   Garantimärket (Vidar 2026-12-04) säger bara 20 års utförandegaranti, inget om certifiering. "Om något blir fel" säger bara det som är belagt (svar inom 24 h). */
 const HomeGaranti = () => (
   <section id="garantier" className="bg-background py-20 lg:py-28" aria-labelledby="garanti-heading">
     <div className="mx-auto max-w-7xl px-6">

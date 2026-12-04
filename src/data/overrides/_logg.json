@@ -3584,6 +3584,22 @@
       "fore": "Takläggare i Stockholm — takbyte & takrenovering",
       "efter": "Takläggare i Stockholm – byta tak, fast pris",
       "tid": "2026-11-18T07:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-12-04-0001",
+      "path": "/takbyte-norrtalje",
+      "falt": "description",
+      "fore": "Byta tak i Norrtälje? Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.",
+      "efter": "Byta tak i Norrtälje? Kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.",
+      "tid": "2026-12-04T12:00:00+01:00"
+    },
+    {
+      "id": "manuell-2026-12-04-0002",
+      "path": "/taklaggare-upplands-vasby",
+      "falt": "description",
+      "fore": "Takbyte och takomläggning i Upplands Väsby. Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti. Svar inom 24 timmar.",
+      "efter": "Takbyte och takomläggning i Upplands Väsby. Kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Svar inom 24 timmar.",
+      "tid": "2026-12-04T12:00:00+01:00"
     }
   ]
 }

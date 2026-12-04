@@ -20,7 +20,7 @@ describe("paket 52: startsidan", () => {
   });
   it("1.1: ingressen säger Storstockholm och Roslagen, utan plåtarbeten, taktvätt och hela (Vidar 2026-12-04: Storstockholm och Roslagen)", () => {
     const i = prerenderContent("/")!.intro;
-    expect(i).toBe("RoslagsTak är en takfirma och takläggare i Storstockholm och Roslagen. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 10 års utförandegaranti på det arbete vi utför.");
+    expect(i).toBe("RoslagsTak är en takfirma och takläggare i Storstockholm och Roslagen. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 20 års utförandegaranti på det arbete vi utför.");
   });
   it("1.2 och 1.3: Storstockholm-stycket och 'innehåller allt'-stycket", () => {
     const t = prerenderContent("/")!.paragraphs.map((p) => (typeof p === "string" ? p : "")).join("\n");

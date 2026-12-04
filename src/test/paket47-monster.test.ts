@@ -79,7 +79,7 @@ describe("paket 47: Edsbro och Kapellskär (kortade texter)", () => {
     // gren 183 (briefrundan 2026-10-22): namnet, bruket och fornborgen kommer tillbaka i kortare form (Närdingen, Lundboborg, fornborgar tas därför inte längre med här)
     for (const borta of ["uthus och bodar", "grannens tak", "byggts till har ofta takdelar"]) expect(t, borta).not.toContain(borta);
     // sats 3 (grind 399): ortens egen text har bara 10-årsmeningen, MATAKI-långformen står en gång per sida (i "så arbetar vi")
-    expect(t).toContain("Vi lämnar 10 års garanti på utförandet.");
+    expect(t).toContain("Vi lämnar 20 års garanti på utförandet.");
     expect(t).not.toContain("Önskar du ett annat underlagstak står garantin för det i offerten.");
     expect(ort("edsbro").factBox).toEqual([{ label: "Kommun", value: "Norrtälje" }]);
   });

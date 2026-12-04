@@ -30,7 +30,7 @@ const combo: ComboOverride = {
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
     "3. **Utförande enligt AMA.**",
-    "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+    "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
     "Vi är en takfirma med bas i Norrtälje och tar uppdrag på Lidingö. Mer om ön finns på sidan om [takläggare på Lidingö](/taklaggare-lidingo), och mer om att byta hela taket på sidan om [takbyte på Lidingö](/takbyte-lidingo). Boka en kostnadsfri takkontroll på Lidingö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ]
 };

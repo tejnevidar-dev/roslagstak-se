@@ -3,7 +3,7 @@
  *  - "många" borta ur tre meningar,
  *  - J1 (kompletta takbyten på Blidö, Singö och i Grisslehamn) högst en gång per sida, dubbletterna stryks utan ersättning,
  *  - J1 i tillatna-pastaenden.json är synkad mot seo-cc,
- *  - MATAKI-produktgarantin (lång och kort form) är borttagen helt på Vidars ord 2026-12-04; bara 10 års utförandegaranti står kvar.
+ *  - MATAKI-produktgarantin (lång och kort form) är borttagen helt på Vidars ord 2026-12-04; bara 20 års utförandegaranti står kvar.
  */
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
@@ -91,13 +91,13 @@ describe("MATAKI-produktgarantin borttagen (Vidar 2026-12-04)", () => {
     expect(antal(t, KORT), "kort").toBe(0);
     expect(t).not.toMatch(/produktgaranti/);
   });
-  it("10 års garanti på utförandet nämns fortfarande där MATAKI-meningarna strukits", () => {
-    for (const p of MATAKI_SIDOR) expect(alltext(p), p).toMatch(/10 års (utförandegaranti|garanti på utförandet)/);
+  it("20 års garanti på utförandet nämns fortfarande där MATAKI-meningarna strukits", () => {
+    for (const p of MATAKI_SIDOR) expect(alltext(p), p).toMatch(/20 års (utförandegaranti|garanti på utförandet)/);
   });
   it("/hur-det-gar-till: ingen MATAKI-mening, steg 7 oförändrat", () => {
     const t = alltext("/hur-det-gar-till");
     expect(antal(t, LANG)).toBe(0);
-    expect(t).toContain("Steg 7 — slutgenomgång: vi går igenom hela arbetet tillsammans med dig. Vi lämnar 10 års garanti på utförandet.");
+    expect(t).toContain("Steg 7 — slutgenomgång: vi går igenom hela arbetet tillsammans med dig. Vi lämnar 20 års garanti på utförandet.");
     expect(processFaqs.map((x) => x.answer).join(" ")).not.toContain(LANG);
   });
   it("startsidans siffror (förädling 2026-12-03: hela siffraraden är borta) och chipet i 'Därför RoslagsTak' är borta", () => {
@@ -107,7 +107,7 @@ describe("MATAKI-produktgarantin borttagen (Vidar 2026-12-04)", () => {
   it("React-datan har ingen MATAKI-garanti kvar", () => {
     expect(HOME_HERO.chips.join("\n")).not.toMatch(/MATAKI|produktgaranti/);
     expect(homeFaqs.map((f) => f.answer).join("\n")).not.toContain(LANG);
-    expect(serviceMeta.takomlaggning.specs).toContainEqual({ k: "Garanti", v: "10 års utförandegaranti" });
+    expect(serviceMeta.takomlaggning.specs).toContainEqual({ k: "Garanti", v: "20 års utförandegaranti" });
     expect(serviceBlocks.takomlaggning.factCards!.find((c) => c.label === "Garanti")!.text).toBe(GARANTI_RENOVERING);
     expect(serviceBlocks.platarbeten.factCards!.find((c) => c.label === "Garanti")!.text).toBe(GARANTI_RENOVERING);
     for (const s of ["takomlaggning", "platarbeten", "tegeltak"]) expect(tatskiktChip(s), s).toBeNull();

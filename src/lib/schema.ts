@@ -143,7 +143,7 @@ export const buildLocalBusinessSchema = () => ({
   currenciesAccepted: "SEK",
   parentOrganization: { "@id": ORG_ID },
   description:
-    "Takfirma med bas i Norrtälje. Takbyte, takomläggning och takrenovering i Roslagen och Storstockholm, med kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti.",
+    "Takfirma med bas i Norrtälje. Takbyte, takomläggning och takrenovering i Roslagen och Storstockholm, med kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti.",
   address: {
     "@type": "PostalAddress",
     addressLocality: NAP.addressLocality,

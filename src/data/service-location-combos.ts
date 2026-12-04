@@ -72,7 +72,7 @@ const serviceTypes = [
     name: "Takomläggning",
     verb: "lägga om tak",
     generateContent: (loc: LocationLight, prep: string) => [
-      `Behöver du takomläggning ${prep} ${loc.name}? RoslagsTak lägger om tak med TP20, dubbelfalsat plåttak, pannplåt och betongpannor. Du får fast pris efter kostnadsfri takkontroll och 10 års utförandegaranti.`,
+      `Behöver du takomläggning ${prep} ${loc.name}? RoslagsTak lägger om tak med TP20, dubbelfalsat plåttak, pannplåt och betongpannor. Du får fast pris efter kostnadsfri takkontroll och 20 års utförandegaranti.`,
       `Takomläggning ${prep} ${loc.name} innebär att befintligt takmaterial byts ut mot nytt. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Taksäkerhet och hängrännor, om de ingår, står i offerten.`,
       loc.isIsland
         ? oarText(loc, `Vi tar uppdrag i skärgården och har gjort kompletta takbyten på Blidö och Singö. Förutsättningarna för ${loc.name} går vi igenom vid takkontrollen.`)
@@ -219,7 +219,7 @@ export const MATERIAL_COMBO_SLUGS: readonly string[] = ["tegeltak", "betongpanno
 
 /**
  * Standardtitel och H1 för en tjänst × ort-sida utan egen text (Marknadschefen, backlog 1ci del 2): samma form för alla
- * tjänster. Går titeln över 60 tecken står "10 års garanti" i stället för "10 års utförandegaranti".
+ * tjänster. Går titeln över 60 tecken står "20 års garanti" i stället för "20 års utförandegaranti".
  */
 export const comboDefaultTitle = (c: { serviceSlug: string; serviceName: string; prep: string; locationName: string }) => {
   const bas = `${c.serviceName} ${c.prep} ${c.locationName}`;
@@ -230,9 +230,9 @@ export const comboDefaultTitle = (c: { serviceSlug: string; serviceName: string;
     const kort = `${bas} – takkontroll`;
     return kort.length <= 60 ? kort : bas;
   }
-  const lang = `${bas} — 10 års utförandegaranti`;
+  const lang = `${bas} — 20 års utförandegaranti`;
   if (lang.length <= 60) return lang;
-  const kort = `${bas} — 10 års garanti`;
+  const kort = `${bas} — 20 års garanti`;
   return kort.length <= 60 ? kort : bas;
 };
 export const comboDefaultH1 = (c: { serviceSlug: string; serviceName: string; prep: string; locationName: string }) =>
@@ -249,13 +249,13 @@ export const comboDefaultMeta = (c: { serviceName: string; prep: string; locatio
   const bas = `${c.serviceName} ${c.prep} ${c.locationName}. Takfirma med bas i Norrtälje.`;
   const varianter = OAR_UTAN_BILVAG.includes(c.locationSlug)
     ? [
-        `${bas} Fast pris i offerten och 10 års utförandegaranti. Berätta var huset ligger när du hör av dig.`,
-        `${bas} Fast pris i offerten och 10 års utförandegaranti.`,
+        `${bas} Fast pris i offerten och 20 års utförandegaranti. Berätta var huset ligger när du hör av dig.`,
+        `${bas} Fast pris i offerten och 20 års utförandegaranti.`,
       ]
     : [
-        `${bas} Kostnadsfri takkontroll utan förpliktelser, fast pris i offerten och 10 års utförandegaranti.`,
-        `${bas} Kostnadsfri takkontroll, fast pris i offerten och 10 års utförandegaranti.`,
-        `${bas} Fast pris i offerten och 10 års utförandegaranti.`,
+        `${bas} Kostnadsfri takkontroll utan förpliktelser, fast pris i offerten och 20 års utförandegaranti.`,
+        `${bas} Kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti.`,
+        `${bas} Fast pris i offerten och 20 års utförandegaranti.`,
       ];
   return varianter.find((v) => v.length <= 160) ?? varianter[varianter.length - 1];
 };

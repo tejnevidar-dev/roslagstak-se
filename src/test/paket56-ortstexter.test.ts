@@ -62,9 +62,9 @@ describe("paket 56: ortstexterna Västerås, Nyköping och Trosa", () => {
         expect(l.uniqueFAQ.question).toBe(f.faq);
         expect(l.uniqueFAQ.answer).toContain("För småhus krävs normalt inget bygglov för att byta takmaterial eller kulör.");
       });
-      it("påståendena mot kund: 10 års utförandegaranti, fast pris, AMA, svar inom 24 timmar, inga personnamn eller påhittade referenser", () => {
+      it("påståendena mot kund: 20 års utförandegaranti, fast pris, AMA, svar inom 24 timmar, inga personnamn eller påhittade referenser", () => {
         const t = text(f.slug);
-        expect(t).toContain("10 års utförandegaranti på det arbete vi utför");
+        expect(t).toContain("20 års utförandegaranti på det arbete vi utför");
         expect(t).toContain("Fast pris");
         expect(t).toContain("AMA");
         expect(t).toContain("Vi svarar inom 24 timmar");

@@ -16,7 +16,7 @@ describe("paket 98: /offert i serverns HTML", () => {
   const t = text("/offert");
   it("priskalkylatorn som inte finns är struken, resten av stycket står kvar", () => {
     expect(t).not.toContain("Välj taktyp, ange takets yta och lutning och få ett riktpris direkt");
-    expect(t).toContain("Du får ett fast pris i offerten efter kostnadsfri takkontroll, och vi lämnar 10 års utförandegaranti på det arbete vi utför.");
+    expect(t).toContain("Du får ett fast pris i offerten efter kostnadsfri takkontroll, och vi lämnar 20 års utförandegaranti på det arbete vi utför.");
   });
   it("'Så går det till' har K3: rapport om takets skick, och offert bara om taket behöver åtgärdas", () => {
     expect(t).toContain("En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris. Tillägg görs bara efter ditt godkännande.");

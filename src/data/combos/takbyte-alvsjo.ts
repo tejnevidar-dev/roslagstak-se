@@ -29,7 +29,7 @@ const combo: ComboOverride = {
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
     "3. **Utförande enligt AMA.**",
-    "Vi lämnar 10 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
+    "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
     "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Älvsjö. Mer om orten finns på sidan om [takläggare i Älvsjö](/taklaggare-alvsjo). Boka en kostnadsfri takkontroll i Älvsjö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],
   "links": [

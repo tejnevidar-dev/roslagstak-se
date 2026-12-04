@@ -3,7 +3,7 @@
 import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
-  "description": "Takläggare i Strängnäs — takbyte och takrenovering vid Mälaren. Fast pris efter kostnadsfri takkontroll och 10 års utförandegaranti.",
+  "description": "Takläggare i Strängnäs — takbyte och takrenovering vid Mälaren. Fast pris efter kostnadsfri takkontroll och 20 års utförandegaranti.",
   "longDescription": "Strängnäs är en gammal domkyrkostad på en halvö i Mälaren, med välbevarade kvarter, sjönära villor och nyare områden längre från centrum. Vi tar uppdrag i Strängnäs med takbyte, takomläggning och takrenovering.",
   "extraContent": "Vi går igenom takets skick vid en kostnadsfri takkontroll och lämnar ett fast pris."
 };

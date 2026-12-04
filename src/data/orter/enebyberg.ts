@@ -19,7 +19,7 @@ const ort: LocationHeavy = {
       "**Utförande enligt AMA.**"
     ],
     "paragraphs": [
-      "Vi lämnar 10 års garanti på utförandet. ROT-avdraget på 30 % av arbetskostnaden dras direkt på fakturan.",
+      "Vi lämnar 20 års garanti på utförandet. ROT-avdraget på 30 % av arbetskostnaden dras direkt på fakturan.",
       "Bor du i Enebyberg och funderar på taket? Boka en kostnadsfri takkontroll på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
     ]
   },

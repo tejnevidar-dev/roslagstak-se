@@ -179,7 +179,7 @@ for (const path of ["/taklaggare-edsbro", "/taklaggare-upplands-bro"]) {
 // 9. Startsidans titel och beskrivning (förslag B): statisk HTML och efter att React har kört, och ingen annan sida ärver den
 {
   const TITEL = "Takläggare Stockholm och Roslagen – takbyte, fast pris";
-  const BESKR = "Takfirma i Storstockholm och Roslagen. Takbyte, takomläggning och takrenovering med kostnadsfri takkontroll, fast pris och 10 års utförandegaranti.";
+  const BESKR = "Takfirma i Storstockholm och Roslagen. Takbyte, takomläggning och takrenovering med kostnadsfri takkontroll, fast pris och 20 års utförandegaranti.";
   const { html } = await hamta("/");
   punkt("Startsidan: titeln i statisk HTML är den nya", html.includes(`<title>${TITEL}</title>`));
   punkt("Startsidan: beskrivningen i statisk HTML är den nya", html.includes(`<meta name="description" content="${BESKR}"`));
@@ -245,7 +245,7 @@ for (const [path, rubrik] of [["/taklaggare-edsbro", "Takläggare i Edsbro: så 
   await p.close();
 }
 
-// 13b. Säljsidorna (saljsidor.ts): de åtta ägarsidorna har samma avsnitt i statisk HTML och efter React, formuläret nära toppen, garantilydelsen (10 års utförandegaranti) en gång och inget från mallen
+// 13b. Säljsidorna (saljsidor.ts): de åtta ägarsidorna har samma avsnitt i statisk HTML och efter React, formuläret nära toppen, garantilydelsen (20 års utförandegaranti) en gång och inget från mallen
 for (const path of ["/taklaggare-norrtalje", "/taklaggare-taby", "/taklaggare-akersberga", "/taklaggare-vallentuna", "/taklaggare-danderyd", "/taklaggare-vaxholm", "/taklaggare-lidingo", "/taklaggare-stockholm"]) {
   const { html } = await hamta(path);
   const stat = synligStatisk(html);
@@ -257,7 +257,7 @@ for (const path of ["/taklaggare-norrtalje", "/taklaggare-taby", "/taklaggare-ak
     text: document.body.innerText,
   }));
   const saknas = AVSNITT.filter((a) => !r.h2.some((h) => h.startsWith(a)) || !stat.includes(a));
-  const mataki = (r.text.match(/Vi lämnar 10 års utförandegaranti på det arbete vi utför\./g) ?? []).length;
+  const mataki = (r.text.match(/Vi lämnar 20 års utförandegaranti på det arbete vi utför\./g) ?? []).length;
   const mall = /så arbetar vi|Våra taktjänster i|Vad kostar takbyte i/.test(r.text);
   punkt(`Säljsida: avsnitten i statisk HTML och efter React, formuläret före avsnitten, garantilydelsen en gång, ingen mall: ${path}`, saknas.length === 0 && r.formularFore && mataki === 1 && !mall, `saknas: ${saknas.join(", ") || "-"}; formulär först: ${r.formularFore}; garanti ${mataki}×; mall: ${mall}`);
   await p.close();
