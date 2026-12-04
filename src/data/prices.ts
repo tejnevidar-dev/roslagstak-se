@@ -115,33 +115,30 @@ const SHOWS_PRICE = /kr\/m²|kr\/löpmeter/;
 export const withRotForbehall = (text: string): string =>
   SHOWS_PRICE.test(text) && !text.includes("Utan ROT") ? `${text.trimEnd()} ${ROT_FORBEHALL}` : text;
 
-/** Räkneexempel för ett standardtak, i stil med Swedala (Vidar 2026-12-04: "ett räkne exempel för betong pannor för ett
- * standard tak på 150"). Siffrorna är exempel 1 i ledning/marknad/redesign/fortroende/prisexempel-forslag.md och
- * prisverifiering-150m2.md: CRM:s Snabbpris (kalkyl 2026-09-27) och Vidars prislista 2026-10-01. 204 000 kr exkl. moms
- * = 255 000 kr inkl. moms. ROT 30 % av arbetet (135 000 × 1,25 × 0,30 = 50 625 kr) når taket 50 000 kr för en ägare.
- * Inte publicerat: Vidar godkänner siffrorna först ("Publicera inte nya prisexempel utan mitt godkännande"), och
- * byts när hans nya prislista kommer. Inga interna uppgifter (TB, arbete/material, UE) visas. */
+/** Räkneexempel för ett standardtak, i stil med Swedala. Vidar 2026-12-04: "för räkneexemplet så ska vi köra på 1350kr kvm
+ * och då ingår 1st halv inklädning. Sen allt annat, ny papp, läkt, vindskivor, plåtdetaljer, pannor, och avvattning.
+ * Räkneexemplet avser ett standard sadeltak med mellan 14-30 graders lutning". 1 350 kr/m² är efter ROT och inkl. moms,
+ * som alla priser på /priser (Vidars normalspann 1 300–1 500). Inget pris före ROT visas: det är inte belagt.
+ * Publiceras inte utan Vidars ja ("Publicera inte nya prisexempel utan mitt godkännande"). */
 export const PRISEXEMPEL_150 = {
   id: "rakneexempel",
   etikett: "Räkneexempel",
   rubrik: "Vad kostar ett takbyte med betongpannor på 150 m²?",
   ingress:
-    "Ett räknat exempel på ett vanligt villatak, så att du ser storleksordningen innan takkontrollen. Det är en kalkyl på vår prislista, inte ett genomfört jobb.",
+    "Ett räknat exempel på ett vanligt villatak, så att du ser storleksordningen innan takkontrollen. Det är ett exempel, inte ett genomfört jobb.",
   forutsattningar: [
-    { etikett: "Tak", text: "Sadeltak på 150 m², villa i ett plan, normal lutning" },
+    { etikett: "Tak", text: "Standard sadeltak på 150 m² med 14–30 graders lutning" },
     { etikett: "Material", text: "Betongpannor, nytt underlagstak och ny ströläkt och bärläkt" },
+    { etikett: "Plåt", text: "Vindskivor, plåtdetaljer och halv inklädnad av en skorsten" },
+    { etikett: "Avvattning", text: "Nya hängrännor och stuprör" },
     { etikett: "Omfattning", text: "Komplett takbyte med byggställning, rivning och bortforsling till deponi" },
-    { etikett: "Förutsätter", text: "Hel råspont, ingen skorsten och inga takfönster" },
-    {
-      etikett: "Ingår inte",
-      text: "Plåtdetaljer, hängrännor och stuprör, taksäkerhet och byte av råspont",
-    },
+    { etikett: "Ingår inte", text: "Byte av skadad råspont, taksäkerhet och takfönster" },
   ],
-  rader: [
-    { text: "Pris inkl. moms", belopp: "255 000 kr" },
-    { text: "ROT-avdrag, 30 % av arbetskostnaden", belopp: "−50 000 kr" },
-  ],
-  summa: { text: "Att betala efter ROT", belopp: "ca 205 000 kr", perM2: "ca 1 370 kr/m²" },
+  yta: "150 m²",
+  perM2: "1 350 kr/m²",
+  summa: { text: "Att betala efter ROT", belopp: "202 500 kr" },
   forbehall:
-    "Räknat på vår prislista från oktober 2026. ROT-avdraget är högst 50 000 kr per person och år och förutsätter att du äger bostaden, har utrymme kvar och har betalat tillräckligt med skatt. I exemplet når en ägare taket. Utan ROT, eller med mindre ROT kvar, blir priset högre. Brantare tak, hus i flera plan, skorsten och svår åtkomst höjer priset. Ditt fasta pris står i offerten efter takkontrollen.",
+    "Exempelpris december 2026, efter ROT-avdrag och inkl. moms. " +
+    ROT_FORBEHALL +
+    " Brantare tak, hus i flera plan, fler skorstenar eller genomföringar och svår åtkomst höjer priset. Ditt fasta pris står i offerten efter takkontrollen.",
 } as const;

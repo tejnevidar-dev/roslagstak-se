@@ -1,8 +1,8 @@
 import { PRISEXEMPEL_150 as E } from "@/data/prices";
 
 /* Räkneexempel för ett standardtak (Vidar 2026-12-04, i stil med Swedala). Till vänster vad exemplet gäller, till höger
-   uträkningen som ett kvitto: pris inkl. moms, ROT och summan. Förbehållet står direkt under, med moms (som Swedala
-   saknar). Texten står i prices.ts och förrenderas från samma data. Lokalt: publiceras först efter Vidars ja. */
+   uträkningen som ett kvitto: yta, pris per m² och summan. Förbehållet står direkt under, med moms (som Swedala
+   saknar). Vidar 2026-12-04: 1 350 kr/m² efter ROT; inget pris före ROT, det är inte belagt. Texten står i prices.ts och förrenderas från samma data. Lokalt: publiceras först efter Vidars ja. */
 const PrisExempel = ({ className = "" }: { className?: string }) => (
   <section id={E.id} className={`max-w-5xl scroll-mt-28 ${className}`} aria-labelledby="prisexempel-heading">
     <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-accent">{E.etikett}</p>
@@ -22,7 +22,10 @@ const PrisExempel = ({ className = "" }: { className?: string }) => (
       </dl>
 
       <div className="self-start border-t-2 border-accent bg-secondary px-6 pb-6 pt-2">
-        {E.rader.map((r) => (
+        {[
+          { text: "Takyta", belopp: E.yta },
+          { text: "Pris per m², efter ROT och inkl. moms", belopp: E.perM2 },
+        ].map((r) => (
           <div key={r.text} className="flex items-baseline justify-between gap-6 border-b border-border py-3">
             <span className="text-[0.9375rem] text-foreground/85">{r.text}</span>
             <span className="shrink-0 whitespace-nowrap text-[1.0625rem] font-semibold tabular-nums text-foreground">{r.belopp}</span>
@@ -33,7 +36,7 @@ const PrisExempel = ({ className = "" }: { className?: string }) => (
           <p className="mt-1 font-display text-[clamp(2.25rem,1.8rem+1.8vw,3rem)] leading-none tabular-nums text-accent">
             {E.summa.belopp}
           </p>
-          <p className="mt-2 text-[0.9375rem] tabular-nums text-muted-foreground">{E.summa.perM2}</p>
+          <p className="mt-2 text-[0.9375rem] text-muted-foreground">inkl. moms</p>
         </div>
       </div>
     </div>
