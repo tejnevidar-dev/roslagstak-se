@@ -12,6 +12,7 @@ import DeferMount from "@/components/DeferMount";
 const HomeIngar = lazy(() => import("@/components/HomeIngar"));
 const HomeProcess = lazy(() => import("@/components/HomeProcess"));
 const HomeGaranti = lazy(() => import("@/components/HomeGaranti"));
+const HomeSnabbkontroll = lazy(() => import("@/components/HomeSnabbkontroll"));
 const About = lazy(() => import("@/components/About"));
 const ServiceArea = lazy(() => import("@/components/ServiceArea"));
 const GuidesTeaser = lazy(() => import("@/components/GuidesTeaser"));
@@ -106,6 +107,11 @@ const Index = () => {
           <div className="cv-auto">
             <DeferMount minHeight={900}>
               <HomeGaranti />
+            </DeferMount>
+          </div>
+          <div className="cv-auto">
+            <DeferMount minHeight={820}>
+              <HomeSnabbkontroll />
             </DeferMount>
           </div>
         </Suspense>

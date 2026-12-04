@@ -59,6 +59,7 @@ import { HOME_HERO, HOME_SERVICES_INTRO, homeHeroAreasText } from "../src/data/h
 import { HOME_REFERENS, HOME_REFERENS_ORDER } from "../src/data/home-referens";
 import { HOME_ABOUT_CAPTION, HOME_ABOUT_INTRO, HOME_ABOUT_P1, HOME_ABOUT_P2, homeAboutP3Text } from "../src/data/home-about";
 import { HOME_INGAR, HOME_PRIS, HOME_PROCESS, HOME_GARANTI, PRISER_INGAR } from "../src/data/home-erbjudande";
+import { HOME_SNABBKONTROLL } from "../src/data/home-snabbkontroll";
 import { HOME_AREA_INTRO, HOME_AREA_PANEL, HOME_AREA_SEO_HEADING, HOME_AREA_SEO_PARAGRAPHS, homeAreaIntroText, homeAreaLinks, stripBold } from "../src/data/home-area";
 import { HOME_GUIDES, HOME_GUIDES_COUNT, homeGuideReadTime } from "../src/data/home-guides";
 import { locationIndex as homeLocationIndex } from "../src/data/location-index";
@@ -400,6 +401,22 @@ const homeServiceCards = [
     { h: HOME_GARANTI.felHeading, level: 3 as const },
     HOME_GARANTI.felText,
   ]);
+  // Snabbkontrollen (HomeSnabbkontroll.tsx, Vidar 2026-12-04): valen och den förvalda panelen, samma ordning som sidan
+  const sk = HOME_SNABBKONTROLL;
+  const skForst = sk.rader[0];
+  const snabbkontroll = buildBody([
+    { h: sk.heading },
+    sk.intro,
+    ...sk.rader.map((r) => r.situation),
+    { h: skForst.situation, level: 3 as const },
+    `${sk.rubriker.tecken}: ${skForst.tecken}`,
+    `${sk.rubriker.akut} ${skForst.akut}`,
+    `${sk.rubriker.atgarder}: ${skForst.atgarder} ${sk.atgarderRad}`,
+    sk.cta,
+    `${sk.lasMer} ${skForst.situation.toLowerCase()}`,
+    sk.sakerhet,
+    sk.allaLank,
+  ]);
   const svc = buildBody([
     { h: HOME_SERVICES_INTRO.heading },
     HOME_SERVICES_INTRO.text,
@@ -435,7 +452,7 @@ const homeServiceCards = [
         : [{ h: post.title, level: 3 as const }, post.excerpt, homeGuideReadTime(post)],
     ),
   ]);
-  const delar: Delar[] = [{ paragraphs: [para0], headingAt: {} }, pre, ref, ingar, process, garanti, svc, { paragraphs: extras, headingAt: {} }, about, area, guides, { paragraphs: [slut], headingAt: {} }];
+  const delar: Delar[] = [{ paragraphs: [para0], headingAt: {} }, pre, ref, ingar, process, garanti, snabbkontroll, svc, { paragraphs: extras, headingAt: {} }, about, area, guides, { paragraphs: [slut], headingAt: {} }];
   const paragraphs: string[] = [];
   const headingAt: Record<number, 2 | 3> = {};
   const images: NonNullable<PrerenderPage["images"]> = {};

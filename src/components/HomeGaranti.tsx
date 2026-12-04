@@ -1,8 +1,9 @@
 import { HOME_GARANTI } from "@/data/home-erbjudande";
+import GarantiMarke from "@/components/GarantiMarke";
 
 /* Uppdraget "Trust, credibility & commercial development" (2026-12-03): garantier och ansvar.
    Tre skydd som inte får blandas ihop (vår garanti, lagen, försäkring; tillverkarens struken av Vidar 2026-12-04) står som en lista med hårlinjer.
-   Inga sköldar, inga märken. "Om något blir fel" säger bara det som är belagt (svar inom 24 h). */
+   Garantimärket (Vidar 2026-12-04) säger bara 10 års utförandegaranti, inget om certifiering. "Om något blir fel" säger bara det som är belagt (svar inom 24 h). */
 const HomeGaranti = () => (
   <section id="garantier" className="bg-background py-20 lg:py-28" aria-labelledby="garanti-heading">
     <div className="mx-auto max-w-7xl px-6">
@@ -12,6 +13,7 @@ const HomeGaranti = () => (
             {HOME_GARANTI.heading}
           </h2>
           <p className="mt-5 text-[1.125rem] leading-[1.7] text-foreground/85">{HOME_GARANTI.intro}</p>
+          <GarantiMarke className="mt-10 h-32 w-32 lg:h-[148px] lg:w-[148px]" />
         </div>
 
         <div className="col-span-12 lg:col-span-8">
