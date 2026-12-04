@@ -94,9 +94,7 @@ const Hero = () => {
           aria-hidden="true"
           className="absolute inset-0 bg-primary/70 lg:bg-transparent lg:bg-[linear-gradient(90deg,hsl(var(--primary)/0.94)_0%,hsl(var(--primary)/0.86)_45%,hsl(var(--primary)/0.45)_72%,hsl(var(--primary)/0.15)_100%)]"
         />
-        <figcaption className="absolute bottom-3 right-6 hidden text-[0.8125rem] leading-snug text-white/80 lg:block">
-          Singö, september 2026. Betongpannor och TP20-plåt.
-        </figcaption>
+        {/* Bildtexten i hörnet borttagen på Vidars ord 2026-12-04. */}
       </figure>
 
       <div className="mx-auto max-w-7xl px-6 pb-14 pt-28 md:pb-20 md:pt-36 lg:flex lg:min-h-[min(88svh,860px)] lg:items-center lg:pb-24 lg:pt-36">
