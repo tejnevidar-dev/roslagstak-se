@@ -7,11 +7,9 @@ import LeadForm from "@/components/LeadForm";
 import BookingWidget from "@/components/BookingWidget";
 import { BOOKING_ENABLED } from "@/lib/booking";
 import { bookingCopy } from "@/data/ad-landings";
-import { GARANTI_RENOVERING_CHIP } from "@/data/guarantee";
 
 const trust = [
   "10 års utförandegaranti",
-  GARANTI_RENOVERING_CHIP,
   "Fast pris, arbete enligt AMA",
   "Utan förpliktelser",
   "Svar inom 24 timmar",

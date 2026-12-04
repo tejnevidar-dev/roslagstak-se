@@ -3,13 +3,12 @@
  *  - "många" borta ur tre meningar,
  *  - J1 (kompletta takbyten på Blidö, Singö och i Grisslehamn) högst en gång per sida, dubbletterna stryks utan ersättning,
  *  - J1 i tillatna-pastaenden.json är synkad mot seo-cc,
- *  - MATAKI högst en lång och en kort form per sida (startsidan, takomläggning, plåtarbeten, BRF, tegeltak),
- *    och det som behålls ska finnas i både React-datan och serverns HTML.
+ *  - MATAKI-produktgarantin (lång och kort form) är borttagen helt på Vidars ord 2026-12-04; bara 10 års utförandegaranti står kvar.
  */
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import tillatna from "@/data/seo-regler/tillatna-pastaenden.json";
-import { GARANTI_RENOVERING, GARANTI_RENOVERING_CHIP } from "@/data/guarantee";
+import { GARANTI_RENOVERING } from "@/data/guarantee";
 import { brfFaqs } from "@/data/brf-faqs";
 import { BRF_FACTS } from "@/data/brf-sections";
 import { homeFaqs } from "@/data/home-faqs";
@@ -85,53 +84,38 @@ describe("sats efter stoppet: J1 en gång per sida", () => {
   });
 });
 
-describe("sats efter stoppet: MATAKI högst en lång och en kort form per sida", () => {
-  it.each(MATAKI_SIDOR)("%s: högst en lång och en kort form i den synliga texten", (p) => {
+describe("MATAKI-produktgarantin borttagen (Vidar 2026-12-04)", () => {
+  it.each(MATAKI_SIDOR)("%s: varken lång eller kort form i den synliga texten", (p) => {
     const t = alltext(p);
-    expect(antal(t, LANG), "lång").toBeLessThanOrEqual(1);
-    expect(antal(t, KORT), "kort").toBeLessThanOrEqual(1);
+    expect(antal(t, LANG), "lång").toBe(0);
+    expect(antal(t, KORT), "kort").toBe(0);
+    expect(t).not.toMatch(/produktgaranti/);
   });
-  it("sidorna har kvar sin lång- och kortform (utom /brf: kortformen i faktaraden, långformen i FAQ)", () => {
-    for (const p of MATAKI_SIDOR) expect(antal(alltext(p), LANG), `${p} lång`).toBe(1);
-    for (const p of MATAKI_SIDOR) expect(antal(alltext(p), KORT), `${p} kort`).toBe(1);
+  it("10 års garanti på utförandet nämns fortfarande där MATAKI-meningarna strukits", () => {
+    for (const p of MATAKI_SIDOR) expect(alltext(p), p).toMatch(/10 års (utförandegaranti|garanti på utförandet)/);
   });
-  it("rättelsen rör inte det som står kvar: 10 års garanti på utförandet nämns fortfarande där MATAKI-meningarna stryks", () => {
-    expect(alltext("/")).toContain("Vi lämnar 10 års garanti på utförandet.");
-    expect(alltext("/brf")).toContain("Vi lämnar 10 års garanti på utförandet.");
-    expect(alltext("/tjanster/platarbeten")).toContain("Vi lämnar 10 års utförandegaranti på det arbete vi utför.");
-    expect(alltext("/tjanster/takomlaggning")).toContain("Vi lämnar 10 års garanti på utförandet.");
-    expect(alltext("/tjanster/tegeltak")).toContain("Vi lämnar 10 års garanti på utförandet.");
-  });
-  it("/hur-det-gar-till: långformen står en gång (FAQ-svaret, som React också visar), inte också i det statiska steg 7", () => {
+  it("/hur-det-gar-till: ingen MATAKI-mening, steg 7 oförändrat", () => {
     const t = alltext("/hur-det-gar-till");
-    expect(antal(t, LANG)).toBe(1);
+    expect(antal(t, LANG)).toBe(0);
     expect(t).toContain("Steg 7 — slutgenomgång: vi går igenom hela arbetet tillsammans med dig. Vi lämnar 10 års garanti på utförandet.");
-    expect(processFaqs.map((x) => x.answer).join(" ")).toContain(LANG);
+    expect(processFaqs.map((x) => x.answer).join(" ")).not.toContain(LANG);
   });
   it("startsidans siffror (förädling 2026-12-03: hela siffraraden är borta) och chipet i 'Därför RoslagsTak' är borta", () => {
     expect(readFileSync("src/data/home-sections.ts", "utf8")).not.toMatch(/HOME_TRUST_ITEMS|label: "Utförandegaranti/);
     expect(readFileSync("src/data/home-about.ts", "utf8")).not.toContain("GARANTI_RENOVERING_CHIP");
   });
-  it("det som behålls finns i React-datan (inte bara i serverns HTML)", () => {
-    // startsidan: kortformen i chiplistan, långformen i FAQ
-    expect(HOME_HERO.chips).toContain(GARANTI_RENOVERING_CHIP);
-    expect(homeFaqs.map((f) => f.answer).join("\n")).toContain(LANG);
-    // takomläggning: kortformen i faktarutan, långformen i faktakortet Garanti, inget chip, ingen garantiruta under Bra att veta
-    expect(serviceMeta.takomlaggning.specs.map((s) => s.v)).toContain(KORT);
-    expect(serviceBlocks.takomlaggning.factCards!.find((c) => c.label === "Garanti")!.text).toContain(LANG);
-    expect(tatskiktChip("takomlaggning")).toBeNull();
-    expect(goodToKnowBoxes("takomlaggning").map((b) => b.t)).not.toContain("Garanti");
-    expect(serviceDetails.takomlaggning.longDesc).not.toContain("MATAKI");
-    // plåtarbeten: kortformen i chipet, långformen i faktakortet, ingen garantiruta, FAQ utan MATAKI
-    expect(tatskiktChip("platarbeten")).toBe(GARANTI_RENOVERING_CHIP);
+  it("React-datan har ingen MATAKI-garanti kvar", () => {
+    expect(HOME_HERO.chips.join("\n")).not.toMatch(/MATAKI|produktgaranti/);
+    expect(homeFaqs.map((f) => f.answer).join("\n")).not.toContain(LANG);
+    expect(serviceMeta.takomlaggning.specs).toContainEqual({ k: "Garanti", v: "10 års utförandegaranti" });
+    expect(serviceBlocks.takomlaggning.factCards!.find((c) => c.label === "Garanti")!.text).toBe(GARANTI_RENOVERING);
     expect(serviceBlocks.platarbeten.factCards!.find((c) => c.label === "Garanti")!.text).toBe(GARANTI_RENOVERING);
+    for (const s of ["takomlaggning", "platarbeten", "tegeltak"]) expect(tatskiktChip(s), s).toBeNull();
+    expect(goodToKnowBoxes("takomlaggning").map((b) => b.t)).not.toContain("Garanti");
     expect(goodToKnowBoxes("platarbeten").map((b) => b.t)).not.toContain("Garanti");
-    // tegeltak: kortformen i chipet, långformen i Garanti-rutan, inte i punktlistan
-    expect(tatskiktChip("tegeltak")).toBe(GARANTI_RENOVERING_CHIP);
-    expect(goodToKnowBoxes("tegeltak").find((b) => b.t === "Garanti")!.d).toContain(LANG);
+    expect(JSON.stringify(goodToKnowBoxes("tegeltak"))).not.toMatch(/MATAKI|produktgaranti/);
     expect(serviceDetails.tegeltak.benefits.join("\n")).not.toContain("MATAKI");
-    // BRF: kortformen i faktaraden "Underlagstak", långformen i FAQ-svaret
-    expect(BRF_FACTS).toContainEqual({ label: "Underlagstak", value: KORT });
-    expect(brfFaqs.find((f) => f.question === "Vilken garanti får föreningen?")!.answer).toContain(LANG);
+    expect(JSON.stringify(BRF_FACTS)).not.toMatch(/MATAKI|produktgaranti/);
+    expect(brfFaqs.find((f) => f.question === "Vilken garanti får föreningen?")!.answer).not.toContain(LANG);
   });
 });

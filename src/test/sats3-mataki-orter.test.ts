@@ -1,6 +1,6 @@
 /**
  * Sats 3 (grind 399): MATAKI-långformen står högst en gång per ortssida. Den andra förekomsten låg i ortens egen processtext (src/data/orter/*.ts, locations.ts, generade ur
- * villaområdesbriefarna) och är struken där; långformen står kvar i "Takläggare i <ort>: så arbetar vi" (location-sections.ts) och i orternas övriga garantistycken.
+ * villaområdesbriefarna) och är struken där. Sedan 2026-12-04 (Vidar) är långformen borttagen helt, även i location-sections.ts.
  */
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
@@ -24,7 +24,7 @@ describe("sats 3: MATAKI-långformen en gång per ortssida", () => {
     for (const slug of ["blido", "ljustero", "ella-gard"]) {
       const t = text(`/taklaggare-${slug}`);
       expect(t, slug).toContain("Vi lämnar 10 års garanti på utförandet.");
-      expect(antal(t), slug).toBe(1);
+      expect(antal(t), slug).toBe(0); // MATAKI-meningen borttagen helt (Vidar 2026-12-04)
     }
   });
   it("orterna i src/data/orter och locations.ts har ingen processtext med långformen", () => {

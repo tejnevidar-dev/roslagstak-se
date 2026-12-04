@@ -57,9 +57,9 @@ const NORRTALJE_JOBB: SaljBlock = {
   ],
 };
 
-/** MATAKI-långformen, Juristens rättelse 2 (2026-10-25). Får aldrig kortas: ingen "tätskiktsgaranti", ingen "upp till 30 år", ingen "30 års garanti" utan "produktgaranti" och "MATAKI". */
+/** Garantimeningen på säljsidorna: bara vår utförandegaranti (MATAKI-produktgarantin borttagen på Vidars ord 2026-12-04). */
 export const SALJSIDA_GARANTI =
-  "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.";
+  "Vi lämnar 10 års utförandegaranti på det arbete vi utför.";
 
 interface OrtUppgifter {
   namn: string;

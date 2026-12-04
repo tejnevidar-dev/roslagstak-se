@@ -6,7 +6,7 @@ import { ortPrepNamn } from "./ort-prep";
 
 export const BRF_FACTS = [
   { label: "Utförande", value: "10 års utförandegaranti" },
-  { label: "Underlagstak", value: "30 års produktgaranti från MATAKI på underlagstaket, som standard" },
+  { label: "Svar", value: "Inom 24 timmar" },
   { label: "Offert", value: "Fast pris efter kostnadsfri takkontroll" },
   { label: "Standard", value: "Arbete enligt AMA" },
 ];

@@ -118,23 +118,16 @@ export const HOME_PROCESS = {
 } as const;
 
 /* ── Garantier och ansvar ─────────────────────────────────────────────────
-   Fyra saker hålls isär (briefen punkt 8):
+   Tre saker hålls isär (briefen punkt 8). Tillverkarens garanti (MATAKI) är borttagen på Vidars ord 2026-12-04 (kräver certifierad MATAKI-takläggare):
    - vår garanti: GARANTI_UTFORANDE (guarantee.ts, Juristen 2026-10-25)
-   - tillverkarens: samma innehåll som GARANTI_RENOVERING (30 år, underlagstaket, MATAKI:s villkor, aldrig "tätskiktsgaranti"), omformulerad
-     så att startsidan håller sig till en lång och en kort MATAKI-form (sats2-efter-stoppet: kortformen i heron, långformen i FAQ).
-     Ordalydelsen ska läsas av Juristen före publicering (beslutslistan).
    - lagen: ledning/jurist/reklamationsrutin-kund.md avsnitt 1, KtjL 17 § (markerad ✅ kontrollerad mot lagtexten)
    - försäkring: beslut.md (F-skatt, ansvarsförsäkring, BAS-U/BAS-P), samma ord som /om-oss
    "Om något blir fel": svar inom 24 h är belagt (reklamationsrutinen steg 2). Besiktning inom 7 dagar och ARN är INTE med (beslutslistan). */
 export const HOME_GARANTI = {
   heading: "Garantier och ansvar",
-  intro: "Fyra olika saker skyddar dig, och de är inte samma sak. Så här skiljer de sig åt.",
+  intro: "Tre olika saker skyddar dig, och de är inte samma sak. Så här skiljer de sig åt.",
   items: [
     { title: "Vår garanti på arbetet", text: GARANTI_UTFORANDE },
-    {
-      title: "Garanti på underlagstaket",
-      text: "Vid takbyte och takomläggning lägger vi som standard Haloten PRO eller Haloten STEEL från MATAKI som underlagstak. Underlagstaket har 30 års produktgaranti, enligt produktens garantivillkor.",
-    },
     {
       title: "Din rätt enligt lag",
       text: "Konsumenttjänstlagen gäller alltid, oavsett garanti. Vid arbete på en byggnad kan du reklamera fel i upp till 10 år efter att arbetet blev klart. Två månader efter att du märkte felet är alltid i tid.",

@@ -5,7 +5,7 @@
  * utan "@"-alias). Parity mot den renderade sidan testas i src/test/service-page-parity.test.ts.
  */
 import { ROT_FORBEHALL, STALLNING_MENING, belopp, beloppLopande, withRotForbehall } from "./prices";
-import { GARANTI_ETERNIT, GARANTI_RENOVERING, GARANTI_RENOVERING_CHIP, GARANTI_UTFORANDE, NO_GARANTI_SERVICE_SLUGS, NO_TATSKIKT_CHIP_SERVICE_SLUGS, NO_TATSKIKT_SERVICE_SLUGS, RENOVERING_SERVICE_SLUGS } from "./guarantee";
+import { GARANTI_ETERNIT, GARANTI_RENOVERING, GARANTI_UTFORANDE, NO_GARANTI_SERVICE_SLUGS, NO_TATSKIKT_SERVICE_SLUGS, RENOVERING_SERVICE_SLUGS } from "./guarantee";
 import { TAKSAKERHET_SLUG, taksakerhetDetails, taksakerhetMeta } from "./service-taksakerhet";
 import { serviceExtra } from "./service-extra-sections";
 import { serviceBlocks, type SpecificBlock } from "./service-blocks";
@@ -42,7 +42,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
   takomlaggning: {
     accentLine: "",
     specs: [
-      { k: "Underlagstak", v: "30 års produktgaranti från MATAKI på underlagstaket, som standard" },
+      { k: "Garanti", v: "10 års utförandegaranti" },
       { k: "Utförande", v: "enligt AMA" },
     ],
     specHeading: "Teknisk specifikation och utförande",
@@ -334,7 +334,6 @@ export const offertButtonFor = (slug: string) => (SLIMMAD_SLUGS.includes(slug) ?
 export const SERVICE_COPY = {
   takkontrollLink: "Läs om takkontrollen",
   chipUtforande: "10 års utförandegaranti",
-  chipTatskikt: "30 års produktgaranti från MATAKI på underlagstaket, som standard",
   chipFastPris: "Fast pris",
   chipSvar: "Svar inom 24 timmar",
   offertButton: "Boka kostnadsfri takkontroll",
@@ -360,7 +359,7 @@ export const SERVICE_COPY = {
   priceFallback: "Fast pris efter kostnadsfri takkontroll.",
   addonsNote: " Tillägg bara efter ditt godkännande.",
   guaranteeTitle: "Garanti",
-  guaranteeStandard: "Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+  guaranteeStandard: "Vi lämnar 10 års garanti på utförandet.",
   ctaHeading: (slug: string, title: string) =>
     slug === "eternit-asbest" ? "Har du eternittak med asbest?" : `Takkontroll inför ${title.toLowerCase()}`,
   ctaText: (slug: string) =>
@@ -419,12 +418,7 @@ export const goodToKnowBoxes = (slug: string): { t: string; d: string }[] => {
 };
 
 /** Tätskiktschipet för en tjänst, eller null för arbeten som inte lägger nytt tätskikt (taksäkerhet). */
-export const tatskiktChip = (slug: string): string | null =>
-  NO_GARANTI_SERVICE_SLUGS.includes(slug) || NO_TATSKIKT_SERVICE_SLUGS.includes(slug) || NO_TATSKIKT_CHIP_SERVICE_SLUGS.includes(slug)
-    ? null
-    : RENOVERING_SERVICE_SLUGS.includes(slug)
-      ? GARANTI_RENOVERING_CHIP
-      : SERVICE_COPY.chipTatskikt;
+export const tatskiktChip = (_slug: string): string | null => null; // Vidar 2026-12-04: MATAKI-produktgarantin borttagen, inget andra garantichip
 
 // Taksäkerhet (/tjanster/taksakerhet): texten bor i service-taksakerhet.ts
 serviceMeta[TAKSAKERHET_SLUG] = taksakerhetMeta;

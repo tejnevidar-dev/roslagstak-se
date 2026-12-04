@@ -23,7 +23,7 @@ export const homeFaqs = [
   },
   {
     question: "Hur lång garanti ger ni på takarbeten?",
-    answer: "Det finns tre skydd, och de gäller var för sig. Vår garanti: vi lämnar 10 års utförandegaranti på det arbete vi utför, räknat från slutgenomgången. Blir arbetet sämre under de 10 åren räknas det som ett fel, om inte vi kan visa att det beror på till exempel en olyckshändelse eller bristande underhåll. Tillverkarens garanti: vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Den garantin gäller produkten och lämnas av MATAKI, inte av oss. Önskar du ett annat underlagstak står garantin för det i offerten. Lagen: konsumenttjänstlagen gäller alltid, oavsett garantier. Upptäcker du ett fel ska du reklamera inom skälig tid, och inom två månader är alltid i tid. För arbete på en byggnad kan du reklamera senast 10 år efter att arbetet blev klart.",
+    answer: "Det finns två skydd, och de gäller var för sig. Vår garanti: vi lämnar 10 års utförandegaranti på det arbete vi utför, räknat från slutgenomgången. Blir arbetet sämre under de 10 åren räknas det som ett fel, om inte vi kan visa att det beror på till exempel en olyckshändelse eller bristande underhåll. Lagen: konsumenttjänstlagen gäller alltid, oavsett garantier. Upptäcker du ett fel ska du reklamera inom skälig tid, och inom två månader är alltid i tid. För arbete på en byggnad kan du reklamera senast 10 år efter att arbetet blev klart.",
   },
   {
     question: "Kan jag använda ROT-avdrag för takbyte?",

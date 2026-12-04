@@ -8,7 +8,6 @@ import { describe, expect, it } from "vitest";
 import { noindexPageBody, noindexPageMeta, prerenderContent } from "../../scripts/prerender-content";
 import { bookingCopy } from "../data/ad-landings";
 import { BOOKING_ENABLED } from "../lib/booking";
-import { GARANTI_RENOVERING_CHIP } from "../data/guarantee";
 
 const sida = (p: string) => JSON.stringify(prerenderContent(p));
 const kalla = (f: string) => readFileSync(f, "utf8");
@@ -24,11 +23,9 @@ describe("paket 105: /boka-takkontroll lovar inte en dagväljare som inte finns"
     expect(t).toContain("Boka kostnadsfri takkontroll. Vi svarar inom 24 timmar.");
     expect(t).toContain("Boka en kostnadsfri takkontroll. Vi svarar inom 24 timmar. Fast pris, utan förpliktelser.");
   });
-  it("märket om tätskiktsgarantin har villkoret (kort G3-form), samma i React", () => {
-    expect(GARANTI_RENOVERING_CHIP).toBe("30 års produktgaranti från MATAKI på underlagstaket, som standard");
+  it("märket om MATAKI-produktgarantin är borttaget (Vidar 2026-12-04)", () => {
     const k = kalla("src/pages/BookingPage.tsx");
-    expect(k).toContain("GARANTI_RENOVERING_CHIP");
-    expect(k).not.toContain('"30 års tätskiktsgaranti via MATAKI"');
+    expect(k).not.toMatch(/GARANTI_RENOVERING_CHIP|MATAKI|produktgaranti|tätskiktsgaranti/);
     expect(k).toContain("description={bookingCopy.metaDescription}");
   });
 });

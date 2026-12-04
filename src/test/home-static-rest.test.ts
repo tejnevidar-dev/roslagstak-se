@@ -48,7 +48,7 @@ describe("startsidans statiska text: övriga sektioner", () => {
     ];
     for (const t of rad) expect(lista, t.slice(0, 50)).toContain(t);
     expect(HOME_PROCESS.steps).toHaveLength(6);
-    expect(HOME_GARANTI.items).toHaveLength(4);
+    expect(HOME_GARANTI.items).toHaveLength(3); // MATAKI-kortet borttaget (Vidar 2026-12-04)
   });
 
   it("förtroendeavsnitten lovar inget som inte är belagt (regel 5 och briefens gränser)", () => {

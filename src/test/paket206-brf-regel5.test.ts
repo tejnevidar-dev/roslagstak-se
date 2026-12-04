@@ -9,13 +9,14 @@ import { BRF_FACTS } from "../data/brf-sections";
 import { brfFaqs } from "../data/brf-faqs";
 import { prerenderContent } from "../../scripts/prerender-content";
 
-const G2 = "Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.";
+// Vidar 2026-12-04: MATAKI-produktgarantin borttagen. Garantisvaret nämner bara vår utförandegaranti.
+const G2 = "Vi lämnar 10 års garanti på utförandet. Vilka garantier som gäller för ert tak står i offerten.";
 const text = (u: string) => JSON.stringify(prerenderContent(u) ?? {});
 
 describe("gren 206: BRF-sidornas regel 5", () => {
-  it("MATAKI-raden är G2 ordagrant och 'finansieras ofta' är borta ur brf-sections.ts", () => {
-    // sats efter stoppet (grind 399): faktaraden är kortformen "Underlagstak"; G2 (långformen) står i FAQ-svaret om garanti
-    expect(BRF_FACTS.find((f) => f.label === "Underlagstak")?.value).toBe("30 års produktgaranti från MATAKI på underlagstaket, som standard");
+  it("MATAKI-raden är borta (Vidar 2026-12-04), garantisvaret är G2 och 'finansieras ofta' är borta ur brf-sections.ts", () => {
+    expect(BRF_FACTS.find((f) => f.label === "Underlagstak")).toBeUndefined();
+    expect(JSON.stringify(BRF_FACTS)).not.toMatch(/MATAKI|produktgaranti/);
     expect(brfFaqs.find((f) => f.question === "Vilken garanti får föreningen?")?.answer).toContain(G2);
     const k = readFileSync("src/data/brf-sections.ts", "utf8");
     expect(k).not.toContain("finansieras ofta");
@@ -28,7 +29,7 @@ describe("gren 206: BRF-sidornas regel 5", () => {
       expect(t).toContain(G2.replace(/"/g, '\\"'));
       expect(t).toContain("Ett takbyte kan finansieras via föreningens underhållsfond");
       expect(t).not.toContain("finansieras ofta");
-      expect(t).not.toMatch(/30 års garanti via tillverkaren MATAKI(?!, på tillverkarens villkor)/);
+      expect(t).not.toMatch(/30 års garanti via tillverkaren MATAKI|produktgaranti/);
     });
   }
 });

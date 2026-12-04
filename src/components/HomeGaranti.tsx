@@ -1,7 +1,7 @@
 import { HOME_GARANTI } from "@/data/home-erbjudande";
 
 /* Uppdraget "Trust, credibility & commercial development" (2026-12-03): garantier och ansvar.
-   Fyra skydd som inte får blandas ihop (vår garanti, tillverkarens, lagen, försäkring) står som en lista med hårlinjer.
+   Tre skydd som inte får blandas ihop (vår garanti, lagen, försäkring; tillverkarens struken av Vidar 2026-12-04) står som en lista med hårlinjer.
    Inga sköldar, inga märken. "Om något blir fel" säger bara det som är belagt (svar inom 24 h). */
 const HomeGaranti = () => (
   <section id="garantier" className="bg-background py-20 lg:py-28" aria-labelledby="garanti-heading">

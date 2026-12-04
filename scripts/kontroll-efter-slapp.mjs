@@ -245,7 +245,7 @@ for (const [path, rubrik] of [["/taklaggare-edsbro", "Takläggare i Edsbro: så 
   await p.close();
 }
 
-// 13b. Säljsidorna (saljsidor.ts): de åtta ägarsidorna har samma avsnitt i statisk HTML och efter React, formuläret nära toppen, MATAKI-långformen en gång och inget från mallen
+// 13b. Säljsidorna (saljsidor.ts): de åtta ägarsidorna har samma avsnitt i statisk HTML och efter React, formuläret nära toppen, garantilydelsen (10 års utförandegaranti) en gång och inget från mallen
 for (const path of ["/taklaggare-norrtalje", "/taklaggare-taby", "/taklaggare-akersberga", "/taklaggare-vallentuna", "/taklaggare-danderyd", "/taklaggare-vaxholm", "/taklaggare-lidingo", "/taklaggare-stockholm"]) {
   const { html } = await hamta(path);
   const stat = synligStatisk(html);

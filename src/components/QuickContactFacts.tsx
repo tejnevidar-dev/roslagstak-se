@@ -1,4 +1,3 @@
-import { GARANTI_RENOVERING_CHIP } from "@/data/guarantee";
 import { ArrowRight, Award, Clock, Phone, Shield } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -27,9 +26,6 @@ const QuickContactFacts = () => (
     <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
       <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
         <Shield className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> 10 års utförandegaranti
-      </div>
-      <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
-        <Shield className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> {GARANTI_RENOVERING_CHIP}
       </div>
       <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
         <Award className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> Fast pris, arbete enligt AMA

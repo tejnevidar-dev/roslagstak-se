@@ -18,11 +18,10 @@ describe("paket 100: /tjanster/takkupor", () => {
     expect(t).not.toContain("30 års tätskiktsgaranti via MATAKI");
     expect(t).toContain("Vi lämnar 10 års garanti på utförandet.");
   });
-  it("märket står kvar på de sidor där Marknadschefen lät det stå", () => {
-    expect(tatskiktChip("platarbeten")).toContain("30 års produktgaranti från MATAKI på underlagstaket, som standard");
-    // sats efter stoppet (grind 399): kortformen står i faktarutan "Underlagstak" på takomläggning, inte också som chip
-    expect(tatskiktChip("takomlaggning")).toBeNull();
-    expect(serviceMeta.takomlaggning.specs.map((s) => s.v)).toContain("30 års produktgaranti från MATAKI på underlagstaket, som standard");
+  it("märket om MATAKI-produktgarantin är borttaget överallt (Vidar 2026-12-04)", () => {
+    for (const s of ["platarbeten", "takomlaggning", "tegeltak"]) expect(tatskiktChip(s), s).toBeNull();
+    expect(serviceMeta.takomlaggning.specs).toContainEqual({ k: "Garanti", v: "10 års utförandegaranti" });
+    expect(JSON.stringify(serviceMeta)).not.toMatch(/MATAKI|produktgaranti/);
   });
 });
 
@@ -39,7 +38,7 @@ describe("paket 100: /tjanster/takrenovering", () => {
     expect(serviceDetails.takrenovering.process[2]).toBe("Byte av skadad råspont, om det behövs");
   });
   it("garantin med villkor och punkten om råspont bland fördelarna är orörda; plåtbeslag står kvar (väntar på Vidars fråga 3)", () => {
-    expect(t).toContain("Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.");
+    expect(t).toContain("Vi lämnar 10 års utförandegaranti på det arbete vi utför.");
     expect(serviceDetails.takrenovering.benefits).toContain("Byte av skadad råspont");
     expect(t).toContain("reparera plåtbeslag");
   });

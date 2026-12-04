@@ -53,19 +53,19 @@ describe("säljsidor: vilka sidor och vilken text", () => {
     for (const forbjudet of [/tätskiktsgaranti/i, /upp till 30 år/i, /certifierad/i, /UC\b/, /kollektivavtal/i, /Org\.?\s?nr/i, /VT6/, /\b(Vidar|Tejne|Herman)\b/, /Omdömen från våra kunder/, /\bmånga\b/i, /regelbundet/i]) {
       expect(t, `${slug}: ${forbjudet}`).not.toMatch(forbjudet);
     }
-    // "30 års" står bara i MATAKI-långformen, som produktgaranti från tillverkaren
-    expect(t.match(/30 års/g)?.length ?? 0, slug).toBe(1);
-    expect(t).toContain("30 års produktgaranti från tillverkaren på MATAKI:s villkor");
+    // Vidar 2026-12-04: MATAKI-produktgarantin borttagen, "30 års" står inte längre på säljsidorna
+    expect(t.match(/30 års/g)?.length ?? 0, slug).toBe(0);
+    expect(t).not.toMatch(/produktgaranti|MATAKI/);
     // inget omdömesavsnitt i säljdelen (grindsvar 411, F3): bandet längst ned är sidans enda omdömesställe, och inga citat eller stjärnor (P1-1)
     expect(saljsidaFor(slug)!.sektioner.some((s) => s.id === "omdomen")).toBe(false);
     expect(t).not.toMatch(/Läs våra omdömen/);
   });
 
-  it.each(SLUGS)("%s: MATAKI-långformen står en gång och ordagrant, J1 högst en gång", (slug) => {
+  it.each(SLUGS)("%s: garantilydelsen står en gång och ordagrant, J1 högst en gång", (slug) => {
     const t = allText(slug);
     expect(t.split(SALJSIDA_GARANTI).length - 1).toBe(1);
     expect(SALJSIDA_GARANTI).toBe(
-      "Vi lämnar 10 års utförandegaranti på det arbete vi utför. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+      "Vi lämnar 10 års utförandegaranti på det arbete vi utför.",
     );
     const j1 = (t.match(/kompletta takbyten på Blidö/g) ?? []).length;
     expect(j1, slug).toBe(slug === "norrtalje" ? 0 : 1);

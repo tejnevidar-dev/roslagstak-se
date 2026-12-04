@@ -28,7 +28,7 @@ export const processFaqs = [
   {
     question: "Vad ingår i slutgenomgången?",
     answer:
-      "När taket är klart går vi igenom det tillsammans med dig, och du kan ställa frågor om arbetet och om skötseln av taket. Vi lämnar 10 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI (Haloten PRO eller Haloten STEEL), med 30 års produktgaranti från tillverkaren på MATAKI:s villkor. Önskar du ett annat underlagstak står garantin för det i offerten.",
+      "När taket är klart går vi igenom det tillsammans med dig, och du kan ställa frågor om arbetet och om skötseln av taket. Vi lämnar 10 års garanti på utförandet.",
   },
   {
     question: "Vad händer om det regnar under arbetet?",
