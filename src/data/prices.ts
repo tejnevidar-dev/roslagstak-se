@@ -117,7 +117,8 @@ export const withRotForbehall = (text: string): string =>
 
 /** Räkneexempel för ett standardtak, i stil med Swedala. Vidar 2026-12-04: "för räkneexemplet så ska vi köra på 1350kr kvm
  * och då ingår 1st halv inklädning. Sen allt annat, ny papp, läkt, vindskivor, plåtdetaljer, pannor, och avvattning.
- * Räkneexemplet avser ett standard sadeltak med mellan 14-30 graders lutning". 1 350 kr/m² är efter ROT och inkl. moms,
+ * Räkneexemplet avser ett standard sadeltak med mellan 14-30 graders lutning". Samma dag: "strax under 200 istället. Typ 198700kr" (efter ROT inkl. moms).
+ * 1 325 kr/m² × 150 = 198 750 kr, närmast 198 700 med helt kr/m². Efter ROT och inkl. moms,
  * som alla priser på /priser (Vidars normalspann 1 300–1 500). Inget pris före ROT visas: det är inte belagt.
  * Publiceras inte utan Vidars ja ("Publicera inte nya prisexempel utan mitt godkännande"). */
 export const PRISEXEMPEL_150 = {
@@ -135,8 +136,8 @@ export const PRISEXEMPEL_150 = {
     { etikett: "Ingår inte", text: "Byte av skadad råspont, taksäkerhet och takfönster" },
   ],
   yta: "150 m²",
-  perM2: "1 350 kr/m²",
-  summa: { text: "Att betala efter ROT", belopp: "202 500 kr" },
+  perM2: "1 325 kr/m²",
+  summa: { text: "Att betala efter ROT", belopp: "198 750 kr" },
   forbehall:
     "Exempelpris december 2026, efter ROT-avdrag och inkl. moms. " +
     ROT_FORBEHALL +

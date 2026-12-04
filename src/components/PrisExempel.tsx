@@ -2,7 +2,7 @@ import { PRISEXEMPEL_150 as E } from "@/data/prices";
 
 /* Räkneexempel för ett standardtak (Vidar 2026-12-04, i stil med Swedala). Till vänster vad exemplet gäller, till höger
    uträkningen som ett kvitto: yta, pris per m² och summan. Förbehållet står direkt under, med moms (som Swedala
-   saknar). Vidar 2026-12-04: 1 350 kr/m² efter ROT; inget pris före ROT, det är inte belagt. Texten står i prices.ts och förrenderas från samma data. Lokalt: publiceras först efter Vidars ja. */
+   saknar). Vidar 2026-12-04: 1 325 kr/m² efter ROT (198 750 kr); inget pris före ROT, det är inte belagt. Texten står i prices.ts och förrenderas från samma data. Lokalt: publiceras först efter Vidars ja. */
 const PrisExempel = ({ className = "" }: { className?: string }) => (
   <section id={E.id} className={`max-w-5xl scroll-mt-28 ${className}`} aria-labelledby="prisexempel-heading">
     <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-accent">{E.etikett}</p>

@@ -1,5 +1,5 @@
 /**
- * Räkneexemplet på /priser (Vidar 2026-12-04): standard sadeltak 150 m², betongpannor, 1 350 kr/m² efter ROT inkl. moms.
+ * Räkneexemplet på /priser (Vidar 2026-12-04): standard sadeltak 150 m², betongpannor, 1 325 kr/m² efter ROT inkl. moms.
  * Siffrorna går ihop, inga interna uppgifter visas, och den statiska HTML:en bär samma text i samma ordning som sidan.
  */
 import { describe, expect, it } from "vitest";
@@ -10,10 +10,11 @@ import { prerenderContent } from "../../scripts/prerender-content";
 const tal = (s: string) => Number(s.replace(/[^\d]/g, ""));
 
 describe("räkneexemplet 150 m² betongpannor", () => {
-  it("150 m² × 1 350 kr/m² = 202 500 kr", () => {
+  it("150 m² × 1 325 kr/m² = 198 750 kr, strax under 200 000", () => {
     expect(tal(E.yta)).toBe(150);
-    expect(tal(E.perM2)).toBe(1350);
-    expect(tal(E.summa.belopp)).toBe(150 * 1350);
+    expect(tal(E.perM2)).toBe(1325);
+    expect(tal(E.summa.belopp)).toBe(150 * 1325);
+    expect(tal(E.summa.belopp)).toBeLessThan(200000);
   });
 
   it("Vidars villkor: 14–30 graders lutning, halv inklädnad, papp, läkt, vindskivor, plåt, pannor och avvattning", () => {
