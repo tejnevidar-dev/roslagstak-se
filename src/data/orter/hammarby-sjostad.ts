@@ -8,7 +8,7 @@ const ort: LocationHeavy = {
   "extraContent": "Vi går igenom förutsättningarna i Hammarby Sjöstad — hur tomterna ser ut, hur ställning och kranbil kan placeras och vilket material som passar huset. Därför kan vi lämna ett konkret pris direkt efter takkontrollen i stället för ett brett prisintervall. Ska flera hus i samma kvarter byta tak samordnar vi gärna projekten — ställning och etablering blir billigare för alla. Ring 070-154 36 39 eller boka online, så gör vi en kostnadsfri takkontroll i Hammarby Sjöstad.",
   "uniqueFAQ": {
     "question": "Vad kostar det att byta tak i Hammarby Sjöstad?",
-    "answer": "Priset för ett takbyte i Hammarby Sjöstad beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 200 kr/m² (betongpannor, TP20-plåt) och ca 2 000 kr/m² (dubbelfalsat plåttak)."
+    "answer": "Priset för ett takbyte i Hammarby Sjöstad beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak)."
   }
 };
 

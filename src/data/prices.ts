@@ -3,20 +3,29 @@
  * scripts/prerender-content.ts (statisk HTML), så att de aldrig kan glida isär.
  */
 
+/* Vidars prislista 2026-12-04 (efter ROT, inkl. moms): betongpannor 1 300, lertegelpannor 1 500, TP20 plåt 1 400,
+   tegelprofilerad plåt 1 500, pannplåt 1 500, bandtäckning/falsad plåt 2 000, papptak 700 kr/m². Pannplåt och tegelprofilerad
+   plåt är samma sak på sajten (materials.ts) och har samma pris, därför en rad. "Från"/"ca" som juristen godkänt 2026-10-04. */
 export const priceData = [
-  {
-    category: "Plåttak",
-    items: [
-      { anchor: "plattak", name: "TP20 plåttak", priceRange: "Från 1 200 kr/m² (efter ROT, inkl. moms)", description: "Lätt profilplåt som skruvas i läkten." },
-      { name: "Pannplåttak", priceRange: "Från 1 300 kr/m² (efter ROT, inkl. moms)", description: "Plåtprofil som imiterar pannor. Lägre vikt än betongpannor." },
-      { name: "Dubbelfalsat plåttak", priceRange: "Ca 2 000 kr/m² (efter ROT, inkl. moms)", description: "Släta band utan synliga skruvar." },
-    ],
-  },
   {
     category: "Panntak",
     items: [
-      { anchor: "betongpannor", name: "Betongpannetak", priceRange: "Från 1 200 kr/m² (efter ROT, inkl. moms)", description: "Pannat tak, flera kulörer." },
-      { anchor: "tegeltak", name: "Lertegeltak", priceRange: "Från 1 300 kr/m² (efter ROT, inkl. moms)", description: "Bränd lera som åldras med patina." },
+      { anchor: "betongpannor", name: "Betongpannetak", priceRange: "Från 1 300 kr/m² (efter ROT, inkl. moms)", description: "Pannat tak, flera kulörer." },
+      { anchor: "tegeltak", name: "Lertegeltak", priceRange: "Från 1 500 kr/m² (efter ROT, inkl. moms)", description: "Bränd lera som åldras med patina." },
+    ],
+  },
+  {
+    category: "Plåttak",
+    items: [
+      { anchor: "plattak", name: "TP20 plåttak", priceRange: "Från 1 400 kr/m² (efter ROT, inkl. moms)", description: "Lätt profilplåt som skruvas i läkten." },
+      { name: "Pannplåttak", priceRange: "Från 1 500 kr/m² (efter ROT, inkl. moms)", description: "Tegelprofilerad plåt som imiterar pannor. Lägre vikt än betongpannor." },
+      { name: "Dubbelfalsat plåttak", priceRange: "Ca 2 000 kr/m² (efter ROT, inkl. moms)", description: "Bandtäckning: släta band utan synliga skruvar." },
+    ],
+  },
+  {
+    category: "Papptak",
+    items: [
+      { anchor: "papptak", name: "Papptak", priceRange: "Ca 700 kr/m² (efter ROT, inkl. moms)", description: "Papptak med underlag och underlagspapp." },
     ],
   },
   {
@@ -41,7 +50,7 @@ export const priceData = [
 export const priceFaqs = [
   {
     question: "Vad kostar ett takbyte i Roslagen?",
-    answer: "Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor och TP20-plåt från 1 200 kr/m², lertegel och pannplåt från 1 300 kr/m², dubbelfalsat plåttak ca 2 000 kr/m². Exakt pris beror på takets storlek, lutning, material och skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.",
+    answer: "Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak ca 2 000 kr/m² och papptak ca 700 kr/m². Exakt pris beror på takets storlek, lutning, material och skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.",
   },
   {
     question: "Ingår material i priset?",
@@ -67,14 +76,11 @@ export const PRICE_HERO_TEXT =
 /** Ställningsmeningen, ordagrant som på /priser. Används också på material- och tjänstesidornas prisavsnitt. */
 export const STALLNING_MENING = "Byggställning ingår. Tillägg kan tillkomma vid komplex ställning, och det framgår i offerten.";
 
-/** Papptak finns inte i prislistan på /priser. Riktpriset är CRM:s standardpris (900 kr/m² efter ROT, inkl. moms) och visas bara på materialsidan. */
-export const PAPPTAK_RIKTPRIS = {
-  name: "Papptak",
-  priceRange: "Ca 900 kr/m² (efter ROT, inkl. moms)",
-  description: "Papptak med underlag och underlagspapp.",
-};
+/** Papptak står i prislistan på /priser sedan Vidars prislista 2026-12-04 (ca 700 kr/m², tidigare CRM:s 900 och bara på materialsidan).
+ *  Exporten finns kvar för materialsidan och kontrollerna. */
+export const PAPPTAK_RIKTPRIS = priceData.find((c) => c.category === "Papptak")!.items[0];
 
-const alla = [...priceData.flatMap((c) => c.items), PAPPTAK_RIKTPRIS];
+const alla = priceData.flatMap((c) => c.items);
 
 /** Prisposten med det namnet i prislistan. Kastar om den saknas, så att en omdöpt post aldrig tyst tappar sitt belopp. */
 export const prisPost = (name: string): { name: string; priceRange: string; description: string } => {
@@ -83,10 +89,10 @@ export const prisPost = (name: string): { name: string; priceRange: string; desc
   return post;
 };
 
-/** Beloppet med inledande versal och utan märkningen, t.ex. "Från 1 200 kr/m²". */
+/** Beloppet med inledande versal och utan märkningen, t.ex. "Från 1 300 kr/m²". */
 export const belopp = (name: string): string => prisPost(name).priceRange.replace(/\s*\(efter ROT, inkl\. moms\)/, "");
 
-/** Beloppet för löpande text, t.ex. "från 1 200 kr/m²" eller "ca 2 000 kr/m²". */
+/** Beloppet för löpande text, t.ex. "från 1 300 kr/m²" eller "ca 2 000 kr/m²". */
 export const beloppLopande = (name: string): string => {
   const b = belopp(name);
   return b.charAt(0).toLowerCase() + b.slice(1);
@@ -118,7 +124,7 @@ export const withRotForbehall = (text: string): string =>
 /** Räkneexempel för ett standardtak, i stil med Swedala. Vidar 2026-12-04: "för räkneexemplet så ska vi köra på 1350kr kvm
  * och då ingår 1st halv inklädning. Sen allt annat, ny papp, läkt, vindskivor, plåtdetaljer, pannor, och avvattning.
  * Räkneexemplet avser ett standard sadeltak med mellan 14-30 graders lutning". Samma dag: "strax under 200 istället. Typ 198700kr" (efter ROT inkl. moms).
- * 1 325 kr/m² × 150 = 198 750 kr, närmast 198 700 med helt kr/m². Efter ROT och inkl. moms,
+ * Visas som 198 700 kr utan pris per m² (Vidar: "yes" till att ta bort raden, 198 700 / 150 går inte jämnt ut). Efter ROT och inkl. moms,
  * som alla priser på /priser (Vidars normalspann 1 300–1 500). Inget pris före ROT visas: det är inte belagt.
  * Publiceras inte utan Vidars ja ("Publicera inte nya prisexempel utan mitt godkännande"). */
 export const PRISEXEMPEL_150 = {
@@ -136,8 +142,7 @@ export const PRISEXEMPEL_150 = {
     { etikett: "Ingår inte", text: "Byte av skadad råspont, taksäkerhet och takfönster" },
   ],
   yta: "150 m²",
-  perM2: "1 325 kr/m²",
-  summa: { text: "Att betala efter ROT", belopp: "198 750 kr" },
+  summa: { text: "Att betala efter ROT", belopp: "198 700 kr" },
   forbehall:
     "Exempelpris december 2026, efter ROT-avdrag och inkl. moms. " +
     ROT_FORBEHALL +

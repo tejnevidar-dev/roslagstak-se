@@ -25,7 +25,7 @@ const ort: LocationHeavy = {
   },
   "uniqueFAQ": {
     "question": "Vad kostar det att byta tak i Hemmesta?",
-    "answer": "Priset för ett takbyte i Hemmesta beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 200 kr/m² (betongpannor, TP20-plåt) och ca 2 000 kr/m² (dubbelfalsat plåttak)."
+    "answer": "Priset för ett takbyte i Hemmesta beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak)."
   },
   "factBox": [
     {

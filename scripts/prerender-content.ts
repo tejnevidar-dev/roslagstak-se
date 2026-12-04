@@ -648,7 +648,6 @@ const staticPages: Record<string, PrerenderPage> = {
       PRISEXEMPEL_150.ingress,
       ...PRISEXEMPEL_150.forutsattningar.map((f) => `${f.etikett}: ${f.text}`),
       `Takyta: ${PRISEXEMPEL_150.yta}`,
-      `Pris per m², efter ROT och inkl. moms: ${PRISEXEMPEL_150.perM2}`,
       `${PRISEXEMPEL_150.summa.text}*: ${PRISEXEMPEL_150.summa.belopp} inkl. moms`,
       `* ${PRISEXEMPEL_150.forbehall}`,
       // Vad ingår i tre lägen (förtroendeuppdraget 2026-12-03), samma data som startsidan

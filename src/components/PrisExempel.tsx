@@ -1,8 +1,8 @@
 import { PRISEXEMPEL_150 as E } from "@/data/prices";
 
 /* Räkneexempel för ett standardtak (Vidar 2026-12-04, i stil med Swedala). Till vänster vad exemplet gäller, till höger
-   uträkningen som ett kvitto: yta, pris per m² och summan. Förbehållet står direkt under, med moms (som Swedala
-   saknar). Vidar 2026-12-04: 1 325 kr/m² efter ROT (198 750 kr); inget pris före ROT, det är inte belagt. Texten står i prices.ts och förrenderas från samma data. Lokalt: publiceras först efter Vidars ja. */
+   uträkningen som ett kvitto: yta och summan. Förbehållet står direkt under, med moms (som Swedala
+   saknar). Vidar 2026-12-04: 198 700 kr efter ROT, utan pris per m² (går inte jämnt ut); inget pris före ROT, det är inte belagt. Texten står i prices.ts och förrenderas från samma data. Lokalt: publiceras först efter Vidars ja. */
 const PrisExempel = ({ className = "" }: { className?: string }) => (
   <section id={E.id} className={`max-w-5xl scroll-mt-28 ${className}`} aria-labelledby="prisexempel-heading">
     <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-accent">{E.etikett}</p>
@@ -24,7 +24,6 @@ const PrisExempel = ({ className = "" }: { className?: string }) => (
       <div className="self-start border-t-2 border-accent bg-secondary px-6 pb-6 pt-2">
         {[
           { text: "Takyta", belopp: E.yta },
-          { text: "Pris per m², efter ROT och inkl. moms", belopp: E.perM2 },
         ].map((r) => (
           <div key={r.text} className="flex items-baseline justify-between gap-6 border-b border-border py-3">
             <span className="text-[0.9375rem] text-foreground/85">{r.text}</span>

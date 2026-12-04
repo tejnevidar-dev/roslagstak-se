@@ -61,7 +61,7 @@ export const SERVICE_EXTRAS: Record<string, PageExtras> = {
       {
         question: "Vad kostar en takomläggning?",
         answer: withRotForbehall(
-          `Riktpris, efter ROT-avdrag och inkl. moms: TP20-plåt och betongpannor ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat ${beloppLopande("Dubbelfalsat plåttak")}. Fast pris efter kostnadsfri takkontroll.`,
+          `Riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}, TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat ${beloppLopande("Dubbelfalsat plåttak")}. Fast pris efter kostnadsfri takkontroll.`,
         ),
       },
       {

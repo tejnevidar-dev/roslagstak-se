@@ -24,7 +24,7 @@ describe("guidernas korta svar", () => {
   it("betongpannor-eller-lertegel: priserna ur prices.ts och R2 ordagrant, en gång, i samma stycke", () => {
     const k = post("betongpannor-eller-lertegel").content[0];
     expect(k).toContain(`betongpannor ${beloppLopande("Betongpannetak")}, lertegel ${beloppLopande("Lertegeltak")}.`);
-    expect(k).toContain("betongpannor från 1 200 kr/m², lertegel från 1 300 kr/m².");
+    expect(k).toContain("betongpannor från 1 300 kr/m², lertegel från 1 500 kr/m².");
     expect(k.split(ROT_FORBEHALL).length - 1).toBe(1);
   });
 
@@ -41,7 +41,7 @@ describe("guidernas korta svar", () => {
 
   it("kostnad-takbyte-2026: hela R2 i första stycket (grind 398), och 'Priset förutsätter fullt ROT-avdrag.' är borta därifrån", () => {
     const f = post("kostnad-takbyte-2026").content[0];
-    expect(f.startsWith("Det korta svaret: från 1 200 kr per kvadratmeter efter ROT-avdrag, inkl. moms, för betongpannor och TP20-plåt. ")).toBe(true);
+    expect(f.startsWith("Det korta svaret: från 1 300 kr per kvadratmeter efter ROT-avdrag, inkl. moms, för betongpannor. ")).toBe(true);
     expect(f.split(ROT_FORBEHALL).length - 1).toBe(1);
     expect(f).not.toContain("Priset förutsätter fullt ROT-avdrag.");
     expect(f).toContain(" Det längre svaret: ");

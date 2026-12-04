@@ -12,7 +12,7 @@ export const RIKTPRIS_ANKARE = "riktpris";
 /** Verktygets plats: /priser#riktpris. */
 export const RIKTPRIS_SIDA = `/priser#${RIKTPRIS_ANKARE}`;
 
-/** Orden i priceRange ("Från 1 200 kr/m² (efter ROT, inkl. moms)") delat i ord, belopp och enhet. */
+/** Orden i priceRange ("Från 1 300 kr/m² (efter ROT, inkl. moms)") delat i ord, belopp och enhet. */
 export const prisDelar = (post: string): { ord: string; belopp: string; enhet: string } => {
   const m = prisPost(post).priceRange.match(/^(Från ca|Från|Ca) ([\d ]+) (kr\/m²|kr\/löpmeter|kr) \(efter ROT, inkl\. moms\)$/);
   if (!m) throw new Error(`Prisposten "${post}" har ett oväntat format: ${prisPost(post).priceRange}`);

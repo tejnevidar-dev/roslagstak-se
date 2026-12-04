@@ -2154,7 +2154,7 @@ export const comboOverrides: Record<string, ComboOverride> = {
     description:
       "Takomläggning i Stockholm: småstugorna i Tallkrogen och Svedmyra, villorna i Stureby och Hässelby villastad. Kostnadsfri takkontroll utan förpliktelser.",
     content: [
-      `**Kort svar.** Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor och TP20-plåt ${beloppLopande("Betongpannetak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. ${ROT_FORBEHALL}`,
+      `**Kort svar.** Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}, TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. ${ROT_FORBEHALL}`,
       "Många av Stockholms småhus byggdes av dem som skulle bo i dem, efter ritningar som staden tog fram. Det gäller stugorna i Tallkrogen och Svedmyra lika mycket som de första villorna i Stureby. Här går vi igenom vad en takomläggning innebär, och vad som är bra att veta om husen i några av stadens villaområden.",
       "## Stureby och Svedmyra",
       "Stureby kallades först Ersta villastad och fick sitt nuvarande namn 1925. Längs Tussmötevägen, som anlades 1918, restes de första villorna enligt Wikipedia som självbyggen, av hantverkare för sig själva och sina familjer. En busslinje till Södermalm från 1923 satte fart på byggandet, och den första stadsplanen, från 1929, omfattade 36 kvarter för villor med trädgård. Villorna är från 1910-talet fram till i dag, de flesta från 1920- till 1960-talen. Radhusen från början av 1950-talet är blåmärkta av Stadsmuseet i Stockholm.",

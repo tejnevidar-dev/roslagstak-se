@@ -237,7 +237,7 @@ const rotStycke = (namn: string, prep: string): string =>
 
 /** Riktpriserna med hängrännorna i samma stycke, och ROT-förbehållet (R2) direkt efter. Beloppen kommer ur prices.ts. */
 const prisStycke = (): string =>
-  `Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor och TP20-plåt ${beloppLopande("Betongpannetak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. Hängrännor med stuprör, komplett: ${beloppLopande("Takavvattning (hängrännor)")}. ${ROT_FORBEHALL}`;
+  `Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}, TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. Hängrännor med stuprör, komplett: ${beloppLopande("Takavvattning (hängrännor)")}. ${ROT_FORBEHALL}`;
 
 const jobbSektion = (o: OrtUppgifter): SaljSektion =>
   o.jobb === "norrtalje"

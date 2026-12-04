@@ -154,7 +154,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
 export const serviceDetails: Record<string, { longDesc: string; benefits: string[]; process: string[]; priceRange?: string }> = {
   takomlaggning: {
     longDesc: "En takomläggning innebär att hela det befintliga takmaterialet rivs och ersätts med nytt. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen. Allt arbete utförs enligt AMA. Vi lämnar 20 års garanti på utförandet.",
-    priceRange: `Riktpris, efter ROT-avdrag och inkl. moms: TP20-plåt och betongpannor ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat ${beloppLopande("Dubbelfalsat plåttak")}. Exakt pris beror på takets storlek, material och underlag.`,
+    priceRange: `Riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}, TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat ${beloppLopande("Dubbelfalsat plåttak")}. Exakt pris beror på takets storlek, material och underlag.`,
     benefits: [
       "Rivning av befintligt yttertak",
       "Nytt underlagspapp, fotplåtar och underbeslag runt genomföringar",
@@ -603,7 +603,7 @@ export const serviceStaticPage = (slug: string, services: ServiceListItem[]) => 
  */
 export const SERVICE_KORT_SVAR: Record<string, string> = {
   takavvattning: `**Kort svar.** Hängrännor med stuprör, komplett: ${beloppLopande("Takavvattning (hängrännor)")}, efter ROT-avdrag och inkl. moms, beroende på husets storlek och våningar. ${ROT_FORBEHALL} Du får ett fast pris i offerten efter en kostnadsfri takkontroll.`,
-  takomlaggning: `**Kort svar.** En takomläggning innebär att det gamla ytmaterialet rivs, att underlag och läkt byts och att taket läggs på nytt. Det är i stort sett samma arbete som ett takbyte. Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor och TP20-plåt ${beloppLopande("Betongpannetak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. ${ROT_FORBEHALL}`,
+  takomlaggning: `**Kort svar.** En takomläggning innebär att det gamla ytmaterialet rivs, att underlag och läkt byts och att taket läggs på nytt. Det är i stort sett samma arbete som ett takbyte. Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}, TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. ${ROT_FORBEHALL}`,
 };
 
 /** Brödsmula, Service och HowTo för en tjänstesida. Samma noder i React och i den statiska HTML:en. */

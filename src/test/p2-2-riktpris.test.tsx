@@ -44,8 +44,8 @@ describe("riktpris.ts: orden och beloppen kommer ur prices.ts", () => {
       expect(rad, m.slug).not.toContain("Priset förutsätter fullt ROT-avdrag.");
     }
     expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "dubbelfalsat")!)).toContain("ca 2 000 kr/m²");
-    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "papptak")!)).toContain("ca 900 kr/m²");
-    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "betongpannor")!)).toContain("från 1 200 kr/m²");
+    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "papptak")!)).toContain("ca 700 kr/m²");
+    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "betongpannor")!)).toContain("från 1 300 kr/m²");
   });
   it("R2 (ROT-förbehållet) står exakt en gång i resultatrutan: i verktyget och i den statiska raden", () => {
     for (const m of RIKTPRIS_MATERIAL) {
@@ -144,7 +144,7 @@ describe("verktyget (React)", () => {
     fireEvent.click(screen.getByLabelText("dubbelfalsad plåt (bandtäckning)"));
     const status = screen.getByRole("status").textContent!;
     expect(status).toContain("Riktpris för dubbelfalsad plåt (bandtäckning): ca 2 000 kr/m²");
-    expect(status).not.toContain("1 200");
+    expect(status).not.toContain("1 300");
     expect(belopp(status.replace(RIKTPRIS_FRISKRIVNING, "")).length).toBe(1);
   });
   it("tillval: en rad per valt tillval med egen enhet, ingen rad förrän något väljs, aldrig en summa, och meningen under tillvalen står alltid", () => {
