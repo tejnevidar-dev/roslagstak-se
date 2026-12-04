@@ -54,6 +54,7 @@ import imgPannor from "@/assets/roof-build-06-pannor.jpg";
 import imgDronePoster from "@/assets/hero-drone-poster.jpg";
 import imgSingoLakeview from "@/assets/project-singo-lakeview.webp";
 import imgLertegel from "@/assets/roof-type-lertegel.jpg";
+import { sistaRadSpann } from "@/lib/sista-rad";
 
 /**
  * Hero-foto per tjänst. Ursprunget för roof-build-serien och roof-type-lertegel är obekräftat (väntar på Vidar, 10t):
@@ -339,7 +340,7 @@ const ServiceDetail = () => {
                         id={`steg-${i + 1}`}
                         className="flex items-start gap-4 border-b border-border py-3.5"
                       >
-                        <span className="display mt-0.5 min-w-[2ch] text-[0.9375rem] tabular-nums text-navy">
+                        <span className="display mt-0.5 min-w-[3ch] shrink-0 text-[0.9375rem] tabular-nums text-navy">
                           {String(i + 1).padStart(2, "0")}.
                         </span>
                         <span className="text-[1rem] leading-[1.6] text-foreground">{step}</span>
@@ -447,8 +448,8 @@ const ServiceDetail = () => {
 
               {/* Ingen numrering: det här är en mängd, inte en ordningsföljd. */}
               <ul className="mt-12 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
-                {details.benefits.map((b) => (
-                  <li key={b} className="border-b border-border py-5 text-[1rem] leading-[1.6] text-foreground">
+                {details.benefits.map((b, i) => (
+                  <li key={b} className={`border-b border-border py-5 text-[1rem] leading-[1.6] text-foreground ${sistaRadSpann(details.benefits.length, i)}`}>
                     {b}
                   </li>
                 ))}

@@ -65,7 +65,7 @@ const BookingPage = () => (
                 </li>
               ))}
             </ul>
-            <Link to="/takkontroll" className="mt-8 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+            <Link to="/takkontroll" className="mt-6 inline-flex items-center gap-1 py-2 text-sm font-semibold text-primary hover:underline">
               Läs mer om takkontrollen <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>

@@ -42,7 +42,7 @@ const Footer = () => {
     <ContentOverrides />
     <footer className="bg-ink text-primary-foreground" role="contentinfo">
       <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 border-b border-primary-foreground/15 pb-12 md:grid-cols-2 lg:grid-cols-[5fr_3fr_2fr_2fr] lg:gap-x-10">
+        <div className="grid gap-12 border-b border-primary-foreground/15 pb-12 md:grid-cols-2 lg:grid-cols-[4fr_3fr_3fr_3fr] lg:gap-x-10">
           <div>
             <img
               src={logoWhite}

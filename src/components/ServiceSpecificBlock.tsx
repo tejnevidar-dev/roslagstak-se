@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import type { SpecificBlock } from "@/data/service-blocks";
 import { SIGNALS_COLUMNS } from "@/data/service-page";
+import { sistaRadSpann } from "@/lib/sista-rad";
 
 /* Redesign "Trappan" (2026-12): samma text och ordning som förut, bara layouten är ny.
    Ljus botten med en tunn linje mot sektionen ovanför, kraftig linje över tabeller och listor,
@@ -148,8 +149,8 @@ const ServiceSpecificBlock = ({ block }: { block: SpecificBlock }) => {
           <BlockHead heading={block.heading} intro={block.intro} />
 
           <ol className="mt-12 grid border-t-2 border-foreground md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
-            {block.steps.map((s) => (
-              <li key={s.code} className="flex flex-col gap-3 border-b border-border py-6">
+            {block.steps.map((s, i) => (
+              <li key={s.code} className={`flex flex-col gap-3 border-b border-border py-6 ${sistaRadSpann(block.steps.length, i, "md")}`}>
                 <span className="display text-[0.9375rem] tabular-nums text-navy">{s.code}</span>
                 <h3 className="text-[1.125rem] text-foreground">{s.title}</h3>
                 <p className="text-[0.9375rem] leading-[1.7] text-muted-foreground">{s.text}</p>
