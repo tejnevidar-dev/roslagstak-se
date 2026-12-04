@@ -3,7 +3,9 @@ import { FREE_CONSULT } from "@/data/offert-text";
 import SectionHeading from "@/components/SectionHeading";
 
 /* Redesign "Trappan" (2026-12): ljust band i stället för helblått (högst två marinblå band per sida: tjänsteområdet och
-   sidfoten). De tre vägarna är alternativ, ingen följd, så numreringen visas inte. Samma text och ordning som förut. */
+   sidfoten). De tre vägarna är alternativ, ingen följd, så numreringen visas inte. Samma text och ordning som förut.
+   Vidar 2026-12-04: knapparna har samma bredd så kanterna linjerar, och blå kontur (trygghetens färg). Bara ringknappen
+   till vänster är helblå, så den förblir sidans huvudval. */
 const FreeConsultation = () => {
   return (
     <section id="radgivning" className="border-b border-border bg-secondary py-20 md:py-28" aria-labelledby="consultation-heading">
@@ -33,7 +35,7 @@ const FreeConsultation = () => {
                   </div>
                   <a
                     href={item.href}
-                    className="inline-flex min-h-12 shrink-0 items-center gap-2 self-start border-2 border-foreground px-5 text-[0.9375rem] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent sm:self-auto"
+                    className="inline-flex min-h-12 w-full shrink-0 items-center justify-between gap-3 self-start border-2 border-accent px-5 text-[0.9375rem] font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground sm:w-60 sm:self-auto"
                   >
                     {item.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
