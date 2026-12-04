@@ -32,7 +32,7 @@ export interface SnabbkontrollRad {
 }
 
 export const HOME_SNABBKONTROLL = {
-  heading: "Snabbkontroll: vad ser du på ditt tak?",
+  heading: "Vad ser du på ditt tak?", // Vidar 2026-12-04: "Snabbkontroll" bort ur rubriken
   intro: "Välj det som stämmer bäst. Du får typiska tecken, när det är akut och vad som brukar göras.",
   valLabel: "Välj vad du ser",
   rubriker: { tecken: "Typiska tecken", akut: "När är det akut?", atgarder: "Vanliga åtgärder" },
