@@ -44,7 +44,7 @@ describe("riktpris.ts: orden och beloppen kommer ur prices.ts", () => {
       expect(rad, m.slug).not.toContain("Priset förutsätter fullt ROT-avdrag.");
     }
     expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "dubbelfalsat")!)).toContain("ca 2 000 kr/m²");
-    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "papptak")!)).toContain("ca 700 kr/m²");
+    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "papptak")!)).toContain("ca 800 kr/m²");
     expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "betongpannor")!)).toContain("från 1 300 kr/m²");
   });
   it("R2 (ROT-förbehållet) står exakt en gång i resultatrutan: i verktyget och i den statiska raden", () => {

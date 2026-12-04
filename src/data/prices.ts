@@ -4,7 +4,7 @@
  */
 
 /* Vidars prislista 2026-12-04 (efter ROT, inkl. moms): betongpannor 1 300, lertegelpannor 1 500, TP20 plåt 1 400,
-   tegelprofilerad plåt 1 500, pannplåt 1 500, bandtäckning/falsad plåt 2 000, papptak 700 kr/m². Pannplåt och tegelprofilerad
+   tegelprofilerad plåt 1 500, pannplåt 1 500, bandtäckning/falsad plåt 2 000, papptak 700 kr/m² (Vidar samma kväll: "ändra till 800 på hemsidan"). Pannplåt och tegelprofilerad
    plåt är samma sak på sajten (materials.ts) och har samma pris, därför en rad. "Från"/"ca" som juristen godkänt 2026-10-04. */
 export const priceData = [
   {
@@ -25,7 +25,7 @@ export const priceData = [
   {
     category: "Papptak",
     items: [
-      { anchor: "papptak", name: "Papptak", priceRange: "Ca 700 kr/m² (efter ROT, inkl. moms)", description: "Papptak med underlag och underlagspapp." },
+      { anchor: "papptak", name: "Papptak", priceRange: "Ca 800 kr/m² (efter ROT, inkl. moms)", description: "Papptak med underlag och underlagspapp." },
     ],
   },
   {
@@ -50,7 +50,7 @@ export const priceData = [
 export const priceFaqs = [
   {
     question: "Vad kostar ett takbyte i Roslagen?",
-    answer: "Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak ca 2 000 kr/m² och papptak ca 700 kr/m². Exakt pris beror på takets storlek, lutning, material och skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.",
+    answer: "Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak ca 2 000 kr/m² och papptak ca 800 kr/m². Exakt pris beror på takets storlek, lutning, material och skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.",
   },
   {
     question: "Ingår material i priset?",
@@ -76,7 +76,7 @@ export const PRICE_HERO_TEXT =
 /** Ställningsmeningen, ordagrant som på /priser. Används också på material- och tjänstesidornas prisavsnitt. */
 export const STALLNING_MENING = "Byggställning ingår. Tillägg kan tillkomma vid komplex ställning, och det framgår i offerten.";
 
-/** Papptak står i prislistan på /priser sedan Vidars prislista 2026-12-04 (ca 700 kr/m², tidigare CRM:s 900 och bara på materialsidan).
+/** Papptak står i prislistan på /priser sedan Vidars prislista 2026-12-04 (ca 800 kr/m² enligt Vidar 2026-12-04, tidigare CRM:s 900 och bara på materialsidan).
  *  Exporten finns kvar för materialsidan och kontrollerna. */
 export const PAPPTAK_RIKTPRIS = priceData.find((c) => c.category === "Papptak")!.items[0];
 
