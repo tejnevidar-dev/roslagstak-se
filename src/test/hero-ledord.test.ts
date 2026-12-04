@@ -11,6 +11,8 @@ describe("heron: våra ledord", () => {
     expect(HOME_HERO.ledordRubrik).toBe("Våra ledord");
     expect(HOME_HERO.ledord.length).toBeGreaterThanOrEqual(3);
     expect(HOME_HERO.ledord.length).toBeLessThanOrEqual(4);
+    // Vidars ord 2026-12-04, i hans ordning
+    expect(HOME_HERO.ledord.map((l) => l.ord)).toEqual(["Ansvar", "Kommunikation", "Kompetens", "Respekt"]);
     expect(hero).toContain("HOME_HERO.ledord.map");
   });
 
