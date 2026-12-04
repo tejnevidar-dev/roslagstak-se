@@ -40,7 +40,7 @@ describe("startsidans sektioner: statisk HTML = React", () => {
     {
       namn: "Hero",
       react: () => renderText(createElement(Hero)),
-      strangar: [HOME_HERO.text, "ROT-avdrag på tak", ...HOME_HERO.chips, `${homeHeroAreasText()} ${HOME_HERO.areasLink}`],
+      strangar: [HOME_HERO.text, HOME_HERO.ledordRubrik, ...HOME_HERO.ledord.flatMap((l) => [l.ord, l.text]), `${homeHeroAreasText()} ${HOME_HERO.areasLink}`],
     },
     {
       namn: "Services",
@@ -75,7 +75,7 @@ describe("startsidans sektioner: statisk HTML = React", () => {
 
   it("sektionerna ligger i samma ordning som på sidan: hero, referensjobb, tjänster", () => {
     const pos = (t: string) => staticParas.indexOf(norm(t));
-    const ordning = [HOME_HERO.text, HOME_HERO.chips[0], HOME_REFERENS.heading, HOME_SERVICES_INTRO.heading].map(pos);
+    const ordning = [HOME_HERO.text, HOME_HERO.ledord[0].text, HOME_REFERENS.heading, HOME_SERVICES_INTRO.heading].map(pos);
     expect(ordning.every((p) => p >= 0)).toBe(true);
     expect([...ordning].sort((a, b) => a - b)).toEqual(ordning);
   });

@@ -105,7 +105,7 @@ describe("MATAKI-produktgarantin borttagen (Vidar 2026-12-04)", () => {
     expect(readFileSync("src/data/home-about.ts", "utf8")).not.toContain("GARANTI_RENOVERING_CHIP");
   });
   it("React-datan har ingen MATAKI-garanti kvar", () => {
-    expect(HOME_HERO.chips.join("\n")).not.toMatch(/MATAKI|produktgaranti/);
+    expect(JSON.stringify(HOME_HERO.ledord)).not.toMatch(/MATAKI|produktgaranti/);
     expect(homeFaqs.map((f) => f.answer).join("\n")).not.toContain(LANG);
     expect(serviceMeta.takomlaggning.specs).toContainEqual({ k: "Garanti", v: "20 års utförandegaranti" });
     expect(serviceBlocks.takomlaggning.factCards!.find((c) => c.label === "Garanti")!.text).toBe(GARANTI_RENOVERING);

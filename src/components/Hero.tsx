@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { HOME_HERO, homeHeroAreasText } from "@/data/home-sections";
 import { ArrowRight, Phone } from "lucide-react";
 import GoogleReviews from "@/components/GoogleReviews";
+import GarantiMarke from "@/components/GarantiMarke";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import heroDroneVideo from "@/assets/hero-drone.mp4";
@@ -97,7 +98,10 @@ const Hero = () => {
         {/* Bildtexten i hörnet borttagen på Vidars ord 2026-12-04. */}
       </figure>
 
-      <div className="mx-auto max-w-7xl px-6 pb-14 pt-28 md:pb-20 md:pt-36 lg:flex lg:min-h-[min(88svh,860px)] lg:items-center lg:pb-24 lg:pt-36">
+      <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-28 md:pb-20 md:pt-36 lg:flex lg:min-h-[min(88svh,860px)] lg:items-center lg:pb-24 lg:pt-36">
+        {/* Garantimärket i hörnet där filmen syns, som hos Swedala (Vidar 2026-12-04). Bara lg+: på mindre skärmar täcker texten
+            hela heron, och där står märket i garantisektionen. */}
+        <GarantiMarke className="absolute right-6 top-32 hidden h-[136px] w-[136px] drop-shadow-[0_6px_18px_rgba(0,0,0,0.35)] lg:block xl:h-[152px] xl:w-[152px]" />
         <div className="max-w-[40rem]">
           <h1 className="max-w-[16ch] font-display text-[clamp(2.25rem,1.2rem+3.6vw,4rem)] text-white">
             Takläggare i Storstockholm och Roslagen — takbyte & takrenovering
@@ -124,19 +128,19 @@ const Hero = () => {
           </div>
 
           <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] text-white">
-            <Link to="/rot-avdrag" className="underline decoration-1 underline-offset-4 hover:opacity-80">
-              ROT-avdrag på tak
-            </Link>
             <GoogleReviews variant="inline" className="font-normal text-white underline decoration-1 underline-offset-4 hover:!text-white hover:opacity-80" />
           </p>
 
+          {/* Våra ledord (Vidar 2026-12-04) i stället för faktalistan; ROT-länken bredvid omdömena är borttagen. */}
+          <p className="mt-9 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-white/80">{HOME_HERO.ledordRubrik}</p>
           <ul
-            className="mt-9 grid border-t border-white/25 text-[0.9375rem] leading-snug text-white sm:grid-cols-2 sm:gap-x-8"
-            aria-label="Fakta om RoslagsTak"
+            className="mt-3 grid border-t border-white/25 text-white sm:grid-cols-2 sm:gap-x-8"
+            aria-label={HOME_HERO.ledordRubrik}
           >
-            {HOME_HERO.chips.map((t) => (
-              <li key={t} className="border-b border-white/20 py-3 sm:last:odd:col-span-2">
-                {t}
+            {HOME_HERO.ledord.map((l) => (
+              <li key={l.ord} className="border-b border-white/20 py-3">
+                <span className="block text-[1rem] font-semibold">{l.ord}</span>{" "}
+                <span className="block text-[0.9375rem] leading-snug text-white/85">{l.text}</span>
               </li>
             ))}
           </ul>

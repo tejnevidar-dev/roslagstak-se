@@ -354,8 +354,8 @@ const homeServiceCards = [
   const slut = old[old.length - 1];
   const pre = buildBody([
     HOME_HERO.text,
-    "ROT-avdrag på tak",
-    ...HOME_HERO.chips,
+    HOME_HERO.ledordRubrik,
+    ...HOME_HERO.ledord.flatMap((l) => [l.ord, l.text]),
     `${homeHeroAreasText()} ${HOME_HERO.areasLink}`,
   ]);
   // Referensjobb (ReferenceCases.tsx): blocken i samma ordning som sidan; bilden hör till platsetiketten överst i varje kort

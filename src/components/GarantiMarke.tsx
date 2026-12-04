@@ -1,7 +1,8 @@
 import { useId } from "react";
 
 /* Garantimärket (Vidar 2026-12-04: "en liten garanti certifiering som db tak").
-   Säger bara det som är belagt: 20 års utförandegaranti från RoslagsTak (guarantee.ts, G1/G3 i tillåtna-listan).
+   Vidar 2026-12-04, kväll: märket säger bara "20 års garanti" (inte "utförandegaranti"); garantin är vår utförandegaranti
+   (guarantee.ts, G1/G3 i tillåtna-listan), som står utskriven i heron och garantisektionen. Står i heron som hos Swedala.
    Inget ord om certifiering, auktorisation eller tillverkargaranti: vi har ingen sådan. Garantibevis är pausat tills
    det nya bolaget finns, så märket hänvisar inte till något bevis. Rent SVG, ärver inga bilder. */
 const GarantiMarke = ({ className = "", size = 148 }: { className?: string; size?: number }) => {
@@ -9,7 +10,7 @@ const GarantiMarke = ({ className = "", size = 148 }: { className?: string; size
   return (
     <svg
       role="img"
-      aria-label="20 års utförandegaranti från RoslagsTak"
+      aria-label="20 års garanti från RoslagsTak"
       viewBox="0 0 200 200"
       width={size}
       height={size}
@@ -29,7 +30,7 @@ const GarantiMarke = ({ className = "", size = 148 }: { className?: string; size
         style={{ fontFamily: "Karla, system-ui, sans-serif" }}
       >
         <textPath href={`#${id}-ring`} startOffset="0" textLength="458" lengthAdjust="spacing">
-          UTFÖRANDEGARANTI · ROSLAGSTAK · 20 ÅR ·
+          GARANTI · ROSLAGSTAK · GARANTI · ROSLAGSTAK ·
         </textPath>
       </text>
       <text

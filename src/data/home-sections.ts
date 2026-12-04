@@ -9,7 +9,14 @@
 
 export const HOME_HERO = {
   text: "Vi byter, renoverar och reparerar tak på villor, fritidshus och i bostadsrättsföreningar i Storstockholm och Roslagen. Först gör vi en kostnadsfri takkontroll, sedan får du ett fast pris i offerten.",
-  chips: ["20 års utförandegaranti", "Fast pris, tillägg bara efter ditt godkännande", "Fackmässigt arbete enligt tillverkarnas anvisningar", "Svar inom 24 timmar"],
+  /** Våra ledord (Vidar 2026-12-04): ersätter faktalistan. Varje rad får bara lova det som redan är belagt på sajten. */
+  ledordRubrik: "Våra ledord",
+  ledord: [
+    { ord: "Tydlighet", text: "Fast pris i offerten. Tillägg görs bara efter ditt godkännande." },
+    { ord: "Hantverk", text: "Fackmässigt arbete enligt tillverkarnas anvisningar." },
+    { ord: "Ansvar", text: "20 års garanti på utförandet." },
+    { ord: "Tillgänglighet", text: "Svar inom 24 timmar." },
+  ],
   /** Orter som nämns i heron, med länk till alla områden. */
   areas: ["Stockholm", "Täby", "Lidingö", "Åkersberga", "Vaxholm", "Norrtälje"],
   areasLink: "Alla områden vi arbetar i",

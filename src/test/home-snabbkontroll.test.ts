@@ -74,16 +74,18 @@ describe("garantimärket", () => {
   const kalla = readFileSync(resolve(__dirname, "../components/GarantiMarke.tsx"), "utf8");
   const synlig = kalla.replace(/\/\*[\s\S]*?\*\//g, "");
 
-  it("säger 20 års utförandegaranti från RoslagsTak", () => {
-    expect(synlig).toContain('aria-label="20 års utförandegaranti från RoslagsTak"');
-    expect(synlig).toContain("UTFÖRANDEGARANTI · ROSLAGSTAK · 20 ÅR ·");
+  it("säger 20 års garanti från RoslagsTak (Vidar 2026-12-04)", () => {
+    expect(synlig).toContain('aria-label="20 års garanti från RoslagsTak"');
+    expect(synlig).toContain("GARANTI · ROSLAGSTAK · GARANTI · ROSLAGSTAK ·");
+    expect(synlig).not.toContain("UTFÖRANDE");
   });
 
   it("nämner inte certifiering, MATAKI, produktgaranti eller tätskikt", () => {
     expect(synlig).not.toMatch(/certifi|auktoris|MATAKI|produktgaranti|t[äa]tskikt|30/i);
   });
 
-  it("står i garantisektionen på startsidan", () => {
-    expect(readFileSync(resolve(__dirname, "../components/HomeGaranti.tsx"), "utf8")).toMatch(/<GarantiMarke\b/);
+  it("står i heronas hörn på stora skärmar och i garantisektionen bara på mindre", () => {
+    expect(readFileSync(resolve(__dirname, "../components/Hero.tsx"), "utf8")).toMatch(/<GarantiMarke[^>]*hidden[^>]*lg:block/);
+    expect(readFileSync(resolve(__dirname, "../components/HomeGaranti.tsx"), "utf8")).toMatch(/<GarantiMarke[^>]*lg:hidden/);
   });
 });
