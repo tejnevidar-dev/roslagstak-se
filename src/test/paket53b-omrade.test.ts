@@ -44,7 +44,8 @@ describe("paket 53b: arbetsområdet", () => {
   it("sidfoten (K2): inga uppräknade öar, inga plåtarbeten, och länken heter 'Plåt på taket'", () => {
     const f = kalla("src/components/Footer.tsx");
     expect(f).not.toMatch(/Ljusterö, Yxlan|plåtarbeten|Plåtslagare för tak/);
-    expect(f).toContain("Takfirma med bas i Norrtälje. Vi tar uppdrag i Roslagen och Storstockholm med takbyte, takomläggning och takrenovering.");
+    expect(f).toContain("Takfirma i Storstockholm och Roslagen, med bas i Norrtälje. Takbyte, takomläggning och takrenovering."); //(Vidar 2026-12-04: Storstockholm och Roslagen)
+    expect(f).not.toMatch(/hela (Roslagen|Storstockholm)/);
     expect(f).toContain('label: "Plåt på taket"');
     expect(kalla("src/components/Services.tsx")).toContain('short: "Plåt på taket"');
   });

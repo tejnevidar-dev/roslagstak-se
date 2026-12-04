@@ -3,7 +3,7 @@ import { beloppLopande, withRotForbehall } from "./prices";
 /** Frågor och svar på startsidan och /offert (components/FAQ.tsx). Egen modul så att den statiska HTML:en kan använda samma text. */
 export const homeFaqs = [
   {
-    question: "Vad kostar ett takbyte i Roslagen?",
+    question: "Vad kostar ett takbyte i Stockholm och Roslagen?",
     answer: withRotForbehall(
       `Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor och TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}. Exakt pris beror på takets storlek, lutning och underlagets skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.`,
     ),
@@ -42,8 +42,8 @@ export const homeFaqs = [
     answer: "Ja, vi erbjuder en kostnadsfri takkontroll. En av våra säljare tittar på taket på plats, ungefär 1–2 timmar, bland annat på takmaterial, plåtdetaljer och avvattning, och på vinden när den går att komma åt. Efteråt får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris – kostnadsfritt och utan förpliktelser.",
   },
   {
-    question: "Vilka områden i Roslagen täcker ni?",
-    answer: "Vi tar uppdrag i Roslagen och Storstockholm. Alla orter finns på sidan Områden.",
+    question: "Vilka områden täcker ni?",
+    answer: "Vi tar uppdrag i Storstockholm och Roslagen. Alla orter finns på sidan Områden.",
   },
   {
     question: "Kan ni riva eternittak med asbest?",

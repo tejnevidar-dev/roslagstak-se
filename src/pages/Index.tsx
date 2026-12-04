@@ -66,8 +66,8 @@ const Index = () => {
   return (
     <>
       <SEOHead
-        title="Takläggare Roslagen – takbyte i Norrtälje, fast pris"
-        description="Takfirma med bas i Norrtälje. Takbyte och takomläggning i Roslagen och Storstockholm. Kostnadsfri takkontroll, fast pris och 10 års utförandegaranti."
+        title="Takläggare Stockholm och Roslagen – takbyte, fast pris"
+        description="Takfirma i Storstockholm och Roslagen. Takbyte, takomläggning och takrenovering med kostnadsfri takkontroll, fast pris och 10 års utförandegaranti."
         canonical="https://roslagstak.se/"
       />
       <Helmet>

@@ -53,7 +53,7 @@ const Footer = () => {
               className="mb-6 h-10 w-auto"
             />
             <p className="max-w-sm text-[17px] leading-relaxed text-primary-foreground/70">
-              Takfirma med bas i Norrtälje. Vi tar uppdrag i Roslagen och Storstockholm med takbyte, takomläggning och takrenovering.
+              Takfirma i Storstockholm och Roslagen, med bas i Norrtälje. Takbyte, takomläggning och takrenovering.
             </p>
           </div>
 

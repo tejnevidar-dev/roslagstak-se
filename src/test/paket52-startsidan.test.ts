@@ -12,19 +12,19 @@ import { HOME_HERO } from "@/data/home-sections";
 const kalla = (f: string) => readFileSync(f, "utf8");
 
 describe("paket 52: startsidan", () => {
-  it("S3 (alternativ B): serverns H1 och React-H1 är samma, 'Takläggare i Roslagen — takbyte & takrenovering'", () => {
-    expect(prerenderContent("/")!.h1).toBe("Takläggare i Roslagen — takbyte & takrenovering");
+  it("S3: serverns H1 och React-H1 är samma, 'Takläggare i Storstockholm och Roslagen — takbyte & takrenovering' (Vidar 2026-12-04: Storstockholm och Roslagen)", () => {
+    expect(prerenderContent("/")!.h1).toBe("Takläggare i Storstockholm och Roslagen — takbyte & takrenovering");
     const h = kalla("src/components/Hero.tsx");
-    expect(h).toContain("Takläggare i Roslagen — takbyte & takrenovering");
+    expect(h).toContain("Takläggare i Storstockholm och Roslagen — takbyte & takrenovering");
     expect(h).not.toContain("i decennier framöver");
   });
-  it("1.1: ingressen har Marknadschefens lydelse (takfirma med bas, Roslagen och Storstockholm, utan plåtarbeten, taktvätt och hela)", () => {
+  it("1.1: ingressen säger Storstockholm och Roslagen, utan plåtarbeten, taktvätt och hela (Vidar 2026-12-04: Storstockholm och Roslagen)", () => {
     const i = prerenderContent("/")!.intro;
-    expect(i).toBe("RoslagsTak är en takfirma med bas i Norrtälje och takläggare i Roslagen och Storstockholm. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 10 års utförandegaranti på det arbete vi utför.");
+    expect(i).toBe("RoslagsTak är en takfirma och takläggare i Storstockholm och Roslagen. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 10 års utförandegaranti på det arbete vi utför.");
   });
   it("1.2 och 1.3: Storstockholm-stycket och 'innehåller allt'-stycket", () => {
     const t = prerenderContent("/")!.paragraphs.map((p) => (typeof p === "string" ? p : "")).join("\n");
-    expect(t).toContain("Vi tar uppdrag i Roslagen och Storstockholm, från Täby, Danderyd och Sollentuna i norr till Nacka, Huddinge och Södertälje i söder. Du får ett fast pris i offerten och en kontaktperson genom hela processen.");
+    expect(t).toContain("Vi tar uppdrag i Storstockholm och Roslagen, från Täby, Danderyd och Sollentuna i norr till Nacka, Huddinge och Södertälje i söder. Du får ett fast pris i offerten och en kontaktperson genom hela processen.");
     expect(t).toContain("Vad som ingår står i offerten. Ett komplett takbyte omfattar normalt nytt underlag, ny läkt, nytt ytmaterial och nya plåtdetaljer, och byggställning ingår. Du får en kontaktperson hela vägen, från takkontroll till färdigt tak.");
     for (const borta of ["Sedan 2026", "innehåller allt", "Samma fasta priser", "hela Storstockholm"]) expect(t, borta).not.toContain(borta);
     // Vidar 2026-12-03 beslut 4: slutgenomgång är standard vid takbyten. Juristens garantisvar (FAQ) räknar garantin "från slutgenomgången";
@@ -37,14 +37,15 @@ describe("paket 52: startsidan", () => {
     const t = HOME_AREA_SEO_PARAGRAPHS.join("\n") + homeAreaIntroText(7);
     for (const borta of ["takbyte på Blidö", "takrenovering på Ljusterö", "plåttak på Yxlan", "bandtäckning i Danderyd", "plåttak i Bromma", "alla typer av takarbeten", "Finnhamn", "hela Storstockholm", "plåtarbeten", "ö utan bro", "återkopplar"]) expect(t, borta).not.toContain(borta);
     // Förädling 2026-12-03: stycket omskrivet utan retorisk fråga; samma sökord (fetstil), samma länkar och samma tre utförda orter
-    expect(HOME_AREA_SEO_PARAGRAPHS[0]).toBe("Vi är **takläggare i Roslagen** med bas i Norrtälje och tar också uppdrag som [takläggare i Stockholm](/taklaggare-stockholm). Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.");
+    expect(HOME_AREA_SEO_PARAGRAPHS[0]).toBe("Vi är **takläggare i Storstockholm och Roslagen**: [takläggare i Stockholm](/taklaggare-stockholm), i Täby och på Lidingö, och i Roslagen från Vaxholm till Norrtälje. Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.");
     expect(HOME_AREA_SEO_PARAGRAPHS[HOME_AREA_SEO_PARAGRAPHS.length - 1]).toContain("Söker du [takbyte i Stockholm](/takbyte-stockholm), [takomläggning i Norrtälje](/takomlaggning-norrtalje), **takbyte i Roslagen** eller **takrenovering på Väddö** börjar vi med en takkontroll på plats.");
     // sats efter stoppet (grind 397): J1 högst en gång per sida, så andra meningen i ingressen är struken (långformen står i första områdesstycket)
-    expect(homeAreaIntroText(7)).toBe("Vi utför takbyte, takomläggning och takrenovering och tar uppdrag i 7 områden i Roslagen och Storstockholm.");
+    expect(homeAreaIntroText(7)).toBe("Vi utför takbyte, takomläggning och takrenovering och tar uppdrag i 7 områden i Storstockholm och Roslagen.");
   });
   it("2.3: hero-texten, om-oss-texten och sektionstexten", () => {
-    expect(HOME_HERO.text).toContain("i bostadsrättsföreningar i Roslagen och Storstockholm");
-    expect(HOME_HERO.text).not.toMatch(/företag|hela Roslagen/);
+    expect(HOME_HERO.text).toContain("i bostadsrättsföreningar i Storstockholm och Roslagen.");
+    expect(HOME_HERO.text).not.toMatch(/företag|hela (Roslagen|Storstockholm)|bas i Norrtälje/);
+    expect(HOME_HERO.areas[0]).toBe("Stockholm");
     // Vidar 2026-12-03 punkt 13/14: AMA påstås inte generellt, verifierbar formulering i stället
     expect(HOME_ABOUT_P1).toContain("Vi lägger taken fackmässigt enligt tillverkarnas monteringsanvisningar, och du får ett fast pris i offerten.");
     expect(HOME_ABOUT_P1).not.toContain("AMA");

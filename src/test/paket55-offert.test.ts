@@ -15,13 +15,13 @@ describe("paket 55", () => {
   it("home-faqs: svarstiden utan startdatum och områdesfrågan med arbetsområdets lydelse (rad 29 och 37)", () => {
     const f = (q: string) => homeFaqs.find((x) => x.question === q)!.answer;
     expect(f("Hur snabbt får jag svar på min förfrågan?")).toBe("Vi svarar inom 24 timmar. Därefter bokar vi en kostnadsfri takkontroll. När arbetet görs bestämmer vi tillsammans med dig.");
-    expect(f("Vilka områden i Roslagen täcker ni?")).toBe("Vi tar uppdrag i Roslagen och Storstockholm. Alla orter finns på sidan Områden.");
+    expect(f("Vilka områden täcker ni?")).toBe("Vi tar uppdrag i Storstockholm och Roslagen. Alla orter finns på sidan Områden."); //(Vidar 2026-12-04: Storstockholm och Roslagen)
     expect(JSON.stringify(homeFaqs)).not.toMatch(/startdatum|hela Roslagen|återkopplar/);
   });
   it("frågorna visas på startsidan och /offert (serverns HTML) och är samma där", () => {
     for (const path of ["/", "/offert"]) {
       const t = JSON.stringify(prerenderContent(path));
-      expect(t, path).toContain("Vi tar uppdrag i Roslagen och Storstockholm. Alla orter finns på sidan Områden.");
+      expect(t, path).toContain("Vi tar uppdrag i Storstockholm och Roslagen. Alla orter finns på sidan Områden.");
       expect(t, path).not.toContain("startdatum");
     }
   });

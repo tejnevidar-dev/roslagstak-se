@@ -20,7 +20,7 @@ const FAQ = () => {
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <SectionHeading
               id="faq-heading"
-              title="Frågor om takbyte i Roslagen"
+              title="Frågor om takbyte i Stockholm och Roslagen"
               intro="Svar på de vanligaste frågorna om takbyte, takrenovering och takläggning i skärgården."
             />
           </div>

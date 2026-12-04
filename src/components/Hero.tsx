@@ -100,7 +100,7 @@ const Hero = () => {
       <div className="mx-auto max-w-7xl px-6 pb-14 pt-28 md:pb-20 md:pt-36 lg:flex lg:min-h-[min(88svh,860px)] lg:items-center lg:pb-24 lg:pt-36">
         <div className="max-w-[40rem]">
           <h1 className="max-w-[16ch] font-display text-[clamp(2.25rem,1.2rem+3.6vw,4rem)] text-white">
-            Takläggare i Roslagen — takbyte & takrenovering
+            Takläggare i Storstockholm och Roslagen — takbyte & takrenovering
           </h1>
           <p className="mt-5 max-w-[48ch] text-[1.125rem] leading-[1.6] text-white/90 lg:text-[1.1875rem]">
             {HOME_HERO.text}

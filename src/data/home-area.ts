@@ -13,17 +13,17 @@ export const HOME_AREA_INTRO = {
 
 /** Antalet områden sätts av komponenten (regionerna med orter). */
 export const homeAreaIntroText = (antal: number) =>
-  `Vi utför takbyte, takomläggning och takrenovering och tar uppdrag i ${antal} områden i Roslagen och Storstockholm.`;
+  `Vi utför takbyte, takomläggning och takrenovering och tar uppdrag i ${antal} områden i Storstockholm och Roslagen.`;
 
 export const HOME_AREA_PANEL = {
   islandText: "Vi tar också uppdrag på öarna i skärgården. Förutsättningarna där går vi igenom vid takkontrollen.",
   allLink: "Se alla orter vi arbetar i",
 };
 
-export const HOME_AREA_SEO_HEADING = "Takläggare i Roslagen";
+export const HOME_AREA_SEO_HEADING = "Takläggare i Storstockholm och Roslagen";
 
 export const HOME_AREA_SEO_PARAGRAPHS: string[] = [
-  "Vi är **takläggare i Roslagen** med bas i Norrtälje och tar också uppdrag som [takläggare i Stockholm](/taklaggare-stockholm). Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.",
+  "Vi är **takläggare i Storstockholm och Roslagen**: [takläggare i Stockholm](/taklaggare-stockholm), i Täby och på Lidingö, och i Roslagen från Vaxholm till Norrtälje. Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn.",
   "Vi tar uppdrag för **takbyte på öar i skärgården**, till exempel på Husarö, Ingmarsö, Svartlöga, Söderöra, Norröra, Humlö och Gräskö. Högmarsö, Arholma, Furusund, Rådmansö och Vätö hör också till vårt område.",
   "Längs kusten tar vi uppdrag i Spillersboda, Bergshamra och Svartnö, och på Väddö upp mot Singö, Grisslehamn och Arholma. I Vaxholm och Norrtälje är det villor, fritidshus och radhus.",
   "I Storstockholm sträcker sig området från [Solna](/takbyte-solna) och Danderyd i norr till Nacka och Södertälje i söder: Stockholm stad med Södermalm, Östermalm, Kungsholmen och Vasastan; norrort med Solna, Sundbyberg, Danderyd, Sollentuna och Upplands Väsby; nordväst med Järfälla, Upplands-Bro och Sigtuna; västerort med Bromma, Hässelby, Vällingby och Spånga; österut Lidingö, Nacka och Värmdö; sydöst Tyresö, Haninge, Vendelsö, Vega och Nynäshamn; söderut Huddinge, Älvsjö, Enskede, Farsta, Skarpnäck och Skärholmen; och sydväst Ekerö, Botkyrka, Salem och Södertälje.",

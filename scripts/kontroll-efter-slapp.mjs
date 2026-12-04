@@ -178,8 +178,8 @@ for (const path of ["/taklaggare-edsbro", "/taklaggare-upplands-bro"]) {
 
 // 9. Startsidans titel och beskrivning (förslag B): statisk HTML och efter att React har kört, och ingen annan sida ärver den
 {
-  const TITEL = "Takläggare Roslagen – takbyte i Norrtälje, fast pris";
-  const BESKR = "Takfirma med bas i Norrtälje. Takbyte och takomläggning i Roslagen och Storstockholm. Kostnadsfri takkontroll, fast pris och 10 års utförandegaranti.";
+  const TITEL = "Takläggare Stockholm och Roslagen – takbyte, fast pris";
+  const BESKR = "Takfirma i Storstockholm och Roslagen. Takbyte, takomläggning och takrenovering med kostnadsfri takkontroll, fast pris och 10 års utförandegaranti.";
   const { html } = await hamta("/");
   punkt("Startsidan: titeln i statisk HTML är den nya", html.includes(`<title>${TITEL}</title>`));
   punkt("Startsidan: beskrivningen i statisk HTML är den nya", html.includes(`<meta name="description" content="${BESKR}"`));
@@ -332,7 +332,7 @@ for (const [path, mening, rubrik, inte] of [
   const rubriker = await p.evaluate(() => [...document.querySelectorAll("main h2, main h3")].map((h) => (h.textContent || "").replace(/[\s ]+/g, " ").trim().replace(/[.:]$/, "")).filter((t) => t.length >= 3));
   const saknas = [...new Set(rubriker)].filter((t) => !stat.includes(t.toLowerCase()));
   punkt("Startsidan: alla h2/h3 efter React finns i den statiska HTML:en", saknas.length === 0, saknas.length ? `saknas: ${saknas.slice(0, 4).join(" | ").slice(0, 120)}` : `${new Set(rubriker).size} rubriker`);
-  for (const text of ["Tre tak vi har lagt, med bilder från jobben", "Ett tak som håller, och en kontaktperson som svarar", "Från Roslagen till Storstockholm", "Kunskap om tak", "Takläggare i Roslagen"]) punkt(`Startsidan, statisk HTML: "${text}"`, stat.includes(text.toLowerCase()));
+  for (const text of ["Tre tak vi har lagt, med bilder från jobben", "Ett tak som håller, och en kontaktperson som svarar", "Från Roslagen till Storstockholm", "Kunskap om tak", "Takläggare i Storstockholm och Roslagen"]) punkt(`Startsidan, statisk HTML: "${text}"`, stat.includes(text.toLowerCase()));
   await p.close();
 }
 

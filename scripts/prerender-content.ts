@@ -318,12 +318,12 @@ const comboByUrl = new Map(combos.map((c) => [c.url, c]));
 const referensCases = HOME_REFERENS_ORDER.map((slug) => projectTexts.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => !!p);
 
 const home: PrerenderPage = {
-  h1: "Takläggare i Roslagen — takbyte & takrenovering",
+  h1: "Takläggare i Storstockholm och Roslagen — takbyte & takrenovering",
   intro:
-    "RoslagsTak är en takfirma med bas i Norrtälje och takläggare i Roslagen och Storstockholm. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 10 års utförandegaranti på det arbete vi utför.",
+    "RoslagsTak är en takfirma och takläggare i Storstockholm och Roslagen. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 10 års utförandegaranti på det arbete vi utför.",
     paragraphs: [
       "Vi arbetar med TP20 plåttak, dubbelfalsat plåttak (bandtäckning), pannplåt, betongpannor, lertegel och papptak. Allt arbete utförs enligt AMA.",
-      "Vi tar uppdrag i Roslagen och Storstockholm, från Täby, Danderyd och Sollentuna i norr till Nacka, Huddinge och Södertälje i söder. Du får ett fast pris i offerten och en kontaktperson genom hela processen.",
+      "Vi tar uppdrag i Storstockholm och Roslagen, från Täby, Danderyd och Sollentuna i norr till Nacka, Huddinge och Södertälje i söder. Du får ett fast pris i offerten och en kontaktperson genom hela processen.",
       "Vad som ingår står i offerten. Ett komplett takbyte omfattar normalt nytt underlag, ny läkt, nytt ytmaterial och nya plåtdetaljer, och byggställning ingår. Du får en kontaktperson hela vägen, från takkontroll till färdigt tak.",
       "Vi lämnar 10 års garanti på utförandet.",
       `Boka en kostnadsfri takkontroll. Vi svarar inom 24 timmar. Ring ${PHONE} eller boka på /kontakt.`,
@@ -813,7 +813,7 @@ const withFaqSection = (page: PrerenderPage, path: string, heading: string, intr
     jsonLd: [...(page.jsonLd ?? []), faqLd(faqs, path)],
   };
 };
-const HOME_FAQ_HEADING = "Frågor om takbyte i Roslagen";
+const HOME_FAQ_HEADING = "Frågor om takbyte i Stockholm och Roslagen";
 const HOME_FAQ_INTRO = "Svar på de vanligaste frågorna om takbyte, takrenovering och takläggning i skärgården.";
 // Samma FAQ som components/FAQ.tsx visar på startsidan och på /offert, och som ProcessPage.tsx visar på /hur-det-gar-till.
 staticPages["/"] = withFaqSection(staticPages["/"], "/", HOME_FAQ_HEADING, HOME_FAQ_INTRO, homeFaqs);
