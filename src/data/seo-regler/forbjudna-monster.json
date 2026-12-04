@@ -11,10 +11,10 @@
     },
     {
       "id": "garanti-fel-ar",
-      "monster": "\\b(?!10\\b|30\\b)\\d{1,2}\\s*(–|-)?\\s*\\d*\\s*års\\s*(\\w+\\s)?\\w*garanti",
-      "flaggor": "i",
+      "monster": "\\b(?!20\\b|30\\b)\\d{1,2}\\s*(–|-)?\\s*\\d*\\s*års\\s*(\\p{L}+\\s)?\\p{L}*garanti",
+      "flaggor": "iu",
       "falt": ["title", "description"],
-      "orsak": "Bara 10 års utförandegaranti och, som standard, 30 års produktgaranti från MATAKI på underlagstaket (Haloten PRO eller STEEL; Juristen 2026-10-25, Rättelse 2) är belagda."
+      "orsak": "Bara 20 års utförandegaranti är belagd (Vidar 2026-12-04, tidigare 10 år). Undantaget för 30 står kvar från MATAKI-tiden (G2 borttagen 2026-12-04). \\p{L} i stället för \\w, eftersom \\w stannar vid å, ä och ö och då släppte igenom till exempel \"15 års utförandegaranti\"."
     },
     {
       "id": "garanti-tatskikt-utan-forbehall",
@@ -316,7 +316,7 @@
       "monster": "30\\s*års\\s+garanti\\s+på\\s+(?:taket|arbetet)",
       "flaggor": "iu",
       "falt": ["title", "description"],
-      "orsak": "Juristen 2026-10-25: \"30 års garanti på taket\" och \"30 års garanti på arbetet\" är fel. Garantin gäller produkten (underlagstaket från MATAKI), och utförandet har 10 år."
+      "orsak": "Juristen 2026-10-25: \"30 års garanti på taket\" och \"30 års garanti på arbetet\" är fel. Garantin gäller produkten (underlagstaket från MATAKI), och utförandegarantin är 20 år (Vidar 2026-12-04, tidigare 10 år)."
     },
     {
       "id": "forbjuden-upp-till-30-ar",

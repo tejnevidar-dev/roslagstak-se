@@ -13,17 +13,17 @@
     { "falt": "description", "text": "Takbyte och takomläggning i Vallentuna, vi finns i Norrtälje. Kostnadsfri takkontroll utan förpliktelser och fast pris." },
     { "falt": "title", "text": "Takfirma med bas i Norrtälje – takkontroll" },
     { "falt": "title", "text": "Takfirma med bas i Norrtälje" },
-    { "falt": "description", "text": "Takbyte i Täby med 10 års utförandegaranti, fast pris efter kostnadsfri takkontroll och svar inom 24 timmar." },
+    { "falt": "description", "text": "Takbyte i Täby med 20 års utförandegaranti, fast pris efter kostnadsfri takkontroll och svar inom 24 timmar." },
     { "falt": "description", "text": "Fast pris efter kostnadsfri takkontroll. Takbyte och takomläggning i Danderyd, vi har vår bas i Norrtälje." },
     { "falt": "description", "text": "Takbyte och takomläggning i Sollentuna med en kontaktperson hela vägen och ROT-avdrag på 30 % av arbetskostnaden." },
-    { "falt": "description", "text": "Takbyte och takomläggning i Täby med kostnadsfri takkontroll utan förpliktelser, fast pris och svar inom 24 timmar. 10 års utförandegaranti." },
+    { "falt": "description", "text": "Takbyte och takomläggning i Täby med kostnadsfri takkontroll utan förpliktelser, fast pris och svar inom 24 timmar. 20 års utförandegaranti." },
     { "falt": "description", "text": "Takrenovering i Vallentuna med en kontaktperson hela vägen. Boka kostnadsfri takkontroll, vi svarar inom 24 timmar och ROT-avdraget dras direkt på fakturan." }
   ],
   "villkorad": [
     {
       "regel": "t2-mataki-tatskikt",
       "falt": "description",
-      "text": "Takbyte i Norrtälje: 10 års utförandegaranti och 30 års tätskiktsgaranti via MATAKI när nytt tätskikt läggs. Kostnadsfri takkontroll, fast pris.",
+      "text": "Takbyte i Norrtälje: 20 års utförandegaranti och 30 års tätskiktsgaranti via MATAKI när nytt tätskikt läggs. Kostnadsfri takkontroll, fast pris.",
       "bas_med_ordet": "Takbyte i Norrtälje med 30 års tätskiktsgaranti via MATAKI när nytt tätskikt läggs. Kostnadsfri takkontroll och fast pris.",
       "bas_utan_ordet": "Takbyte i Norrtälje med kostnadsfri takkontroll och fast pris. Vi svarar inom 24 timmar och har vår bas i Norrtälje."
     }
@@ -39,6 +39,8 @@
     { "falt": "description", "text": "Taket får 40 års livslängd med vårt takbyte i Täby.", "regel": "livslangd-i-ar" },
     { "falt": "title", "text": "Ett tak för generationer", "regel": "livslangd-i-ar" },
     { "falt": "description", "text": "Vi ger 15 års garanti på alla takarbeten i Stockholm.", "regel": "garanti-fel-ar" },
+    { "falt": "description", "text": "Takbyte i Täby med 10 års utförandegaranti och fast pris.", "regel": "garanti-fel-ar" },
+    { "falt": "title", "text": "Takbyte i Täby – 15 års utförandegaranti", "regel": "garanti-fel-ar" },
     { "falt": "description", "text": "30 års tätskiktsgaranti på alla jobb.", "regel": "garanti-tatskikt-utan-forbehall" },
     { "falt": "description", "text": "Certifierade takläggare med F-skatt och full försäkring.", "regel": "obelagda-egenskaper" },
     { "falt": "title", "text": "Bästa takläggaren i Roslagen", "regel": "superlativ" },
