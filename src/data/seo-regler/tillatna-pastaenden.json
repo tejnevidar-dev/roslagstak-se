@@ -197,13 +197,18 @@
     ],
     "poster": [
       {
-        "vad": "Betongpannor, TP20-plåt",
-        "form": "från 1 200 kr/m²",
+        "vad": "Betongpannor",
+        "form": "från 1 300 kr/m²",
+        "aldrig_fran": false
+      },
+      {
+        "vad": "TP20-plåt",
+        "form": "från 1 400 kr/m²",
         "aldrig_fran": false
       },
       {
         "vad": "Lertegel, pannplåt",
-        "form": "från 1 300 kr/m²",
+        "form": "från 1 500 kr/m²",
         "aldrig_fran": false
       },
       {
@@ -213,7 +218,7 @@
       },
       {
         "vad": "Papptak",
-        "form": "ca 900 kr/m²",
+        "form": "ca 800 kr/m²",
         "aldrig_fran": true
       },
       {
