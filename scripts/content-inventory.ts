@@ -72,7 +72,7 @@ for (const m of sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 }
 
 // 2. Known noindex/thin routes, so the inventory also documents what's deliberately excluded.
-const noindexStatic = ["/admin", "/admin/login", "/admin/seo", "/boka-takkontroll"];
+const noindexStatic = ["/admin", "/admin/login", "/admin/seo", "/boka-takkontroll", "/impressum"];
 for (const p of noindexStatic) addRow(p, false);
 
 for (const loc of locations) {

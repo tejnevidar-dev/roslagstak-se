@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import Header from "@/components/Header";
@@ -21,6 +22,7 @@ import {
   KARRIAR_STEG,
   KARRIAR_TJANSTER,
   KARRIAR_UPPGIFTER,
+  KARRIAR_UPPGIFTER_ANSVARIG,
   KARRIAR_VARFOR,
 } from "@/data/karriar";
 
@@ -213,7 +215,11 @@ const CareersPage = () => {
         <section id="om-dina-uppgifter" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-12">
           <h2 className="text-[1.125rem] text-foreground">Om dina uppgifter</h2>
           <p className="mt-3 max-w-[80ch] text-[0.9375rem] leading-relaxed text-muted-foreground">
-            {KARRIAR_UPPGIFTER} Kontakt:{" "}
+            {KARRIAR_UPPGIFTER_ANSVARIG}{" "}
+            <Link to="/impressum" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
+              Impressum
+            </Link>
+            . {KARRIAR_UPPGIFTER} Kontakt:{" "}
             <a href={`mailto:${KARRIAR_KONTAKT_EPOST}`} className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
               {KARRIAR_KONTAKT_EPOST}
             </a>

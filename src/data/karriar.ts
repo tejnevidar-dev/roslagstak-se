@@ -159,10 +159,13 @@ export const KARRIAR_FORMULAR = {
   infoLank: "om dina uppgifter",
 };
 
-// Juristens lydelse 2026-12-07 (ledning/jurist/karriar-integritet-granskning-2026-12-07.md), ordagrann. Rubriken
-// "Om dina uppgifter" och "Kontakt: ..." sätts av sidan. VT6-namnet krävs av GDPR (art. 13.1 a), beslutspunkt till Vidar.
+// Juristens lydelse 2026-12-07 (ledning/jurist/karriar-integritet-granskning-2026-12-07.md). Rubriken "Om dina uppgifter",
+// länken till Impressum och "Kontakt: ..." sätts av sidan. Vidar 2026-12-07: bolagsnamnet står inte i löptexten utan på
+// /impressum (src/data/bolag.ts); första meningen pekar dit. Övriga meningar ordagranna.
+export const KARRIAR_UPPGIFTER_ANSVARIG =
+  "Personuppgiftsansvarig för det du skickar via formuläret är företaget som driver RoslagsTak. Namn, organisationsnummer och adress står under";
 export const KARRIAR_UPPGIFTER =
-  "VT6 Invest AB (varumärket RoslagsTak) är personuppgiftsansvarig för det du skickar via formuläret. Vi använder uppgifterna för att bedöma din ansökan om anställning eller uppdrag och för att kontakta dig. Grunden är att du har bett oss pröva din ansökan inför ett möjligt avtal. Efter beslutet sparar vi ansökan i 24 månader, eftersom vi har ett berättigat intresse av att kunna bemöta eventuella rättsliga anspråk. Därefter raderar vi den. Om du får anställning eller uppdrag förs uppgifterna över till ditt avtal. Uppgifterna lämnas inte ut till någon annan. Våra IT-leverantörer (e-post och webb) lagrar dem för vår räkning, och någon av dem kan behandla uppgifter utanför EU/EES med stöd av EU-kommissionens beslut eller standardavtalsklausuler. Du har rätt att få veta vilka uppgifter vi har om dig och att få dem rättade eller raderade. Du kan också invända mot att vi sparar dem och klaga hos Integritetsskyddsmyndigheten (imy.se).";
+  "Vi använder uppgifterna för att bedöma din ansökan om anställning eller uppdrag och för att kontakta dig. Grunden är att du har bett oss pröva din ansökan inför ett möjligt avtal. Efter beslutet sparar vi ansökan i 24 månader, eftersom vi har ett berättigat intresse av att kunna bemöta eventuella rättsliga anspråk. Därefter raderar vi den. Om du får anställning eller uppdrag förs uppgifterna över till ditt avtal. Uppgifterna lämnas inte ut till någon annan. Våra IT-leverantörer (e-post och webb) lagrar dem för vår räkning, och någon av dem kan behandla uppgifter utanför EU/EES med stöd av EU-kommissionens beslut eller standardavtalsklausuler. Du har rätt att få veta vilka uppgifter vi har om dig och att få dem rättade eller raderade. Du kan också invända mot att vi sparar dem och klaga hos Integritetsskyddsmyndigheten (imy.se).";
 
 export const KARRIAR_SEO = {
   title: "Karriär – bli säljare hos RoslagsTak",

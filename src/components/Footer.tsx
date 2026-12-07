@@ -102,6 +102,8 @@ const Footer = () => {
 
         <div className="flex flex-col gap-3 pt-6 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} RoslagsTak. Alla rättigheter förbehållna.</span>
+          {/* Vidar 2026-12-07: företagsuppgifterna bara på kontrollsidan, nådd härifrån */}
+          <Link to="/impressum" className="transition-colors hover:text-primary-foreground">Impressum</Link>
         </div>
       </div>
     </footer>

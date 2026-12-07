@@ -103,6 +103,7 @@ const NOINDEX_ROBOTS = "noindex, nofollow";
 const noindexRoutes = [
   "/admin", "/admin/login", "/admin/seo",
   "/boka-takkontroll",
+  "/impressum",
   ...["taby", "norrtalje", "vallentuna", "akersberga", "danderyd", "sollentuna", "rimbo", "hallstavik", "tyreso", "salem"].map((s) => `/offert/${s}`),
 ];
 

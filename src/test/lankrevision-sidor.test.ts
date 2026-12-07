@@ -32,7 +32,7 @@ const omdirigeras = (path: string): string | null => {
 const sitemap = readFileSync(resolve(rot, "public/sitemap.xml"), "utf8");
 const sidor = [...sitemap.matchAll(/<loc>https:\/\/roslagstak\.se([^<]*)<\/loc>/g)].map((m) => (m[1] || "/").replace(/\/$/, "") || "/");
 const iSitemap = new Set(sidor);
-const TILLATNA = /^\/(admin|assets\/|images\/|offert\/|brf\/|tack|kontakt|boka|cookies|favicon|robots|sitemap|[^/]+\.(?:pdf|jpg|jpeg|png|webp|svg|ico|xml|txt|webmanifest))/;
+const TILLATNA = /^\/(admin|assets\/|images\/|offert\/|brf\/|tack|kontakt|boka|cookies|impressum|favicon|robots|sitemap|[^/]+\.(?:pdf|jpg|jpeg|png|webp|svg|ico|xml|txt|webmanifest))/;
 const SERVICE_ORT = new RegExp(`^/(${allServiceSlugs.join("|")})-`);
 
 const ritaServer = async (url: string, komponent: "combo" | "ort" | "blogg"): Promise<string> => {
