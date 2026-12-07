@@ -44,7 +44,7 @@ const CareersPage = () => {
 
   return (
     <>
-      <SEOHead title={`${KARRIAR_SEO.title} | RoslagsTak`} description={KARRIAR_SEO.description} canonical={`https://roslagstak.se${PATH}`} />
+      <SEOHead title={KARRIAR_SEO.title} description={KARRIAR_SEO.description} canonical={`https://roslagstak.se${PATH}`} />
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Hem", path: "/" },
