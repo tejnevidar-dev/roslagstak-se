@@ -31,6 +31,7 @@ import { allServiceSlugs, generateCombos, COMBO_SERVICE_PAGE, comboDefaultTitle,
 import { comboLink, mapOverrideLinks } from "../src/data/combo-links";
 import { ortServiceNode, comboServiceNode } from "../src/lib/schema-service";
 import { blogPosts } from "../src/data/blog-posts";
+import { KARRIAR_EPOST, KARRIAR_HERO, KARRIAR_INTRO, KARRIAR_SEO, KARRIAR_STEG, KARRIAR_UPPDRAG, KARRIAR_UPPGIFTER, KARRIAR_VARFOR } from "../src/data/karriar";
 import { stripInlineMd, inlineMdLinks, isHeading } from "../src/lib/inline-md";
 import { saljsidaFor, SALJSIDA_FORMULAR_TITEL, SALJSIDA_UTAN_TAKOMLAGGNINGSLANK, type Saljsida, type SaljBlock } from "../src/data/saljsidor";
 import { buildBody, type BodyItem } from "../src/lib/body-items";
@@ -719,6 +720,23 @@ const staticPages: Record<string, PrerenderPage> = {
     ],
     links: primaryLinks,
     breadcrumbs: [{ name: "Hem", path: "/" }, { name: "Kontakt", path: "/kontakt" }],
+  },
+  // Karriärsidan (Vidar 2026-12-07): samma texter som sidan, ur src/data/karriar.ts.
+  "/karriar": {
+    title: KARRIAR_SEO.title,
+    description: KARRIAR_SEO.description,
+    h1: KARRIAR_HERO.title,
+    intro: KARRIAR_HERO.text,
+    paragraphs: [
+      ...KARRIAR_INTRO.stycken,
+      ...KARRIAR_STEG.steg.map((s) => `${s.rubrik}: ${s.text}`),
+      ...KARRIAR_VARFOR.punkter.map((s) => `${s.rubrik}: ${s.text}`),
+      ...KARRIAR_UPPDRAG.map((u) => `${u.titel}: ${u.sammanfattning}`),
+      `Ansökan: skicka en kort presentation av dig och ditt företag till ${KARRIAR_EPOST}.`,
+      `Om dina uppgifter: ${KARRIAR_UPPGIFTER}`,
+    ],
+    links: primaryLinks,
+    breadcrumbs: [{ name: "Hem", path: "/" }, { name: "Karriär", path: "/karriar" }],
   },
   "/cookies": {
     title: "Cookies och integritet",
