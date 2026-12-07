@@ -19,8 +19,7 @@ const ort: LocationHeavy = {
   "process": {
     "steps": [
       "**Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
-      "**Fast pris** i offerten.",
-      "**Utförande enligt AMA.**"
+      "**Fast pris** i offerten."
     ],
     "paragraphs": [
       "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",

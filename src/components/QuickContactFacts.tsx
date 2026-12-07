@@ -28,7 +28,7 @@ const QuickContactFacts = () => (
         <Shield className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> 20 års utförandegaranti
       </div>
       <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
-        <Award className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> Fast pris, arbete enligt AMA
+        <Award className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> Fast pris efter takkontroll
       </div>
       <div className="inline-flex items-center gap-2 text-[0.875rem] text-muted-foreground">
         <Clock className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" /> Svar inom 24 timmar

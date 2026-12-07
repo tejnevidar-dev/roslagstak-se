@@ -42,7 +42,7 @@ describe("paket 94: K3-lydelsen i rutan 'Boka takkontroll' på alla tjänstesido
 });
 
 describe("paket 94: 'AMA-standard' är rättat till 'enligt AMA' överallt i src (samma regel som T2)", () => {
-  it("ingen källfil utom proven har 'AMA-standard', och taksäkerhetssidan säger 'Utförande: enligt AMA'", () => {
+  it("ingen källfil utom proven har 'AMA-standard', och taksäkerhetssidan nämner inte AMA (Vidar 2026-12-07)", () => {
     const fel: string[] = [];
     const gå = (d: string) => {
       for (const n of readdirSync(d)) {
@@ -53,7 +53,7 @@ describe("paket 94: 'AMA-standard' är rättat till 'enligt AMA' överallt i src
     };
     gå("src");
     expect(fel).toEqual([]);
-    expect(text("/tjanster/taksakerhet")).toContain("Utförande: enligt AMA");
+    expect(text("/tjanster/taksakerhet")).not.toContain("AMA");
     expect(text("/tjanster/taksakerhet")).not.toContain("AMA-standard");
   });
 });

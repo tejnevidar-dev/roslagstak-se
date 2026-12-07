@@ -124,9 +124,9 @@ export const applyMall = (loc: LocationData): LocationData => {
     : "Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn. Bilder och uppgifter finns under våra projekt.";
   const p6 = pick<string>(
     [
-      "Riktpriser per takmaterial finns på prissidan. Ditt pris står i offerten och är fast, och tillägg görs bara efter ditt godkännande. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden. Vi arbetar enligt AMA och lämnar 20 års utförandegaranti på det arbete vi utför.",
-      "Priset i offerten är fast. Tillägg görs bara efter ditt godkännande. Riktpriser per material hittar du på prissidan, och som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden. Arbetet utförs enligt AMA, och vi lämnar 20 års utförandegaranti på det arbete vi utför.",
-      "Vi arbetar enligt AMA och lämnar 20 års utförandegaranti på det arbete vi utför. Priset i offerten är fast, och tillägg görs bara efter ditt godkännande. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden. Riktpriser per material finns på prissidan.",
+      "Riktpriser per takmaterial finns på prissidan. Ditt pris står i offerten och är fast, och tillägg görs bara efter ditt godkännande. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden. Vi lämnar 20 års utförandegaranti på det arbete vi utför.",
+      "Priset i offerten är fast. Tillägg görs bara efter ditt godkännande. Riktpriser per material hittar du på prissidan, och som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden. Vi lämnar 20 års utförandegaranti på det arbete vi utför.",
+      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Priset i offerten är fast, och tillägg görs bara efter ditt godkännande. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden. Riktpriser per material finns på prissidan.",
     ],
     n,
     5,

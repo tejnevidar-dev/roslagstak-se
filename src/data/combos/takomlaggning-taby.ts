@@ -4,7 +4,7 @@ import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
   "title": "Takomläggning i Täby – fast pris efter takkontroll",
-  "description": "Lägga om taket i Täby? Vi lägger om med betongpannor, lertegel eller plåt till fast pris efter en kostnadsfri takkontroll. Utförande enligt AMA.",
+  "description": "Lägga om taket i Täby? Vi lägger om med betongpannor, lertegel eller plåt till fast pris efter en kostnadsfri takkontroll.",
   "content": [
     "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Täby. Mer om orten finns på sidan om [takläggare i Täby](/taklaggare-taby). Till skillnad från en mindre reparation, där enstaka pannor eller en plåtdetalj åtgärdas, innebär en takomläggning att taket byggs upp på nytt från underlaget. Här förklarar vi vad det innebär, när det är rätt åtgärd och hur du får ett fast pris. Det börjar med en kostnadsfri takkontroll: boka på roslagstak.se/takkontroll eller ring 070-154 36 39.",
     "## Vad betyder takomläggning?",
@@ -31,7 +31,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Täby på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],

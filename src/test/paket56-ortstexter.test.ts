@@ -58,15 +58,15 @@ describe("paket 56: ortstexterna Västerås, Nyköping och Trosa", () => {
         expect(l.factBox.map((x) => x.label)).toContain("Kommun");
         expect(l.sourceLink.url).toBe(`https://sv.wikipedia.org/wiki/${l.factBox[0].value.split(" ")[0]}`);
         expect(l.sourceLink.label).toMatch(/^Wikipedia, /);
-        expect(l.process.steps).toHaveLength(3);
+        expect(l.process.steps).toHaveLength(2); // steget om AMA borttaget (Vidar 2026-12-07)
         expect(l.uniqueFAQ.question).toBe(f.faq);
         expect(l.uniqueFAQ.answer).toContain("För småhus krävs normalt inget bygglov för att byta takmaterial eller kulör.");
       });
-      it("påståendena mot kund: 20 års utförandegaranti, fast pris, AMA, svar inom 24 timmar, inga personnamn eller påhittade referenser", () => {
+      it("påståendena mot kund: 20 års utförandegaranti, fast pris, svar inom 24 timmar, ingen AMA, inga personnamn eller påhittade referenser", () => {
         const t = text(f.slug);
         expect(t).toContain("20 års utförandegaranti på det arbete vi utför");
         expect(t).toContain("Fast pris");
-        expect(t).toContain("AMA");
+        expect(t).not.toContain("AMA"); // Vidar 2026-12-07: AMA bort
         expect(t).toContain("Vi svarar inom 24 timmar");
         expect(t).not.toMatch(/30 års|UC |kollektivavtal|återkopplar/);
       });

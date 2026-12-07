@@ -20,7 +20,7 @@ describe("ortssidornas avsnitt Varför välja RoslagsTak och Om <ort>", () => {
     expect(a.heading).toBe(`Takläggare på ${ö.name}: så arbetar vi`);
     expect(a.paragraph).toContain(`Vi tar uppdrag på ${ö.name} och i Roslagen och Storstockholm`);
     expect(a.paragraph).toContain("Vi tar uppdrag i skärgården och har gjort kompletta takbyten på Blidö och Singö.");
-    expect(a.paragraph).toContain("Vi arbetar enligt AMA.");
+    expect(a.paragraph).not.toContain("AMA"); // Vidar 2026-12-07: AMA bort
     expect(b.heading).toBe(omOrtRubrik(ö));
     expect(b.paragraph).toContain(`Kontakta oss för en kostnadsfri takkontroll på ${ö.name}, utan förpliktelser.`);
     const långt = locationWhySections(locations.find((l) => !l.isIsland && !isNearBase(l))!, "i", true)[0];

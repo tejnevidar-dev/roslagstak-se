@@ -25,7 +25,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Riktpriser finns på roslagstak.se/priser.",
     "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Dalarö och resten av Haninge. Mer om orten finns på sidan om [takläggare i Dalarö](/taklaggare-dalaro), och mer om takbyte i kommunen på sidan om [takbyte i Haninge](/takbyte-haninge). Boka en kostnadsfri takkontroll i Dalarö på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ]

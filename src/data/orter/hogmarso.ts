@@ -15,8 +15,7 @@ const ort: LocationHeavy = {
   "process": {
     "steps": [
       "**Takkontroll.** Berätta var huset ligger när du hör av dig, så går vi igenom hur en takkontroll kan ordnas.",
-      "**Fast pris** i offerten.",
-      "**Utförande enligt AMA.**"
+      "**Fast pris** i offerten."
     ],
     "paragraphs": [
       "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",

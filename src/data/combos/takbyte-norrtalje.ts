@@ -3,7 +3,7 @@
 import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
-  "title": "Takbyte i Norrtälje – fast pris och AMA",
+  "title": "Takbyte i Norrtälje – fast pris",
   "description": "Takbyte i Norrtälje och Roslagen: lertegel, betongpannor eller plåt till fast pris. Boka en kostnadsfri takkontroll utan förpliktelser.",
   "content": [
     "Ska du byta tak i Norrtälje? Vi har vår bas här. Mer om orten finns på sidan om [takläggare i Norrtälje](/taklaggare-norrtalje). Ett takbyte börjar med en kostnadsfri takkontroll, och efter den får du en offert med fast pris. Här går vi igenom vad ett takbyte omfattar, vilka material som finns och tre tak vi har bytt i kommunen. Boka på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
@@ -27,7 +27,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Norrtälje på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],

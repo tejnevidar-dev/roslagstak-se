@@ -56,9 +56,9 @@ describe("paket 93: /kontakt (K1, K2, K3) i serverns HTML", () => {
 
 describe("paket 93: /tjanster/takomlaggning (T2, T3, T4, T5), T1 orörd", () => {
   const t = text("/tjanster/takomlaggning");
-  it("T2: rutan säger 'enligt AMA' i stället för 'AMA-standard'", () => {
-    expect(serviceMeta.takomlaggning.specs).toContainEqual({ k: "Utförande", v: "enligt AMA" });
-    expect(t).toContain("Utförande: enligt AMA");
+  it("T2: rutan säger inget om AMA (Vidar 2026-12-07: AMA bort)", () => {
+    expect(serviceMeta.takomlaggning.specs.some((x) => /AMA/.test(x.v))).toBe(false);
+    expect(t).not.toContain("AMA");
     expect(t).not.toContain("AMA-standard");
   });
   it("T3: rubriken säger 'Fyra vanliga ytskikt', inte att vi lägger fyra", () => {
@@ -88,7 +88,7 @@ describe("paket 93: /tjanster/takomlaggning (T2, T3, T4, T5), T1 orörd", () => 
   it("T1 (raden under rubriken) är orörd: Vidars beslut väntar", () => {
     const s = prerenderContent("/tjanster/takomlaggning")!;
     // Kort svar (sökordsluckorna, Innehåll 2026-11-03) står först i introt; raden under rubriken står kvar oförändrad sist
-    expect(s.intro.endsWith("Komplett takbyte där vi byter takmaterial, ser över råspont och underlagstäckning och utför allt enligt AMA.")).toBe(true);
+    expect(s.intro.endsWith("Komplett takbyte där vi byter takmaterial, ser över råspont och underlagstäckning.")).toBe(true);
   });
 });
 

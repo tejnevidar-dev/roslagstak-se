@@ -16,7 +16,7 @@ export const services: { slug: string; name: string; description: string }[] = [
     slug: "takomlaggning",
     name: "Takomläggning",
     description:
-      "Takbyte och takomläggning med fast pris i offerten efter en kostnadsfri takkontroll. Vi arbetar enligt AMA.",
+      "Takbyte och takomläggning med fast pris i offerten efter en kostnadsfri takkontroll.",
   },
   {
     slug: "takrenovering",
@@ -48,7 +48,7 @@ export const services: { slug: string; name: string; description: string }[] = [
   {
     slug: "platarbeten",
     name: "Plåtarbeten och bandtäckning",
-    description: "Fotplåt, vindskiveplåt, skorstensbeslag och dubbelfalsad bandtäckning. Arbete enligt AMA.",
+    description: "Fotplåt, vindskiveplåt, skorstensbeslag och dubbelfalsad bandtäckning.",
   },
   {
     slug: "takvard",

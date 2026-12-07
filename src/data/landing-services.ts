@@ -278,7 +278,7 @@ export const landingServices: LandingService[] = [
       },
       {
         title: "Arbetet utförs",
-        text: "Vi utför takarbetet enligt AMA och lämnar 20 års utförandegaranti.",
+        text: "Vi lämnar 20 års utförandegaranti.",
       },
       {
         title: "Faktura med ROT-avdrag",
@@ -499,7 +499,7 @@ export const landingServices: LandingService[] = [
       { title: "Kontakta oss", text: "Ring eller skicka formuläret. Vi svarar inom 24 timmar." },
       { title: "Kostnadsfri takkontroll", text: "Vi tittar på taket och plåtdetaljerna på plats, utan förpliktelser." },
       { title: "Besked och fast pris", text: "Du får veta vad vi kan hjälpa till med. Ingår plåten i ett takbyte får du en offert med fast pris." },
-      { title: "Takbyte enligt AMA", text: "Vid ett takbyte görs plåtdetaljerna om, med 20 års utförandegaranti." },
+      { title: "Plåten vid takbyte", text: "Vid ett takbyte görs plåtdetaljerna om, med 20 års utförandegaranti." },
     ],
     extraHeading: "Plåt vid takbyte",
     extraParagraphs: ["Plåtdetaljerna görs om när vi byter eller lägger om ett tak. Läs mer på sidan om plåtarbeten."],

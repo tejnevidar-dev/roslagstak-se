@@ -3,7 +3,7 @@
 import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
-  "title": "Takrenovering i Vallentuna – fast pris och AMA",
+  "title": "Takrenovering i Vallentuna – fast pris",
   "description": "Takrenovering i Vallentuna: byte av pannor, plåt och avvattning när hela taket inte behöver bytas. Kostnadsfri takkontroll och fast pris.",
   "content": [
     "Drygt fyra mil sydväst om Norrtälje ligger Vallentuna. För dig som bor här och har ett tak som behöver åtgärdas men kanske inte bytas helt, förklarar vi vad en takrenovering innebär. Vi går igenom vilka delar som kan åtgärdas och hur du får ett fast pris efter en kostnadsfri takkontroll.",
@@ -25,7 +25,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Vallentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],

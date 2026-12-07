@@ -8,7 +8,7 @@ export const BRF_FACTS = [
   { label: "Utförande", value: "20 års utförandegaranti" },
   { label: "Svar", value: "Inom 24 timmar" },
   { label: "Offert", value: "Fast pris efter kostnadsfri takkontroll" },
-  { label: "Standard", value: "Arbete enligt AMA" },
+  { label: "Kontakt", value: "En kontaktperson hela vägen" },
 ];
 
 export const BRF_STEPS = [

@@ -3,7 +3,7 @@
 import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
-  "title": "Takomläggning i Åkersberga – fast pris och AMA",
+  "title": "Takomläggning i Åkersberga – fast pris",
   "description": "Takomläggning i Åkersberga och Österåker med plåt, betongpannor eller lertegel. Kostnadsfri takkontroll utan förpliktelser och fast pris.",
   "content": [
     "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Åkersberga. Mer om orten finns på sidan om [takläggare i Åkersberga](/taklaggare-akersberga). Vid en takomläggning byggs taket upp på nytt, och det är ett bra tillfälle att fundera på om samma material ska läggas igen eller om huset ska få ett annat tak. Här går vi igenom vad omläggningen innebär och hur du får ett fast pris. Det börjar med en kostnadsfri takkontroll: boka på roslagstak.se/takkontroll eller ring 070-154 36 39.",
@@ -27,7 +27,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Åkersberga på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],

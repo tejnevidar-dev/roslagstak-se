@@ -4,7 +4,7 @@ import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
   "title": "Takbyte i Vallentuna – kostnadsfri takkontroll",
-  "description": "Byta tak i Vallentuna? Vi byter till betongpannor, lertegel eller plåt till fast pris efter en kostnadsfri takkontroll. Utförande enligt AMA.",
+  "description": "Byta tak i Vallentuna? Vi byter till betongpannor, lertegel eller plåt till fast pris efter en kostnadsfri takkontroll.",
   "content": [
     "Funderar du på att byta tak i Vallentuna? Vi är en takfirma med bas i Norrtälje och tar uppdrag i Vallentuna. Mer om orten finns på sidan om [takläggare i Vallentuna](/taklaggare-vallentuna). Här går vi igenom vad ett takbyte innebär, vilka material som finns och hur du får ett fast pris. Boka på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar.",
     "## Bebyggelsen i Vallentuna",
@@ -25,7 +25,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Vallentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],

@@ -33,7 +33,7 @@ export const services: Service[] = [
     title: "Takbyte och takomläggning",
     short: "Komplett takbyte",
     description:
-      "Komplett takbyte där vi byter takmaterial, ser över råspont och underlagstäckning och utför allt enligt AMA.",
+      "Komplett takbyte där vi byter takmaterial, ser över råspont och underlagstäckning.",
     homeText:
       "Vi river det gamla taket, går igenom råsponten och lägger nytt underlag, ny läkt, nytt takmaterial och de plåtdetaljer taket behöver, enligt tillverkarnas monteringsanvisningar.",
   },

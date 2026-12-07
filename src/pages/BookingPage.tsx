@@ -10,7 +10,7 @@ import { bookingCopy } from "@/data/ad-landings";
 
 const trust = [
   "20 års utförandegaranti",
-  "Fast pris, arbete enligt AMA",
+  "Fast pris efter takkontroll",
   "Utan förpliktelser",
   "Svar inom 24 timmar",
   "En kontaktperson",

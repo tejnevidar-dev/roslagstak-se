@@ -48,7 +48,7 @@ export const locationWhySections = (location: LocationData, prep: string, far: b
     {
       id: "sa-arbetar-vi",
       heading: `Takläggare ${prep} ${location.name}: så arbetar vi`,
-      paragraph: `${uppdrag}${skargard} Vi arbetar enligt AMA. ${GARANTI_RENOVERING}`,
+      paragraph: `${uppdrag}${skargard} ${GARANTI_RENOVERING}`,
     },
     {
       id: "om-ort",

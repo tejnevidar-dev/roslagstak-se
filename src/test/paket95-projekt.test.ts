@@ -10,7 +10,7 @@ import { projektOrtLank } from "@/data/project-lank";
 
 const SLUGS = ["takrenovering-blido", "takbyte-singo", "takbyte-grisslehamn"];
 const FORE_SA = "Därefter får kunden en offert med fast pris, arbetet utförs enligt AMA och kunden har en kontaktperson genom hela processen.";
-const EFTER_SA = "Efter takkontrollen får kunden en rapport om takets skick, och behöver taket åtgärdas en offert med fast pris. Arbetet utförs enligt AMA, och kunden har en kontaktperson genom hela processen.";
+const EFTER_SA = "Efter takkontrollen får kunden en rapport om takets skick, och behöver taket åtgärdas en offert med fast pris. Kunden har en kontaktperson genom hela processen."; // AMA bort (Vidar 2026-12-07)
 const text = (p: string) => {
   const s = prerenderContent(p)!;
   return [s.intro ?? "", ...s.paragraphs.map((x) => (typeof x === "string" ? x : ""))].join("\n");

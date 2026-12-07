@@ -16,7 +16,6 @@ export const taksakerhetMeta = {
   specs: [
     { k: "Takkontroll", v: "Kostnadsfri" },
     { k: "Pris", v: "Fast i offerten" },
-    { k: "Utförande", v: "enligt AMA" },
   ],
   specHeading: "I samband med takbyte eller för sig",
   lead: "Byter du tak är det enklast att montera taksäkerheten samtidigt.",
@@ -37,7 +36,6 @@ export const taksakerhetDetails = {
   process: [
     "Kostnadsfri takkontroll utan förpliktelser: en av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "Fast pris i offerten.",
-    "Utförande enligt AMA.",
   ],
 };
 

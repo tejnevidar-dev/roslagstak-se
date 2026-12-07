@@ -17,7 +17,7 @@ describe("P2-5: verksamhetens beskrivning och tjänstebeskrivningar", () => {
     expect(lean.description).toBe(full.description);
   });
   it("2.2: Service.description per tjänst är Innehålls lydelser", () => {
-    expect(beskr("takomlaggning")).toBe("Takbyte och takomläggning med fast pris i offerten efter en kostnadsfri takkontroll. Vi arbetar enligt AMA.");
+    expect(beskr("takomlaggning")).toBe("Takbyte och takomläggning med fast pris i offerten efter en kostnadsfri takkontroll.");
     expect(beskr("takrenovering")).toBe("Takrenovering med fast pris i offerten efter en kostnadsfri takkontroll. Tillägg bara efter ditt godkännande.");
     expect(beskr("takavvattning")).toBe("Hängrännor och stuprör med fast pris i offerten efter en kostnadsfri takkontroll.");
     expect(beskr("takinspektion")).toBe("Kostnadsfri takkontroll utan förpliktelser. En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar.");
@@ -28,7 +28,7 @@ describe("P2-5: verksamhetens beskrivning och tjänstebeskrivningar", () => {
   });
   it("takkupor och plåtarbeten (P29-1, P29-3) är orörda tills Vidar svarat", () => {
     expect(beskr("takkupor")).toBe("Takkupor och takfönster: vi börjar med en kostnadsfri takkontroll.");
-    expect(beskr("platarbeten")).toBe("Fotplåt, vindskiveplåt, skorstensbeslag och dubbelfalsad bandtäckning. Arbete enligt AMA.");
+    expect(beskr("platarbeten")).toBe("Fotplåt, vindskiveplåt, skorstensbeslag och dubbelfalsad bandtäckning.");
   });
   it("inga priser i Service.description (R2 kan inte stå där)", () => {
     for (const s of services) expect(s.description, s.slug).not.toMatch(/\d+\s?kr|från \d/);

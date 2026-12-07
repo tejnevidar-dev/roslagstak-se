@@ -6,7 +6,7 @@
 export const AD_TRUST = [
   "20 års utförandegaranti",
   "Fast pris efter kostnadsfri takkontroll",
-  "Arbete enligt AMA",
+  "Svar inom 24 timmar",
 ];
 
 
@@ -21,7 +21,7 @@ export const AD_STEPS = [
   },
   {
     title: "Vi utför jobbet",
-    text: "Vi utför arbetet enligt AMA. När taket är klart går vi igenom det tillsammans med dig.",
+    text: "När taket är klart går vi igenom det tillsammans med dig.",
   },
 ];
 

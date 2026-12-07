@@ -57,7 +57,7 @@ describe("paket 85: första stycket på fem sidor", () => {
     }
   });
   it("titel och meta rörs inte på de fem sidorna", () => {
-    expect(comboOverrides["takbyte-akersberga"].title).toBe("Takbyte i Åkersberga – fast pris och AMA");
+    expect(comboOverrides["takbyte-akersberga"].title).toBe("Takbyte i Åkersberga – fast pris");
     expect(comboOverrides["takrenovering-taby"].title).toBe("Takrenovering i Täby – kostnadsfri takkontroll");
   });
 });

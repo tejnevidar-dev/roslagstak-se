@@ -4,7 +4,7 @@ import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
   "title": "Takomläggning i Vallentuna – kostnadsfri takkontroll",
-  "description": "Takomläggning i Vallentuna med lertegel, betongpannor eller plåt. Fast pris efter en kostnadsfri takkontroll utan förpliktelser. Utförande enligt AMA.",
+  "description": "Takomläggning i Vallentuna med lertegel, betongpannor eller plåt. Fast pris efter en kostnadsfri takkontroll utan förpliktelser.",
   "content": [
     "Vi är en takfirma med bas i Norrtälje och tar uppdrag i Vallentuna. Mer om orten finns på sidan om [takläggare i Vallentuna](/taklaggare-vallentuna). Har taket på ditt hus i Vallentuna börjat visa sin ålder är en omläggning ett av alternativen att överväga. En takomläggning är ett stort men avgränsat projekt: taket byggs upp på nytt, med samma sorts material som förut eller med ett annat. Här går vi igenom vad omläggningen innebär. Det börjar med en kostnadsfri takkontroll: boka på roslagstak.se/takkontroll eller ring 070-154 36 39.",
     "## Takomläggning, förklarat",
@@ -27,7 +27,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Vallentuna på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],

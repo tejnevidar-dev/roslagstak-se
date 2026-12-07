@@ -322,7 +322,7 @@ const home: PrerenderPage = {
   intro:
     "RoslagsTak är en takfirma och takläggare i Storstockholm och Roslagen. Vi utför takbyte, takomläggning, takrenovering, takreparation och hängrännor. Vi lämnar 20 års utförandegaranti på det arbete vi utför.",
     paragraphs: [
-      "Vi arbetar med TP20 plåttak, dubbelfalsat plåttak (bandtäckning), pannplåt, betongpannor, lertegel och papptak. Allt arbete utförs enligt AMA.",
+      "Vi arbetar med TP20 plåttak, dubbelfalsat plåttak (bandtäckning), pannplåt, betongpannor, lertegel och papptak.",
       "Vi tar uppdrag i Storstockholm och Roslagen, från Täby, Danderyd och Sollentuna i norr till Nacka, Huddinge och Södertälje i söder. Du får ett fast pris i offerten och en kontaktperson genom hela processen.",
       "Vad som ingår står i offerten. Ett komplett takbyte omfattar normalt nytt underlag, ny läkt, nytt ytmaterial och nya plåtdetaljer, och byggställning ingår. Du får en kontaktperson hela vägen, från takkontroll till färdigt tak.",
       "Vi lämnar 20 års garanti på utförandet.",
@@ -846,7 +846,7 @@ const serviceIntro = (title: string, description: string): PrerenderPage => ({
   h1: `${title} i Roslagen`,
   intro: description,
   paragraphs: [
-    `RoslagsTak utför ${title.toLowerCase()} och tar uppdrag i Roslagen och Storstockholm. Vi arbetar enligt AMA och lämnar 20 års utförandegaranti på det arbete vi utför.`,
+    `RoslagsTak utför ${title.toLowerCase()} och tar uppdrag i Roslagen och Storstockholm. Vi lämnar 20 års utförandegaranti på det arbete vi utför.`,
     "Vi lämnar fast pris efter kostnadsfri takkontroll. ROT-avdraget på 30 % av arbetskostnaden dras direkt på fakturan.",
     `Ring ${PHONE} eller begär kostnadsfri offert — vi svarar inom 24 timmar.`,
   ],

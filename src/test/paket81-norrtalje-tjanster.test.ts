@@ -74,7 +74,7 @@ describe("paket 81: titel och meta (Marknadschefens val 2026-10-13: förslag B)"
     expect(comboOverrides["takrenovering-norrtalje"].title).toBe("Takrenovering i Norrtälje – takfirma med bas här");
     expect(comboOverrides["takomlaggning-norrtalje"].description).toBe("Takomläggning i Norrtälje: kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar."); // gren 120 (F2)
     expect(comboOverrides["takrenovering-norrtalje"].description).toBe("Takrenovering i Norrtälje: vi åtgärdar plåt, pannor och avvattning när hela taket inte behöver bytas. Kostnadsfri takkontroll och fast pris.");
-    expect(comboOverrides["takbyte-norrtalje"].title).toBe("Takbyte i Norrtälje – fast pris och AMA");
+    expect(comboOverrides["takbyte-norrtalje"].title).toBe("Takbyte i Norrtälje – fast pris");
     // titel + suffix " | RoslagsTak" ryms på 60 tecken
     for (const k of ["takomlaggning-norrtalje", "takrenovering-norrtalje"]) {
       expect(withSuffix(comboOverrides[k].title).length, k).toBeLessThanOrEqual(60);

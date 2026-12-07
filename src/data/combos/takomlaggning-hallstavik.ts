@@ -3,8 +3,8 @@
 import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
-  "title": "Takomläggning i Hallstavik – fast pris och AMA",
-  "description": "Takomläggning i Hallstavik och norra Roslagen med plåt eller pannor. Kostnadsfri takkontroll utan förpliktelser, fast pris och utförande enligt AMA.",
+  "title": "Takomläggning i Hallstavik – fast pris",
+  "description": "Takomläggning i Hallstavik och norra Roslagen med plåt eller pannor. Kostnadsfri takkontroll utan förpliktelser och fast pris.",
   "content": [
     "Behöver ditt tak läggas om? För dig som bor i Hallstavik eller i byarna runt Edeboviken förklarar vi här vad en takomläggning innebär, när den behövs och vilka material som är aktuella. Oavsett vad du väljer börjar vi med en kostnadsfri takkontroll, och därefter får du ett fast pris.",
     "## Plåt för norra Roslagen",
@@ -27,7 +27,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Hallstavik på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],

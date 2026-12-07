@@ -191,7 +191,7 @@ const ServiceLocationPage = () => {
             <ul className="mt-8 grid border-y border-border sm:grid-cols-2 lg:grid-cols-4">
               <li className="py-4 text-[0.9375rem] font-medium text-foreground sm:pr-5">20 års utförandegaranti</li>
               <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:border-l sm:border-t-0 sm:px-5">Svar inom 24 timmar</li>
-              <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:pr-5 lg:border-l lg:border-t-0 lg:px-5">Arbete enligt AMA</li>
+              <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:pr-5 lg:border-l lg:border-t-0 lg:px-5">Fast pris efter takkontroll</li>
               <li className="border-t border-border py-4 text-[0.9375rem] font-medium text-foreground sm:border-l sm:px-5 lg:border-t-0">En kontaktperson hela vägen</li>
             </ul>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">

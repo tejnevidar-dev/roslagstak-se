@@ -4,7 +4,7 @@ import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
   "title": "Takbyte i Rimbo – fast pris efter takkontroll",
-  "description": "Takbyte i Rimbo med TP20-plåt, betongpannor eller lertegel. Kostnadsfri takkontroll utan förpliktelser, fast pris och utförande enligt AMA.",
+  "description": "Takbyte i Rimbo med TP20-plåt, betongpannor eller lertegel. Kostnadsfri takkontroll utan förpliktelser och fast pris.",
   "content": [
     "Två mil väster om Norrtälje, längs riksväg 77, ligger Rimbo. Orten är en tätort i Norrtälje kommun. Ska taket bytas vill du veta vad arbetet omfattar, vilka material som finns och vad det kostar. Hos oss får du svar på det efter en kostnadsfri takkontroll, med ett fast pris i offerten.",
     "## Från marknadsplats till järnvägsknut",
@@ -25,7 +25,6 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "3. **Utförande enligt AMA.**",
     "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Rimbo på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],

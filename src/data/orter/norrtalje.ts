@@ -21,7 +21,7 @@ const ort: LocationHeavy = {
     },
     {
       "heading": "Pris och ROT",
-      "text": "Ditt pris står i offerten och är fast. Tillägg görs bara efter ditt godkännande. Riktpriser per material finns på [prissidan](/priser). Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och ROT-avdraget dras direkt på fakturan.\nVi arbetar enligt AMA och lämnar 20 års utförandegaranti på det arbete vi utför."
+      "text": "Ditt pris står i offerten och är fast. Tillägg görs bara efter ditt godkännande. Riktpriser per material finns på [prissidan](/priser). Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och ROT-avdraget dras direkt på fakturan.\nVi lämnar 20 års utförandegaranti på det arbete vi utför."
     },
     {
       "heading": "Husen i Norrtälje",

@@ -43,7 +43,6 @@ export const serviceMeta: Record<string, ServiceMeta> = {
     accentLine: "",
     specs: [
       { k: "Garanti", v: "20 års utförandegaranti" },
-      { k: "Utförande", v: "enligt AMA" },
     ],
     specHeading: "Teknisk specifikation och utförande",
     // Åtgärd 9 (2026-12-03): strukit, "kostnadsfri takkontroll" stod sex gånger på sidan. Tom lead ritas inte.
@@ -153,7 +152,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
 
 export const serviceDetails: Record<string, { longDesc: string; benefits: string[]; process: string[]; priceRange?: string }> = {
   takomlaggning: {
-    longDesc: "En takomläggning innebär att hela det befintliga takmaterialet rivs och ersätts med nytt. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen. Allt arbete utförs enligt AMA. Vi lämnar 20 års garanti på utförandet.",
+    longDesc: "En takomläggning innebär att hela det befintliga takmaterialet rivs och ersätts med nytt. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen. Vi lämnar 20 års garanti på utförandet.",
     priceRange: `Riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}, TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat ${beloppLopande("Dubbelfalsat plåttak")}. Exakt pris beror på takets storlek, material och underlag.`,
     benefits: [
       "Rivning av befintligt yttertak",
@@ -274,13 +273,13 @@ export const serviceDetails: Record<string, { longDesc: string; benefits: string
       "Kostnadsfri takkontroll utan förpliktelser",
       "Rapport och offert med fast pris för det nya taket",
       "Samordning med saneringsfirman, som river det gamla taket",
-      "Vi lägger det nya taket, enligt AMA",
+      "Vi lägger det nya taket",
     ],
     process: [
       "Boka en kostnadsfri takkontroll utan förpliktelser: säg till när du bokar att taket är av eternit. En av våra säljare tittar på taket på plats, ungefär 1–2 timmar.",
       "Rapport och offert: efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris för det nya taket.",
       "Saneringsfirman river det gamla taket och tar hand om materialet.",
-      "Vi lägger det nya taket, enligt AMA.",
+      "Vi lägger det nya taket.",
     ],
   },
   tegeltak: {
