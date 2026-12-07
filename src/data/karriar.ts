@@ -5,7 +5,7 @@
 // ger ett seriösare intryck, ett ansökningsformulär i stället för mejl, "Norra Stockholm och Södra stockholm" med
 // exempelorter.
 // Källa för varje sakuppgift: ledning/rekrytering/annons-konsult.md (v2, Juristen OK 2026-12-03), med ändringarna:
-// garantin heter "20 års garanti" (Vidar 2026-12-07), ingen provisionssats (Vidar 2026-12-04: avvaktar) och inga
+// garantin heter "10 års garanti" som på resten av livesajten (redesignen, ej publicerad, har "20 års garanti" enligt Vidar 2026-12-07), ingen provisionssats (Vidar 2026-12-04: avvaktar) och inga
 // påhittade villkor för anställda (lön, förmåner, utrustning): de står i avtalet och tas i första samtalet.
 // Inga påhittade siffror, förmåner eller medarbetare. Riktar sig bara till säljare, aldrig till UE (regel 6).
 
@@ -82,7 +82,7 @@ export const KARRIAR_VARFOR = {
   punkter: [
     {
       rubrik: "Ett erbjudande du kan stå för",
-      text: "Fast pris i offerten, 20 års garanti och ROT-avdraget direkt på fakturan för den som har rätt till det. Vi har F-skatt och ansvarsförsäkring.",
+      text: "Fast pris i offerten, 10 års garanti och ROT-avdraget direkt på fakturan för den som har rätt till det. Vi har F-skatt och ansvarsförsäkring.",
     },
     {
       rubrik: "Inte bara kalla samtal",

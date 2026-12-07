@@ -44,7 +44,7 @@ const CareersPage = () => {
 
   return (
     <>
-      <SEOHead title={`${KARRIAR_SEO.title} | RoslagsTak`} description={KARRIAR_SEO.description} canonical={`https://roslagstak.se${PATH}`} />
+      <SEOHead title={KARRIAR_SEO.title} description={KARRIAR_SEO.description} canonical={`https://roslagstak.se${PATH}`} />
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Hem", path: "/" },
@@ -70,14 +70,14 @@ const CareersPage = () => {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="#ansok"
-                className="btn-cta group inline-flex min-h-[56px] items-center justify-center gap-3 px-7 text-[1.0625rem] font-semibold"
+                className="group inline-flex min-h-[56px] items-center justify-center gap-3 px-7 text-[1.0625rem] rounded-full bg-accent font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
               >
                 {KARRIAR_HERO.knappAnsok}
                 <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
               <a
                 href="#lediga-tjanster"
-                className="inline-flex min-h-[56px] items-center justify-center gap-3 border border-white/60 px-7 text-[1.0625rem] font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+                className="inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full border border-white/60 px-7 text-[1.0625rem] font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
               >
                 {KARRIAR_HERO.knappTjanster}
               </a>
@@ -183,7 +183,7 @@ const CareersPage = () => {
                       <button
                         type="button"
                         onClick={() => ansokTill(t.omrade, t.titel)}
-                        className="btn-cta group mt-7 inline-flex min-h-[52px] items-center justify-center gap-3 px-6 text-[1rem] font-semibold"
+                        className="group mt-7 inline-flex min-h-[52px] items-center justify-center gap-3 px-6 text-[1rem] rounded-full bg-accent font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
                       >
                         Ansök till tjänsten
                         <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />

@@ -63,8 +63,8 @@ const AnsokanForm = ({ omrade, tjanst = null }: Props) => {
 
   if (skickad) {
     return (
-      <div className="flex flex-col items-start gap-4 border border-border border-t-2 border-t-navy bg-background p-8" role="status">
-        <CheckCircle className="h-9 w-9 text-navy" aria-hidden="true" />
+      <div className="flex flex-col items-start gap-4 border border-border border-t-2 border-t-primary bg-background p-8" role="status">
+        <CheckCircle className="h-9 w-9 text-primary" aria-hidden="true" />
         <h3 className="font-display text-2xl text-foreground">{KARRIAR_FORMULAR.tackRubrik}</h3>
         <p className="leading-relaxed text-muted-foreground">{KARRIAR_FORMULAR.tackText}</p>
       </div>
@@ -72,7 +72,7 @@ const AnsokanForm = ({ omrade, tjanst = null }: Props) => {
   }
 
   return (
-    <form onSubmit={skicka} aria-label="Ansökan" className="space-y-5 border border-border border-t-2 border-t-navy bg-background p-6 md:p-8">
+    <form onSubmit={skicka} aria-label="Ansökan" className="space-y-5 border border-border border-t-2 border-t-primary bg-background p-6 md:p-8">
       <Falla />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -130,7 +130,7 @@ const AnsokanForm = ({ omrade, tjanst = null }: Props) => {
         type="submit"
         disabled={skickar}
         aria-busy={skickar}
-        className="btn-cta w-full gap-2 text-[1.0625rem] disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex w-full items-center justify-center gap-2 px-7 py-4 text-[1.0625rem] rounded-full bg-accent font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {skickar ? (
           <>
