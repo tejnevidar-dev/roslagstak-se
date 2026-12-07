@@ -31,7 +31,7 @@ import { allServiceSlugs, generateCombos, COMBO_SERVICE_PAGE, comboDefaultTitle,
 import { comboLink, mapOverrideLinks } from "../src/data/combo-links";
 import { ortServiceNode, comboServiceNode } from "../src/lib/schema-service";
 import { blogPosts } from "../src/data/blog-posts";
-import { KARRIAR_EPOST, KARRIAR_HERO, KARRIAR_INTRO, KARRIAR_SEO, KARRIAR_STEG, KARRIAR_UPPDRAG, KARRIAR_UPPGIFTER, KARRIAR_VARFOR } from "../src/data/karriar";
+import { KARRIAR_ANSOKAN, KARRIAR_FORMER, KARRIAR_HERO, KARRIAR_INTRO, KARRIAR_SEO, KARRIAR_STEG, KARRIAR_TJANSTER, KARRIAR_UPPGIFTER, KARRIAR_VARFOR } from "../src/data/karriar";
 import { stripInlineMd, inlineMdLinks, isHeading } from "../src/lib/inline-md";
 import { saljsidaFor, SALJSIDA_FORMULAR_TITEL, SALJSIDA_UTAN_TAKOMLAGGNINGSLANK, type Saljsida, type SaljBlock } from "../src/data/saljsidor";
 import { buildBody, type BodyItem } from "../src/lib/body-items";
@@ -731,8 +731,9 @@ const staticPages: Record<string, PrerenderPage> = {
       ...KARRIAR_INTRO.stycken,
       ...KARRIAR_STEG.steg.map((s) => `${s.rubrik}: ${s.text}`),
       ...KARRIAR_VARFOR.punkter.map((s) => `${s.rubrik}: ${s.text}`),
-      ...KARRIAR_UPPDRAG.map((u) => `${u.titel}: ${u.sammanfattning}`),
-      `Ansökan: skicka en kort presentation av dig och ditt företag till ${KARRIAR_EPOST}.`,
+      ...KARRIAR_FORMER.former.map((f) => `${f.rubrik}: ${f.text}`),
+      ...KARRIAR_TJANSTER.map((t) => `${t.titel}: ${t.sammanfattning}`),
+      `${KARRIAR_ANSOKAN.rubrik}: ${KARRIAR_ANSOKAN.text}`,
       `Om dina uppgifter: ${KARRIAR_UPPGIFTER}`,
     ],
     links: primaryLinks,
