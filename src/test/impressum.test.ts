@@ -17,9 +17,11 @@ const filer = (dir: string): string[] =>
   });
 
 describe("Impressum", () => {
-  it("bolagsnamnet står i källkoden bara i bolag.ts och på /cookies (plus en kommentar i schema-graph)", () => {
+  it("bolagsnamnet står i källkoden bara i bolag.ts (plus en kommentar i schema-graph), inte på /cookies eller i förrenderingen", () => {
     const med = filer("src").filter((p) => !p.startsWith("src/test/") && las(p).includes(BOLAG.namn));
-    expect(med.sort()).toEqual(["src/data/bolag.ts", "src/lib/schema-graph.ts", "src/pages/CookiesPage.tsx"]);
+    expect(med.sort()).toEqual(["src/data/bolag.ts", "src/lib/schema-graph.ts"]);
+    expect(las("scripts/prerender-content.ts")).not.toMatch(/VT6|559539/);
+    expect(las("src/pages/CookiesPage.tsx")).toContain('to="/impressum"');
   });
 
   it("karriärsidans text nämner inte bolaget utan pekar till Impressum", () => {
