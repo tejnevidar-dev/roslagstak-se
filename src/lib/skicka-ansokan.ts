@@ -1,7 +1,8 @@
 // Skickar en ansökan från karriärsidan (/karriar). Går ALDRIG till /api/forfragan: den vägen skapar leads i CRM,
 // och en jobbansökan är ingen kund. Ingen GA4-händelse generate_lead av samma skäl (den styr annonsbudarna).
-// Mottagaren /api/ansokan finns inte ännu: vart ansökningarna ska (mejl eller CRM) väntar på Vidars beslut 2026-12-07.
-// Tills dess svarar servern 404 och formuläret visar felmeddelandet.
+// Vidar 2026-12-07: ansökningarna ska landa i CRM, bara synliga för admin. Mottagaren är Pages-funktionen
+// functions/api/ansokan.ts, som skickar vidare till CRM:ets /api/public/jobbansokan. Lokalt (ingen Pages-funktion) svarar
+// servern 404 och formuläret visar felmeddelandet.
 import { FALLA_FALT } from "../../functions/api/forfragan";
 
 export const ANSOKAN_URL = "/api/ansokan";
