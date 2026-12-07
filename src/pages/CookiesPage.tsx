@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageHero from "@/components/PageHero";
+import { Link } from "react-router-dom";
 import { openConsentSettings } from "@/lib/consent";
 
 const sections: { title: string; text: string; rader?: { intro: string; poster: string[] } }[] = [
@@ -69,8 +70,12 @@ const CookiesPage = () => (
 
               <h3 className="mt-6 font-display text-lg text-foreground">Vem ansvarar för dina uppgifter?</h3>
               <p className="mt-2 text-[17px] leading-relaxed text-muted-foreground">
-                Personuppgiftsansvarig är VT6 Invest AB (org.nr 559539-3595), som driver RoslagsTak, Stångholmsbacken
-                77, 127 40 Skärholmen, vidar@roslagstak.se, 070-154 36 39.
+                {/* Vidar 2026-12-07: bolagsnamnet står bara på /impressum (src/data/bolag.ts). Kontakten står kvar här direkt. */}
+                Personuppgiftsansvarig är företaget som driver RoslagsTak. Namn, organisationsnummer och adress står under{" "}
+                <Link to="/impressum" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
+                  Impressum
+                </Link>
+                . Kontakt: vidar@roslagstak.se, 070-154 36 39.
               </p>
 
               <h3 className="mt-6 font-display text-lg text-foreground">Vilka uppgifter och varför</h3>

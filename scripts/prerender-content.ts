@@ -770,7 +770,7 @@ const staticPages: Record<string, PrerenderPage> = {
     intro: "Här ser du vad vi sparar, varför, och hur du ändrar ditt val.",
     paragraphs: [
       "Nödvändig lagring krävs inget samtycke för. Statistik (Google Analytics) och marknadsföring (Google Ads och Meta) laddas bara efter att du godkänt dem, och du kan ändra ditt val när som helst.",
-      "Personuppgiftsansvarig är VT6 Invest AB, som driver RoslagsTak. Läs mer om vilka uppgifter vi sparar, varför, hur länge och vilka rättigheter du har längre ned på sidan.",
+      "Personuppgiftsansvarig är företaget som driver RoslagsTak. Namn, organisationsnummer och adress står under Impressum. Läs mer om vilka uppgifter vi sparar, varför, hur länge och vilka rättigheter du har längre ned på sidan.",
     ],
     links: primaryLinks,
   },
