@@ -1,5 +1,5 @@
 /**
- * Startsidans rad med leverantörer och samarbetspartners (Vidar 2026-12-02).
+ * Startsidans rad med leverantörer (Vidar 2026-12-02).
  * Placering efter referensjobben, som hos de konkurrenter som visar loggor (besttak, aj-tak): nedre delen av sidan, nära bevisen.
  *
  * Regel 5: raden visar VILKA vi köper material och tjänster av, inget annat. Inga ord om certifiering, auktorisation,
@@ -15,14 +15,6 @@ export interface HomeLeverantor {
   hojd: number;
   /** Var filen kommer ifrån. Visas inte på sajten. */
   kalla: string;
-}
-
-export interface HomePartner {
-  namn: string;
-  beskrivning: string;
-  url: string;
-  /** false tills domänen svarar. Namnet visas då som text utan länk. */
-  lankad: boolean;
 }
 
 export const HOME_LEVERANTORER: HomeLeverantor[] = [
@@ -68,25 +60,9 @@ export const HOME_LEVERANTORER: HomeLeverantor[] = [
   },
 ];
 
-export const HOME_PARTNERS: HomePartner[] = [
-  {
-    namn: "Kompentra",
-    beskrivning: "Digitala kurser för bygg, väg och transport",
-    // Canonical är www (kompentra.se svarar 301 dit, kontrollerat 2026-12-02).
-    url: "https://www.kompentra.se",
-    lankad: true,
-  },
-  {
-    namn: "StegMontören",
-    beskrivning: "Montering av brandstegar och utrymningsstegar",
-    // Domänen stavas med ö (stegmontören.se). Länken går till sajtens canonical, www-adressen i punycode, så att ingen omdirigering ligger emellan (kontrollerat 2026-12-02).
-    url: "https://www.xn--stegmontren-yfb.se",
-    lankad: true,
-  },
-];
+// Samarbetspartners (Kompentra, StegMontören) borttagna helt från startsidan, Vidar 2026-12-07.
 
 export const HOME_PARTNERS_TEXT = {
   eyebrow: "Leverantörer",
   heading: "Leverantörer vi använder",
-  partnersRubrik: "Samarbetspartners",
 };

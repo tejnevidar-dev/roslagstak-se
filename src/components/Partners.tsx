@@ -1,8 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
-import { HOME_LEVERANTORER, HOME_PARTNERS, HOME_PARTNERS_TEXT } from "@/data/home-partners";
+import { HOME_LEVERANTORER, HOME_PARTNERS_TEXT } from "@/data/home-partners";
 
 /**
- * Leverantörsloggor och samarbetspartners på startsidan (Vidar 2026-12-02). Text och källor i src/data/home-partners.ts.
+ * Leverantörsloggor på startsidan (Vidar 2026-12-02). Text och källor i src/data/home-partners.ts.
  * Loggorna är olänkade och dämpade (gråskala) så att raden stöder förtroendet utan att ta fokus från referensjobben.
  * Vidar 2026-12-03: loggorna tillbaka (ersätter textrutnätet), rubriken "Leverantörer vi använder". Inga ord om
  * partnerskap, auktorisation eller certifiering i raden.
@@ -40,31 +39,7 @@ const Partners = () => (
         ))}
       </ul>
 
-      <div className="mt-14 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-baseline sm:gap-10">
-        <h3 className="shrink-0 text-[1rem] text-foreground">
-          {HOME_PARTNERS_TEXT.partnersRubrik}
-        </h3>
-        <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">
-          {HOME_PARTNERS.map((p) => (
-            <li key={p.namn} className="text-[15px] leading-snug text-muted-foreground">
-              {p.lankad ? (
-                <a
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex min-h-6 items-center gap-1 font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
-                >
-                  {p.namn}
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <span className="font-semibold text-foreground">{p.namn}</span>
-              )}
-              <span className="block">{p.beskrivning}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Samarbetspartners (Kompentra, StegMontören) borttagna helt, Vidar 2026-12-07. */}
     </div>
   </section>
 );
