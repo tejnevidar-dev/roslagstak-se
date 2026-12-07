@@ -9,6 +9,8 @@
 // påhittade villkor för anställda (lön, förmåner, utrustning): de står i avtalet och tas i första samtalet.
 // Inga påhittade siffror, förmåner eller medarbetare. Riktar sig bara till säljare, aldrig till UE (regel 6).
 
+import { ARBETSFORMER, OMRADEN } from "../../functions/api/ansokan";
+
 // Kontakt för frågor om personuppgifter: samma adress som integritetsinformationen på /cookies.
 export const KARRIAR_KONTAKT_EPOST = "vidar@roslagstak.se";
 
@@ -144,8 +146,9 @@ export const KARRIAR_ANSOKAN = {
 };
 
 export const KARRIAR_FORMULAR = {
-  arbetsform: ["Anställd", "Eget företag med F-skatt", "Vet inte än"],
-  omrade: ["Norra Stockholm", "Södra Stockholm", "Båda områdena"],
+  // Samma listor som funktionen /api/ansokan kontrollerar mot, så att de aldrig glider isär.
+  arbetsform: ARBETSFORMER,
+  omrade: OMRADEN,
   knapp: "Skicka ansökan",
   tackRubrik: "Tack, vi har tagit emot din ansökan.",
   tackText: "Vi läser ansökningarna löpande och kontaktar dig om vi vill gå vidare.",
