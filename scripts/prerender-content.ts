@@ -31,7 +31,8 @@ import { allServiceSlugs, generateCombos, COMBO_SERVICE_PAGE, comboDefaultTitle,
 import { comboLink, mapOverrideLinks } from "../src/data/combo-links";
 import { ortServiceNode, comboServiceNode } from "../src/lib/schema-service";
 import { blogPosts } from "../src/data/blog-posts";
-import { KARRIAR_ANSOKAN, KARRIAR_FORMER, KARRIAR_HERO, KARRIAR_INTRO, KARRIAR_SEO, KARRIAR_STEG, KARRIAR_TJANSTER, KARRIAR_UPPGIFTER, KARRIAR_VARFOR } from "../src/data/karriar";
+import { KARRIAR_ANSOKAN, KARRIAR_FORMER, KARRIAR_HERO, KARRIAR_INTRO, KARRIAR_SEO, KARRIAR_STEG, KARRIAR_TJANSTER, KARRIAR_UPPGIFTER, KARRIAR_UPPGIFTER_ANSVARIG, KARRIAR_VARFOR } from "../src/data/karriar";
+import { BOLAG, IMPRESSUM } from "../src/data/bolag";
 import { stripInlineMd, inlineMdLinks, isHeading } from "../src/lib/inline-md";
 import { saljsidaFor, SALJSIDA_FORMULAR_TITEL, SALJSIDA_UTAN_TAKOMLAGGNINGSLANK, type Saljsida, type SaljBlock } from "../src/data/saljsidor";
 import { buildBody, type BodyItem } from "../src/lib/body-items";
@@ -734,7 +735,7 @@ const staticPages: Record<string, PrerenderPage> = {
       ...KARRIAR_FORMER.former.map((f) => `${f.rubrik}: ${f.text}`),
       ...KARRIAR_TJANSTER.map((t) => `${t.titel}: ${t.sammanfattning}`),
       `${KARRIAR_ANSOKAN.rubrik}: ${KARRIAR_ANSOKAN.text}`,
-      `Om dina uppgifter: ${KARRIAR_UPPGIFTER}`,
+      `Om dina uppgifter: ${KARRIAR_UPPGIFTER_ANSVARIG} Impressum. ${KARRIAR_UPPGIFTER}`,
     ],
     links: primaryLinks,
     breadcrumbs: [{ name: "Hem", path: "/" }, { name: "Karriär", path: "/karriar" }],
@@ -1517,6 +1518,7 @@ export const noindexPageMeta = (path: string): { title: string; description: str
   if (clean === "/admin" || clean === "/admin/login" || clean === "/admin/seo") {
     return { title: "Administration", description: "Intern sida för RoslagsTak. Inte avsedd för allmänheten." };
   }
+  if (clean === "/impressum") return { title: IMPRESSUM.title, description: IMPRESSUM.description };
   if (clean === "/boka-takkontroll") {
     return {
       title: "Boka kostnadsfri takkontroll",
@@ -1540,6 +1542,7 @@ export const noindexPageMeta = (path: string): { title: string; description: str
  */
 export const noindexPageBody = (path: string): { h1: string; intro: string; hero: keyof typeof HERO_STYLES; paragraphs?: string[]; headingAt?: Record<number, 2 | 3> } | null => {
   const clean = path.replace(/\/$/, "");
+  if (clean === "/impressum") return { h1: IMPRESSUM.title, intro: IMPRESSUM.intro, hero: "service", paragraphs: [`Företag: ${BOLAG.namn}`, `Organisationsnummer: ${BOLAG.orgnr}`, `Adress: ${BOLAG.adress}`, `E-post: ${BOLAG.epost}`, `Telefon: ${BOLAG.telefon}`] };
   if (clean === "/boka-takkontroll") return { h1: `${bookingCopy.h1Lead} ${bookingCopy.h1Accent}`, intro: bookingCopy.intro, hero: "service" };
   const m = clean.match(/^\/offert\/([a-z0-9-]+)$/);
   const landing = m ? getAdLanding(m[1]) : undefined;

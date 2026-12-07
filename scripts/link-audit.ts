@@ -68,6 +68,7 @@ const staticRoutes = [
   "/brf",
   "/cookies",
   "/karriar",
+  "/impressum",
   "/projekt",
   "/takproblem",
   "/material",
