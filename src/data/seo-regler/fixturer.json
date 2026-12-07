@@ -23,8 +23,8 @@
     {
       "regel": "t2-mataki-tatskikt",
       "falt": "description",
-      "text": "Takbyte i Norrtälje: 20 års garanti och 30 års tätskiktsgaranti via MATAKI när nytt tätskikt läggs. Kostnadsfri takkontroll, fast pris.",
-      "bas_med_ordet": "Takbyte i Norrtälje med 30 års tätskiktsgaranti via MATAKI när nytt tätskikt läggs. Kostnadsfri takkontroll och fast pris.",
+      "text": "Takbyte i Norrtälje med underlagstak från MATAKI och 20 års garanti. Kostnadsfri takkontroll, fast pris.",
+      "bas_med_ordet": "Takbyte i Norrtälje med underlagstak från MATAKI. Kostnadsfri takkontroll och fast pris.",
       "bas_utan_ordet": "Takbyte i Norrtälje med kostnadsfri takkontroll och fast pris. Vi svarar inom 24 timmar och har vår bas i Norrtälje."
     }
   ],
@@ -40,6 +40,7 @@
     { "falt": "title", "text": "Ett tak för generationer", "regel": "livslangd-i-ar" },
     { "falt": "description", "text": "Vi ger 15 års garanti på alla takarbeten i Stockholm.", "regel": "garanti-fel-ar" },
     { "falt": "description", "text": "Takbyte i Täby med 10 års utförandegaranti och fast pris.", "regel": "garanti-fel-ar" },
+    { "falt": "description", "text": "Takbyte i Täby med 30 års garanti och fast pris.", "regel": "garanti-fel-ar" },
     { "falt": "title", "text": "Takbyte i Täby – 15 års utförandegaranti", "regel": "garanti-fel-ar" },
     { "falt": "description", "text": "30 års tätskiktsgaranti på alla jobb.", "regel": "garanti-tatskikt-utan-forbehall" },
     { "falt": "description", "text": "Certifierade takläggare med F-skatt och full försäkring.", "regel": "obelagda-egenskaper" },

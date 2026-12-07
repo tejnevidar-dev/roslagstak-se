@@ -11,10 +11,10 @@
     },
     {
       "id": "garanti-fel-ar",
-      "monster": "\\b(?!20\\b|30\\b)\\d{1,2}\\s*(–|-)?\\s*\\d*\\s*års\\s*(\\p{L}+\\s)?\\p{L}*garanti",
+      "monster": "\\b(?!20\\b)\\d{1,2}\\s*(–|-)?\\s*\\d*\\s*års\\s*(\\p{L}+\\s)?\\p{L}*garanti",
       "flaggor": "iu",
       "falt": ["title", "description"],
-      "orsak": "Bara 20 års garanti är belagd (Vidar 2026-12-04, tidigare 10 år). Undantaget för 30 står kvar från MATAKI-tiden (G2 borttagen 2026-12-04). \\p{L} i stället för \\w, eftersom \\w stannar vid å, ä och ö och då släppte igenom till exempel \"15 års utförandegaranti\"."
+      "orsak": "Bara 20 års garanti är belagd (Vidar 2026-12-04, tidigare 10 år). Undantaget för 30 (MATAKI-tiden) togs bort 2026-12-07 på Driftchefens fynd, så \"30 års garanti\" fångas också här. \\p{L} i stället för \\w, eftersom \\w stannar vid å, ä och ö och då släppte igenom till exempel \"15 års utförandegaranti\"."
     },
     {
       "id": "garanti-tatskikt-utan-forbehall",
