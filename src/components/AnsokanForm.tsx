@@ -19,7 +19,7 @@ interface Props {
   tjanst?: string | null;
 }
 
-const tomt = { namn: "", telefon: "", epost: "", omrade: "", arbetsform: "", om_dig: "", lank: "", lastInfo: false };
+const tomt = { namn: "", telefon: "", epost: "", omrade: "", arbetsform: "", om_dig: "", lank: "" };
 
 const AnsokanForm = ({ omrade, tjanst = null }: Props) => {
   const [form, setForm] = useState(tomt);
@@ -32,7 +32,7 @@ const AnsokanForm = ({ omrade, tjanst = null }: Props) => {
   }, [omrade]);
 
   const satt = (k: keyof typeof tomt) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target instanceof HTMLInputElement && e.target.type === "checkbox" ? e.target.checked : e.target.value }));
+    setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const skicka = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -110,20 +110,17 @@ const AnsokanForm = ({ omrade, tjanst = null }: Props) => {
       </div>
       <div>
         <label htmlFor="ansokan-om-dig" className={labelClass}>Berätta kort om dig och din erfarenhet av försäljning</label>
-        <textarea id="ansokan-om-dig" required rows={5} maxLength={3000} value={form.om_dig} onChange={satt("om_dig")} className={`${inputClass} resize-y`} />
+        <textarea id="ansokan-om-dig" required rows={5} maxLength={3000} aria-describedby="ansokan-om-dig-hint" value={form.om_dig} onChange={satt("om_dig")} className={`${inputClass} resize-y`} />
+        <p id="ansokan-om-dig-hint" className="mt-1.5 text-[0.875rem] text-muted-foreground">{KARRIAR_FORMULAR.kansligt}</p>
       </div>
       <div>
         <label htmlFor="ansokan-lank" className={labelClass}>Länk till LinkedIn eller CV {valfritt}</label>
         <input id="ansokan-lank" type="url" inputMode="url" placeholder="https://" value={form.lank} onChange={satt("lank")} className={inputClass} />
       </div>
-      <label className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
-        <input type="checkbox" required checked={form.lastInfo} onChange={satt("lastInfo")} className="mt-1 h-5 w-5 shrink-0 accent-[hsl(var(--primary))]" />
-        <span>
-          Jag har läst hur ni behandlar mina uppgifter (
-          <a href="#om-dina-uppgifter" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">om dina uppgifter</a>
-          ).
-        </span>
-      </label>
+      <p className="text-[0.9375rem] leading-relaxed text-muted-foreground">
+        {KARRIAR_FORMULAR.info}{" "}
+        <a href="#om-dina-uppgifter" className="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">{KARRIAR_FORMULAR.infoLank}</a>.
+      </p>
       {fel && (
         <p role="alert" className="border-l-2 border-destructive bg-destructive/5 px-4 py-3 text-[0.9375rem] text-foreground">
           {KARRIAR_FORMULAR.fel}
