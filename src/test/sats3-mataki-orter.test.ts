@@ -23,12 +23,12 @@ describe("sats 3: MATAKI-långformen en gång per ortssida", () => {
   it("ortens egen text har kvar 10-årsmeningen men inte MATAKI-långformen", () => {
     for (const slug of ["blido", "ljustero", "ella-gard"]) {
       const t = text(`/taklaggare-${slug}`);
-      expect(t, slug).toContain("Vi lämnar 20 års garanti på utförandet.");
+      expect(t, slug).toContain("Vi lämnar 20 års garanti på det arbete vi utför.");
       expect(antal(t), slug).toBe(0); // MATAKI-meningen borttagen helt (Vidar 2026-12-04)
     }
   });
   it("orterna i src/data/orter och locations.ts har ingen processtext med långformen", () => {
     const k = readFileSync("src/data/locations.ts", "utf8");
-    expect(k).not.toContain("Vi lämnar 20 års garanti på utförandet. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI");
+    expect(k).not.toContain("Vi lämnar 20 års garanti på det arbete vi utför. Vid takbyte och takomläggning lägger vi som standard underlagstak från MATAKI");
   });
 });

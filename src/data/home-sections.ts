@@ -12,7 +12,7 @@ export const HOME_HERO = {
   /** Våra ledord (Vidar 2026-12-04: ansvar, kommunikation, kompetens, respekt): ersätter faktalistan. Varje rad får bara lova det som redan är belagt på sajten. */
   ledordRubrik: "Våra ledord",
   ledord: [
-    { ord: "Ansvar", text: "20 års garanti på utförandet." },
+    { ord: "Ansvar", text: "20 års garanti på det arbete vi utför." },
     { ord: "Kommunikation", text: "Svar inom 24 timmar och ett fast pris i offerten." },
     { ord: "Kompetens", text: "Fackmässigt arbete enligt tillverkarnas anvisningar." },
     { ord: "Respekt", text: "Det är ditt hem. Tillägg görs bara efter ditt godkännande." },

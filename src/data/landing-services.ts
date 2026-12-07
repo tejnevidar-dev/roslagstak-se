@@ -33,7 +33,7 @@ export const landingServices: LandingService[] = [
     path: "/takreparation",
     seoTitle: "Takreparation – läckage och trasiga takpannor",
     seoDescription:
-      "Läcker taket eller är pannor trasiga? Vi gör en kostnadsfri takkontroll, lämnar fast pris och lagar. 20 års utförandegaranti. Svar inom 24 timmar.",
+      "Läcker taket eller är pannor trasiga? Vi gör en kostnadsfri takkontroll, lämnar fast pris och lagar. 20 års garanti. Svar inom 24 timmar.",
     breadcrumb: "Takreparation",
     eyebrow: "Takreparation",
     h1: "Takreparation vid läckage och skador.",
@@ -278,7 +278,7 @@ export const landingServices: LandingService[] = [
       },
       {
         title: "Arbetet utförs",
-        text: "Vi lämnar 20 års utförandegaranti.",
+        text: "Vi lämnar 20 års garanti.",
       },
       {
         title: "Faktura med ROT-avdrag",
@@ -337,7 +337,7 @@ export const landingServices: LandingService[] = [
     path: "/akut-lackage",
     seoTitle: "Läckage i taket — ring 070-154 36 39",
     seoDescription:
-      "Läcker taket? Ring oss på 070-154 36 39 (måndag–fredag 07–20, lördag–söndag 09–19) eller skicka en förfrågan. Kostnadsfri takkontroll och fast pris. 20 års utförandegaranti.",
+      "Läcker taket? Ring oss på 070-154 36 39 (måndag–fredag 07–20, lördag–söndag 09–19) eller skicka en förfrågan. Kostnadsfri takkontroll och fast pris. 20 års garanti.",
     breadcrumb: "Läckage i taket",
     eyebrow: "Läckage i taket",
     h1: "Läcker taket?",
@@ -409,7 +409,7 @@ export const landingServices: LandingService[] = [
     path: "/hangrannor",
     seoTitle: "Hängrännor och stuprör – byte och nyinstallation",
     seoDescription:
-      "Nya hängrännor och stuprör. Fast pris efter kostnadsfri takkontroll och 20 års utförandegaranti.",
+      "Nya hängrännor och stuprör. Fast pris efter kostnadsfri takkontroll och 20 års garanti.",
     breadcrumb: "Hängrännor och stuprör",
     eyebrow: "Takavvattning",
     h1: "Nya hängrännor och stuprör.",
@@ -499,7 +499,7 @@ export const landingServices: LandingService[] = [
       { title: "Kontakta oss", text: "Ring eller skicka formuläret. Vi svarar inom 24 timmar." },
       { title: "Kostnadsfri takkontroll", text: "Vi tittar på taket och plåtdetaljerna på plats, utan förpliktelser." },
       { title: "Besked och fast pris", text: "Du får veta vad vi kan hjälpa till med. Ingår plåten i ett takbyte får du en offert med fast pris." },
-      { title: "Plåten vid takbyte", text: "Vid ett takbyte görs plåtdetaljerna om, med 20 års utförandegaranti." },
+      { title: "Plåten vid takbyte", text: "Vid ett takbyte görs plåtdetaljerna om, med 20 års garanti." },
     ],
     extraHeading: "Plåt vid takbyte",
     extraParagraphs: ["Plåtdetaljerna görs om när vi byter eller lägger om ett tak. Läs mer på sidan om plåtarbeten."],
@@ -543,7 +543,7 @@ export const landingServices: LandingService[] = [
     path: "/takbyte-var-2027",
     seoTitle: "Planera ditt takbyte till våren 2027",
     seoDescription:
-      "Planera takbytet i god tid: kostnadsfri takkontroll nu, offert med fast pris, och vi bestämmer tidpunkt tillsammans med dig. 20 års utförandegaranti.",
+      "Planera takbytet i god tid: kostnadsfri takkontroll nu, offert med fast pris, och vi bestämmer tidpunkt tillsammans med dig. 20 års garanti.",
     breadcrumb: "Takbyte våren 2027",
     eyebrow: "Takbyte våren 2027",
     h1: "Planera ditt takbyte till våren 2027.",
@@ -591,7 +591,7 @@ export const landingServices: LandingService[] = [
       },
       {
         question: "Vilken garanti får jag?",
-        answer: "Vi lämnar 20 års utförandegaranti på det arbete vi utför.",
+        answer: "Vi lämnar 20 års garanti på det arbete vi utför.",
       },
       {
         question: "Kan jag få ROT-avdrag?",

@@ -3,7 +3,7 @@
 import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
-  "description": "Takläggare i Aspudden — takbyte och takrenovering i Aspudden. Fast pris efter kostnadsfri takkontroll och 20 års utförandegaranti.",
+  "description": "Takläggare i Aspudden — takbyte och takrenovering i Aspudden. Fast pris efter kostnadsfri takkontroll och 20 års garanti.",
   "longDescription": "Aspudden — småskalig stadsdel med tät kvartersbebyggelse — har ett fastighetsbestånd med 1920–30-talsfastigheter med tegel- och plåttak. En stor del av taken här är från samma byggår, vilket innebär att de nu behöver läggas om. RoslagsTak utför kompletta takprojekt i Aspudden: rivning av gammalt taktäckningsmaterial, kontroll av läkt och råspont, ny underlagsduk, nytt yttertak samt alla plåtdetaljer som hängrännor, stuprör, vindskivor och fotplåt. Vad som ingår står i offerten.",
   "extraContent": "Vi går igenom förutsättningarna i Aspudden — hur tomterna ser ut, hur ställning och kranbil kan placeras och vilket material som passar huset. Därför kan vi lämna ett konkret pris direkt efter takkontrollen i stället för ett brett prisintervall. Ska flera hus i samma kvarter byta tak samordnar vi gärna projekten — ställning och etablering blir billigare för alla. Ring 070-154 36 39 eller boka online, så gör vi en kostnadsfri takkontroll i Aspudden.",
   "uniqueFAQ": {

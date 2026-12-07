@@ -3,7 +3,7 @@
 import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
-  "description": "Takläggare i Salem — takbyte och takrenovering sydväst om Stockholm. Fast pris och 20 års utförandegaranti.",
+  "description": "Takläggare i Salem — takbyte och takrenovering sydväst om Stockholm. Fast pris och 20 års garanti.",
   "longDescription": "Salem ligger på Södertörn, vid Mälarens södra strand, mellan Botkyrka och Södertälje. Kommunen som den ser ut i dag bildades 1983, och bebyggelsen ligger enligt Wikipedia främst i bostadsområdena Rönninge, Salem och Söderby. Den som söker takläggare i Salem kan ha ett hus i Rönninge, som är kommunens centralort. Kommunen ligger i det sprickdalslandskap som präglar Södertörn. Berggrunden är enligt Wikipedia mest gnejs och granit, med inslag av röd mälarsandsten, och lerslätterna i sänkorna avlagrades när området var havsbotten. Längs Bornsjöns östra sida går en biås till Uppsalaåsen, och i kommunen finns bland annat Garnuddens naturreservat. Salems kommun bildades en första gång 1971, gick 1974 upp i Botkyrka och bröts ut igen 1983.",
   "extraContent": "",
   "extraSections": [
@@ -30,7 +30,7 @@ const ort: LocationHeavy = {
       "**Fast pris** i offerten."
     ],
     "paragraphs": [
-      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",
+      "Vi lämnar 20 års garanti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",
       "Bor du i Salem och funderar på taket? Boka en kostnadsfri takkontroll på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
     ]
   },

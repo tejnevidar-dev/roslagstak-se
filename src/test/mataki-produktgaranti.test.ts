@@ -2,7 +2,7 @@
  * MATAKI-produktgarantin borttagen (Vidar 2026-12-04: "30 års garanti från mataki ska vi ta bort eftersom man måste vara
  * certifierad matakitakläggare då och det är vi inte."). Tidigare paket-mataki-produktgaranti (Juristens Rättelse 2, 2026-10-25).
  * Provet läser alla förrenderade sidor (sajtkartans sidor, alla ortssidor, alla tjänst × ort-sidor och BRF-sidorna):
- * ingen produktgaranti, ingen 30-årsgaranti och ingen tätskiktsgaranti någonstans. Bara 20 års utförandegaranti.
+ * ingen produktgaranti, ingen 30-årsgaranti och ingen tätskiktsgaranti någonstans. Bara 20 års garanti.
  */
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
@@ -43,12 +43,12 @@ const FORBJUDNA = ["forbjuden-tatskiktsgaranti", "forbjuden-upp-till-30-ar", "fo
 describe("MATAKI-produktgarantin borttagen 2026-12-04", () => {
   it("spärren träffar de borttagna lydelserna men inte vår egen garanti", () => {
     for (const fel of ["30 års produktgaranti från MATAKI på underlagstaket, som standard", "Underlagstaket har 30 års produktgaranti", "30 års tätskiktsgaranti via MATAKI", "Vi lämnar 30 års garanti", "garanti från tillverkaren MATAKI"]) expect(BORTTAGEN.test(fel), fel).toBe(true);
-    for (const ok of [GARANTI_RENOVERING, GARANTI_ETERNIT, "20 års utförandegaranti", "Nytt underlagstak, som standard Haloten PRO eller Haloten STEEL"]) expect(BORTTAGEN.test(ok), ok).toBe(false);
+    for (const ok of [GARANTI_RENOVERING, GARANTI_ETERNIT, "20 års garanti", "Nytt underlagstak, som standard Haloten PRO eller Haloten STEEL"]) expect(BORTTAGEN.test(ok), ok).toBe(false);
   });
 
   it("garantimeningarna nämner bara vår utförandegaranti", () => {
-    expect(GARANTI_RENOVERING).toBe("Vi lämnar 20 års utförandegaranti på det arbete vi utför.");
-    expect(GARANTI_ETERNIT).toBe("Vi lämnar 20 års garanti på utförandet av det nya taket. Saneringen utförs av saneringsfirman.");
+    expect(GARANTI_RENOVERING).toBe("Vi lämnar 20 års garanti på det arbete vi utför.");
+    expect(GARANTI_ETERNIT).toBe("Vi lämnar 20 års garanti på vårt arbete med det nya taket. Saneringen utförs av saneringsfirman.");
   });
 
   it("tillåtna-listan har ingen formulering med produktgarantin kvar", () => {
@@ -79,7 +79,7 @@ describe("MATAKI-produktgarantin borttagen 2026-12-04", () => {
 
   it("faktarutan på /tjanster/takomlaggning visar utförandegarantin", () => {
     const t = alltext("/tjanster/takomlaggning") ?? "";
-    expect(t).toContain("Garanti: 20 års utförandegaranti");
+    expect(t).toContain("Garanti: 20 år");
   });
 
   it("omdömesrubriken är 'Omdömen på Google', ingressen är oförändrad och ingen sida har den gamla rubriken", () => {

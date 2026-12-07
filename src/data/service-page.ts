@@ -42,7 +42,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
   takomlaggning: {
     accentLine: "",
     specs: [
-      { k: "Garanti", v: "20 års utförandegaranti" },
+      { k: "Garanti", v: "20 år" },
     ],
     specHeading: "Teknisk specifikation och utförande",
     // Åtgärd 9 (2026-12-03): strukit, "kostnadsfri takkontroll" stod sex gånger på sidan. Tom lead ritas inte.
@@ -152,7 +152,7 @@ export const serviceMeta: Record<string, ServiceMeta> = {
 
 export const serviceDetails: Record<string, { longDesc: string; benefits: string[]; process: string[]; priceRange?: string }> = {
   takomlaggning: {
-    longDesc: "En takomläggning innebär att hela det befintliga takmaterialet rivs och ersätts med nytt. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen. Vi lämnar 20 års garanti på utförandet.",
+    longDesc: "En takomläggning innebär att hela det befintliga takmaterialet rivs och ersätts med nytt. Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen. Vi lämnar 20 års garanti på det arbete vi utför.",
     priceRange: `Riktpris, efter ROT-avdrag och inkl. moms: betongpannor ${beloppLopande("Betongpannetak")}, TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat ${beloppLopande("Dubbelfalsat plåttak")}. Exakt pris beror på takets storlek, material och underlag.`,
     benefits: [
       "Rivning av befintligt yttertak",
@@ -291,7 +291,7 @@ export const serviceDetails: Record<string, { longDesc: string; benefits: string
       "Lertegel",
       "Plåtdetaljer kring skorsten och genomföringar",
       "Fast pris efter kostnadsfri takkontroll",
-      "Vi lämnar 20 års garanti på utförandet.",
+      "Vi lämnar 20 års garanti på det arbete vi utför.",
     ],
     process: [
       "Kostnadsfri takkontroll",
@@ -332,7 +332,7 @@ export const offertButtonFor = (slug: string) => (SLIMMAD_SLUGS.includes(slug) ?
 
 export const SERVICE_COPY = {
   takkontrollLink: "Läs om takkontrollen",
-  chipUtforande: "20 års utförandegaranti",
+  chipUtforande: "20 års garanti",
   chipFastPris: "Fast pris",
   chipSvar: "Svar inom 24 timmar",
   offertButton: "Boka kostnadsfri takkontroll",
@@ -358,7 +358,7 @@ export const SERVICE_COPY = {
   priceFallback: "Fast pris efter kostnadsfri takkontroll.",
   addonsNote: " Tillägg bara efter ditt godkännande.",
   guaranteeTitle: "Garanti",
-  guaranteeStandard: "Vi lämnar 20 års garanti på utförandet.",
+  guaranteeStandard: "Vi lämnar 20 års garanti på det arbete vi utför.",
   ctaHeading: (slug: string, title: string) =>
     slug === "eternit-asbest" ? "Har du eternittak med asbest?" : `Takkontroll inför ${title.toLowerCase()}`,
   ctaText: (slug: string) =>
@@ -376,7 +376,7 @@ export const SERVICE_COPY = {
 /** Sidor där länken "Se hur ett takbyte går till" inte hör hemma. */
 export const NO_HOW_LINK_SERVICE_SLUGS: readonly string[] = ["takavvattning", "takinspektion"];
 
-/** Visas chipet "20 års utförandegaranti"? Inte på takkontrollen, som inte har någon garanti. */
+/** Visas chipet "20 års garanti"? Inte på takkontrollen, som inte har någon garanti. */
 export const showsUtforandeChip = (slug: string): boolean => !NO_GARANTI_SERVICE_SLUGS.includes(slug);
 
 /** Fasta länkar i "Relaterat innehåll" (före systertjänster och tjänstens egna länkar). */

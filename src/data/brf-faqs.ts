@@ -18,7 +18,7 @@ export const brfFaqs = [
   {
     question: "Vilken garanti får föreningen?",
     answer:
-      "Vi lämnar 20 års garanti på utförandet. Vilka garantier som gäller för ert tak står i offerten.",
+      "Vi lämnar 20 års garanti på det arbete vi utför. Vilka garantier som gäller för ert tak står i offerten.",
   },
   {
     question: "Hur minimerar ni störningen för de boende?",

@@ -18,16 +18,16 @@ const lankText = (path: string, href: string) => prerenderContent(path)!.links.f
 describe("paket 120: Norrtälje (F1, F2)", () => {
   it("F1: /takbyte-norrtalje har den nya beskrivningen och behåller titeln", () => {
     const m = resolveMeta("/takbyte-norrtalje", bas);
-    expect(m.description).toBe("Byta tak i Norrtälje? Kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.");
+    expect(m.description).toBe("Byta tak i Norrtälje? Kostnadsfri takkontroll, fast pris i offerten och 20 års garanti. Vi har vår bas här och svarar inom 24 timmar.");
     expect(m.description.length).toBeLessThanOrEqual(155);
     expect(m.title).toBe("Takbyte i Norrtälje – byta tak till fast pris");
   });
   it("F2: /takomlaggning-norrtalje har ny titel och beskrivning", () => {
-    expect(comboOverrides["takomlaggning-norrtalje"].title).toBe("Takomläggning i Norrtälje – 20 års utförandegaranti");
-    expect(comboOverrides["takomlaggning-norrtalje"].description).toBe("Takomläggning i Norrtälje: kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.");
+    expect(comboOverrides["takomlaggning-norrtalje"].title).toBe("Takomläggning i Norrtälje – 20 års garanti");
+    expect(comboOverrides["takomlaggning-norrtalje"].description).toBe("Takomläggning i Norrtälje: kostnadsfri takkontroll, fast pris i offerten och 20 års garanti. Vi har vår bas här och svarar inom 24 timmar.");
     const c = prerenderContent("/takomlaggning-norrtalje")!;
-    expect(c.title).toContain("20 års utförandegaranti");
-    expect(c.description).toContain("20 års utförandegaranti. Vi har vår bas här");
+    expect(c.title).toContain("20 års garanti");
+    expect(c.description).toContain("20 års garanti. Vi har vår bas här");
   });
   it("sidor utan godkänd ändring är orörda", () => {
     expect(resolveMeta("/taklaggare-norrtalje", bas).title).toBe("Takläggare i Norrtälje – byta tak, takläggning | RoslagsTak") // paket-titlar-1811;

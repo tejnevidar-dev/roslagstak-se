@@ -16,11 +16,11 @@ describe("paket 100: /tjanster/takkupor", () => {
     expect(tatskiktChip("takkupor")).toBeNull();
     const t = sida("/tjanster/takkupor");
     expect(t).not.toContain("30 års tätskiktsgaranti via MATAKI");
-    expect(t).toContain("Vi lämnar 20 års garanti på utförandet.");
+    expect(t).toContain("Vi lämnar 20 års garanti på det arbete vi utför.");
   });
   it("märket om MATAKI-produktgarantin är borttaget överallt (Vidar 2026-12-04)", () => {
     for (const s of ["platarbeten", "takomlaggning", "tegeltak"]) expect(tatskiktChip(s), s).toBeNull();
-    expect(serviceMeta.takomlaggning.specs).toContainEqual({ k: "Garanti", v: "20 års utförandegaranti" });
+    expect(serviceMeta.takomlaggning.specs).toContainEqual({ k: "Garanti", v: "20 år" });
     expect(JSON.stringify(serviceMeta)).not.toMatch(/MATAKI|produktgaranti/);
   });
 });
@@ -38,7 +38,7 @@ describe("paket 100: /tjanster/takrenovering", () => {
     expect(serviceDetails.takrenovering.process[2]).toBe("Byte av skadad råspont, om det behövs");
   });
   it("garantin med villkor och punkten om råspont bland fördelarna är orörda; plåtbeslag står kvar (väntar på Vidars fråga 3)", () => {
-    expect(t).toContain("Vi lämnar 20 års utförandegaranti på det arbete vi utför.");
+    expect(t).toContain("Vi lämnar 20 års garanti på det arbete vi utför.");
     expect(serviceDetails.takrenovering.benefits).toContain("Byte av skadad råspont");
     expect(t).toContain("reparera plåtbeslag");
   });

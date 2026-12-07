@@ -3,7 +3,7 @@
 import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
-  "description": "Takläggare i Solna — takbyte, takomläggning och takrenovering med fast pris. Kostnadsfri takkontroll och 20 års utförandegaranti.",
+  "description": "Takläggare i Solna — takbyte, takomläggning och takrenovering med fast pris. Kostnadsfri takkontroll och 20 års garanti.",
   "longDescription": "Solna ligger strax norr om Stockholms innerstad. I slutet av 1800-talet växte flera förortssamhällen fram här: Hagalund, Huvudsta, Råsunda och Lilla Alby, som blev municipalsamhällen åren kring sekelskiftet. Solna blev stad 1943. Den som söker takläggare i Solna kan ha en villa i Råsunda, där småhusen ligger samlade i några villaområden. Här går vi igenom dem. I Solnas sydvästra del ligger Huvudsta, mellan Karlbergssjön, Ulvsundasjön och spårområdet vid Tomteboda. Kring år 1900 styckades tomter till försäljning här, och enligt Wikipedia köptes de av en blandad skara: byggmästare, fabrikörer, ingenjörer och arbetare. Huvudsta fick två egna järnvägsstationer längs Mälarbanan, och båda är nedlagda i dag. De flesta av de äldre husen revs på 1950- och 1960-talen och ersattes med flerbostadshus, och i början av 1970-talet byggdes området Jungfrudansen, där två kvarter är grönmärkta av kommunen. I kommunens nordöstra del ligger Ulriksdal, inom Nationalstadsparken, med slottsparken, ett naturreservat med Mellanjärva gravfält och ön Kaninholmen i Edsviken. Ulriksdals slott uppfördes omkring 1638–1645 men byggdes tidigt om flera gånger. I orangeriet odlades bland annat pomeranser, citroner och apelsiner, och 1987–1991 byggdes det om till skulpturmuseum. Till köket hörde enligt Wikipedia en stenbrygga i Edsviken, dit alla råvaror kom som inte producerades på området. Villa Loviseberg, vid slottsområdet, har fasader i amerikansk stick style, med avancerad panelarkitektur under plåttäckta sadeltak och gavelspetsar smyckade med akroterier. Haga slott har en tredelad byggnadskropp, där mittpartiet är högre och avslutas med ett tvärställt sadeltak. Den ursprungliga planlösningen omfattade 43 rum, och 1805 var inrednings- och målningsarbetena klara. Hagaparken omfattar 144 hektar. Enligt Solna stad ligger flera av museerna och de kulturhistoriska platserna i Kungliga nationalstadsparken, och i Hagaparken finns bland annat Fjärilshuset, Haga slottsruin, Ekotemplet och Koppartälten. På Ulriksdals slottsområde finns också Slottsteatern Confidencen och Ulriksdals slottskapell, och där anordnas guidade visningar. Karlberg, vid Karlbergssjön där Solna gränsar till Stockholm, är ett välbevarat slott med byggnader från 1600- och 1700-talen. Hagalunds vattentorn har en åttkantig fasad i mörkbrunt Helsingborgstegel, med små fönster och mönstermurningar inspirerade av medeltida arkitektur. Det lilla gröna stationshuset byggdes på 1870-talet som banvaktsstuga och var då en rödfärgad stuga med träpanel och vita knutar, och 1895 öppnade Hagalunds första stationshus där.",
   "extraContent": "",
   "extraSections": [
@@ -30,7 +30,7 @@ const ort: LocationHeavy = {
       "**Fast pris** i offerten."
     ],
     "paragraphs": [
-      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",
+      "Vi lämnar 20 års garanti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",
       "Bor du i Solna och funderar på taket? Boka en kostnadsfri takkontroll på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
     ]
   },

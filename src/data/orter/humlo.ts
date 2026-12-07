@@ -4,7 +4,7 @@ import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
   "description": "Takläggare på Humlö — professionellt takbyte och takrenovering i norra Roslagens skärgård.",
-  "longDescription": "Humlö är en av de mindre öarna i norra Roslagen, men takproblemen är desamma som på de större: salt, fukt och vind sliter på material som inte är dimensionerat för skärgården. Resultatet är alltid detsamma — ett professionellt utfört tak med 20 års utförandegaranti, oavsett hur avlägsen adressen är.",
+  "longDescription": "Humlö är en av de mindre öarna i norra Roslagen, men takproblemen är desamma som på de större: salt, fukt och vind sliter på material som inte är dimensionerat för skärgården. Resultatet är alltid detsamma — ett professionellt utfört tak med 20 års garanti, oavsett hur avlägsen adressen är.",
   "extraContent": "Humlö ligger relativt nära Svartlöga och Norröra. På äldre skärgårdstak är sliten papp och rostiga beslag vanliga problem, eftersom salt och fukt bryter ner material snabbare än på fastlandet — problem som kan leda till fuktskador i underliggande konstruktion om de får sitta för länge. Kontakta oss för en kostnadsfri bedömning av taket på din fastighet på Humlö.",
   "uniqueFAQ": {
     "question": "Är det möjligt att få takkontroll på Humlö utan kostnad?",

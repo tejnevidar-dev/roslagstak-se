@@ -9,7 +9,7 @@ import { BOOKING_ENABLED } from "@/lib/booking";
 import { bookingCopy } from "@/data/ad-landings";
 
 const trust = [
-  "20 års utförandegaranti",
+  "20 års garanti",
   "Fast pris efter takkontroll",
   "Utan förpliktelser",
   "Svar inom 24 timmar",

@@ -13,7 +13,7 @@ const ort: LocationHeavy = {
     },
     {
       "heading": "Så går det till hos oss",
-      "text": "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar. Du betalar inget och binder dig inte. 2. **Fast pris.** Du får en offert med fast pris, där kommunens riktlinjer för Ella gård tas med i underlaget. Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Bor du i Ella gård och funderar på taket? Boka en kostnadsfri takkontroll på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
+      "text": "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, det tar ungefär 1–2 timmar. Du betalar inget och binder dig inte. 2. **Fast pris.** Du får en offert med fast pris, där kommunens riktlinjer för Ella gård tas med i underlaget. Vi lämnar 20 års garanti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan. Bor du i Ella gård och funderar på taket? Boka en kostnadsfri takkontroll på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
     }
   ],
   "uniqueFAQ": {

@@ -150,6 +150,6 @@ describe("paket 51b: /hur-det-gar-till, bildtexter och tjänsteingress", () => {
   it("1.7: mallen serviceIntro säger Roslagen och Storstockholm utan \"hela\" (mallen används av ingen sida i dag, så ingen sida ändras)", () => {
     const s = kalla("scripts/prerender-content.ts");
     expect(s).not.toContain("utför ${title.toLowerCase()} i hela Roslagen");
-    expect(s).toContain("och tar uppdrag i Roslagen och Storstockholm. Vi lämnar 20 års utförandegaranti på det arbete vi utför.");
+    expect(s).toContain("och tar uppdrag i Roslagen och Storstockholm. Vi lämnar 20 års garanti på det arbete vi utför.");
   });
 });

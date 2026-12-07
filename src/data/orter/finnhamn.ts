@@ -8,7 +8,7 @@ const ort: LocationHeavy = {
   "extraContent": "Den speciella skärgårdsmiljön kräver extra omsorg i materialval — vi rekommenderar alltid korrosionsbeständig plåt och dimensionerade infästningar för att tåla de starka vindarna.",
   "uniqueFAQ": {
     "question": "Går det att byta tak på Finnhamn trots att ön saknar vägförbindelse?",
-    "answer": "Ja. Vi tar uppdrag i skärgården och har gjort kompletta takbyten på Blidö och Singö. Samma villkor gäller som på fastlandet: fast pris och 20 års utförandegaranti på det arbete vi utför."
+    "answer": "Ja. Vi tar uppdrag i skärgården och har gjort kompletta takbyten på Blidö och Singö. Samma villkor gäller som på fastlandet: fast pris och 20 års garanti på det arbete vi utför."
   }
 };
 

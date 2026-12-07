@@ -3,8 +3,8 @@
 import type { ComboOverride } from "../combo-overrides";
 
 const combo: ComboOverride = {
-  "title": "Takomläggning i Norrtälje – 20 års utförandegaranti",
-  "description": "Takomläggning i Norrtälje: kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti. Vi har vår bas här och svarar inom 24 timmar.",
+  "title": "Takomläggning i Norrtälje – 20 års garanti",
+  "description": "Takomläggning i Norrtälje: kostnadsfri takkontroll, fast pris i offerten och 20 års garanti. Vi har vår bas här och svarar inom 24 timmar.",
   "content": [
     "Vi är en takfirma med bas i Norrtälje och lägger om tak i staden och kommunen. Mer om orten finns på sidan om [takläggare i Norrtälje](/taklaggare-norrtalje). Ett tak som läcker vid skorstenen, har pannor som har börjat spricka eller ett underlag som har blivit mjukt kan vara svårt att laga bit för bit. Då kan en takomläggning vara rätt åtgärd. Det börjar med en kostnadsfri takkontroll: boka på roslagstak.se/takkontroll eller ring 070-154 36 39.",
     "## Omläggning steg för steg",
@@ -29,7 +29,7 @@ const combo: ComboOverride = {
     "## Så går det till",
     "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
     "2. **Fast pris** i offerten.",
-    "Vi lämnar 20 års garanti på utförandet. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
+    "Vi lämnar 20 års garanti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
     "Boka en kostnadsfri takkontroll i Norrtälje på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
   ],
   "links": [

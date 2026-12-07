@@ -3,7 +3,7 @@
 import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
-  "description": "Takläggare i Upplands-Bro — takbyte och takrenovering nordväst om Stockholm. Fast pris och 20 års utförandegaranti.",
+  "description": "Takläggare i Upplands-Bro — takbyte och takrenovering nordväst om Stockholm. Fast pris och 20 års garanti.",
   "longDescription": "Upplands-Bro ligger vid Mälaren, nordväst om Stockholm, och har Kungsängen som centralort. Kommunen bildades 1971 och fördes samtidigt över från Uppsala län till Stockholms län. Den som söker takläggare i Upplands-Bro kan ha ett hus i Kungsängen eller i Bro, två stationssamhällen vid samma järnväg. Här går vi igenom hur de kom till.",
   "extraContent": "",
   "extraSections": [
@@ -34,7 +34,7 @@ const ort: LocationHeavy = {
       "**Fast pris** i offerten."
     ],
     "paragraphs": [
-      "Vi lämnar 20 års utförandegaranti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",
+      "Vi lämnar 20 års garanti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden.",
       "Bor du i Upplands-Bro och funderar på taket? Boka en kostnadsfri takkontroll på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
     ]
   },

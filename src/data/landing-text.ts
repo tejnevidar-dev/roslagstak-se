@@ -4,7 +4,7 @@
  */
 
 export const landingTrust = (_slug: string): string[] => [
-  "20 års utförandegaranti",
+  "20 års garanti",
   "Fast pris efter takkontroll",
   "En kontaktperson",
   "Svar inom 24 timmar",

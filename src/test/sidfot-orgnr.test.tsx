@@ -22,7 +22,7 @@ describe("sidfoten utan organisationsnummer", () => {
   it("komponenten bygger inte längre organisationsnumret, och övriga rader i sidfoten finns kvar", () => {
     const k = readFileSync("src/components/Footer.tsx", "utf8");
     expect(k).not.toMatch(/orgNr|Org\.nr|"559"|"3595"/);
-    expect(k).not.toContain("Arbete enligt AMA · 20 års utförandegaranti"); // raden längst ner till höger borttagen på Vidars begäran 2026-11-25
+    expect(k).not.toContain("Arbete enligt AMA · 20 års garanti"); // raden längst ner till höger borttagen på Vidars begäran 2026-11-25
     expect(k).toContain("Alla rättigheter förbehållna");
   });
 });

@@ -5,7 +5,7 @@
 import { ortPrepNamn } from "./ort-prep";
 
 export const BRF_FACTS = [
-  { label: "Utförande", value: "20 års utförandegaranti" },
+  { label: "Utförande", value: "20 års garanti" },
   { label: "Svar", value: "Inom 24 timmar" },
   { label: "Offert", value: "Fast pris efter kostnadsfri takkontroll" },
   { label: "Kontakt", value: "En kontaktperson hela vägen" },

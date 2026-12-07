@@ -3,7 +3,7 @@
 import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
-  "description": "Takläggare i Gnesta — takbyte och takrenovering. Fast pris efter kostnadsfri takkontroll och 20 års utförandegaranti.",
+  "description": "Takläggare i Gnesta — takbyte och takrenovering. Fast pris efter kostnadsfri takkontroll och 20 års garanti.",
   "longDescription": "Gnesta är en mindre ort i Södermanland med villor, radhus och äldre gårdar, omgiven av skog och öppna landskap. Vi tar uppdrag i Gnesta med takbyte, takomläggning, takrenovering och hängrännor.",
   "extraContent": "Vid takkontrollen kontrollerar vi underlag, läkt, beslag och avvattning och går igenom om renovering eller byte är rätt för taket. Vi lämnar ett fast pris med tydligt vad som ingår."
 };

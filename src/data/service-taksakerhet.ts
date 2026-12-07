@@ -57,7 +57,7 @@ export const taksakerhetBlocks = {
       value: "Fast i offerten",
       text: "Takstege, gångbrygga och snörasskydd är egna poster med egna priser.",
     },
-    { tone: "accent" as const, label: "Garanti", value: "20 år på utförandet", text: GARANTI_UTFORANDE },
+    { tone: "accent" as const, label: "Garanti", value: "20 år", text: GARANTI_UTFORANDE },
   ],
   block: {
     kind: "checklist" as const,

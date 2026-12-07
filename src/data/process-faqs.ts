@@ -28,7 +28,7 @@ export const processFaqs = [
   {
     question: "Vad ingår i slutgenomgången?",
     answer:
-      "När taket är klart går vi igenom det tillsammans med dig, och du kan ställa frågor om arbetet och om skötseln av taket. Vi lämnar 20 års garanti på utförandet.",
+      "När taket är klart går vi igenom det tillsammans med dig, och du kan ställa frågor om arbetet och om skötseln av taket. Vi lämnar 20 års garanti på det arbete vi utför.",
   },
   {
     question: "Vad händer om det regnar under arbetet?",

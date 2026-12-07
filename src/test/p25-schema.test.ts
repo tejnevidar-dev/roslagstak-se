@@ -13,7 +13,7 @@ const beskr = (slug: string) => services.find((s) => s.slug === slug)!.descripti
 
 describe("P2-5: verksamhetens beskrivning och tjänstebeskrivningar", () => {
   it("2.1: beskrivningen nämner Roslagen och Storstockholm, inte Mälardalen och inte plåtarbeten", () => {
-    expect(full.description).toBe("Takfirma med bas i Norrtälje. Takbyte, takomläggning och takrenovering i Roslagen och Storstockholm, med kostnadsfri takkontroll, fast pris i offerten och 20 års utförandegaranti.");
+    expect(full.description).toBe("Takfirma med bas i Norrtälje. Takbyte, takomläggning och takrenovering i Roslagen och Storstockholm, med kostnadsfri takkontroll, fast pris i offerten och 20 års garanti.");
     expect(lean.description).toBe(full.description);
   });
   it("2.2: Service.description per tjänst är Innehålls lydelser", () => {

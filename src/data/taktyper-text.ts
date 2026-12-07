@@ -36,7 +36,7 @@ export const ISLAND_TEXT = {
   highlights: [
     { title: "Var vi arbetar", description: "Vi tar uppdrag i Roslagen och Storstockholm." },
     { title: "Takbyten på Blidö och Singö", description: "Vi har gjort kompletta takbyten på Blidö och Singö i Norrtälje kommun. Båda finns med bilder under Projekt." },
-    { title: "Fast pris", description: "Du får ett fast pris i offerten. Vi lämnar 20 års utförandegaranti på det arbete vi utför." },
+    { title: "Fast pris", description: "Du får ett fast pris i offerten. Vi lämnar 20 års garanti på det arbete vi utför." },
   ],
   note: "Har ditt hus ingen bilväg: berätta var det ligger när du hör av dig, så går vi igenom hur en takkontroll kan ordnas. Efter takkontrollen får du en rapport om takets skick. Behöver taket åtgärdas får du också en offert med fast pris.",
 };

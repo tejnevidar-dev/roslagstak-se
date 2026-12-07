@@ -4,13 +4,12 @@
   "pastaenden": [
     {
       "id": "G1",
-      "pastaende": "Utförandegaranti",
+      "pastaende": "Garanti",
       "formuleringar": [
-        "20 års utförandegaranti",
-        "20 års garanti på utförandet"
+        "20 års garanti"
       ],
-      "villkor": "Aldrig bara \"20 års garanti\"",
-      "kalla": "Regel 5. Vidar 2026-12-04: utförandegarantin är 20 år (tidigare 10 år)"
+      "villkor": "Aldrig \"utförandegaranti\" eller \"garanti på utförandet\" (Vidar 2026-12-07). Hur garantin är uppbyggd specas i garantibladet",
+      "kalla": "Regel 5. Vidar 2026-12-04: garantin är 20 år (tidigare 10 år). Vidar 2026-12-07: \"du ska bara skriva garanti\", överallt på sajten och i annonserna"
     },
     {
       "id": "G2",
@@ -23,7 +22,7 @@
       "id": "G3",
       "pastaende": "Garanti på renovering, reparation, hängrännor, takproblem",
       "formuleringar": [
-        "Vi lämnar 20 års utförandegaranti på det arbete vi utför."
+        "Vi lämnar 20 års garanti på det arbete vi utför."
       ],
       "villkor": "Ordet \"garanti\" får bara förekomma i G1–G3",
       "kalla": "Beslut 2026-10-05"

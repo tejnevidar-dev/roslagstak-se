@@ -19,7 +19,7 @@ const tidy = (faqs: LocationFAQ[]): LocationFAQ[] =>
 /*
  * Regel 5 (Marknadschefen 2026-09-30): svaren lovar bara det som är belagt — kostnadsfri
  * takkontroll utan förpliktelser (ca 1–2 timmar, en av våra säljare), fast pris, AMA,
- * 20 års utförandegaranti (MATAKI-produktgarantin borttagen 2026-12-04), ROT direkt på fakturan och
+ * 20 års garanti (MATAKI-produktgarantin borttagen 2026-12-04), ROT direkt på fakturan och
  * svar inom 24 timmar. Inga tidsåtgångar, starttider, livslängder i år, transportlöften
  * eller påståenden om lokal närvaro.
  */
@@ -42,7 +42,7 @@ export const tidOchMaterialFragor = (c: { serviceSlug: string; serviceName: stri
   if (c.serviceSlug === "takbyte" || c.serviceSlug === "takomlaggning") fragor.push({ question: "Vilka takmaterial lägger ni?", answer: MATERIALS(false) });
   return fragor;
 };
-const GUARANTEE = "Vi lämnar 20 års utförandegaranti på det arbete vi utför.";
+const GUARANTEE = "Vi lämnar 20 års garanti på det arbete vi utför.";
 const ROT = (what: string, prep: string, name: string) =>
   `Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden för ${what} ${prep} ${name}, högst 50 000 kr per person och år, om du äger bostaden och har utrymme kvar. Avdraget görs direkt på fakturan.`;
 

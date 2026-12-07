@@ -156,7 +156,7 @@ export const SERVICE_EXTRAS: Record<string, PageExtras> = {
       { question: "Vad är skillnaden mellan dubbelfalsat och TP20?", answer: "Dubbelfalsat har dolda klammer och uppstående falsar. TP20 är en trapetsprofilerad plåt som skruvas genom plåten." },
       { question: "Är priset fast?", answer: PRIS_FAST },
       { question: "Gäller ROT-avdraget?", answer: "Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, högst 50 000 kr per person och år, om du äger bostaden och har utrymme kvar." },
-      { question: "Vilken garanti gäller?", answer: "Vi lämnar 20 års utförandegaranti på det arbete vi utför." },
+      { question: "Vilken garanti gäller?", answer: "Vi lämnar 20 års garanti på det arbete vi utför." },
     ],
     links: [
       { to: "/blogg/platslagare-norrtalje-guide", label: "Plåten på taket: detaljerna en i taget" },
@@ -191,7 +191,7 @@ export const SERVICE_EXTRAS: Record<string, PageExtras> = {
       { question: "Kan ni montera takstege utan att byta tak?", answer: "Ja, en takstege går att sätta upp på ett tak som ligger kvar." },
       { question: "Måste jag ha snörasskydd?", answer: "Det svarar vi inte på här. Vad som gäller för ditt hus avgör kommunens byggnadsnämnd." },
       { question: "Kan jag få ROT-avdrag?", answer: "Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan." },
-      { question: "Vilken garanti gäller?", answer: "Vi lämnar 20 års utförandegaranti på det arbete vi utför." },
+      { question: "Vilken garanti gäller?", answer: "Vi lämnar 20 års garanti på det arbete vi utför." },
     ],
   },
   takrenovering: {
@@ -245,7 +245,7 @@ export const SERVICE_EXTRAS: Record<string, PageExtras> = {
       { question: "Kan ni laga bara läckan?", answer: "Ja, när skadan är avgränsad. Vad som behövs på ditt tak går vi igenom vid takkontrollen, och det står i offerten." },
       { question: "Gäller ROT-avdraget?", answer: ROT },
       { question: "Vad händer om ni hittar mer när ni börjar?", answer: "Då får du besked och pris innan vi går vidare. Inget extraarbete görs utan ditt godkännande." },
-      { question: "Vilken garanti gäller?", answer: "Vi lämnar 20 års utförandegaranti på det arbete vi utför." },
+      { question: "Vilken garanti gäller?", answer: "Vi lämnar 20 års garanti på det arbete vi utför." },
     ],
     links: [
       { to: "/tjanster/takomlaggning", label: "Takbyte och takomläggning" },

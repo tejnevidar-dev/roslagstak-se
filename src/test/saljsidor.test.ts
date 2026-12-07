@@ -65,7 +65,7 @@ describe("säljsidor: vilka sidor och vilken text", () => {
     const t = allText(slug);
     expect(t.split(SALJSIDA_GARANTI).length - 1).toBe(1);
     expect(SALJSIDA_GARANTI).toBe(
-      "Vi lämnar 20 års utförandegaranti på det arbete vi utför.",
+      "Vi lämnar 20 års garanti på det arbete vi utför.",
     );
     const j1 = (t.match(/kompletta takbyten på Blidö/g) ?? []).length;
     expect(j1, slug).toBe(slug === "norrtalje" ? 0 : 1);
@@ -162,7 +162,7 @@ describe("säljsidor: rättelserna i grindsvar 411", () => {
     expect(fragor.length).toBeGreaterThan(0);
     expect(fragor.some((q) => /Vad kostar ett takbyte|Erbjuder ni garanti|ROT-avdrag för takbyte|Hur bokar jag en kostnadsfri takkontroll/.test(q)), slug).toBe(false);
     const text = [sida.intro, ...sida.paragraphs].join("\n");
-    expect(text.split("Vi lämnar 20 års utförandegaranti på det arbete vi utför.").length - 1, "G1").toBe(1);
+    expect(text.split("Vi lämnar 20 års garanti på det arbete vi utför.").length - 1, "G1").toBe(1);
     expect(text.split(ROT_FORBEHALL).length - 1, "R2").toBe(1);
     expect(text.split("om du äger bostaden och har utrymme kvar. Hur stort avdraget blir avgör Skatteverket.").length - 1, "ROT").toBe(1);
   });

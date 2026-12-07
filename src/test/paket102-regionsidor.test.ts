@@ -23,7 +23,7 @@ describe("paket 102: regiontexterna (R1, R2, R3, R6)", () => {
   it("R5 är struken: regionsidorna behåller den vanliga garantimeningen (beslutet 2026-10-05), alla 16 orörda", () => {
     for (const slug of SLUGS) {
       const t = alla(slug);
-      expect(t, slug).toContain("Vi lämnar 20 års garanti på utförandet.");
+      expect(t, slug).toContain("Vi lämnar 20 års garanti på det arbete vi utför.");
       expect(t, slug).not.toContain("gäller dessutom 30 års tätskiktsgaranti via MATAKI");
     }
   });

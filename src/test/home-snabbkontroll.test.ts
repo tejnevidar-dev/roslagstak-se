@@ -2,7 +2,7 @@
  * Snabbkontrollen och garantimärket på startsidan (Vidar 2026-12-04).
  * - All text i snabbkontrollen är ordagranna delsträngar ur problembiblioteket (granskat av Marknadschefen).
  * - Den statiska HTML:en bär rubriken, alla val och den förvalda panelen, i samma ordning som sidan.
- * - Märket säger bara 20 års utförandegaranti: ingen certifiering, ingen MATAKI, ingen produktgaranti.
+ * - Märket säger bara 20 års garanti: ingen certifiering, ingen MATAKI, ingen produktgaranti.
  */
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";

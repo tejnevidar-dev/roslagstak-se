@@ -18,7 +18,7 @@ const ort: LocationHeavy = {
       "**Fast pris** i offerten."
     ],
     "paragraphs": [
-      "Vi lämnar 20 års garanti på utförandet. ROT-avdraget på 30 % av arbetskostnaden drar vi direkt på fakturan.",
+      "Vi lämnar 20 års garanti på det arbete vi utför. ROT-avdraget på 30 % av arbetskostnaden drar vi direkt på fakturan.",
       "Bor du i Brevik, Lervik, Flaxenvik eller Skärgårdsstad och funderar på taket? Boka en kostnadsfri takkontroll på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
     ]
   },
