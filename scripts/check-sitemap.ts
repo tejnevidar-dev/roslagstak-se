@@ -76,6 +76,7 @@ const staticRoutes = [
   "/brf",
   "/omraden",
   "/cookies",
+  "/karriar",
   "/takkontroll",
   "/rot-avdrag",
   "/akut-lackage",

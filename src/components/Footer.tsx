@@ -33,6 +33,7 @@ const genvagar = [
   { to: "/blogg", label: "Blogg & tips" },
   { to: "/takkontroll", label: "Boka kostnadsfri takkontroll" },
   { to: "/kontakt", label: "Kontakt" },
+  { to: "/karriar", label: "Karriär" },
   { to: "/cookies", label: "Cookies & integritet" },
 ];
 
