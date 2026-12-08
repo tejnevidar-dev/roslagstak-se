@@ -19,6 +19,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { garantiSparr } from "./garanti-sparr";
 import { locations } from "../src/data/locations";
 import { materials } from "../src/data/materials";
 
@@ -75,6 +76,13 @@ for (const m of materialSlugs) if (!materials.some((x) => x.slug === m)) errors.
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(2);
+}
+
+// Garantispärren (grindsvar 431): en struken garantimening i källtexten får aldrig nå sajten vid en import.
+const garantiStopp = garantiSparr(briefPath, raw, [title, material, summary, heroAlt, ...description]);
+if (garantiStopp) {
+  console.error(garantiStopp);
+  process.exit(1);
 }
 
 const f = resolve("src/data/project-texts.ts");

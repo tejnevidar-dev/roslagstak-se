@@ -9,6 +9,7 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { garantiSparr } from "./garanti-sparr";
 
 const dir = resolve("../ledning/marknad/innehall/materialtexter");
 const plain = (s: string) =>
@@ -35,6 +36,7 @@ const SECTIONS: { key: string; heading: string }[] = [
 
 type Entry = { slug: string; heading: string; intro: string; sections: { heading: string; text: string }[] };
 const entries: Entry[] = [];
+const garantiStopp: string[] = [];
 for (const file of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
   const raw = readFileSync(resolve(dir, file), "utf8").replace(/\r/g, "");
   const m = raw.match(/Texten fördjupar \/tjanster\/([a-z0-9-]+)/);
@@ -58,7 +60,15 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
   // fristående fet fråga med svar i samma stycke, t.ex. "**Återanvända befintliga pannor?** Vid en omläggning …"
   const extra = raw.match(/\n\*\*([^*\n]+\?)\*\*\s+([^\n]+)/);
   if (extra) sections.push({ heading: extra[1].trim(), text: plain(extra[2]) });
+  // Garantispärren (grindsvar 431): en struken garantimening i källtexten får aldrig nå sajten vid en import.
+  const stopp = garantiSparr(file, raw, [h1, intro, ...sections.flatMap((x) => [x.heading, x.text])]);
+  if (stopp) garantiStopp.push(stopp);
   entries.push({ slug: m[1], heading: h1.replace(/\s+\/\s+.*/, ""), intro, sections });
+}
+
+if (garantiStopp.length) {
+  console.error(garantiStopp.join("\n\n"));
+  process.exit(1);
 }
 
 const js = (s: string) => JSON.stringify(s);

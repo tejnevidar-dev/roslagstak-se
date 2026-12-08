@@ -9,6 +9,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { garantiSparr } from "./garanti-sparr";
 
 const briefPath = process.argv.slice(2).find((a) => a.endsWith(".md"));
 if (!briefPath) {
@@ -68,6 +69,13 @@ for (const req of fieldNames.filter((n) => !["hosOss", "hallIsar"].includes(n)))
     console.error(`Saknar obligatoriskt fält: ${req}`);
     process.exit(2);
   }
+}
+
+// Garantispärren (grindsvar 431): en struken garantimening i källtexten får aldrig nå sajten vid en import.
+const garantiStopp = garantiSparr(briefPath, raw, [title, hub, metaTitle, metaDescription, ...Object.values(detail)]);
+if (garantiStopp) {
+  console.error(garantiStopp);
+  process.exit(1);
 }
 
 const js = (s: string) => JSON.stringify(s);

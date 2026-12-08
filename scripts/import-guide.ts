@@ -12,6 +12,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { garantiSparr } from "./garanti-sparr";
 
 const args = process.argv.slice(2);
 const briefPath = args.find((a) => !a.startsWith("--") && a.endsWith(".md"));
@@ -82,6 +83,13 @@ for (const line of lines) {
   }
 }
 flush();
+
+// Garantispärren (grindsvar 431): en struken garantimening i källtexten får aldrig nå sajten vid en import.
+const garantiStopp = garantiSparr(briefPath, raw, [title, excerpt, ...keywords, ...content]);
+if (garantiStopp) {
+  console.error(garantiStopp);
+  process.exit(1);
+}
 
 const words = content.join(" ").split(/\s+/).length;
 const readTime = `${Math.max(1, Math.round(words / 200))} min`;
