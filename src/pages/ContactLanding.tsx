@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, ArrowRight, CheckCircle, Loader2, Home } from "lucide-react";
-import logo from "@/assets/roslagstak-logo.png";
+import Logotyp from "@/components/Logotyp";
 import { withUtm, utmFields } from "@/lib/utm";
 import { attributionFields } from "@/lib/attribution";
 import { toast } from "@/hooks/use-toast";
@@ -73,7 +73,7 @@ const ContactLanding = () => {
         <header className="border-b border-border bg-background">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-4">
             <Link to="/" className="flex shrink-0 items-center">
-              <img src={logo} alt="RoslagsTak" width={1437} height={535} className="h-9 w-auto md:h-10" />
+              <Logotyp alt="RoslagsTak" className="h-9 w-auto md:h-10" />
             </Link>
             <Link
               to="/"

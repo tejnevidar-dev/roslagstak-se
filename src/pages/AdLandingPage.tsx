@@ -11,7 +11,7 @@ import {
 import LeadForm from "@/components/LeadForm";
 import { adLandingCopy, getAdLanding, type AdLanding } from "@/data/ad-landings";
 import { AD_FAQS as faqs, AD_STEPS as steps, AD_TEXT, AD_TRUST as trust } from "@/data/ad-landing-text";
-import logo from "@/assets/roslagstak-logo.png";
+import Logotyp from "@/components/Logotyp";
 
 const PHONE_DISPLAY = "070-154 36 39";
 const PHONE_HREF = "tel:0701543639";
@@ -35,7 +35,7 @@ const AdLandingPage = () => {
 
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6">
-          <img src={logo} alt="RoslagsTak" width={1437} height={535} className="h-9 w-auto" />
+          <Logotyp alt="RoslagsTak" className="h-9 w-auto" />
           <a
             href={PHONE_HREF}
             className="btn-cta gap-2 px-5 text-[0.9375rem]"

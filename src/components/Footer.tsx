@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
-import logoWhite from "@/assets/roslagstak-logo-white.png";
+import Logotyp from "@/components/Logotyp";
 import ContentOverrides from "@/components/ContentOverrides";
 
 const tjanster = [
@@ -45,14 +45,7 @@ const Footer = () => {
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-12 border-b border-primary-foreground/15 pb-12 md:grid-cols-2 lg:grid-cols-[4fr_3fr_3fr_3fr] lg:gap-x-10">
           <div>
-            <img
-              src={logoWhite}
-              alt="RoslagsTak logotyp"
-              width={1437}
-              height={535}
-              loading="lazy"
-              className="mb-6 h-10 w-auto"
-            />
+            <Logotyp variant="vit" loading="lazy" className="mb-6 h-10 w-auto" />
             <p className="max-w-sm text-[17px] leading-relaxed text-primary-foreground/70">
               Takfirma i Storstockholm och Roslagen, med bas i Norrtälje. Takbyte, takomläggning och takrenovering.
             </p>

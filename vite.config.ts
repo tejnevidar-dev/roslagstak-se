@@ -33,6 +33,9 @@ export default defineConfig(() => ({
       },
     },
     chunkSizeWarningLimit: 700,
+    // Logotypfilerna i visningsstorlek är under 4 KiB och skulle annars bakas in som base64 i JS-paketet (alla
+    // varianter, även de som aldrig väljs). De ska vara egna filer som webbläsaren väljer bland. Övriga filer: Vites standard.
+    assetsInlineLimit: (fil: string) => (/roslagstak-logo-(white-)?\d+\.(png|webp)$/.test(fil) ? false : undefined),
   },
   resolve: {
     alias: {

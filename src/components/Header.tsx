@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Phone, Menu, X, MapPin, ArrowRight, ChevronDown } from "lucide-react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import logo from "@/assets/roslagstak-logo.png";
+import Logotyp from "@/components/Logotyp";
 
 type MenuItem = { label: string; to?: string; href?: string; note?: string };
 
@@ -188,11 +188,7 @@ const Header = ({ breadcrumb }: { breadcrumb?: Crumb[] }) => {
           className="flex shrink-0 items-center"
           aria-label="RoslagsTak — till startsidan"
         >
-          <img
-            src={logo}
-            alt="RoslagsTak logotyp"
-            width={1437}
-            height={535}
+          <Logotyp
             className={`w-auto transition-[height] duration-300 ${scrolled ? "h-8 md:h-9" : "h-9 md:h-11"}`}
           />
         </a>
