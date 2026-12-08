@@ -18,7 +18,7 @@ export const KARRIAR_OMRADEN = [
   {
     id: "norra",
     namn: "Norra Stockholm",
-    orter: ["Täby", "Danderyd", "Sollentuna", "Vallentuna", "Åkersberga", "Upplands Väsby"],
+    orter: ["Norrtälje", "Täby", "Danderyd", "Sollentuna", "Vallentuna", "Åkersberga", "Upplands Väsby"],
   },
   {
     id: "sodra",
