@@ -14,3 +14,20 @@ if (typeof window !== "undefined") Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+// Node 25+ har egna localStorage/sessionStorage på globalThis. Utan --localstorage-file ger de undefined och skymmer
+// jsdoms lagring, så 31 lagringsprov föll (2026-12-08). Lägg tillbaka jsdoms Storage som egen, konfigurerbar egenskap.
+if (typeof window !== "undefined") {
+  const jsdomFonster = (globalThis as { jsdom?: { window: Window } }).jsdom?.window;
+  for (const namn of ["localStorage", "sessionStorage"] as const) {
+    let lagring: Storage | undefined;
+    try {
+      lagring = window[namn];
+    } catch {
+      lagring = undefined;
+    }
+    if (lagring) continue;
+    const ersattare = jsdomFonster?.[namn];
+    if (ersattare) Object.defineProperty(window, namn, { configurable: true, enumerable: true, get: () => ersattare });
+  }
+}
