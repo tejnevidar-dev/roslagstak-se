@@ -35,6 +35,9 @@ const Hero = () => {
     const mq = window.matchMedia("(min-width: 768px)");
     const start = () => {
       if (mq.matches && !v.src) {
+        /* Postern sätts först här (prestanda 2026-12-08): som attribut hämtades JPG:en (246 KiB) på alla skärmar, även på
+           mobil där filmen är dold. Nu hämtas den bara där filmen visas, och där är den samma bild som förut. */
+        v.poster = heroDronePoster;
         v.src = heroDroneVideo;
         v.load();
         v.play().catch(() => undefined);
@@ -84,7 +87,6 @@ const Hero = () => {
             muted
             loop
             playsInline
-            poster={heroDronePoster}
             preload="none"
             aria-hidden="true"
             className="absolute inset-0 hidden h-full w-full object-cover opacity-[0.99] md:block"
