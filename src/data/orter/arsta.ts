@@ -8,7 +8,7 @@ const ort: LocationHeavy = {
   "extraContent": "Vi går igenom förutsättningarna i Årsta — hur tomterna ser ut, hur ställning och kranbil kan placeras och vilket material som passar huset. Du får ett fast pris som är räknat på ditt tak — inte ett uppskattat spann. Bor du granne med någon som också ska byta tak går det ofta att samordna arbetena och sänka etableringskostnaden. Ring 070-154 36 39 eller boka online, så gör vi en kostnadsfri takkontroll i Årsta.",
   "uniqueFAQ": {
     "question": "Vad kostar det att byta tak i Årsta?",
-    "answer": "Priset för ett takbyte i Årsta beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak)."
+    "answer": "Priset för ett takbyte i Årsta beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak."
   }
 };
 

@@ -399,9 +399,9 @@ export const MATERIAL_EXTRAS: Record<string, PageExtras> = {
         ],
       },
       {
-        heading: 'Vad betyder "från" och "ca"?',
+        heading: 'Vad betyder "från"?',
         items: [
-          '"Från" är det enklaste fallet: ett tak med enkel form och god åtkomst. "Ca" är ett normalpris. Riktpriserna är efter ROT-avdrag och inkl. moms. Ditt pris står i offerten och är fast.',
+          '"Från" är det lägsta priset, för ett tak med enkel form och god åtkomst. Ett tak med brant lutning, många detaljer eller svår åtkomst kostar mer. Riktpriserna är efter ROT-avdrag och inkl. moms. Ditt pris står i offerten och är fast.',
         ],
       },
       {

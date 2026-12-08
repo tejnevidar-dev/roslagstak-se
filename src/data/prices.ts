@@ -5,7 +5,7 @@
 
 /* Vidars prislista 2026-12-04 (efter ROT, inkl. moms): betongpannor 1 300, lertegelpannor 1 500, TP20 plåt 1 400,
    tegelprofilerad plåt 1 500, pannplåt 1 500, bandtäckning/falsad plåt 2 000, papptak 700 kr/m² (Vidar samma kväll: "ändra till 800 på hemsidan"). Pannplåt och tegelprofilerad
-   plåt är samma sak på sajten (materials.ts) och har samma pris, därför en rad. "Från"/"ca" som juristen godkänt 2026-10-04. */
+   plåt är samma sak på sajten (materials.ts) och har samma pris, därför en rad. Alla priser med "Från" (Vidar 2026-12-08: "alla priser ska stå från"; tidigare "ca" för dubbelfalsat och papptak). */
 export const priceData = [
   {
     category: "Panntak",
@@ -19,20 +19,20 @@ export const priceData = [
     items: [
       { anchor: "plattak", name: "TP20 plåttak", priceRange: "Från 1 400 kr/m² (efter ROT, inkl. moms)", description: "Lätt profilplåt som skruvas i läkten." },
       { name: "Pannplåttak", priceRange: "Från 1 500 kr/m² (efter ROT, inkl. moms)", description: "Tegelprofilerad plåt som imiterar pannor. Lägre vikt än betongpannor." },
-      { name: "Dubbelfalsat plåttak", priceRange: "Ca 2 000 kr/m² (efter ROT, inkl. moms)", description: "Bandtäckning: släta band utan synliga skruvar." },
+      { name: "Dubbelfalsat plåttak", priceRange: "Från 2 000 kr/m² (efter ROT, inkl. moms)", description: "Bandtäckning: släta band utan synliga skruvar." },
     ],
   },
   {
     category: "Papptak",
     items: [
-      { anchor: "papptak", name: "Papptak", priceRange: "Ca 800 kr/m² (efter ROT, inkl. moms)", description: "Papptak med underlag och underlagspapp." },
+      { anchor: "papptak", name: "Papptak", priceRange: "Från 800 kr/m² (efter ROT, inkl. moms)", description: "Papptak med underlag och underlagspapp." },
     ],
   },
   {
     category: "Övriga tjänster",
     items: [
       { name: "Takrenovering", priceRange: "Fast pris efter kostnadsfri takkontroll", description: "Beroende på skadans omfattning. Fast pris i offerten efter kostnadsfri takkontroll." },
-      { name: "Takavvattning (hängrännor)", priceRange: "Från ca 23 000 kr (efter ROT, inkl. moms)", description: "Komplett system med stuprör, beroende på husets storlek och våningar." },
+      { name: "Takavvattning (hängrännor)", priceRange: "Från 23 000 kr (efter ROT, inkl. moms)", description: "Komplett system med stuprör, beroende på husets storlek och våningar." },
       { name: "Takkontroll", priceRange: "Kostnadsfritt", description: "En av våra säljare tittar på taket på plats. Du får en rapport om takets skick." },
     ],
   },
@@ -50,7 +50,7 @@ export const priceData = [
 export const priceFaqs = [
   {
     question: "Vad kostar ett takbyte i Roslagen?",
-    answer: "Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak ca 2 000 kr/m² och papptak ca 800 kr/m². Exakt pris beror på takets storlek, lutning, material och skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.",
+    answer: "Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak från 2 000 kr/m² och papptak från 800 kr/m². Exakt pris beror på takets storlek, lutning, material och skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.",
   },
   {
     question: "Ingår material i priset?",
@@ -76,7 +76,7 @@ export const PRICE_HERO_TEXT =
 /** Ställningsmeningen, ordagrant som på /priser. Används också på material- och tjänstesidornas prisavsnitt. */
 export const STALLNING_MENING = "Byggställning ingår. Tillägg kan tillkomma vid komplex ställning, och det framgår i offerten.";
 
-/** Papptak står i prislistan på /priser sedan Vidars prislista 2026-12-04 (ca 800 kr/m² enligt Vidar 2026-12-04, tidigare CRM:s 900 och bara på materialsidan).
+/** Papptak står i prislistan på /priser sedan Vidars prislista 2026-12-04 (från 800 kr/m² enligt Vidar 2026-12-04, tidigare CRM:s 900 och bara på materialsidan).
  *  Exporten finns kvar för materialsidan och kontrollerna. */
 export const PAPPTAK_RIKTPRIS = priceData.find((c) => c.category === "Papptak")!.items[0];
 
@@ -92,7 +92,7 @@ export const prisPost = (name: string): { name: string; priceRange: string; desc
 /** Beloppet med inledande versal och utan märkningen, t.ex. "Från 1 300 kr/m²". */
 export const belopp = (name: string): string => prisPost(name).priceRange.replace(/\s*\(efter ROT, inkl\. moms\)/, "");
 
-/** Beloppet för löpande text, t.ex. "från 1 300 kr/m²" eller "ca 2 000 kr/m²". */
+/** Beloppet för löpande text, t.ex. "från 1 300 kr/m²" eller "från 2 000 kr/m²". */
 export const beloppLopande = (name: string): string => {
   const b = belopp(name);
   return b.charAt(0).toLowerCase() + b.slice(1);

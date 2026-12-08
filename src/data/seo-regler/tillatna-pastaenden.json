@@ -202,13 +202,13 @@
       },
       {
         "vad": "Dubbelfalsad plåt",
-        "form": "ca 2 000 kr/m²",
-        "aldrig_fran": true
+        "form": "från 2 000 kr/m²",
+        "aldrig_fran": false
       },
       {
         "vad": "Papptak",
-        "form": "ca 800 kr/m²",
-        "aldrig_fran": true
+        "form": "från 800 kr/m²",
+        "aldrig_fran": false
       },
       {
         "vad": "Råspontbyte",
@@ -232,7 +232,7 @@
       },
       {
         "vad": "Hängrännor med stuprör, komplett",
-        "form": "från ca 23 000 kr",
+        "form": "från 23 000 kr",
         "aldrig_fran": false
       }
     ]

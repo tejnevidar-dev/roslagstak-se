@@ -1,18 +1,19 @@
 /**
- * Prisfrasering (juristens villkor 2026-10-04, sokordsagare-2026-10-04.md avsnitt 5): "från" eller "ca" exakt som i
- * prislistan (prices.ts). Dubbelfalsat och papptak är "ca", aldrig "från". Fäller bygget om "från <belopp>" står
- * intill dubbelfalsat eller papptak i den byggda HTML-texten. Kontrollerar också att prisposterna i prices.ts har
- * den frasering juristen har godkänt. Körs i postbuild efter vite build.
+ * Prisfrasering: Vidar 2026-12-08 "alla priser ska stå 'från'" (ersätter juristens "ca" för dubbelfalsat och papptak
+ * från 2026-10-04). Juristen 2026-12-08: aldrig "från" och "ca" framför samma pris. Fäller bygget om ett belopp i kronor
+ * står med "ca" eller "cirka" i den byggda HTML-texten, och om en prispost med belopp i prices.ts inte börjar med "Från".
+ * Körs i postbuild efter vite build.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, sep } from "node:path";
-import { prisPost, priceData, PAPPTAK_RIKTPRIS } from "../src/data/prices";
+import { priceData, PAPPTAK_RIKTPRIS } from "../src/data/prices";
 
 const fel: string[] = [];
 
-// 1) Prislistan själv
-if (!/^Ca /.test(prisPost("Dubbelfalsat plåttak").priceRange)) fel.push('prices.ts: "Dubbelfalsat plåttak" ska börja med "Ca"');
-if (!/^Ca /.test(prisPost("Papptak").priceRange)) fel.push('prices.ts: "Papptak" ska börja med "Ca"');
+// 1) Prislistan själv: varje post med ett belopp börjar med "Från <belopp>"
+for (const c of priceData)
+  for (const i of c.items)
+    if (/\d\s*kr/.test(i.priceRange) && !/^Från \d/.test(i.priceRange)) fel.push(`prices.ts: "${i.name}" ska börja med "Från <belopp>" (Vidar 2026-12-08)`);
 
 // 1b) Strukturerade data på tjänst × ort-sidor får inga belopp (regel 5, backlog 1ci): servicePriceDescriptionsRaw i
 // src/data/service-price-descriptions.ts (flyttad dit i gren 168). Ett belopp ("1 200 kr/m²", "från 8 000 kr") i tabellen fäller bygget.
@@ -98,13 +99,8 @@ for (const f of walk("dist")) {
   // Meningsvis, så att "från" i en annan mening inte räknas
   for (const nod of noder) for (const m of nod.matchAll(/[^.!?]+[.!?]?/g)) {
     const s = m[0];
-    // "från <belopp>" fäller bara när det står direkt vid materialet: "dubbelfalsat från 2 000 kr/m²" eller
-    // "från 2 000 kr/m² (dubbelfalsat)". "TP20-plåt från 1 200 kr/m², dubbelfalsat ca 2 000 kr/m²" är rätt.
-    const belopp = String.raw`(?:ca\s+)?\d[\d ]*\s*kr(?:/m²)?`;
-    const material = String.raw`(?:dubbelfals\w*|papptak\w*)`;
-    const efter = new RegExp(String.raw`${material}(?:\s+\p{L}+){0,2}\s*:?\s*från\s+${belopp}`, "giu");
-    const fore = new RegExp(String.raw`från\s+${belopp}\s*(?:\(\s*)?(?:för\s+|på\s+)?${material}`, "giu");
-    const traff = efter.test(s) || fore.test(s);
+    // Inga ca-priser (Vidar 2026-12-08): "ca 2 000 kr/m²", "från ca 23 000 kr" och "cirka 800 kr" fäller.
+    const traff = /(?:^|[^\p{L}])(?:ca|cirka)\s+\d[\d\s]*\s*kr/iu.test(s);
     if (traff) {
       fel.push(`${path}: "${s.trim().slice(0, 140)}"`);
       sidor++;
@@ -113,8 +109,8 @@ for (const f of walk("dist")) {
   }
 }
 if (fel.length) {
-  console.error(`[check-prisfrasing] FEL: "från" framför dubbelfalsat eller papptak, eller felaktig prislista (${fel.length}):`);
+  console.error(`[check-prisfrasing] FEL: ca-pris i texten eller felaktig prislista (${fel.length}):`);
   for (const f of fel.slice(0, 20)) console.error("  - " + f);
   process.exit(1);
 }
-console.log(`[check-prisfrasing] OK: "ca" framför dubbelfalsat och papptak överallt (${walk("dist").length} sidor kontrollerade)`);
+console.log(`[check-prisfrasing] OK: "från" framför alla priser, inga ca-priser (${walk("dist").length} sidor kontrollerade)`);

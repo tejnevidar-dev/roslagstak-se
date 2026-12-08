@@ -42,7 +42,7 @@ describe("sökordsluckor: kort svar på /takomlaggning-stockholm", () => {
     const k = comboOverrides["takomlaggning-stockholm"].content[0];
     expect(k.startsWith("**Kort svar.** Som riktpris, efter ROT-avdrag och inkl. moms: ")).toBe(true);
     expect(k).toContain(`betongpannor ${beloppLopande("Betongpannetak")}, TP20-plåt ${beloppLopande("TP20 plåttak")}, lertegel och pannplåt ${beloppLopande("Lertegeltak")}, dubbelfalsat plåttak ${beloppLopande("Dubbelfalsat plåttak")}.`);
-    expect(k).toContain("betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak ca 2 000 kr/m².");
+    expect(k).toContain("betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak från 2 000 kr/m².");
     expect(k.split(ROT_FORBEHALL).length - 1).toBe(1);
     expect(k).not.toMatch(/\b(alltid|många|ofta|certifierad|behörig)\b/i);
     const p = prerenderContent("/takomlaggning-stockholm")!;

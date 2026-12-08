@@ -1,6 +1,6 @@
 /**
  * P2-2 (grindsvar 383, Juristens svar 2026-10-25 ändring 1-4): prisavsnitt per material på befintliga sidor och verktyget "Riktpris per material" på /priser.
- * Provar: orden från/ca och beloppen kommer ur prices.ts, R2 i samma stycke som priset, inga fält om kundens tak, inga summor, inget förbjudet ord,
+ * Provar: ordet "från" (Vidar 2026-12-08) och beloppen kommer ur prices.ts, R2 i samma stycke som priset, inga fält om kundens tak, inga summor, inget förbjudet ord,
  * ingen lagring, ingen Person i schemat, och att den statiska HTML:en och React visar samma prisavsnitt. Inga inskick, inget mot live.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -33,7 +33,7 @@ const belopp = (t: string) => [...t.matchAll(/(\d[\d ]*\d|\d) kr/g)].map((m) => 
 const tillatnaBelopp = new Set([...ALLA_PRISER.flatMap(belopp), ...belopp(ROT_FORBEHALL)]); // ROT-förbehållets egna belopp (50 000 kr)
 
 describe("riktpris.ts: orden och beloppen kommer ur prices.ts", () => {
-  it("varje materials rad har ordet (från/ca) och beloppet som i priceRange, och Juristens meningar ordagrant", () => {
+  it("varje materials rad har ordet från och beloppet som i priceRange, och Juristens meningar ordagrant", () => {
     for (const m of RIKTPRIS_MATERIAL) {
       const pr = prisPost(m.post).priceRange;
       const d = prisDelar(m.post);
@@ -43,8 +43,8 @@ describe("riktpris.ts: orden och beloppen kommer ur prices.ts", () => {
       expect(rad, m.slug).toContain("Det här är inget pris för ditt tak.");
       expect(rad, m.slug).not.toContain("Priset förutsätter fullt ROT-avdrag.");
     }
-    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "dubbelfalsat")!)).toContain("ca 2 000 kr/m²");
-    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "papptak")!)).toContain("ca 800 kr/m²");
+    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "dubbelfalsat")!)).toContain("från 2 000 kr/m²");
+    expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "papptak")!)).toContain("från 800 kr/m²");
     expect(riktprisRad(RIKTPRIS_MATERIAL.find((m) => m.slug === "betongpannor")!)).toContain("från 1 300 kr/m²");
   });
   it("R2 (ROT-förbehållet) står exakt en gång i resultatrutan: i verktyget och i den statiska raden", () => {
@@ -54,13 +54,13 @@ describe("riktpris.ts: orden och beloppen kommer ur prices.ts", () => {
       expect(stycke.split(ROT_FORBEHALL).length - 1, m.slug).toBe(1);
     }
   });
-  it("tillvalen: en rad per tillval med sin egen enhet och sitt eget ord, hängrännor 'från ca'", () => {
+  it("tillvalen: en rad per tillval med sin egen enhet och sitt eget ord, hängrännor 'från'", () => {
     const rader = Object.fromEntries(RIKTPRIS_TILLVAL.map((t) => [t.slug, tillvalRad(t)]));
     expect(rader.raspont).toBe("Riktpris för råspontbyte: från 300 kr/m² efter ROT-avdrag, inkl. moms.");
     expect(rader.skorsten).toBe("Riktpris för skorstensinklädnad: från 7 000 kr efter ROT-avdrag, inkl. moms.");
     expect(rader.takstege).toBe("Riktpris för takstege och gångbrygga: från 8 000 kr efter ROT-avdrag, inkl. moms.");
     expect(rader.snoraskydd).toBe("Riktpris för snörasskydd: från 600 kr/löpmeter efter ROT-avdrag, inkl. moms.");
-    expect(rader.hangrannor).toBe("Riktpris för hängrännor (komplett med stuprör): från ca 23 000 kr efter ROT-avdrag, inkl. moms.");
+    expect(rader.hangrannor).toBe("Riktpris för hängrännor (komplett med stuprör): från 23 000 kr efter ROT-avdrag, inkl. moms.");
     expect(TILLVAL_MENING).toBe("Tillvalen visas var för sig. Vad de kostar för ditt tak står i offerten.");
   });
   it("alla belopp i verktygets och prisavsnittens texter finns i prices.ts (inga nya belopp)", () => {
@@ -139,11 +139,11 @@ describe("verktyget (React)", () => {
     expect(status.textContent).toContain(RIKTPRIS_FRISKRIVNING);
     expect(status.textContent).not.toContain("dubbelfalsad");
   });
-  it("ett annat val byter rad och ord (dubbelfalsat: ca), utan summa", () => {
+  it("ett annat val byter rad och ord (dubbelfalsat: från), utan summa", () => {
     visa();
     fireEvent.click(screen.getByLabelText("dubbelfalsad plåt (bandtäckning)"));
     const status = screen.getByRole("status").textContent!;
-    expect(status).toContain("Riktpris för dubbelfalsad plåt (bandtäckning): ca 2 000 kr/m²");
+    expect(status).toContain("Riktpris för dubbelfalsad plåt (bandtäckning): från 2 000 kr/m²");
     expect(status).not.toContain("1 300");
     expect(belopp(status.replace(RIKTPRIS_FRISKRIVNING, "")).length).toBe(1);
   });

@@ -2343,7 +2343,7 @@ export const locations: LocationData[] = [
     uniqueFAQ: {
       question: "Vad kostar det att byta tak i Hammarby Sjöstad?",
       answer:
-        "Priset för ett takbyte i Hammarby Sjöstad beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak).",
+        "Priset för ett takbyte i Hammarby Sjöstad beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak.",
     },
     primaryKeyword: "takläggare Hammarby Sjöstad",
     lat: 59.3033,
@@ -2386,7 +2386,7 @@ export const locations: LocationData[] = [
     uniqueFAQ: {
       question: "Vad kostar det att byta tak i Årsta?",
       answer:
-        "Priset för ett takbyte i Årsta beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak).",
+        "Priset för ett takbyte i Årsta beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak.",
     },
     primaryKeyword: "takläggare Årsta",
     lat: 59.2986,
@@ -2452,7 +2452,7 @@ export const locations: LocationData[] = [
     uniqueFAQ: {
       question: "Vad kostar det att byta tak i Aspudden?",
       answer:
-        "Priset för ett takbyte i Aspudden beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak).",
+        "Priset för ett takbyte i Aspudden beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak.",
     },
     primaryKeyword: "takläggare Aspudden",
     lat: 59.3081,
@@ -2851,7 +2851,7 @@ export const locations: LocationData[] = [
     uniqueFAQ: {
       question: "Vad kostar det att byta tak i Abrahamsberg?",
       answer:
-        "Priset för ett takbyte i Abrahamsberg beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak).",
+        "Priset för ett takbyte i Abrahamsberg beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak.",
     },
     primaryKeyword: "takläggare Abrahamsberg",
     lat: 59.3372,
@@ -3090,7 +3090,7 @@ export const locations: LocationData[] = [
       "Den som söker takläggare i Hemmesta har ett hus i en ort som har vuxit i flera omgångar sedan 1960-talet. Hemmesta ligger i Värmdö kommun, på västra sidan av Värmdölandet. Enligt Wikipedia hör orten sedan 2015 till tätorten Gustavsberg, kommunens centralort, och ligger i dess östra del. Från Hemmesta går SL-buss 474 till Slussen, och resan tar enligt Wikipedia omkring 45 minuter. Österut förbinds orten med östra Värmdölandet över länsvägen till Fagerdala. Strax nordväst om tätorten fanns 1990 en småort med samma namn och 121 invånare, som fem år senare blev en del av tätorten. Viks skola ligger i den södra delen av Hemmesta, och biblioteket ligger vid skolan. Platsen är gammal. Ortnamnet antas enligt Wikipedia ha uppstått under det första årtusendet efter Kristus. Vid Hemmesta vägskäl gick under vikingatiden en vattenled mellan Torsbyfjärden och Breviken, och runt vägskälet finns flera forntida gravfält. Väster och öster om vägskälet ligger Hemmestaträsket och Hemmesta sjöäng, våtmarker som regleras för att vara rekreationsområde och passa fåglar och fisk. Som tätort är Hemmesta däremot ung. Orten räknades som tätort första gången 1965 och hade då 548 invånare. År 1990 bodde 2 976 personer här, 2005 var de 4 577 och 2010 var de 5 240. Under tiden växte Hemmesta ihop med grannarna: med Fruvik 1990, med Hagaberg 2005 och med Gustavsberg 2015. I den södra delen ligger Vik, som i folkräkningen 1950 räknades som en egen tätort med 543 invånare. Hemmesta ligger vid länsväg 274, fyra kilometer från motorvägen mot Stockholm. Norrut leder vägen via färja till Rindö och Vaxholm. I ortens centrum finns butiker, restauranger och bibliotek.",
     extraContent:
       "",
-    uniqueFAQ: {"question":"Vad kostar det att byta tak i Hemmesta?","answer":"Priset för ett takbyte i Hemmesta beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak)."},
+    uniqueFAQ: {"question":"Vad kostar det att byta tak i Hemmesta?","answer":"Priset för ett takbyte i Hemmesta beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak."},
     primaryKeyword: "takläggare Hemmesta",
     lat: 59.3175,
     lng: 18.5194,
@@ -3361,7 +3361,7 @@ export const locations: LocationData[] = [
     uniqueFAQ: {
       question: "Vad kostar det att byta tak i Bandhagen?",
       answer:
-        "Priset för ett takbyte i Bandhagen beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak).",
+        "Priset för ett takbyte i Bandhagen beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak.",
     },
     primaryKeyword: "takläggare Bandhagen",
     lat: 59.2703,
@@ -3465,7 +3465,7 @@ export const locations: LocationData[] = [
       "Norsborg ligger i kommundelen Hallunda-Norsborg, i den nordligaste delen av Botkyrka kommun, och är en del av Stockholms tätort. Till kommundelen hör bostadsområdena Hallunda, Norsborg, Eriksberg och [Slagsta](/taklaggare-slagsta). Fram till tätortsavgränsningen 1975 var Norsborg en egen tätort. Västra verket togs i bruk 1904 och byggdes ut 1945–1953 och 1964. För vattenverket köpte Stockholms stad de så kallade Bornsjöegendomarna, bland dem gårdarna Norsborg, Bergaholm, Fågelsta, Skårby gård, Vällinge och Sturehov, omkring 3 000 hektar, och efter fler köp 1903 och 1908 hade staden kontroll över stränderna runt Bornsjön. Den 30 maj 1923 stängdes vattenverken vid Årstaviken, och sedan dess har Norsborg stått för Stockholms vattenförsörjning, med vatten som leds i två stålrör, vart och ett 1 000 millimeter i diameter, till Nybohovsreservoaren. Området kring vattenverket, med säterierna och den nyare industrimiljön med vattenverken och arbetarbostäderna, är enligt Wikipedia i sin helhet riksintresse för kulturmiljövården. Norsborg var tidigare en lantegendom i Botkyrka socken, vid en vik av Vårbyfjärden och med en del av ägorna mot Bornsjön. Egendomen hette från början Borg och var en del av byn Hundhamra. Enligt Wikipedia fick den namnet Norsborg i slutet av 1700-talet. Från den tiden kommer Norsborgs herrgård och en stor park i engelsk stil, som länge hade ett utsiktstorn. År 1900 köpte Stockholms stad Norsborg för vattenledningen från Bornsjön. Staden anlade där ledningens huvudstation, Norsborgs vattenverk, med filtreringsbassänger, pumpverk och bostadsbyggnader, och 1912 beslöt stadsfullmäktige att lägga hela vattenledningsverket hit. Bebyggelsen i kommundelen består till stor del av höghusområden från miljonprogrammet. I Norsborg finns också ett stort område med radhus och parhus, som enligt Wikipedia kännetecknas av att de är byggda med välbevarade naturområden omkring sig. Grannar i öster är Slagsta och [Fittja](/taklaggare-fittja).",
     extraContent:
       "",
-    uniqueFAQ: {"question":"Vad kostar det att byta tak i Norsborg?","answer":"Priset för ett takbyte i Norsborg beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak)."},
+    uniqueFAQ: {"question":"Vad kostar det att byta tak i Norsborg?","answer":"Priset för ett takbyte i Norsborg beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak."},
     primaryKeyword: "takläggare Norsborg",
     lat: 59.2439,
     lng: 17.8092,

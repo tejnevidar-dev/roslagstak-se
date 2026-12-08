@@ -1,6 +1,6 @@
 /**
  * Riktpris per material (P2-2, utkast innehall/prissidor-material-utkast.md, grindsvar 383, Juristens svar 2026-10-25 ändring 1-4).
- * Beloppen, orden "från" och "ca" och enheterna hämtas ur prices.ts (priceRange), aldrig skrivna för hand, så att ett pris aldrig kan byta ord
+ * Beloppen, ordet "från" (Vidar 2026-12-08: alla priser med "från") och enheterna hämtas ur prices.ts (priceRange), aldrig skrivna för hand, så att ett pris aldrig kan byta ord
  * eller belopp jämfört med /priser. Inga fält om kundens tak, inga summor (varken av material och tillval eller av tillvalen), inget i lagring.
  * Mot besökaren heter verktyget "Riktpris per material"; ord som antyder att verktyget räknar ut kundens pris används inte (låst i p2-2-riktpris.test.tsx). Delas av React-sidorna och scripts/prerender-content.ts.
  */
@@ -14,7 +14,7 @@ export const RIKTPRIS_SIDA = `/priser#${RIKTPRIS_ANKARE}`;
 
 /** Orden i priceRange ("Från 1 300 kr/m² (efter ROT, inkl. moms)") delat i ord, belopp och enhet. */
 export const prisDelar = (post: string): { ord: string; belopp: string; enhet: string } => {
-  const m = prisPost(post).priceRange.match(/^(Från ca|Från|Ca) ([\d ]+) (kr\/m²|kr\/löpmeter|kr) \(efter ROT, inkl\. moms\)$/);
+  const m = prisPost(post).priceRange.match(/^(Från) ([\d ]+) (kr\/m²|kr\/löpmeter|kr) \(efter ROT, inkl\. moms\)$/);
   if (!m) throw new Error(`Prisposten "${post}" har ett oväntat format: ${prisPost(post).priceRange}`);
   return { ord: m[1].toLowerCase(), belopp: m[2], enhet: m[3] };
 };

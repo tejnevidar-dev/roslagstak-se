@@ -28,7 +28,7 @@ const ort: LocationHeavy = {
   },
   "uniqueFAQ": {
     "question": "Vad kostar det att byta tak i Norsborg?",
-    "answer": "Priset för ett takbyte i Norsborg beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte mellan 1 300 kr/m² (betongpannor) och ca 2 000 kr/m² (dubbelfalsat plåttak)."
+    "answer": "Priset för ett takbyte i Norsborg beror på material, taklutning, antal genomföringar och skicket på underliggande konstruktion. Som riktpris, efter ROT-avdrag och inkl. moms, ligger ett takbyte från 1 300 kr/m² för betongpannor och från 2 000 kr/m² för dubbelfalsat plåttak."
   },
   "factBox": [
     {

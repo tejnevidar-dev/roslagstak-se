@@ -84,9 +84,9 @@ describe("säljsidor: priser och ROT", () => {
     const forsta = (pris.block[0] as { text: string }).text;
     // lertegel = pannplåt i prislistan: texten slår ihop dem och måste därför få stå (betong och TP20 skiljer sig sedan 2026-12-04)
     expect(belopp("Lertegeltak")).toBe(belopp("Pannplåttak"));
-    expect(forsta).toContain("betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak ca 2 000 kr/m²");
+    expect(forsta).toContain("betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak från 2 000 kr/m²");
     // hängrännorna i samma stycke som de andra priserna, före ROT-förbehållet (R2), som står i samma stycke
-    expect(forsta).toContain(`dubbelfalsat plåttak ca 2 000 kr/m². Hängrännor med stuprör, komplett: från ca 23 000 kr. ${ROT_FORBEHALL}`);
+    expect(forsta).toContain(`dubbelfalsat plåttak från 2 000 kr/m². Hängrännor med stuprör, komplett: från 23 000 kr. ${ROT_FORBEHALL}`);
     expect(forsta.indexOf("Som riktpris")).toBe(0);
     expect(forsta.split(ROT_FORBEHALL).length - 1).toBe(1);
     const s = saljsidaFor(slug)!;

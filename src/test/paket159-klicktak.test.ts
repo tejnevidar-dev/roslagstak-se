@@ -19,7 +19,7 @@ describe("paket 159: klicktaksguiden", () => {
   });
   it("priset i avsnittet är det som står i prices.ts, och båda prisavsnitten länkar till /priser", () => {
     const i = post.content.indexOf("## Vad kostar bandplåt och falsat plåttak?");
-    expect(post.content[i + 1]).toContain(`ca ${beloppLopande("Dubbelfalsat plåttak").replace(/^ca /i, "")}`.replace("ca ca", "ca"));
+    expect(post.content[i + 1]).toContain(beloppLopande("Dubbelfalsat plåttak"));
     expect(post.content[i + 1]).toContain("(/priser)");
     expect(post.content[i + 3]).toContain("För klicktak har vi inget riktpris");
     expect(post.content[i + 3]).toContain("(/priser)");

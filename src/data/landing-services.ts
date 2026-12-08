@@ -439,7 +439,7 @@ export const landingServices: LandingService[] = [
       "Kostnadsfri takkontroll utan förpliktelser. En kontaktperson genom hela processen.",
     ],
     priceNote:
-      "Riktpris för ett komplett system med stuprör: från ca 23 000 kr, efter ROT-avdrag och inkl. moms. " + ROT_FORBEHALL + " Vi arbetar endast till fast pris och lämnar det efter takkontroll.",
+      "Riktpris för ett komplett system med stuprör: från 23 000 kr, efter ROT-avdrag och inkl. moms. " + ROT_FORBEHALL + " Vi arbetar endast till fast pris och lämnar det efter takkontroll.",
     faqTitle: "Frågor om hängrännor och stuprör",
     faqs: [
       {
