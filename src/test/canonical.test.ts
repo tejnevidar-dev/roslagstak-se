@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { p16Mal, P16_INNERSTAD, P16_MALARDALEN } from "../data/konsolidering-p16";
+import { ortAvindexerad } from "../data/avindexerade-orter";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
@@ -63,7 +64,9 @@ describe("duplicate control", () => {
     for (const loc of locations) {
       // P1-6 (konsolidering, väntar på Vidars åtgärdsplan): stadsdelarna pekas om och Mälardalens sex orter avindexeras, så de står inte i sajtkartan
       const p16Ort = P16_INNERSTAD.includes(loc.slug) || P16_MALARDALEN.includes(loc.slug);
-      if (!p16Ort && !sitemapPaths.includes(`/taklaggare-${loc.slug}`)) missing.push(`/taklaggare-${loc.slug}`);
+      // Avindexerade orter (noindex, t.ex. Finnhamn) står inte i den genererade sajtkartan.
+      const utanforSajtkartan = p16Ort || ortAvindexerad(loc.slug);
+      if (!utanforSajtkartan && !sitemapPaths.includes(`/taklaggare-${loc.slug}`)) missing.push(`/taklaggare-${loc.slug}`);
       if (!hasServiceCombos(loc.region)) continue;
       for (const service of allServiceSlugs) {
         if (isThinCombo(service, loc)) continue;
