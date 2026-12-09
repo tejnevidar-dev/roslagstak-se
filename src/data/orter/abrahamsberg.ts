@@ -3,8 +3,8 @@
 import type { LocationHeavy } from "../location-heavy";
 
 const ort: LocationHeavy = {
-  "description": "Takläggare i Abrahamsberg — takbyte och takrenovering i Abrahamsberg. Erfarna takläggare, fast pris och 20 års garanti.",
-  "longDescription": "Vi lägger tak i Abrahamsberg, trädgårdsstad i Bromma, där funkisvillor och trevåningshus från 1930–40-tal dominerar. Äldre tak i området har ofta samma problem under pannorna: sliten papp, uttorkade tätningar och beslag som börjat rosta. Vi byter det som behöver bytas, säkerställer rätt ventilation och lämnar 20 års garanti på arbetet.",
+  "description": "Takläggare i Abrahamsberg — takbyte och takrenovering i Abrahamsberg. Fast pris och 20 års garanti.",
+  "longDescription": "Vi lägger tak i Abrahamsberg, trädgårdsstad i Bromma, där funkisvillor och trevåningshus från 1930–40-tal dominerar. Äldre tak i området har ofta samma problem under pannorna: sliten papp, uttorkade tätningar och beslag som börjat rosta. Vi byter det som behöver bytas. Vi lämnar 20 års garanti på det arbete vi utför.",
   "extraContent": "Vi går igenom förutsättningarna i Abrahamsberg — hur tomterna ser ut, hur ställning och kranbil kan placeras och vilket material som passar huset. Du får ett fast pris som är räknat på ditt tak — inte ett uppskattat spann. Bor du granne med någon som också ska byta tak går det ofta att samordna arbetena och sänka etableringskostnaden. Ring 070-154 36 39 eller boka online, så gör vi en kostnadsfri takkontroll i Abrahamsberg.",
   "uniqueFAQ": {
     "question": "Vad kostar det att byta tak i Abrahamsberg?",

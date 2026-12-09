@@ -8,7 +8,7 @@ const ort: LocationHeavy = {
   "extraContent": "Många flerbostadshus från 1950–70-talet har tak som kan behöva ses över. För bostadsrättsföreningar lämnar vi ett skriftligt underlag efter en kostnadsfri takkontroll, med fast pris och tydlig specifikation, så att styrelsen kan planera och besluta. Även villaägare är välkomna att boka takkontroll.",
   "uniqueFAQ": {
     "question": "När bör en förening i Eskilstuna se över taket?",
-    "answer": "Som riktvärde bör äldre tak besiktas var femte till tionde år, och senast när ni ser läckage, uppdykande mossa eller trasiga pannor. En takkontroll ger styrelsen ett underlag för underhållsplan och budget innan problemen blir akuta."
+    "answer": "En takkontroll ger styrelsen ett underlag för underhållsplan och budget innan problemen blir akuta."
   }
 };
 
