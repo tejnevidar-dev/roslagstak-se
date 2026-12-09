@@ -26,7 +26,7 @@
     "check:content-coverage": "bun scripts/content-coverage-check.ts",
     "verify": "bun run build:local",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "verify:local": "bun run typecheck && bun run verify && bun scripts/content-coverage-check.ts && bun scripts/check-breadcrumbs.mjs",
+    "verify:local": "bun scripts/verify-local.mjs",
     "seo:weekly-report": "bun scripts/seo-weekly-report.ts",
     "seo:poang": "bun scripts/seo-poang.ts"
   },
