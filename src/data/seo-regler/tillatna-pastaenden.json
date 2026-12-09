@@ -143,8 +143,8 @@
       "formuleringar": [
         "Måndag–fredag 07–20, lördag–söndag 09–19"
       ],
-      "villkor": "–",
-      "kalla": "Vidar 2026-09-28"
+      "villkor": "Gäller bokning av takkontroll online. Samma tider står i schemat som openingHoursSpecification (OPENING_HOURS i src/lib/schema-graph.ts, grindsvar 456)",
+      "kalla": "Vidar 2026-09-28, beslut.md: Bokning av takkontroll online: mån–fre 07–20, lör–sön 09–19"
     },
     {
       "id": "J1",
