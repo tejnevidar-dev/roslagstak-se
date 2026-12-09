@@ -17,7 +17,8 @@
     { "falt": "description", "text": "Fast pris efter kostnadsfri takkontroll. Takbyte och takomläggning i Danderyd, vi har vår bas i Norrtälje." },
     { "falt": "description", "text": "Takbyte och takomläggning i Sollentuna med en kontaktperson hela vägen och ROT-avdrag på 30 % av arbetskostnaden." },
     { "falt": "description", "text": "Takbyte och takomläggning i Täby med kostnadsfri takkontroll utan förpliktelser, fast pris och svar inom 24 timmar. 20 års garanti." },
-    { "falt": "description", "text": "Takrenovering i Vallentuna med en kontaktperson hela vägen. Boka kostnadsfri takkontroll, vi svarar inom 24 timmar och ROT-avdraget dras direkt på fakturan." }
+    { "falt": "description", "text": "Takrenovering i Vallentuna med en kontaktperson hela vägen. Boka kostnadsfri takkontroll, vi svarar inom 24 timmar och ROT-avdraget dras direkt på fakturan." },
+    { "falt": "description", "text": "Vår garanti: vi lämnar 20 års garanti på det arbete vi utför, räknat från slutgenomgången." }
   ],
   "villkorad": [
     {
@@ -65,6 +66,12 @@
     { "falt": "title", "text": "Klart i Täby: nytt tak på Villavägen 12", "regel": "sociala-rubriker" },
     { "falt": "description", "text": "Nytt tak på Villavägen 12 i Täby, postnummer 183 52.", "regel": "personer-och-adresser" },
     { "falt": "description", "text": "Takbyte i Täby: 30 års garanti på alla jobb.", "regel": "garanti-ord-utanfor-g1-g3" },
+    { "falt": "description", "text": "Vår garanti: vi lämnar 20 års garanti på det arbete vi utför, räknat från slutgenomgångem.", "regel": "garanti-ord-utanfor-g1-g3" },
+    { "falt": "description", "text": "Vår garanti: vi lämnar 20 års garanti på det arbate vi utför, räknat från slutgenomgången.", "regel": "garanti-ord-utanfor-g1-g3" },
+    { "falt": "description", "text": "Var garanti: vi lämnar 20 års garanti på det arbete vi utför, räknat från slutgenomgången.", "regel": "garanti-ord-utanfor-g1-g3" },
+    { "falt": "description", "text": "Vår garanti: vi lämnar garanti på det arbete vi utför, räknat från slutgenomgången.", "regel": "garanti-ord-utanfor-g1-g3" },
+    { "falt": "description", "text": "Vår garanti: vi lämnar 25 års garanti på det arbete vi utför, räknat från slutgenomgången.", "regel": "garanti-ord-utanfor-g1-g3" },
+    { "falt": "description", "text": "Vår garanti: vi lämnar 20 års garanti på det arbete vi utför, räknat från slutgenomgången", "regel": "garanti-ord-utanfor-g1-g3" },
     { "falt": "title", "text": "Takläggare med bas i Norrtälje och egna hantverkare", "regel": "obelagda-egenskaper" },
     { "falt": "title", "text": "Takläggare med bas i Norrtälje", "regel": "taklaggare-med-bas" },
     { "falt": "description", "text": "Takbyte i Täby med fast pris och inga överraskningar, kostnadsfri takkontroll.", "regel": "inga-overraskningar" },
