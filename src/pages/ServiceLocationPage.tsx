@@ -4,7 +4,7 @@ import { isHeading, renderInline, stripInlineMd } from "@/lib/inline-md";
 import { briefFaqs, medTidOchMaterial } from "@/data/brief-faq";
 import { isThinCombo } from "@/data/thin-combos";
 import { arOmpekad } from "@/data/ompekade";
-import { comboLink, nearbyComboLink, mapOverrideLinks } from "@/data/combo-links";
+import { comboLink, nearbyComboLink, mapOverrideLinks, comboOrtsidaLank } from "@/data/combo-links";
 import { comboServiceNode } from "@/lib/schema-service";
 import { ortAvindexerad } from "@/data/avindexerade-orter";
 import { comboOrtHref } from "@/data/combo-ort-href";
@@ -81,7 +81,8 @@ const ServiceLocationPage = () => {
      t.ex. ortssidan; då visas bara den första. */
   const relatedRows = unikaPaHref(
     [
-      { to: `/taklaggare-${combo.locationSlug}`, label: `Takläggare ${combo.prep} ${combo.locationName}` },
+      // Grindsvar 458 p1: en ompekad ortssida (stadsdel → Stockholm) länkas på slutadressen
+      (({ href, label }) => ({ to: href, label }))(comboOrtsidaLank(combo)),
       ...mapOverrideLinks(override?.links ?? []).map((l) => ({ to: l.to, label: l.label })),
       ...(COMBO_SERVICE_PAGE[combo.serviceSlug] ? [{ to: COMBO_SERVICE_PAGE[combo.serviceSlug].to, label: COMBO_SERVICE_PAGE[combo.serviceSlug].label }] : []),
       ...otherLinks.map((l) => ({ to: l.href, label: l.label })),

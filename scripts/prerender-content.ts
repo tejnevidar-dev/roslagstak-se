@@ -28,7 +28,7 @@ import { projektOrtLank } from "../src/data/project-lank";
 import { regionTexts } from "../src/data/region-texts";
 import { withRotForbehall, priceData, priceFaqs, PRICE_HERO_TEXT, PRICE_NOTE, PRICE_ROT_TITLE, PRICE_ROT_TEXT, PRICE_FACTORS_TITLE, PRICE_FACTORS_TEXT, PRISEXEMPEL_150 } from "../src/data/prices";
 import { allServiceSlugs, generateCombos, COMBO_SERVICE_PAGE, comboDefaultTitle, comboDefaultH1 } from "../src/data/service-location-combos";
-import { comboLink, mapOverrideLinks } from "../src/data/combo-links";
+import { comboLink, mapOverrideLinks, comboOrtsidaLank } from "../src/data/combo-links";
 import { ortServiceNode, comboServiceNode } from "../src/lib/schema-service";
 import { blogPosts } from "../src/data/blog-posts";
 import { KARRIAR_ANSOKAN, KARRIAR_FORMER, KARRIAR_HERO, KARRIAR_INTRO, KARRIAR_SEO, KARRIAR_STEG, KARRIAR_TJANSTER, KARRIAR_UPPGIFTER, KARRIAR_UPPGIFTER_ANSVARIG, KARRIAR_VARFOR } from "../src/data/karriar";
@@ -1500,10 +1500,8 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
       inlineLinks: (() => { const l = innehall.flatMap(inlineMdLinks).filter((x, i, alla) => alla.findIndex((y) => y.href === x.href && y.label === x.label) === i); return l.length ? l : undefined; })(),
       links: [
         ...primaryLinks,
-        {
-          href: `/taklaggare-${combo.locationSlug}`,
-          label: `Takläggare ${combo.prep} ${combo.locationName}`,
-        },
+        // Grindsvar 458 p1: en ompekad ortssida (stadsdel → Stockholm) länkas på slutadressen
+        comboOrtsidaLank(combo),
         ...mapOverrideLinks(override?.links ?? []).map((l) => ({ href: l.to, label: l.label })),
         ...(COMBO_SERVICE_PAGE[combo.serviceSlug]
           ? [{ href: COMBO_SERVICE_PAGE[combo.serviceSlug].to, label: COMBO_SERVICE_PAGE[combo.serviceSlug].label }]

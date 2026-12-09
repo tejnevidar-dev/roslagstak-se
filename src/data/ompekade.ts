@@ -1709,3 +1709,24 @@ export const OMPEKADE: ReadonlySet<string> = new Set([
 export const OMPEKADE_PREFIX: readonly string[] = ["/takmalning-"];
 
 export const arOmpekad = (href: string): boolean => OMPEKADE.has(href) || OMPEKADE_PREFIX.some((p) => href.startsWith(p));
+
+/**
+ * Grindsvar 458 p1: slutadressen för varje ompekad ortssida (/taklaggare-<ort> → målet i _redirects). Länken till ortssidan från en tjänst × ort-sida
+ * pekar dit direkt (comboOrtsidaLank i combo-links.ts), så att den inte går via ett omdirigeringshopp.
+ */
+export const OMPEKADE_ORTSIDA_MAL: Readonly<Record<string, string>> = {
+  "/taklaggare-abrahamsberg": "/taklaggare-stockholm",
+  "/taklaggare-akalla": "/taklaggare-stockholm",
+  "/taklaggare-arsta": "/taklaggare-stockholm",
+  "/taklaggare-aspudden": "/taklaggare-stockholm",
+  "/taklaggare-blackeberg": "/taklaggare-stockholm",
+  "/taklaggare-grondal": "/taklaggare-stockholm",
+  "/taklaggare-hammarby-sjostad": "/taklaggare-stockholm",
+  "/taklaggare-kista": "/taklaggare-stockholm",
+  "/taklaggare-kungsholmen": "/taklaggare-stockholm",
+  "/taklaggare-liljeholmen": "/taklaggare-stockholm",
+  "/taklaggare-ostermalm": "/taklaggare-stockholm",
+  "/taklaggare-sodermalm": "/taklaggare-stockholm",
+  "/taklaggare-tensta": "/taklaggare-stockholm",
+  "/taklaggare-vasastan": "/taklaggare-stockholm",
+};
