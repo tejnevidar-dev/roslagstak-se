@@ -16,8 +16,9 @@
  *
  * Kör: bun scripts/content-coverage-check.ts [--dir <mapp>] [--only <slug1,slug2,...>] [--verbose]
  */
-import { readFileSync, readdirSync } from "node:fs";
-import { resolve, join } from "node:path";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { resolve, join, dirname } from "node:path";
+import { execSync } from "node:child_process";
 import { prerenderContent } from "./prerender-content";
 import { locations } from "../src/data/locations";
 import { regionBySlug } from "../src/data/regions";
@@ -48,8 +49,33 @@ const toSentences = (text: string) =>
     .map((s) => s.trim())
     .filter((s) => s.length > 25);
 
+/** Standardroten: de riktiga briefarna i RoslagsTak/ledning/marknad, bredvid huvudcheckoutens webbsida/.
+ *  Räknas fram via git-common-dir och inte via arbetsmappen: från en worktree (t.ex. _vy2/wt-*) pekade
+ *  "../ledning/marknad" på en gammal kopia, som gav 324 falska fel 2026-12-09
+ *  (ledning/marknad/innehall/coverage-garanti-2026-12-09.md). */
+function standardBriefroot(): string {
+  try {
+    const common = execSync("git rev-parse --path-format=absolute --git-common-dir", {
+      cwd: import.meta.dir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return resolve(dirname(common), "..", "ledning", "marknad");
+  } catch {
+    return resolve(import.meta.dir, "..", "..", "ledning", "marknad");
+  }
+}
+
 /** Roten för briefarna (mappar villaomraden/ och innehall/). Standard är de riktiga briefarna; BRIEFROOT=<mapp> läser en kopia där pushdagens briefbyten redan är gjorda (kedjan före pushen, provet på kopia). */
-const BRIEFROOT = (process.env.BRIEFROOT ?? "../ledning/marknad").replace(/[\/]$/, "");
+const BRIEFROOT_KALLA = process.env.BRIEFROOT ? "från BRIEFROOT=" : "standard";
+const BRIEFROOT = resolve(process.env.BRIEFROOT || standardBriefroot()).replace(/[\/]$/, "");
+console.log(`BRIEFROOT: ${BRIEFROOT} (${BRIEFROOT_KALLA})`);
+for (const del of ["innehall/ortstexter", "villaomraden/texter"]) {
+  if (!existsSync(join(BRIEFROOT, del))) {
+    console.error(`FEL: briefmappen ${join(BRIEFROOT, del)} finns inte. Kontrollera BRIEFROOT (${BRIEFROOT_KALLA}). Kontrollen avbryts.`);
+    process.exit(2);
+  }
+}
 
 const onlyArgIdx = process.argv.indexOf("--only");
 const only = onlyArgIdx > -1 ? new Set(process.argv[onlyArgIdx + 1].split(",")) : null;
