@@ -57,7 +57,7 @@ describe("'ofta' och 'oftast' i sakbeskrivningar (grind 408) och bygglovsguiden 
   it("K1–K4 i bloggguiderna", () => {
     expect(blogg).toContain("Den ligger dold och byts inte för sig utan tillsammans med taket.");
     expect(blogg).toContain("Det är sådana tak man kan tänka på när man minns ett plåttak som smattrar.");
-    expect(blogg).toContain("Varför plåttak kan användas som underlag: plåt är ett lätt material med jämn yta, och på bandtäckta och falsade tak kan fästena klämmas runt falsen");
+    expect(blogg).toContain("Plåt är ett lätt material med jämn yta, och på bandtäckta och falsade tak kan fästena klämmas runt falsen");
     expect(blogg).toContain("står valet mellan betongpannor och lertegel.");
     for (const borta of ["byts oftast inte för sig", "Det är oftast sådana tak", "plåttak ofta används", "valet oftast mellan"]) expect(blogg).not.toContain(borta);
   });

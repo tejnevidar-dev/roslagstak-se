@@ -125,7 +125,7 @@ describe("paket 51b: guiderna", () => {
   it("So1 och So2: solcellsguiden nämner inte garantier, och falsklämmorna står utan 'i regel'", () => {
     const t = guide("solceller-platttak-roslagen");
     expect(t).not.toMatch(/garanti/i);
-    expect(t).toContain("på dubbelfalsat plåttak kan fästena klämmas runt falsen. På TP20 och pannplåt skruvas fästena genom plåten. Fråga tillverkaren och installatören hur monteringen påverkar taket.");
+    expect(t).toContain("På dubbelfalsat plåttak kan fästena klämmas runt falsen. På TP20 och pannplåt skruvas fästena genom plåten. Fråga tillverkaren och installatören hur monteringen påverkar taket.");
     expect(t).not.toContain("i regel");
   });
 });
