@@ -1750,14 +1750,19 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "atervinning-gammalt-tak-miljo",
     title: "Vad händer med det gamla taket vid ett takbyte?",
-    excerpt: "Vad händer med det gamla taket vid ett takbyte? Här finns hänvisningar till guiden om eternit och till hur ett takbyte går till.",
+    excerpt: "Vad händer med det gamla taket vid ett takbyte? Om reglerna för sortering av bygg- och rivningsavfall, om eternit och om hur ett takbyte går till.",
     date: "2026-04-29",
-    updated: "2026-10-04",
-    readTime: "1 min",
+    updated: "2026-12-10",
+    readTime: "2 min",
     keywords: ["gammalt tak takbyte", "rivning tak", "eternit takbyte"],
     content: [
       "## Vad händer med det gamla taket?",
       "Vid ett takbyte rivs det gamla ytmaterialet innan det nya taket läggs. Har huset eternit rivs det av en saneringsfirma med tillstånd, se [eternittak och asbest](/blogg/eternittak-asbest-sanering). Hur ett takbyte går till steg för steg beskriver vi i [förbered takbytet](/blogg/forbered-takbyte-checklista) och på sidan [så går det till](/hur-det-gar-till).",
+      "## Vad säger reglerna om rivningsavfall?",
+      "Avfallet från ett takbyte räknas som bygg- och rivningsavfall. Enligt avfallsförordningen ska den som producerar sådant avfall sortera ut åtminstone trä, mineral som betong och tegel, metall, glas, plast och gips på platsen där avfallet uppkom, och hålla dem skilda från varandra och från annat avfall.",
+      "Farligt avfall får enligt förordningen inte blandas med annat avfall, och byggmaterial som innehåller asbest räknas där som farligt avfall. Har huset eternit hanteras det därför för sig, se guiden om eternittak ovan.",
+      "Enligt Naturvårdsverket omfattar begreppet bygg- och rivningsavfall även avfall från mindre egen bygg- och rivningsverksamhet i privata hushåll, och kraven i avfallsförordningen gäller både yrkesverksamma och privatpersoner. Reglerna kan ändras, och hur avfallet tas emot där du bor får du veta hos din kommun.",
+      "*Uppgifterna är återgivna från [avfallsförordningen (2020:614)](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/avfallsforordning-2020614_sfs-2020-614/) 3 kap. 19 §, 4 kap. 19 § och bilaga 3 och från Naturvårdsverkets vägledning om [bygg- och rivningsavfall](https://www.naturvardsverket.se/vagledning-och-stod/avfall/bygg--och-rivningsavfall), lästa 2026-12-09.*",
     ],
   },
   {
