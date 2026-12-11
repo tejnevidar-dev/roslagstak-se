@@ -44,8 +44,18 @@ describe("säljsidor: vilka sidor och vilken text", () => {
   it("sektionerna kommer i byggordningens ordning (utan avsnitt 4), och husen kommer sist", () => {
     for (const slug of SLUGS) {
       const ids = saljsidaFor(slug)!.sektioner.map((s) => s.id);
-      expect(ids, slug).toEqual(["tjanster", "sa-gar-det-till", "pris", "garanti", "jobb", "hus-bygglov"]);
+      // E1 (seo-experiment-logg.md): på Norrtäljesidan kommer jobben först, övriga (bl.a. kontrollen Vallentuna) har byggordningen kvar
+      const ordning = slug === "norrtalje"
+        ? ["jobb", "tjanster", "sa-gar-det-till", "pris", "garanti", "hus-bygglov"]
+        : ["tjanster", "sa-gar-det-till", "pris", "garanti", "jobb", "hus-bygglov"];
+      expect(ids, slug).toEqual(ordning);
     }
+  });
+
+  it("E1: Grisslehamn och Singö står först i Norrtäljesidans jobbtabell, Blidö sist", () => {
+    const tabell = saljsidaFor("norrtalje")!.sektioner[0].block[0];
+    if (tabell.typ !== "tabell") throw new Error("tabell saknas");
+    expect(tabell.rader.map((r) => r[0].match(/\(\/projekt\/([^)]+)\)/)![1])).toEqual(["takbyte-grisslehamn", "takbyte-singo", "takrenovering-blido"]);
   });
 
   it.each(SLUGS)("%s: inga förbjudna ord eller påståenden (regel 5)", (slug) => {

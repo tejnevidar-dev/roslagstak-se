@@ -46,14 +46,15 @@ export const SALJSIDA_FORMULAR_TITEL = "Boka kostnadsfri takkontroll";
 const J1_TRE = "Vi har gjort kompletta takbyten på Blidö, på Singö och i Grisslehamn. Se [Nytt tak på Blidö](/projekt/takrenovering-blido), [Nytt tak på Singö](/projekt/takbyte-singo) och [Nytt tak i Grisslehamn](/projekt/takbyte-grisslehamn).";
 const J1_SKARGARD = "Vi har gjort kompletta takbyten på Blidö och Singö. Se [Nytt tak på Blidö](/projekt/takrenovering-blido) och [Nytt tak på Singö](/projekt/takbyte-singo).";
 
-/** Tre jobb i Norrtälje kommun, ordagrant ur project-texts.ts (src/test/saljsidor.test.ts kontrollerar att det stämmer). */
+/** Tre jobb i Norrtälje kommun, ordagrant ur project-texts.ts (src/test/saljsidor.test.ts kontrollerar att det stämmer).
+ *  E1 (seo-experiment-logg.md): Grisslehamn och Singö först, nyast först. Samma rader och texter som förut. */
 const NORRTALJE_JOBB: SaljBlock = {
   typ: "tabell",
   rubriker: ["Jobb", "Vad", "Material", "När", "Yta"],
   rader: [
-    ["[Nytt tak på Blidö](/projekt/takrenovering-blido)", "Komplett takbyte med nytt underlag, ny läkt, nya plåtdetaljer och nya hängrännor. Befintlig råspont behölls.", "svarta betongpannor från Benders", "sommaren 2026", "cirka 100 kvadratmeter"],
-    ["[Nytt tak på Singö](/projekt/takbyte-singo)", "Komplett takbyte. Delar av råsponten byttes.", "röda betongpannor på huvudtaket, röd TP20-plåt på de lägre delarna", "september 2026", "120 kvadratmeter"],
     ["[Nytt tak i Grisslehamn](/projekt/takbyte-grisslehamn)", "Komplett takbyte med ny papp, ny läkt, ny avvattning och nya plåtdetaljer", "svarta betongpannor från Benders", "september 2026", "120 kvadratmeter"],
+    ["[Nytt tak på Singö](/projekt/takbyte-singo)", "Komplett takbyte. Delar av råsponten byttes.", "röda betongpannor på huvudtaket, röd TP20-plåt på de lägre delarna", "september 2026", "120 kvadratmeter"],
+    ["[Nytt tak på Blidö](/projekt/takrenovering-blido)", "Komplett takbyte med nytt underlag, ny läkt, nya plåtdetaljer och nya hängrännor. Befintlig råspont behölls.", "svarta betongpannor från Benders", "sommaren 2026", "cirka 100 kvadratmeter"],
   ],
 };
 
@@ -244,6 +245,10 @@ const jobbSektion = (o: OrtUppgifter): SaljSektion =>
     ? { id: "jobb", rubrik: `Tre tak vi har bytt i ${o.namn} kommun`, block: [NORRTALJE_JOBB] }
     : { id: "jobb", rubrik: "Jobb vi har gjort", block: [{ typ: "p", text: o.jobb === "tre" ? J1_TRE : J1_SKARGARD }] };
 
+/** E1 (seo-experiment-logg.md): på Norrtäljesidan kommer referensjobben direkt efter toppen. Övriga säljsidor (kontrollen Vallentuna m.fl.) har byggordningen kvar. */
+const jobbForst = (o: OrtUppgifter, sektioner: SaljSektion[]): SaljSektion[] =>
+  o.jobb === "norrtalje" ? [...sektioner.filter((s) => s.id === "jobb"), ...sektioner.filter((s) => s.id !== "jobb")] : sektioner;
+
 export const saljsidaFor = (slug: string): Saljsida | null => {
   const o = ORTER[slug];
   if (!o) return null;
@@ -261,7 +266,7 @@ export const saljsidaFor = (slug: string): Saljsida | null => {
     ],
     kontakt: "Ring 070-154 36 39 · Vi svarar inom 24 timmar.",
     lankrad: o.lankrad ?? null,
-    sektioner: [
+    sektioner: jobbForst(o, [
       {
         id: "tjanster",
         rubrik: `Det här gör vi ${o.prep} ${o.namn}`,
@@ -299,6 +304,6 @@ export const saljsidaFor = (slug: string): Saljsida | null => {
       jobbSektion(o),
       // Avsnitt 8 (omdömen) byggs inte: bandet "Omdömen på Google" längst ned räcker (Marknadschefens grindsvar 411, F3)
       { id: "hus-bygglov", rubrik: o.bygglov ? `Husen ${o.prep} ${o.namn} och bygglov` : `Husen ${o.prep} ${o.namn}`, block: hus },
-    ],
+    ]),
   };
 };
