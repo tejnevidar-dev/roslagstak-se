@@ -103,7 +103,7 @@ export const BRF_OFFER = {
 export const BRF_ECONOMY = {
   heading: "Taket i underhållsplanen",
   paragraphs: [
-    "Ett tak som byts i tid går att planera in i budget och underhållsplan. Ett akut takbyte blir en oplanerad kostnad som styrelsen måste lösa snabbt. Med en takkontroll i god tid vet ni vad taket kräver och när.",
+    "Ett tak som byts i tid går att planera in i budget och underhållsplan. Med en takkontroll i god tid vet ni vad taket kräver och när.",
     "Ett takbyte kan finansieras via föreningens underhållsfond, lån eller en justering av avgiften. Vi lämnar ett fast prisunderlag som styrelsen kan ta med i ekonomin och till förvaltare eller bank.",
     "Efter en kostnadsfri takkontroll får ni en rapport om takets skick, som styrelsen kan planera efter.",
   ],

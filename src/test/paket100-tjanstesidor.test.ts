@@ -68,7 +68,7 @@ describe("paket 100: /tjanster/takavvattning och /tjanster/platarbeten", () => {
     const kort = readFileSync("src/components/Services.tsx", "utf8");
     expect(kort).toContain("Bandtäckning, skorstensinklädnad, fotplåt och beslag.");
     expect(kort).not.toContain("där många läckage börjar");
-    expect(kort).toContain("det klassiska materialvalet som passar både äldre och nyare hus, med fast pris");
+    expect(kort.split("Vi lägger tegeltak i lertegel, på äldre och nyare hus. Fast pris efter en kostnadsfri takkontroll.").length - 1).toBe(2);
   });
   it("plåtarbeten som eget jobb är orört: sidan och dess svar om skorstensplåten står kvar", () => {
     const t = sida("/tjanster/platarbeten");
@@ -84,8 +84,8 @@ describe("paket 100: /tjanster/tegeltak", () => {
       expect(t, borta).not.toContain(borta);
     }
   });
-  it("ingressen kommer från startsidans kort (Services.tsx, spärrad): den står kvar tills Vidar svarat, och faktakortet och lead är ändrade", () => {
-    expect(t).toContain("Vi lägger tegeltak i lertegel — det klassiska materialvalet som passar både äldre och nyare hus, med fast pris efter kostnadsfri takkontroll.");
+  it("ingressen kommer från startsidans kort (Services.tsx, spärrad): ändrad enligt grindsvar 490, och faktakortet och lead är ändrade", () => {
+    expect(t).toContain("Vi lägger tegeltak i lertegel, på äldre och nyare hus. Fast pris efter en kostnadsfri takkontroll.");
     expect(t).not.toContain("Det klassiska valet som passar både äldre och nyare hus.");
     expect(t).not.toContain("Lertegel är det klassiska valet som passar");
   });

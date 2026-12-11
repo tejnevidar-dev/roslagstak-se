@@ -105,7 +105,7 @@ export const services: Service[] = [
     title: "Tegeltak i lertegel",
     short: "Klassiskt tegel",
     description:
-      "Vi lägger tegeltak i lertegel — det klassiska materialvalet som passar både äldre och nyare hus, med fast pris efter kostnadsfri takkontroll.",
+      "Vi lägger tegeltak i lertegel, på äldre och nyare hus. Fast pris efter en kostnadsfri takkontroll.",
     homeText:
       "Vi lägger tegeltak i lertegel, på äldre och nyare hus. Fast pris efter en kostnadsfri takkontroll.",
   },

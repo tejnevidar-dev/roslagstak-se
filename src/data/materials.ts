@@ -58,7 +58,7 @@ export const materials: Material[] = [
       anvandning:
         "Sadeltak och andra lutande tak på villor och fritidshus. Kräver en viss minsta taklutning, som tillverkaren anger.",
       livslangd:
-        "Lång vid rätt montage och skötsel. Ytskiktet kan åldras och bli poröst med tiden. Tillverkarens uppgifter och garantier gäller.",
+        "Lång vid rätt montage och skötsel. Ytskiktet kan åldras och bli poröst med tiden. Tillverkarens uppgifter gäller.",
       fordelar:
         "Klassiskt pannat utseende, finns i flera kulörer (till exempel svart eller rött), enskilda pannor kan bytas.",
       nackdelar:
@@ -149,7 +149,7 @@ export const materials: Material[] = [
       anvandning:
         "Flacka och låglutande tak, där pannor inte kan läggas för att vattnet inte rinner av tillräckligt snabbt. Papptak används på garage, carportar, förråd, uthus och tillbyggnader, och på bostadshus med låg lutning. Vilka lutningar ett visst papptakssystem är gjort för anger tillverkaren.",
       livslangd:
-        "Beror på pappens kvalitet, antal lager, taklutning, sol och hur väl avvattningen fungerar. Ytpapp åldras främst av solljus och av vatten som blir stående. Tillverkarens uppgifter och garantier gäller.",
+        "Beror på pappens kvalitet, antal lager, taklutning, sol och hur väl avvattningen fungerar. Ytpapp åldras främst av solljus och av vatten som blir stående. Tillverkarens uppgifter gäller.",
       fordelar:
         "Lätt material som inte belastar takstolarna som pannor gör. Fungerar på flacka tak där andra material inte kan användas. Ytan blir sammanhängande utan fogar mellan pannor eller skruvar genom materialet. Enklare byggnader och tillbyggnader kan få ett tätt tak utan en tung konstruktion.",
       nackdelar:
@@ -181,13 +181,13 @@ export const materials: Material[] = [
       metaDescription:
         "Under pannor och plåt ligger takets andra skydd: råspont och underlagspapp. Så fungerar underlaget, när det byts och varför det avgör om taket håller tätt.",
       intro:
-        "Det du ser av ett tak är pannorna eller plåten. Det som håller huset torrt när en panna spricker, när snö blåser in eller när kondens bildas på undersidan är lagret under: underlaget. På de flesta villatak består det av råspont med en underlagspapp eller underlagsduk ovanpå. Underlaget syns aldrig från marken, men det kan avgöra om ett tak behöver lagas, läggas om eller bytas.",
+        "Det du ser av ett tak är pannorna eller plåten. Det som håller huset torrt när en panna spricker, när snö blåser in eller när kondens bildas på undersidan är lagret under: underlaget. På de flesta villatak består det av råspont med en underlagspapp eller underlagsduk ovanpå. Underlaget syns inte från marken, men det kan avgöra om ett tak behöver lagas, läggas om eller bytas.",
       funktion:
         "Råsponten är ett sammanhängande brädgolv av spontade brädor som spikas på takstolarna. Den bär upp resten av taket och ger något att fästa i. Ovanpå den ligger underlagspappen eller underlagsduken, som är takets vattentäta skikt. På den spikas ströläkt i takfallets riktning, så att vatten som tar sig förbi ytmaterialet kan rinna ner mot takfoten, och på ströläkten ligger bärläkten som pannorna eller plåten fästs i. Ytmaterialet tar det mesta av vädret. Underlaget tar hand om resten.",
       anvandning:
         "Under betongpannor, lertegel och profilerad plåt på lutande tak. Falsat plåttak läggs också på ett fast underlag med ett underlagsmaterial under plåten. På ett papptak fungerar det annorlunda: där ligger takpappen direkt på råsponten och är själv det synliga tätskiktet. Vilket underlagsmaterial som passar beror på ytmaterialet och taklutningen, och tillverkarens anvisningar gäller.",
       livslangd:
-        "Underlaget ligger skyddat under ytmaterialet, men det åldras ändå av värme, kyla och fukt. Hur länge det håller beror på materialet, på hur väl taket är ventilerat och på om ytmaterialet har släppt igenom vatten under lång tid. Underlaget kan avgöra när ett tak behöver göras om, även när pannorna ser hela ut. Tillverkarens uppgifter och garantier gäller.",
+        "Underlaget ligger skyddat under ytmaterialet, men det åldras ändå av värme, kyla och fukt. Hur länge det håller beror på materialet, på hur väl taket är ventilerat och på om ytmaterialet har släppt igenom vatten under lång tid. Underlaget kan avgöra när ett tak behöver göras om, även när pannorna ser hela ut. Tillverkarens uppgifter gäller.",
       fordelar:
         "Ett helt underlag ger taket två skydd i stället för ett. En sprucken panna eller en plåt som har släppt behöver då inte betyda att vatten kommer in i huset. Råsponten ger ett fast underlag att arbeta på och fästa i, och den ger taket stadga.",
       nackdelar:
@@ -222,7 +222,7 @@ export const materials: Material[] = [
       intro: "Pannplåt är takplåt av stål som har pressats så att den ser ut som ett tak av takpannor. Den kallas också tegelprofilerad plåt eller tegelplåt. Materialet ger ett tak med pannans vågiga form och skuggor, men med plåtens låga vikt. Det gör pannplåt till ett alternativ när man vill behålla uttrycket av ett pannat tak utan att belasta konstruktionen som pannor gör.",
       funktion: "Plåten levereras i skivor som täcker flera pannrader och flera pannor i bredd på en gång. Skivorna läggs på läkt över ett underlagstak och skruvas fast genom plåten med skruvar som har tätningsbricka. Skivorna överlappar varandra i sidled och i längsled, så att vattnet rinner från skiva till skiva ner mot takfoten. Vid nock, takfot, gavlar, ränndalar och genomföringar ansluts plåten med beslag som är anpassade efter profilen. Plåten har en ytbeläggning som ger färgen och skyddar stålet.",
       anvandning: "Lutande tak på villor, fritidshus, garage och uthus. Pannplåt används både vid nybyggnad och när ett äldre tak ska bytas, särskilt när huset har haft pannor och man vill ha kvar samma uttryck. Vilka taklutningar en viss profil är gjord för anger tillverkaren.",
-      livslangd: "Beror på plåtens ytbeläggning, läget, hur infästningar och beslag är utförda och hur taket sköts. Det är ytbeläggningen som skyddar stålet, så skador i den bör åtgärdas innan rost får fäste. Tillverkarens uppgifter och garantier gäller.",
+      livslangd: "Beror på plåtens ytbeläggning, läget, hur infästningar och beslag är utförda och hur taket sköts. Det är ytbeläggningen som skyddar stålet, så skador i den bör åtgärdas innan rost får fäste. Tillverkarens uppgifter gäller.",
       fordelar: "Lätt material som inte belastar takstolarna som betongpannor eller lertegel gör. Formen liknar ett pannat tak, vilket passar hus där ett slätt plåttak skulle ge ett annat uttryck. Det finns inga lösa pannor som kan glida eller blåsa av en och en. Ytan är slät, vilket ger mossa sämre fäste än på en sträv panna.",
       nackdelar: "Skruvarna går igenom plåten, och varje skruv är en punkt som måste vara rätt dragen och tät. Kapade kanter och repor i ytbeläggningen är känsliga för rost. Hur mycket ett plåttak hörs när det regnar beror på vad som finns under plåten. På nära håll syns att det är plåt och inte pannor. En skadad skiva byts som en hel skiva, inte panna för panna.",
       passarNar: "Du vill ha ett tak som ser ut som ett pannat tak men väger lite, till exempel när konstruktionen inte är byggd för tunga pannor. Du byter från pannor och vill behålla husets uttryck. Taket har en enkel form med få vinklar och genomföringar, där de stora skivorna kommer till sin rätt.",
