@@ -16,11 +16,9 @@ describe("heron: våra ledord", () => {
     expect(hero).toContain("HOME_HERO.ledord.map");
   });
 
-  it("lovar bara det som redan är belagt (regel 5)", () => {
-    const t = JSON.stringify(HOME_HERO.ledord);
-    expect(t).not.toMatch(/MATAKI|tätskikt|produktgaranti|AMA|certifi|auktoris|alltid|bäst|billig/i);
-    expect(t).toContain("20 års garanti");
-    expect(t).not.toMatch(/\b(10|30) års/);
+  it("bara orden, ingen mening under (Vidar 2026-12-10)", () => {
+    expect(HOME_HERO.ledord.every((l) => Object.keys(l).join() === "ord")).toBe(true);
+    expect(hero).not.toContain("l.text");
   });
 
   it("ROT-länken står inte längre i heron", () => {

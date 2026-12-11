@@ -141,8 +141,7 @@ const Hero = () => {
           >
             {HOME_HERO.ledord.map((l) => (
               <li key={l.ord} className="border-b border-white/20 py-3">
-                <span className="block text-[1rem] font-semibold">{l.ord}</span>{" "}
-                <span className="block text-[0.9375rem] leading-snug text-white/85">{l.text}</span>
+                <span className="block text-[1rem] font-semibold">{l.ord}</span>
               </li>
             ))}
           </ul>
