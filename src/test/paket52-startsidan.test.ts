@@ -51,8 +51,7 @@ describe("paket 52: startsidan", () => {
     expect(HOME_ABOUT_P1).not.toContain("AMA");
     expect(HOME_ABOUT_P1).not.toMatch(/alltid|plåtarbeten/);
     expect(kalla("src/data/home-sections.ts")).not.toContain("svenskt klimat");
-    expect(HOME_HERO.ledord.map((l) => l.text).join("|")).toContain("Svar inom 24 timmar");
-    expect(HOME_HERO.ledord.map((l) => l.text).join("|")).not.toMatch(/24 ?h\b/);
+    // Ledordens meningar borttagna (Vidar 2026-12-10), se hero-ledord.test.ts.
   });
   it("St1, St3, St5: guideblocket utan dekorbild och etikett, \"tar uppdrag i\", snabbvalen borta", () => {
     // Förädling 2026-12-03: 3D-bilden (dekor, inget riktigt jobb) och "Mest läst" är borttagna ur guideblocket
