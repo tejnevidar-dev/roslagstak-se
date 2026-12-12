@@ -53,10 +53,6 @@ export const priceFaqs = [
     answer: "Som riktpris, efter ROT-avdrag och inkl. moms: betongpannor från 1 300 kr/m², TP20-plåt från 1 400 kr/m², lertegel och pannplåt från 1 500 kr/m², dubbelfalsat plåttak från 2 000 kr/m² och papptak från 800 kr/m². Exakt pris beror på takets storlek, lutning, material och skick. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.",
   },
   {
-    question: "Vad kostar en takomläggning?",
-    answer: "En takomläggning innebär att det gamla ytmaterialet rivs, att underlag och läkt byts och att taket läggs på nytt. Det är i stort sett samma arbete som ett takbyte, och ordet används gärna när samma material läggs igen. Riktpriserna per material står ovan. Du får ett fast pris i offerten efter en kostnadsfri takkontroll.",
-  },
-  {
     question: "Ingår material i priset?",
     answer: "Riktpriserna gäller material och arbete. Byggställning ingår. Tillägg kan tillkomma vid komplex ställning, och det framgår i offerten. Vad som ingår i ditt pris står i offerten. Vi arbetar endast till fast pris.",
   },
