@@ -1,7 +1,8 @@
 import { locationsLight as locations } from "./locations-light";
 import { COMBO_LINK_LABEL, COMBO_SERVICE_PAGE, MATERIAL_OWN_PAGE } from "./service-location-combos";
 import { isThinCombo } from "./thin-combos";
-import { arOmpekad } from "./ompekade";
+import { arOmpekad, OMPEKADE_ORTSIDA_MAL } from "./ompekade";
+import { ortPrep } from "./ort-prep";
 import { allServiceSlugs } from "./service-slugs";
 
 /**
@@ -40,6 +41,19 @@ export const comboLink = (c: ComboRef): { href: string; label: string } | null =
   const agare = TJANST_AGARSIDA[c.serviceSlug];
   if (agare && (!loc || isThinCombo(c.serviceSlug, loc))) return { href: agare.to, label };
   return { href: url, label };
+};
+
+/**
+ * Grindsvar 458 p1: länken till ortssidan från en tjänst × ort-sida. Är ortssidan ompekad med 301 (stadsdelarna, t.ex. /taklaggare-sodermalm → /taklaggare-stockholm)
+ * pekar länken på slutadressen och etiketten på den sidans ort, så att länken inte går via ett omdirigeringshopp och texten stämmer med målet. Annars oförändrad.
+ * EN regel för ServiceLocationPage.tsx och scripts/prerender-content.ts.
+ */
+export const comboOrtsidaLank = (c: { locationSlug: string; prep: string; locationName: string }): { href: string; label: string } => {
+  const href = `/taklaggare-${c.locationSlug}`;
+  const mal = OMPEKADE_ORTSIDA_MAL[href];
+  const malOrt = mal ? locations.find((l) => `/taklaggare-${l.slug}` === mal) : undefined;
+  if (!mal || !malOrt) return { href, label: `Takläggare ${c.prep} ${c.locationName}` };
+  return { href: mal, label: `Takläggare ${ortPrep(malOrt)} ${malOrt.name}` };
 };
 
 /** Målet för en länk som en sida har i sin egen länklista (combo-overrides.ts): tjänstesidan om länken pekar på en noindex-kombination med indexerbar tjänstesida, annars oförändrat. null för ompekade adresser. */
