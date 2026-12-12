@@ -1510,7 +1510,8 @@ export const prerenderContentRaw = (path: string): PrerenderPage | null => {
       ],
       breadcrumbs: [
         { name: "Startsidan", path: "/", visibleName: "Hem" },
-        { name: `Takläggare ${combo.prep} ${combo.locationName}`, path: `/taklaggare-${combo.locationSlug}` },
+        // Grindsvar 456: ingen brödsmula till en takläggarsida som omdirigeras med 301 (samma regel som ServiceLocationPage.tsx).
+        ...(arOmpekad(`/taklaggare-${combo.locationSlug}`) ? [] : [{ name: `Takläggare ${combo.prep} ${combo.locationName}`, path: `/taklaggare-${combo.locationSlug}` }]),
         { name: combo.serviceName, path: combo.url },
       ],
     };

@@ -125,14 +125,18 @@ const ServiceLocationPage = () => {
     })),
   };
 
+  // Grindsvar 456: brödsmulan länkar inte till takläggarsidan när den adressen omdirigeras med 301 (ompekade.ts), samma regel som länklistorna.
+  const ortsidaCrumb = arOmpekad(`/taklaggare-${combo.locationSlug}`)
+    ? []
+    : [{ name: `Takläggare ${combo.prep} ${combo.locationName}`, path: `/taklaggare-${combo.locationSlug}` }];
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Startsidan", item: "https://roslagstak.se/" },
-      { "@type": "ListItem", position: 2, name: `Takläggare ${combo.prep} ${combo.locationName}`, item: `https://roslagstak.se/taklaggare-${combo.locationSlug}` },
-      { "@type": "ListItem", position: 3, name: combo.serviceName, item: `https://roslagstak.se${combo.url}` },
-    ],
+      { name: "Startsidan", item: "https://roslagstak.se/" },
+      ...ortsidaCrumb.map((c) => ({ name: c.name, item: `https://roslagstak.se${c.path}` })),
+      { name: combo.serviceName, item: `https://roslagstak.se${combo.url}` },
+    ].map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
   };
 
   // Richer meta description
@@ -161,7 +165,7 @@ const ServiceLocationPage = () => {
           <Breadcrumbs
             items={[
               { name: "Hem", path: "/" },
-              { name: `Takläggare ${combo.prep} ${combo.locationName}`, path: `/taklaggare-${combo.locationSlug}` },
+              ...ortsidaCrumb,
               { name: combo.serviceName },
             ]}
             withSchema={false}
