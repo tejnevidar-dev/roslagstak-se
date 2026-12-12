@@ -64,9 +64,15 @@ const FALLBACK: RelatedLink[] = [
 
 const hasPrices = (content: string[]) => content.some((p) => /\d[\d\s]*(kr\b|kronor|kr\/m)/i.test(p));
 
-/** Länkar som läggs först i länkraden oavsett om artikeln har priser (åtgärdslistan 2026-10-06, rad 7: "dubbelfalsat plåttak pris"). */
+/** Länkar som läggs först i länkraden oavsett om artikeln har priser (åtgärdslistan 2026-10-06, rad 7: "dubbelfalsat plåttak pris"; H1/H2 grindsvar 481, 2026-12-09). */
 const EXTRA: Record<string, RelatedLink[]> = {
-  "bandtackt-plat-vs-klicktak": [{ to: "/tjanster/platarbeten#falsat", label: "pris för dubbelfalsat plåttak" }],
+  "bandtackt-plat-vs-klicktak": [
+    { to: "/tjanster/platarbeten#falsat", label: "pris för dubbelfalsat plåttak" },
+    // H2 (grindsvar 481): plåtfrågorna landar på bloggen, som inte länkade till plåtslagarsidan.
+    { to: "/platslagare", label: "Plåtslagare: bandtäckning och plåtdetaljer" },
+  ],
+  // H1 (grindsvar 481): guiden rankar för "takinspektion" men länkade inte till tjänstesidan.
+  "takinspektion-guide": [{ to: "/tjanster/takinspektion", label: "Takinspektion: så går en takkontroll till" }],
 };
 
 export const relatedForPost = (post: { slug: string; content: string[] }): RelatedLink[] => {

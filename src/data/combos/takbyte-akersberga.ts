@@ -15,18 +15,14 @@ const combo: ComboOverride = {
     "Ett takbyte betyder att hela taket byts: gammalt ytmaterial rivs, nytt underlag och ny läkt läggs, och det nya ytmaterialet monteras. Plåtdetaljerna, alltså fotplåt, nockplåt och beslag kring skorsten och genomföringar, görs om, och hängrännorna ses över. Vad som ingår står i offerten.",
     "## Dubbelfalsat, TP20 eller pannor?",
     "Dubbelfalsad plåt, även kallad bandtäckning, ger ett stramt tak utan synliga skruvar, eftersom banorna fogas ihop i långsidan och fästs med dolda klammer. Det kräver mer hantverk i utförandet. Vilken lutning plåten kräver anger tillverkaren. TP20 är en skruvad profilplåt med synliga skruvar. Den som vill behålla ett pannat uttryck väljer i stället betongpannor eller lertegel, som är tyngre. Vad takstolarna klarar kan behöva bedömas av en konstruktör.",
-    "## Vad kostar det?",
-    "Priset beror på takets storlek och form, underlagets skick, detaljerna och åtkomsten. Riktpriser per material finns på roslagstak.se/priser. Ditt pris står i offerten och är fast.",
     "## Frågor om takbyte i Åkersberga",
-    "**Kan jag byta från pannor till plåt?** Det beror på taklutningen och på vilket uttryck du vill ha. Vilka alternativ som finns för ditt tak går vi igenom vid takkontrollen. För småhus krävs normalt inget bygglov för att byta takmaterial eller kulör. Kommunen kan ha bestämt annat i detaljplanen eller för värdefulla miljöer, så fråga byggnadsnämnden om du är osäker.",
+    "**Kan jag byta från pannor till plåt?** Det beror på taklutningen och på vilket uttryck du vill ha. För småhus krävs normalt inget bygglov för att byta takmaterial eller kulör. Kommunen kan ha bestämt annat i detaljplanen eller för värdefulla miljöer, så fråga byggnadsnämnden om du är osäker.",
     "**Vad är skillnaden mellan dubbelfalsat och TP20?** Dubbelfalsat har dolda infästningar och fler hantverksmoment, medan TP20 skruvas genom plåten. Båda anges med pris i offerten om du vill jämföra.",
-    "**Är priset fast?** Ja. Priset i offerten är fast, och tillägg görs bara efter ditt godkännande.",
     "**Vad händer om ni hittar något när taket är rivet?** Skadad råspont syns först när det gamla taket är rivet. Då får du besked och pris innan vi går vidare. Inget extraarbete görs utan ditt godkännande.",
     "## Så går det till",
-    "1. **Kostnadsfri takkontroll utan förpliktelser.** En av våra säljare tittar på taket på plats, ungefär 1–2 timmar. Du betalar inget och binder dig inte.",
+    "1. **Kostnadsfri takkontroll utan förpliktelser.**",
     "2. **Fast pris** i offerten.",
-    "Vi lämnar 20 års garanti på det arbete vi utför. Som privatperson kan du få ROT-avdrag på 30 % av arbetskostnaden, och vi drar av det direkt på fakturan.",
-    "Boka en kostnadsfri takkontroll i Åkersberga på roslagstak.se/takkontroll eller ring 070-154 36 39. Vi svarar inom 24 timmar."
+    "Vi lämnar 20 års garanti på det arbete vi utför. ROT-avdraget dras på fakturan."
   ],
   "links": [
     {
