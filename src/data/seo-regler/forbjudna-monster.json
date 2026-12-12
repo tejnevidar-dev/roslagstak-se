@@ -88,10 +88,10 @@
     },
     {
       "id": "garanti-ord-utanfor-g1-g3",
-      "monster": "garantibevis|livstidsgaranti|skriftlig\\s+garanti|(?<!20\\s+års\\s+)\\bgaranti\\b",
+      "monster": "garantibevis|livstidsgaranti|skriftlig\\s+garanti|(?<!20\\s+års\\s+)\\bgaranti\\b(?<!\\bVår garanti(?=: vi lämnar 20 års garanti på det arbete vi utför, räknat från slutgenomgången\\.))",
       "flaggor": "i",
       "falt": ["title", "description"],
-      "orsak": "Ordet garanti får bara förekomma i G1–G3, som \"20 års garanti\" (Vidar 2026-12-07)."
+      "orsak": "Ordet garanti får bara förekomma i G1–G3, som \"20 års garanti\" (Vidar 2026-12-07). Enda undantaget är G3-meningen ordagrant: \"Vår garanti: vi lämnar 20 års garanti på det arbete vi utför, räknat från slutgenomgången.\" (Juristen 2026-12-09, mening 3; grindsvar 525). Inget mönster: den måste stå exakt så."
     },
     {
       "id": "takkontroll-fel-ord",

@@ -15,14 +15,27 @@ const FAQ_HEADING = /^## .*fråg/i;
 const QA = /^\*\*(.+?\?)\*\*\s*([\s\S]+)$/;
 
 /**
+ * Experiment E4 (mallandel takbyte, ruta 23:4x p2, 2026-12-08): testsidorna får inte de gemensamma frågorna om tid och material.
+ * Sidorna har en egen materialdel, och tidssvaret är samma på alla sidor. Kontrollgruppen och övriga sidor är orörda.
+ * Se ledning/marknad/seo-experiment-logg.md (E4). Töm listan för att återställa.
+ */
+export const E4_UTAN_TID_OCH_MATERIAL: ReadonlySet<string> = new Set([
+  "takbyte-huddinge",
+  "takbyte-jarfalla",
+  "takbyte-lidingo",
+  "takbyte-akersberga",
+]);
+
+/**
  * Lägger frågorna om tid och material (location-faqs.ts, Innehålls lydelser) direkt efter sista frågan i briefens frågedel.
  * Briefar utan frågedel lämnas orörda (de visar sidans egna genererade frågor). Delas av ServiceLocationPage.tsx och prerender-content.ts,
  * så att besökaren, den statiska texten och FAQPage-schemat får samma frågor.
  */
 export const medTidOchMaterial = (
   content: readonly string[],
-  c: { serviceSlug: string; serviceName: string; prep: string; locationName: string },
+  c: { serviceSlug: string; serviceName: string; prep: string; locationName: string; locationSlug?: string },
 ): string[] => {
+  if (E4_UTAN_TID_OCH_MATERIAL.has(`${c.serviceSlug}-${c.locationSlug}`)) return [...content];
   const start = content.findIndex((p) => FAQ_HEADING.test(p));
   if (start < 0) return [...content];
   let sista = -1;

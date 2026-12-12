@@ -1,5 +1,6 @@
 import { locationIndex } from "@/data/location-index";
 import { synligaOrter } from "@/data/avindexerade-orter";
+import { canonicalPath } from "./canonical";
 import { SITE_URL, ORG_ID, LOCAL_BUSINESS_ID, WEBSITE_ID, NAP, LOGO_URL, OPENING_HOURS, buildBreadcrumbNode } from "./schema-graph";
 
 export { SITE_URL, ORG_ID, LOCAL_BUSINESS_ID, WEBSITE_ID, NAP, LOGO_URL, OPENING_HOURS };
@@ -177,7 +178,8 @@ export const buildLocalBusinessSchema = () => ({
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
-        "@id": `${SITE_URL}/tjanster/${service.slug}#service`,
+        // Slutadressen, inte ett alias med 301 (grindsvar 456: /tjanster/takvard → /tjanster/taktvatt).
+        "@id": `${SITE_URL}${canonicalPath(`/tjanster/${service.slug}`)}#service`,
         name: service.name,
         description: service.description,
         serviceType: service.name,

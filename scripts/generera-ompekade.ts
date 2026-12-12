@@ -15,6 +15,13 @@ const kallor = rader
   .map((r) => r.split(" ")[0])
   .sort();
 if (new Set(kallor).size !== kallor.length) throw new Error("dubbletter bland källorna");
+// Grindsvar 458 p1: slutadressen för varje ompekad ortssida (/taklaggare-<ort>), så att länken till ortssidan kan peka dit direkt
+const ortsidor = rader
+  .slice(start)
+  .map((r) => r.trim())
+  .filter((r) => /^\/taklaggare-[a-z0-9-]+ \/\S* 301$/.test(r))
+  .map((r) => r.split(" "))
+  .sort((a, b) => a[0].localeCompare(b[0]));
 const ut = `/**
  * Exakta adresser som public/_redirects pekar om med 301 (gren 129, rad 21). Genererad av scripts/generera-ompekade.ts, ändra inte för hand.
  * Länklistorna i sajten visar ingen länk till dem (LocationPage.tsx, ServiceLocationPage.tsx, scripts/prerender-content.ts), så att inga interna länkar går via ett omdirigeringshopp.
@@ -31,6 +38,14 @@ ${kallor.map((k) => `  "${k}",`).join("\n")}
 export const OMPEKADE_PREFIX: readonly string[] = ["/takmalning-"];
 
 export const arOmpekad = (href: string): boolean => OMPEKADE.has(href) || OMPEKADE_PREFIX.some((p) => href.startsWith(p));
+
+/**
+ * Grindsvar 458 p1: slutadressen för varje ompekad ortssida (/taklaggare-<ort> → målet i _redirects). Länken till ortssidan från en tjänst × ort-sida
+ * pekar dit direkt (comboOrtsidaLank i combo-links.ts), så att den inte går via ett omdirigeringshopp.
+ */
+export const OMPEKADE_ORTSIDA_MAL: Readonly<Record<string, string>> = {
+${ortsidor.map(([k, m]) => `  "${k}": "${m}",`).join("\n")}
+};
 `;
 writeFileSync("src/data/ompekade.ts", ut);
 console.log(`skrev src/data/ompekade.ts med ${kallor.length} adresser`);

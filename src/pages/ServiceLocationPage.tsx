@@ -4,7 +4,7 @@ import { isHeading, renderInline, stripInlineMd } from "@/lib/inline-md";
 import { briefFaqs, medTidOchMaterial } from "@/data/brief-faq";
 import { isThinCombo } from "@/data/thin-combos";
 import { arOmpekad } from "@/data/ompekade";
-import { comboLink, nearbyComboLink, mapOverrideLinks } from "@/data/combo-links";
+import { comboLink, nearbyComboLink, mapOverrideLinks, comboOrtsidaLank } from "@/data/combo-links";
 import { comboServiceNode } from "@/lib/schema-service";
 import { ortAvindexerad } from "@/data/avindexerade-orter";
 import { comboOrtHref } from "@/data/combo-ort-href";
@@ -81,7 +81,8 @@ const ServiceLocationPage = () => {
      t.ex. ortssidan; då visas bara den första. */
   const relatedRows = unikaPaHref(
     [
-      { to: `/taklaggare-${combo.locationSlug}`, label: `Takläggare ${combo.prep} ${combo.locationName}` },
+      // Grindsvar 458 p1: en ompekad ortssida (stadsdel → Stockholm) länkas på slutadressen
+      (({ href, label }) => ({ to: href, label }))(comboOrtsidaLank(combo)),
       ...mapOverrideLinks(override?.links ?? []).map((l) => ({ to: l.to, label: l.label })),
       ...(COMBO_SERVICE_PAGE[combo.serviceSlug] ? [{ to: COMBO_SERVICE_PAGE[combo.serviceSlug].to, label: COMBO_SERVICE_PAGE[combo.serviceSlug].label }] : []),
       ...otherLinks.map((l) => ({ to: l.href, label: l.label })),
@@ -124,14 +125,18 @@ const ServiceLocationPage = () => {
     })),
   };
 
+  // Grindsvar 456: brödsmulan länkar inte till takläggarsidan när den adressen omdirigeras med 301 (ompekade.ts), samma regel som länklistorna.
+  const ortsidaCrumb = arOmpekad(`/taklaggare-${combo.locationSlug}`)
+    ? []
+    : [{ name: `Takläggare ${combo.prep} ${combo.locationName}`, path: `/taklaggare-${combo.locationSlug}` }];
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Startsidan", item: "https://roslagstak.se/" },
-      { "@type": "ListItem", position: 2, name: `Takläggare ${combo.prep} ${combo.locationName}`, item: `https://roslagstak.se/taklaggare-${combo.locationSlug}` },
-      { "@type": "ListItem", position: 3, name: combo.serviceName, item: `https://roslagstak.se${combo.url}` },
-    ],
+      { name: "Startsidan", item: "https://roslagstak.se/" },
+      ...ortsidaCrumb.map((c) => ({ name: c.name, item: `https://roslagstak.se${c.path}` })),
+      { name: combo.serviceName, item: `https://roslagstak.se${combo.url}` },
+    ].map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
   };
 
   // Richer meta description
@@ -160,7 +165,7 @@ const ServiceLocationPage = () => {
           <Breadcrumbs
             items={[
               { name: "Hem", path: "/" },
-              { name: `Takläggare ${combo.prep} ${combo.locationName}`, path: `/taklaggare-${combo.locationSlug}` },
+              ...ortsidaCrumb,
               { name: combo.serviceName },
             ]}
             withSchema={false}
